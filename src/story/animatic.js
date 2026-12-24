@@ -1,15 +1,15 @@
-// Animatic: the storyboard played at its real timing, with rough movement and temp sound.
-import { clamp, lerp, progress } from "../../src/engine/math.js";
-import { smooth, window01 } from "../../src/engine/anim.js";
-import { SETS } from "../../src/assets/environments/sets.js";
-import * as furniture from "../../src/assets/props/furniture.js";
-import * as story from "../../src/assets/props/story.js";
-import * as outdoor from "../../src/assets/props/outdoor.js";
-import { box, line, disc } from "../../src/assets/environments/kit.js";
-import { CAST } from "../../src/assets/characters/cast.js";
-import { wings } from "../../src/assets/characters/koko.js";
-import { idle, locomote, fly, jump, surprise, laugh, angry, perform, mix } from "../../src/assets/characters/act.js";
-import { SCENES, EPISODE, timeline } from "../s01e01/storyboard.js";
+// Animatic: any episode's storyboard.js played at its real timing, with rough movement and
+// temp sound.
+import { clamp, lerp, progress } from "../engine/math.js";
+import { smooth, window01 } from "../engine/anim.js";
+import { SETS } from "../assets/environments/sets.js";
+import * as furniture from "../assets/props/furniture.js";
+import * as story from "../assets/props/story.js";
+import * as outdoor from "../assets/props/outdoor.js";
+import { box, line, disc } from "../assets/environments/kit.js";
+import { CAST } from "../assets/characters/cast.js";
+import { wings } from "../assets/characters/koko.js";
+import { idle, locomote, fly, jump, surprise, laugh, angry, perform, mix } from "../assets/characters/act.js";
 
 const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
 const ENVS = Object.fromEntries(SETS.map((s) => [s.id, s]));
@@ -128,7 +128,7 @@ function slate(c, shot) {
   c.restore();
 }
 
-export function animatic(sceneId) {
+export function animatic({ SCENES, timeline }, sceneId) {
   const scene = SCENES.find((s) => s.id === sceneId);
   const shots = timeline().filter((s) => s.scene === sceneId);
   const duration = shots.reduce((sum, s) => sum + s.dur, 0);
@@ -162,5 +162,3 @@ export function animatic(sceneId) {
     },
   };
 }
-
-export { EPISODE, SCENES, timeline };

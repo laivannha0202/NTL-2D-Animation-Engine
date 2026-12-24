@@ -16,16 +16,18 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   render <episode> [--profile p] [--encoder e] [--workers n]
   audio <episode>                          audio mix (WAV) only
   qa <episode> [--profile p]               automated checks
+  motion <episode>                         per-actor continuity report (flags to review, not pass/fail)
   bench <episode>                          encoder and worker benchmark
   design [lineup|character]                character approval board and model sheets
   registry                                 regenerate ASSET_REGISTRY.json
+  catalog [--json]                         regenerate animation and audio catalogs
   storyboard <episode>                     shot list, timeline, boards and animatic
   art <episode>                            thumbnail and poster PNGs from episodes/<id>/art/
   clean [--all]                            drop stale cached segments (--all: whole cache)`;
 
 const { values: opt, positionals: [command, ...args] } = parseArgs({
   allowPositionals: true,
-  options: { profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" } },
+  options: { profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, json: { type: "boolean" } },
 });
 const need = (v, what) => { if (!v) throw new Error(`missing ${what}\n${USAGE}`); return v; };
 const safeName = (v) => { if (!/^[\w-]+$/.test(v)) throw new Error(`use letters, digits, - or _: ${v}`); return v; };
@@ -48,7 +50,8 @@ function createEpisode(id) {
   const dir = join(ROOT, "episodes", safeName(id));
   if (existsSync(dir)) throw new Error(`${id} already exists`);
   mkdirSync(join(dir, "scenes"), { recursive: true });
-  writeFileSync(join(dir, "episode.json"), JSON.stringify({ title: id, scenes: [], music: { bpm: 112, gain: 0.16, seed: 1 } }, null, 2) + "\n");
+  writeFileSync(join(dir, "episode.json"), JSON.stringify({ title: id, mix: "natural", fps: 60, scenes: [] }, null, 2) + "\n");
+  writeFileSync(join(dir, "storyboard.js"), readFileSync(join(ROOT, "templates", "storyboard.js"), "utf8").replaceAll("__CODE__", id.toUpperCase()));
   addScene(id, "s01");
 }
 
@@ -167,6 +170,13 @@ async function main() {
       if (!r.passed) process.exitCode = 1;
       return;
     }
+    case "motion": {
+      const { motionCheck } = await import("./motion-check.mjs");
+      for (const { scene, actors } of await motionCheck(need(args[0], "episode"))) {
+        for (const a of actors) console.log(`${scene}\t${a.id}\tbone ${a.boneError}\tlimits ${a.limitFrames}\t${a.flags.join("; ") || "ok"}`);
+      }
+      return;
+    }
     case "bench": {
       const { bench } = await import("./bench.mjs");
       const r = await bench(need(args[0], "episode"));
@@ -179,6 +189,10 @@ async function main() {
     case "registry": {
       const { writeRegistry } = await import("./registry.mjs");
       return console.log(writeRegistry());
+    }
+    case "catalog": {
+      const { writeCatalog, animations, sounds } = await import("./catalog.mjs");
+      return console.log(opt.json ? JSON.stringify({ animations: animations(), sounds: sounds() }) : writeCatalog().join("\n"));
     }
     case "art": {
       const { art } = await import("./art.mjs");

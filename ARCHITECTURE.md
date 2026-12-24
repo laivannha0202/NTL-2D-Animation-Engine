@@ -26,6 +26,12 @@ flowchart LR
 | `pipeline/` | CLI, render, CDP, audio, QA, benchmark |
 | `cache/`, `output/`, `renders/` | Sinh ra được, không vào Git |
 
+## Lớp diễn (`src/story/`)
+
+`director.js` (cảnh, máy quay, khung dọc) → `motion2.js` (pose từng diễn viên, tay cố định độ dài, ánh mắt, tiếng từ chuyển động) → `acts.js`, `comedy.js` (diễn xuất; hài opt-in gồm `timeWarp`, smear, bụi). `animatic.js` phát `storyboard.js` của bất kỳ tập nào. `director.js` và `motion2.js` còn gắn với dàn nhân vật `src/assets/characters/cast.js`: series khác cần thay cast, `ARMS`, `STYLE`, `PERSONA`, `VOCAL`.
+
+Catalog (`pipeline/catalog.mjs`) và `pipeline/motion-check.mjs` đọc cùng mã đang chạy.
+
 ## Bất biến
 
 - **Frame là hàm thuần của `t`.** Không `Math.random`, không đồng hồ. Nhiễu dùng `rand(n)`. `renderFrame` bọc `save/restore` để state canvas không rò sang frame sau.

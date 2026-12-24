@@ -1,5 +1,12 @@
 # Báo cáo bảo mật (2026-12-23)
 
+## Kiểm lại 2026-12-24
+
+- Quét file trong repo (tracked và chưa track) và toàn bộ lịch sử Git theo mẫu key, token, private key: **0 kết quả**. Không có `.env`, `models.yml`, `auth*.json`, file khoá trong lịch sử.
+- Không dependency npm, không font hay file âm thanh ngoài trong repo.
+- Thư mục `%USERPROFILE%\.omp\backups\20261223-pre-ninerouter-removal` **vẫn còn** và chứa key cũ: thu hồi key (mục dưới) rồi xoá.
+- Không đổi visibility, không commit, không push.
+
 ## Đã làm
 
 | Việc | Kết quả đã kiểm chứng |

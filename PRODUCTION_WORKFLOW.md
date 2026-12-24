@@ -3,11 +3,12 @@
 | Bước | Đầu ra | Lệnh | Cần AI? |
 |---|---|---|---|
 | 1. Ý tưởng, kịch bản | 4–10 nhịp, mỗi nhịp một câu | — | có |
-| 2. Khung tập | `episodes/<id>/` | `npm run new -- ep002` | không |
+| 2. Khung tập | `episodes/<id>/` (`episode.json`, `storyboard.js`, `scenes/s01.js` từ `templates/`) | `npm run new -- ep002` | không |
 | 3. Thêm cảnh | `scenes/<tên>.js` | `npm run scene -- ep002 s02` | không |
 | 4. Animatic (storyboard) | pose chính, chưa chau chuốt | `npm run sheet -- ep002` | có |
 | 5. Diễn xuất | keyframe, biểu cảm, `sfx` | `npm run frame -- ep002 3.5` | có |
 | 6. Xem thử | 640×360 | `npm run preview -- ep002` | không |
+| 6b. Liên tục | khung tay, đuôi, squash cần xem lại | `npm run motion -- ep002` | có |
 | 7. Render | `output/ep002-full.mp4` | `npm run render -- ep002` | không |
 | 8. QA | `output/ep002-full.qa.json` | `npm run qa -- ep002` | không |
 | 9. Bản dọc, HD | | `--profile vertical` / `hd` | không |
@@ -21,9 +22,8 @@ Lỗi giữa chừng: chạy lại `render`; cảnh đã xong được giữ.
 
 ## Âm thanh
 
-Có sẵn: `step step_small thud bonk boing pop whoosh chop chomp rustle surprise stretch whistle whistle_down stars sparkle hmm giggle laugh`.
-Nhạc: `episode.json` → `music: { bpm, gain, seed }`; bỏ khoá `music` để tắt.
-Thêm tiếng mới: một hàm trong `SFX` ở `pipeline/audio.mjs`.
+Danh mục: `AUDIO_LIBRARY.md`. Nhạc theo cảnh: `music: [[t, mood, bpm]]`; không khai báo thì không có.
+Thêm tiếng mới: một hàm trong `FOLEY` (`pipeline/foley.mjs`), một dòng trong `pipeline/catalog.mjs`, rồi `npm run catalog`.
 Nếu dùng file âm thanh ngoài: ghi nguồn và giấy phép (hiện pipeline chưa hỗ trợ nạp file).
 
 ## Nhân vật mới
@@ -34,6 +34,7 @@ Giữ màu trong hằng số ở đầu file để nhất quán giữa các tậ
 ## Tiết kiệm token
 
 - Một phiên OMP cho một tập; trạng thái nằm trong file.
+- Skill `ntl-2d-production` chỉ nạp mô tả; tài liệu chi tiết đọc khi cần. Nén ngữ cảnh do OMP làm sẵn (`compaction`).
 - `AGENTS.md` được OMP nạp tự động, thay cho việc giải thích lại dự án.
 - Xem một contact sheet thay vì nhiều frame; để script QA phán xét phần đo được.
 - Sonnet cho dựng cảnh, Haiku cho việc cơ khí. Không chạy nhiều agent cho cùng một cảnh.
@@ -43,4 +44,4 @@ Giữ màu trong hằng số ở đầu file để nhất quán giữa các tậ
 
 - Cảnh nối nhau phải khớp vị trí nhân vật (pipeline không tự kiểm).
 - Kiểm tra khung dọc bằng `npm run sheet -- <ep> --profile vertical`.
-- Tập mới từ `npm run new` chạy ngay được; đổi `WALK` và `draw` để bắt đầu.
+- Tập mới từ `npm run new` chạy ngay được; điền `storyboard.js` rồi sửa cảnh mẫu.

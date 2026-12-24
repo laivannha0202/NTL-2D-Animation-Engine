@@ -6,6 +6,7 @@ import { CAST } from "../assets/characters/cast.js";
 import { perform } from "../assets/characters/act.js";
 import { cakeOnCar, car } from "../assets/props/story.js";
 import { actorState2, soundEvents } from "./motion2.js";
+import { FX, drawFx, smear, smearWeight, timeWarp } from "./comedy.js";
 import { blob, oval } from "../engine/rig.js";
 import { INK } from "../assets/characters/toon.js";
 import bibi from "../assets/characters/bibi.js";
@@ -71,7 +72,9 @@ export function scene(spec) {
     if (actor) return [kf(t, keysOf(actor.x)), (actor.y === undefined ? FLOOR : track(t, actor.y)) - 200 - (actor.air ? kf(t, actor.air) : 0)];
     return spec.things[name](t, {});
   };
-  const poseOf = (actor, t, portrait = false) => actorState2(actor, t, watch, portrait);
+  // Impact holds: `t` below is always picture time; poses are read at choreography time.
+  const time = timeWarp(spec.holds);
+  const poseOf = (actor, t, portrait = false) => actorState2(actor, time.warp(t), watch, portrait);
   const stateOf = (id, t, portrait = false) => poseOf(byId.get(id), t, portrait);
 
   // Where a named actor or thing is: { x, y (centre), w, h }.
@@ -134,11 +137,24 @@ export function scene(spec) {
     return { x: lerp(shot.x, end.x, p), y: lerp(shot.y, end.y, p), zoom: lerp(shot.zoom, end.zoom, p) };
   }
 
+  // Dust and impacts: `[t, kind, who]`, placed where that actor's feet are at `t`.
+  const effects = (spec.fx ?? []).map(([at, kind, who]) => {
+    if (!FX[kind]) throw new Error(`${spec.id}: unknown effect "${kind}"`);
+    const keys = keysOf(byId.get(who).x);
+    const before = kf(Math.max(0, at - 0.12), keys), after = kf(at + 0.12, keys), x = kf(at, keys);
+    return { at, kind, x, y: track(at, byId.get(who).y, FLOOR), direction: Math.sign(after - before) || 1 };
+  });
+
   // Body sounds sit where they happen on screen; those far outside the frame are dropped.
-  const body = soundEvents(cast, spec.duration).flatMap(([t, sound, { x, ...opts }]) => {
-    const cam = view(t, false), half = 960 / cam.zoom, off = (x - cam.x) / half;
+  const placed = [
+    ...soundEvents(cast, spec.duration),
+    ...effects.flatMap(({ at, kind, x }) => FX[kind].sounds.map(([sound, gain]) => [at, sound, { x, gain }])),
+  ];
+  const body = placed.flatMap(([at, sound, { x, ...opts }]) => {
+    const t = time.unwarp(at), cam = view(t, false), half = 960 / cam.zoom, off = (x - cam.x) / half;
     return Math.abs(off) > 1.25 ? [] : [[t, sound, { pan: Math.round(clamp(off, -1, 1) * 45) / 100, ...opts }]];
   });
+  const authored = (spec.sfx ?? []).map(([at, ...rest]) => [time.unwarp(at), ...rest]);
 
   return {
     id: spec.id,
@@ -151,10 +167,14 @@ export function scene(spec) {
     ...(spec.shake && { shake: spec.shake }),
     music: spec.music,
     ambience: spec.ambience,
-    sfx: [...(spec.sfx ?? []), ...body].filter(([t]) => t >= 0 && t < spec.duration),
-    // Posed actor at time t, for measurements and tests.
+    sfx: [...authored, ...body].filter(([t]) => t >= 0 && t < spec.duration),
+    // Who is in the scene and the posed actor at time t, for measurements and tests.
+    actors: cast.map((a) => ({ id: a.id ?? a.who, from: a.from ?? 0, to: Math.min(a.to ?? spec.duration, spec.duration) })),
     actor: (id, t) => stateOf(id, t),
-    camera: (t) => view(t, false),
+    camera: (t) => {
+      const cam = view(t, false), punch = time.punch(t);
+      return punch === 1 ? cam : { ...cam, zoom: (cam.zoom ?? 1) * punch };
+    },
     vertical: (t) => view(t, true),
     // Subjects each shot promises to keep on screen (checked by QA in both formats).
     subjects(t, portrait) {
@@ -165,24 +185,33 @@ export function scene(spec) {
     draw(g, now) {
       const { c } = g;
       // A freeze frame holds the action while the camera keeps easing in.
-      const t = Math.min(now, spec.freezeAt ?? Infinity);
+      const picture = Math.min(now, spec.freezeAt ?? Infinity);
+      // Props and custom layers follow the choreography, so they hold on impact too.
+      const t = time.warp(picture);
       const portrait = Boolean(g.portrait);
-      const api = { c, t, portrait, actor: (id) => stateOf(id, t, portrait), hand: (id, i) => handOf(stateOf(id, t, portrait), i), shot: shotAt(t) };
+      const api = { c, t, portrait, actor: (id) => stateOf(id, picture, portrait), hand: (id, i) => handOf(stateOf(id, picture, portrait), i), shot: shotAt(picture) };
       const set = setAt(t);
       set.back(g, t + (spec.clock ?? 0), spec.state?.(t) ?? {});
       spec.under?.(api);
       const present = cast
         .filter((a) => t >= (a.from ?? 0) && t < (a.to ?? Infinity))
-        .map((a) => ({ a, s: poseOf(a, t, portrait) }))
+        .map((a) => ({ a, s: poseOf(a, picture, portrait) }))
         .sort((p, q) => (p.a.z ?? p.s.y) - (q.a.z ?? q.s.y));
       let between = false;
       for (const { a, s } of present) {
         // Props at depth `spec.split` sit between actors behind and in front of them.
         if (!between && spec.split !== undefined && (a.z ?? s.y) > spec.split) { spec.middle?.(api); between = true; }
-        perform(c, s.ch, { ...s, t });
+        let drawn = s;
+        for (const [who, t0, t1] of spec.smears ?? []) {
+          const weight = who === (a.id ?? a.who) ? smearWeight(t, t0, t1) : 0;
+          if (weight > 0) drawn = smear(c, drawn, weight, Math.sign(s.speed) || 1);
+        }
+        perform(c, drawn.ch, { ...drawn, t });
       }
       if (!between) spec.middle?.(api);
       spec.over?.(api);
+      // Dust ages in picture time: it keeps drifting through an impact hold.
+      for (const e of effects) drawFx(c, e.kind, e.x, e.y, picture - time.unwarp(e.at), e.direction);
       set.front(g, t + (spec.clock ?? 0), spec.state?.(t) ?? {});
       spec.hud?.(api);
     },

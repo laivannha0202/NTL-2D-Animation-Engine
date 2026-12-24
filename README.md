@@ -17,6 +17,7 @@ npm run render -- ep001-qua-tao                      # output/ep001-qua-tao-full
 npm run render -- ep001-qua-tao --profile vertical   # 1080x1920
 npm run qa -- ep001-qua-tao
 npm test                                             # khoảng 2–3 phút
+npm run render -- comedy-after                       # demo hài 24 s
 ```
 
 ## Tài liệu
@@ -24,6 +25,9 @@ npm test                                             # khoảng 2–3 phút
 | File | Nội dung |
 |---|---|
 | `PRODUCTION_WORKFLOW.md` | Làm tập mới |
+| `.agents/skills/ntl-2d-production/` | Skill OMP cho sản xuất |
+| `ANIMATION_LIBRARY.md`, `AUDIO_LIBRARY.md` | Catalog sinh từ code (`npm run catalog`) |
+| `ENGINE_UPGRADE_REPORT.md`, `CARTOON_COMEDY_REPORT.md`, `TOKEN_OPTIMIZATION_REPORT.md` | Đợt nâng cấp 2026-12-24 |
 | `ARCHITECTURE.md` | Engine và pipeline |
 | `RENDER_BENCHMARK.md` | Số đo encoder, worker |
 | `SECURITY_REPORT.md` | Việc đã làm và **việc bạn cần làm** |

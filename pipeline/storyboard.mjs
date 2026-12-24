@@ -23,6 +23,7 @@ export async function storyboard(id) {
     shotId: s.id, sceneId: s.scene, start: s.start, end: s.end, duration: s.dur, cameraAngle: s.size, cameraMovement: s.move ?? (s.to ? "Đẩy/lia chậm" : "Giữ, đẩy rất nhẹ"),
     camera: { from: s.cam, to: s.to ?? null }, characterPositions: positions(s), characterActions: s.action, facialExpressions: faces(s), background: s.env,
     props: s.props.map((p) => p[0]), lighting: s.light, soundCues: s.sfx, transition: transition(s), animationNotes: s.anim,
+    ...(s.purpose && { purpose: s.purpose, gaze: s.gaze, secondaryAction: s.secondary, comedyBeat: s.beat }),
   }));
   write(`${code}_SHOT_LIST.json`, JSON.stringify(list, null, 2));
   write(`${code}_TIMELINE.json`, JSON.stringify({
@@ -45,7 +46,7 @@ export async function storyboard(id) {
   ].join("\n"));
 
   mkdirSync(join(animaticDir, "scenes"), { recursive: true });
-  for (const scene of SCENES) writeFileSync(join(animaticDir, "scenes", `${scene.id}.js`), `import { animatic } from "../animatic.js";\nexport default animatic("${scene.id}");\n`);
+  for (const scene of SCENES) writeFileSync(join(animaticDir, "scenes", `${scene.id}.js`), `import { animatic } from "../../../src/story/animatic.js";\nimport * as board from "../../${id}/storyboard.js";\nexport default animatic(board, "${scene.id}");\n`);
   writeFileSync(join(animaticDir, "episode.json"), `${JSON.stringify({ title: `${code} animatic`, scenes: SCENES.map((s) => s.id) }, null, 2)}\n`);
 
   // Boards: the middle frame of every shot, four scenes to a page.
@@ -77,7 +78,8 @@ export async function storyboard(id) {
     else await run(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", join(work, String(i), "%03d.png"), "-vf", `scale=640:-1,tile=3x${Math.ceil(files.length / 3)}:padding=6:color=white`, "-frames:v", "1", file]);
   }
   rmSync(work, { recursive: true, force: true });
-  const built = existsSync(join(dir, "episode.json")) ? await finalBoards(id, code) : null;
+  // Final boards need the built scenes and one action line per shot.
+  const built = existsSync(join(dir, "shot-notes.json")) ? await finalBoards(id, code) : null;
   return { dir, shots: shots.length, seconds: total, pages: pages.length, ...(built && { final: built }) };
 }
 

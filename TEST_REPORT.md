@@ -1,4 +1,15 @@
-# Báo cáo kiểm thử (2026-12-23)
+# Báo cáo kiểm thử
+
+## 2026-12-24: nâng cấp hài, catalog, skill, template
+
+- `npm test`: **50/50** (trước nâng cấp: 39/39). Gồm `npm run validate` (thiết kế nhân vật không đổi).
+- Mới (`tests/comedy.test.mjs`): thể tích và giới hạn squash/stretch của 7 nhân vật, hồi phục, giọng phản ứng, thời lượng smear và bụi, impact hold không nhảy hình, giới hạn eye pop, lỗi giật tay khi dừng chạy (đã thử: fail trên mã cũ), số lượng và thời điểm tiếng của demo, khung hình ngang và dọc, ánh mắt, catalog khớp mã, skill, template.
+- Demo `comedy-before`, `comedy-after` (1920×1080, 60 fps, 24 s): QA 16/16 mỗi bản. Chưa render hay QA bản dọc của demo (chỉ kiểm khung bằng hình học).
+- S01E01: hash 6 frame mỗi cảnh và hash mix âm thanh so trước/sau: chỉ `s02-invention` và âm thanh đổi, do sửa lỗi nhịp chân trong `motion2.js`. Video đã xuất không bị render lại.
+- `npm run motion -- s01e01` còn nêu nhiều khung cần người xem; xem `ENGINE_UPGRADE_REPORT.md`.
+- Chưa ai xem hoặc nghe video demo.
+
+## 2026-12-23: engine và phim mẫu
 
 ## `npm test`: 21/21 đạt
 

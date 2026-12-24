@@ -14,6 +14,8 @@
     "render": "node pipeline/cli.mjs render",
     "audio": "node pipeline/cli.mjs audio",
     "qa": "node pipeline/cli.mjs qa",
+    "motion": "node pipeline/cli.mjs motion",
+    "catalog": "node pipeline/cli.mjs catalog",
     "bench": "node pipeline/cli.mjs bench",
     "design": "node pipeline/cli.mjs design",
     "registry": "node pipeline/cli.mjs registry",

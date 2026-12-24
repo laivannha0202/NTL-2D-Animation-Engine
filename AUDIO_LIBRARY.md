@@ -1,19 +1,111 @@
 # Audio library
 
-Toàn bộ âm thanh tổng hợp bằng code (`pipeline/sounds.mjs`, `pipeline/audio.mjs`): không mẫu ngoài, không phí, không vướng giấy phép. 48 kHz stereo, chuẩn hóa −16 LUFS khi ghép.
+Toàn bộ âm thanh tổng hợp bằng code (`pipeline/sounds.mjs`, `foley.mjs`, `audio.mjs`): không mẫu ngoài, không phí, không vướng giấy phép. 48 kHz stereo, chuẩn hóa −16 LUFS khi ghép.
 
-Trong cảnh: `sfx: [[giây, tên, { gain, rate, pan, dur }]]`, `music: [[giây, mood, bpm]]`, `ambience`.
+## Cách dùng
 
-| Nhóm | Tên |
-|---|---|
-| BRUNO | `bruno_yum bruno_hmm bruno_gasp bruno_grr stomach` |
-| BIBI | `bibi_giggle bibi_chirp` |
-| KOKO | `koko_quack koko_grumble` |
-| MIMI · TORO · PIPO | `mimi_ooh` · `toro_hum` · `pipo_tweet` |
-| ZIPP | `zipp_beep zipp_boop zipp_scan zipp_done` |
-| Foley | `step step_soft step_small click motor blink rub clink squeak land skid splash leaves mechanical oven_ding success` |
-| Hoạt hình | `thud bonk boing pop whoosh chop chomp rustle surprise stretch whistle whistle_down stars sparkle hmm giggle laugh` |
-| Nhạc | `morning sneaky chase party` |
-| Nền | `kitchen garden indoor` |
+- Ưu tiên tiếng tự sinh từ chuyển động: bước chân, tiếp đất, vỗ cánh, act (`A.*`, `C.*`), `fx`.
+- Tiếng còn lại: `sfx: [[giây, tên, { gain, rate, pan, dur }]]`, dùng cùng hằng số thời gian với chuyển động.
+- Tập dùng `"mix": "natural"`: chọn bộ `n_*`; tiếng ghi "(cũ)" thuộc bộ trộn mặc định.
+- `music: [[giây, mood, bpm]]` (`morning sneaky chase party suspense`), `ambience` (`kitchen garden indoor`). Không thêm khoá thì không có nhạc.
 
-**Giới hạn:** giọng nhân vật là giọng tổng hợp đơn giản, chưa được người nghe đánh giá. Nếu chưa đạt, có thể thay bằng bản thu có giấy phép (pipeline chưa nạp file ngoài).
+Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Series Bible chưa quy định.
+
+## Danh mục
+
+<!-- catalog:start -->
+88 âm thanh. "s" và "Đỉnh" đo từ chính hàm tổng hợp; "Chưa dùng" = không scene hay module diễn xuất nào gọi.
+
+| ID | Nhóm | s | Đỉnh | Nhân vật | Dùng khi | Trạng thái |
+|---|---|---|---|---|---|---|
+| `boing` | Boing | 0.6 | 0.53 | — | nảy (cũ) |  |
+| `n_spring` | Boing | 0.4 | 0.3 | — | lò xo mềm |  |
+| `stretch` | Boing | 0.45 | 0.29 | — | kéo giãn |  |
+| `bibi_chirp` | Character vocal | 0.34 | 0.3 | bibi | chíp tinh nghịch |  |
+| `bruno_grr` | Character vocal | 0.83 | 0.47 | bruno | bực nhẹ |  |
+| `bruno_hmm` | Character vocal | 0.85 | 0.59 | bruno | thắc mắc |  |
+| `bruno_yum` | Character vocal | 0.93 | 0.58 | bruno | thích món ăn |  |
+| `hmm` | Character vocal | 0.5 | 0.27 | — | hừm chung |  |
+| `koko_angry` | Character vocal | 1 | 0.67 | koko | giận |  |
+| `koko_grumble` | Character vocal | 0.93 | 0.47 | koko | càu nhàu |  |
+| `koko_quack` | Character vocal | 0.6 | 0.56 | koko | quạc |  |
+| `n_tweet` | Character vocal | 0.36 | 0.22 | pipo | hót (bản foley) |  |
+| `pipo_mimic` | Character vocal | 0.7 | 0.25 | pipo | nhại |  |
+| `pipo_sing` | Character vocal | 0.9 | 0.26 | pipo | hót dài |  |
+| `pipo_tweet` | Character vocal | 0.64 | 0.28 | pipo | hót |  |
+| `toro_hum` | Character vocal | 1.03 | 0.45 | toro | hừm chậm |  |
+| `toro_yawn` | Character vocal | 1.68 | 0.57 | toro | ngáp |  |
+| `whistle` | Character vocal | 1 | 0.2 | — | huýt sáo |  |
+| `leaves` | Environmental | 1 | 0.54 | — | lá (cũ) |  |
+| `n_leaves` | Environmental | 0.6 | 0.4 | — | lá |  |
+| `n_splash` | Environmental | 0.6 | 0.3 | — | nước |  |
+| `splash` | Environmental | 0.8 | 1.12 | — | nước (cũ) | chưa dùng |
+| `blink` | Foley | 0.09 | 0.25 | — | chớp mắt |  |
+| `chomp` | Foley | 0.3 | 0.63 | — | nhai |  |
+| `clink` | Foley | 0.5 | 0.43 | — | sứ (cũ) | chưa dùng |
+| `n_chime` | Foley | 0.9 | 0.23 | — | ý hay, kết vui |  |
+| `n_clink` | Foley | 0.5 | 0.37 | — | sứ chạm |  |
+| `n_cloth` | Foley | 0.42 | 0.22 | — | vải, lông cọ |  |
+| `n_sparkle` | Foley | 0.7 | 0.13 | — | lấp lánh |  |
+| `n_squeak` | Foley | 0.16 | 0.18 | — | cao su cọ |  |
+| `rub` | Foley | 0.8 | 0.15 | — | dụi |  |
+| `rustle` | Foley | 0.9 | 0.42 | — | sột soạt |  |
+| `sparkle` | Foley | 0.7 | 0.21 | — | lấp lánh (cũ) |  |
+| `squeak` | Foley | 0.6 | 0.25 | — | rít (cũ) |  |
+| `stars` | Foley | 1.3 | 0.16 | — | sao quay |  |
+| `stomach` | Foley | 1.2 | 0.65 | bruno | bụng réo |  |
+| `success` | Foley | 1.6 | 0.5 | — | hoàn thành | chưa dùng |
+| `n_step` | Footstep | 0.18 | 0.74 | — | tự sinh khi chân chạm đất |  |
+| `n_step_soft` | Footstep | 0.18 | 0.26 | — | nhân vật nhẹ |  |
+| `step` | Footstep | 0.14 | 0.54 | — | bước nặng (cũ) |  |
+| `step_small` | Footstep | 0.07 | 0.23 | — | bước nhỏ (cũ) |  |
+| `step_soft` | Footstep | 0.12 | 0.29 | — | bước êm (cũ) | chưa dùng |
+| `bonk` | Impact | 0.45 | 1.26 | — | cốc đầu kiểu hoạt hình |  |
+| `chop` | Impact | 0.2 | 0.91 | — | cắt |  |
+| `land` | Impact | 0.6 | 0.99 | — | đáp (cũ) |  |
+| `n_clap` | Impact | 0.09 | 0.5 | — | vỗ tay |  |
+| `n_thud` | Impact | 0.3 | 0.62 | — | đáp, va chạm mềm |  |
+| `thud` | Impact | 0.5 | 1.13 | — | rơi (cũ) |  |
+| `bibi_giggle` | Laugh | 0.88 | 0.43 | bibi | khúc khích |  |
+| `bibi_laugh` | Laugh | 1.5 | 0.73 | bibi | cười lớn |  |
+| `bruno_cheer` | Laugh | 0.9 | 0.67 | bruno | reo vui |  |
+| `giggle` | Laugh | 0.55 | 0.28 | — | cười chung |  |
+| `laugh` | Laugh | 1.2 | 0.45 | — | cười chung dài |  |
+| `mimi_cheer` | Laugh | 0.75 | 0.52 | mimi | reo |  |
+| `click` | Mechanical | 0.18 | 0.45 | — | bấm nút (cũ) |  |
+| `mechanical` | Mechanical | 0.7 | 0.29 | — | lách cách (cũ) | chưa dùng |
+| `motor` | Mechanical | 1 | 0.19 | — | xe chạy (cũ) |  |
+| `n_alert` | Mechanical | 0.5 | 0.26 | — | cảnh báo (foley) |  |
+| `n_beep` | Mechanical | 0.34 | 0.23 | — | beep (foley) |  |
+| `n_click` | Mechanical | 0.16 | 0.9 | — | bấm nút |  |
+| `n_ding` | Mechanical | 1.1 | 0.28 | — | chuông lò |  |
+| `n_door` | Mechanical | 0.45 | 0.28 | — | cửa lò | chưa dùng |
+| `n_motor` | Mechanical | 0.56 | 0.4 | — | xe chạy; `dur`, `rate` |  |
+| `n_scan` | Mechanical | 1 | 0.13 | — | quét (foley) |  |
+| `n_servo` | Mechanical | 0.55 | 0.2 | — | tay duỗi |  |
+| `n_tick` | Mechanical | 0.06 | 0.21 | — | tách nhỏ |  |
+| `oven_ding` | Mechanical | 1.6 | 0.47 | — | chuông lò (cũ) | chưa dùng |
+| `zipp_alert` | Mechanical | 0.7 | 0.24 | zipp | cảnh báo |  |
+| `zipp_beep` | Mechanical | 0.3 | 0.23 | zipp | beep |  |
+| `zipp_boop` | Mechanical | 0.24 | 0.28 | zipp | boop | chưa dùng |
+| `zipp_done` | Mechanical | 0.7 | 0.37 | zipp | xong |  |
+| `zipp_scan` | Mechanical | 1.1 | 0.2 | zipp | quét | chưa dùng |
+| `n_pop` | Pop | 0.09 | 0.45 | — | bật ra, mắt mở to |  |
+| `pop` | Pop | 0.11 | 0.59 | — | pop (cũ) |  |
+| `n_skid` | Slide | 0.45 | 0.35 | — | phanh |  |
+| `skid` | Slide | 0.6 | 0.67 | — | phanh (cũ) |  |
+| `bibi_gasp` | Surprise | 0.4 | 0.48 | bibi | giật mình |  |
+| `bruno_gasp` | Surprise | 0.5 | 0.67 | bruno | giật mình |  |
+| `bruno_oh` | Surprise | 0.68 | 0.55 | bruno | ồ, tụt giọng |  |
+| `koko_gasp` | Surprise | 0.44 | 0.53 | koko | giật mình |  |
+| `mimi_ooh` | Surprise | 0.73 | 0.43 | mimi | ồ mềm |  |
+| `surprise` | Surprise | 0.35 | 0.4 | — | vút cao |  |
+| `n_fall` | Whoosh | 0.55 | 0.28 | — | rơi |  |
+| `n_flap` | Whoosh | 0.11 | 0.45 | — | vỗ cánh |  |
+| `n_takeoff` | Whoosh | 0.34 | 0.45 | — | cất cánh |  |
+| `n_whoosh` | Whoosh | 0.36 | 0.4 | — | lao, vung |  |
+| `whistle_down` | Whoosh | 0.55 | 0.25 | — | huýt tụt |  |
+| `whoosh` | Whoosh | 0.45 | 1.06 | — | vút (cũ) |  |
+<!-- catalog:end -->
+
+**Giới hạn:** giọng nhân vật là giọng tổng hợp đơn giản, chưa được người nghe đánh giá. Pipeline chưa nạp file âm thanh ngoài.

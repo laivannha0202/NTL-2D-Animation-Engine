@@ -23,12 +23,57 @@
     "license": "Original: drawn by code in this repository"
   },
   "props": {
-    "sources": [
-      "src/assets/props/story.js",
-      "src/assets/props/furniture.js",
-      "src/assets/props/outdoor.js"
-    ],
-    "license": "Original: drawn by code in this repository"
+    "license": "Original: drawn by code in this repository",
+    "modules": {
+      "src/assets/props/story.js": [
+        "cake(c, x, y, { scale = 1, jiggle = 0, squash = 1 } = {})",
+        "cakeOnCar(c, x, y, { dir = 1, spin = 0, jiggle = 0, squash = 1, antenna = 0, scale = 1 } = {})",
+        "car(c, x, y, { dir = 1, spin = 0, antenna = 0, scale = 1 } = {})",
+        "cup(c, x, y, t = 0)",
+        "fork(c, x, y, { rot = 0, scale = 1 } = {})",
+        "ovenMitt(c, x, y, { dir = 1, scale = 1 } = {})",
+        "plate(c, x, y, width = 110, color = \"#dff0f2\")",
+        "remote(c, x, y, { press = 0, scale = 1, lit = true, rot = 0 } = {})",
+        "slice(c, x, y, scale = 1)"
+      ],
+      "src/assets/props/furniture.js": [
+        "bookshelf(c, x, floorY = 880)",
+        "chair(c, x, floorY = 880, s = 1, flip = 1)",
+        "clock(c, x, y, t)",
+        "counter(c, x, width, floorY = 880, topY = 690)",
+        "fridge(c, x, floorY = 880, open = 0)",
+        "hangingLamp(c, x, y, t)",
+        "oven(c, x, floorY = 880, open = 0, glow = 0)",
+        "potPlant(c, x, floorY, s = 1, t = 0)",
+        "sofa(c, x, floorY = 880)",
+        "table(c, x, topY, width, floorY = 880, { cloth } = {})",
+        "tv(c, x, floorY = 880)",
+        "workbench(c, x, floorY = 880)"
+      ],
+      "src/assets/props/outdoor.js": [
+        "bench(c, x, floorY = 880)",
+        "broom(c, x, y, rot = 0)",
+        "bucket(c, x, y)",
+        "bush(c, x, floorY, s = 1, shake = 0)",
+        "fence(c, from, to, floorY, height = 130)",
+        "flowerPot(c, x, y, s = 1)",
+        "gear(c, x, y, r, angle, color = \"#d9ac43\")",
+        "hose(c, from, to, floorY)",
+        "screwdriver(c, x, y, rot = 0, s = 1)",
+        "sprinkler(c, x, y, t, on = true)",
+        "stonePath(c, x, floorY)",
+        "toolbox(c, x, y, open = 0)",
+        "wateringCan(c, x, y, { pour = 0, t = 0, dir = 1 } = {})",
+        "wrench(c, x, y, rot = 0, s = 1)"
+      ],
+      "src/assets/props/effects.js": [
+        "books(c, x, floorY, t, t0 = Infinity)",
+        "bulb(c, x, y, t, t0)",
+        "burst(c, x, y, t, t0, { color = \"#8fd3f4\", count = 16, speed = 360, gravity = 620, rx = 7, ry = 11, life = 0.9 } = {})",
+        "juiceBottle(c, x, y, tilt = 0)",
+        "sparkles(c, x, y, t, spread = 120, count = 7)"
+      ]
+    }
   },
   "characters": [
     {

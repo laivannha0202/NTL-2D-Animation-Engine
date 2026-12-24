@@ -1,25 +1,98 @@
 # Animation library
 
-Mọi chuyển động là hàm của `t` (không state), nên render lại được từng cảnh. Xem thử: `npm run render -- anim-reel` → `output/anim-reel-full.mp4`.
+Mọi chuyển động là hàm của `t` (không state). Bảng dưới sinh từ code bằng `npm run catalog`; không sửa tay trong khối đó.
 
-## `src/engine/anim.js` (dùng cho mọi series)
-`step` (đổi biểu cảm), `travel` (vị trí, quãng đường, vận tốc), `gait` (hai chân không trượt), `footsteps` (giờ chạm đất cho âm thanh), `blinking`, `ring` (dao động tắt dần), `window01`, `shotCamera` (cắt cảnh, đẩy máy, khung dọc).
+## Gọi trong scene (`scene()` của `src/story/director.js`)
 
-## `src/assets/characters/act.js` (riêng series)
-| Hàm | Việc |
-|---|---|
-| `idle` | thở, chớp mắt, đuôi BIBI, tai MIMI, mào PIPO, ăng-ten ZIPP |
-| `locomote` | đi, chạy; `STYLE` định nhịp riêng từng nhân vật |
-| `fly` | PIPO vỗ cánh |
-| `jump`, `surprise`, `laugh`, `angry`, `fear`, `fall`, `slide` | phản ứng |
-| `reach` | đặt tay tới một điểm trên màn hình |
-| `perform`, `mix` | vẽ kèm bóng; cộng dồn pose |
+```js
+import { A } from "../../../src/story/acts.js";
+import { C } from "../../../src/story/comedy.js";
+// cast: [{ who: "koko", x: [[0, 400]], watch: [[0, "car"]], face: "normal",
+//          acts: [[2.0, 3.3, C.take()], [3.4, 4.1, C.squash(0.2)]] }],
+// fx: [[2.4, "takeoff", "koko"]], smears: [["koko", 2.5, 2.8]], holds: [[3.4, 0.13]]
+```
 
-Tương tác đồ vật: tính vị trí tay rồi vẽ đạo cụ tại đó (xem `handAt` trong cảnh s03).
+- Mỗi act là `[t0, t1, act]`: vào và ra êm, bắt đầu và kết thúc ở pose nghỉ, nên nối nhau được. `lift` cộng dồn, `sx/sy` nhân, tay đi theo cung.
+- Tiếng của act, bước chân, tiếp đất, vỗ cánh tự sinh. Không khai báo lại trong `sfx`.
+- Hiệu ứng cấp cảnh: `fx` = `takeoff skid land bump` (kèm tiếng, sống ≤ 0,7 s); `smears` ≤ 0,3 s; `holds` ≤ 0,2 s (hành động đứng, camera và bụi vẫn chạy, sau đó đuổi kịp).
+- Scene không dùng hài thì hình không đổi.
 
-## Khác biệt giữa nhân vật
-BRUNO nặng, bụng nảy. BIBI nhanh, đuôi trễ nhịp. KOKO sải chân cao, đập cánh khi chạy. MIMI chạy nhún kiểu thỏ. TORO chậm, sải ngắn. PIPO lạch bạch hoặc bay. ZIPP lăn bánh, đổ người.
+## Danh mục
+
+<!-- catalog:start -->
+44 diễn xuất `A.*` (`src/story/acts.js`) và 6 hài `C.*` (`src/story/comedy.js`). Cột "Dùng" = số lần gọi trong các scene.
+
+| ID | Nhóm | Ý nghĩa | Tham số | s | Mạnh | Nhân vật | Điều khiển | Tiếng tự sinh | Giới hạn | Dùng |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `A.rumble` | Comedy | bụng réo, xoa bụng |  | 1.2 | 1 | bruno mimi toro | hands roll tilt look |  |  | 2 |
+| `A.spin` | Comedy | xoay tại chỗ, chậm dần | `turns = 2` | 1.3 | 3 | tất cả | headYaw roll lift | n_whoosh |  | 2 |
+| `A.peck` | Comedy | mổ liên hồi |  | 1.5 | 2 | pipo | beak tilt lean |  |  | 2 |
+| `A.chirp` | Comedy | hót, dựng mào |  | 1 | 1 | pipo | beak crest |  |  | 2 |
+| `A.mimic` | Comedy | nhại điệu bộ |  | 1.6 | 2 | pipo | beak hands tilt lift |  |  | 0 |
+| `C.squash` | Comedy | va chạm mềm: bẹp rồi nảy về | `depth = 0.24, sound = "n_thud"` | 0.7 | 3 | tất cả | sx sy | n_thud | ≥ 0,5 s để hồi phục | 0 |
+| `C.stretch` | Comedy | kéo giãn khi bật hoặc tăng tốc | `amount = 0.16` | 0.5 | 2 | tất cả | sx sy |  |  | 0 |
+| `A.laugh` | Emotion | cười rung người |  | 1.5 | 2 | tất cả | sx sy lift tilt |  |  | 4 |
+| `A.angry` | Emotion | giậm chân giận |  | 1.5 | 2 | tất cả | sx sy tilt lean feet puff |  |  | 1 |
+| `A.fear` | Emotion | co lại, run |  | 1.2 | 2 | tất cả | sx sy tilt hands |  | dịu, không kéo dài | 1 |
+| `A.cheer` | Emotion | giơ tay, nhảy reo |  | 1.6 | 3 | tất cả | hands lift sy sx |  |  | 5 |
+| `A.scheme` | Emotion | xoa tay, nảy ý |  | 2 | 1 | bibi | hands tilt tail |  |  | 1 |
+| `A.puff` | Emotion | phồng má thủ thế |  | 2 | 2 | bruno | puff hands |  |  | 1 |
+| `A.yawn` | Emotion | ngáp, vươn vai |  | 2 | 1 | tất cả | hands tilt sy blink |  |  | 3 |
+| `A.think` | Emotion | gãi đầu nghĩ |  | 1.6 | 1 | tất cả | hands tilt |  |  | 2 |
+| `A.clap` | Emotion | vỗ tay nhịp không đều |  | 2 | 2 | tất cả | hands sy | n_clap |  | 5 |
+| `A.tail` | Emotion | đuôi dựng, cụp, cuộn | `swing, curl = 0` | 1.2 | 1 | bibi | tail tailCurl |  |  | 0 |
+| `A.fall` | Fall | ngã lộn rồi bật dậy ngay |  | 1.6 | 3 | tất cả | roll lift sx sy |  |  | 1 |
+| `A.wings` | Flying | đặt trạng thái cánh | `state, lift = 0` | 1 | 1 | koko | hands spread bend lift |  |  | 1 |
+| `A.flap` | Flying | vỗ cánh 3 nhịp/s |  | 1.1 | 2 | koko | hands spread bend hairs | n_flap |  | 3 |
+| `A.pose` | Interaction | giữ một pose tùy chỉnh | `fragment` | 1 | 1 | tất cả | tilt |  |  | 4 |
+| `A.hands` | Interaction | đưa hai tay tới vị trí cho trước | `goal` | 1 | 1 | tất cả | hands |  |  | 8 |
+| `A.sniff` | Interaction | ngửa mũi hít |  | 1.4 | 1 | tất cả | tilt lift sy blink |  |  | 2 |
+| `A.grab` | Interaction | vươn hai tay tới một điểm | `dx, y, spread = 30` | 1.6 | 1 | tất cả | hands |  |  | 1 |
+| `A.press` | Interaction | bấm remote theo từng lần | `times` | 4 | 1 | bibi bruno mimi | hands look sy tilt | n_click | vẽ remote bằng drawPressing | 7 |
+| `A.adjustGlasses` | Interaction | chỉnh kính |  | 1.6 | 1 | koko | hands spread bend tilt glasses | n_cloth n_tick |  | 5 |
+| `A.sweep` | Interaction | quét nhà |  | 2.5 | 1 | koko | hands spread bend lean look | n_cloth | vẽ chổi trong `over` | 1 |
+| `A.wrench` | Interaction | cầm cờ lê |  | 2 | 1 | toro | hold hands |  |  | 1 |
+| `A.point` | Interaction | chỉ về một phía | `dx = 1` | 1.4 | 1 | tất cả | hands |  |  | 1 |
+| `A.scan` | Interaction | quét tia |  | 1.6 | 1 | zipp | scan tilt |  |  | 2 |
+| `A.extend` | Interaction | tay ống lồng vươn ra | `length = 250` | 2.5 | 2 | zipp | hands stretch antenna | n_servo |  | 3 |
+| `A.nibble` | Interaction | gặm miếng nhỏ |  | 2 | 1 | tất cả | hands tilt sy |  | không nhét đầy miệng | 1 |
+| `A.hug` | Interaction | ôm vào ngực |  | 2 | 1 | bruno | hands lean tilt puff |  |  | 1 |
+| `A.jump` | Jump | nhún, bật, tiếp đất bẹp | `height = 120, air = 0.55` | 0.9 | 2 | tất cả | lift sx sy |  |  | 14 |
+| `A.surprise` | Reaction | giật mình, nảy lên, giơ tay |  | 1.4 | 2 | tất cả | sx sy hands |  |  | 8 |
+| `A.rub` | Reaction | dụi mắt không tin |  | 1.2 | 1 | tất cả | hands blink sy tilt | n_cloth |  | 1 |
+| `A.blinks` | Reaction | chớp mắt ở mốc chọn (delayed reaction) | `...times` | 1.2 | 1 | tất cả | blink |  |  | 5 |
+| `A.look` | Reaction | liếc và nghiêng đầu | `x, y = 0, tilt = 0` | 2 | 1 | tất cả | look tilt |  |  | 3 |
+| `A.screen` | Reaction | hiện biểu tượng | `icon` | 1.6 | 1 | zipp | icon |  |  | 7 |
+| `C.eyePop` | Reaction | nheo rồi mở to mắt | `amount = 1` | 0.9 | 2 | tất cả | eyePop | n_pop | ≤ 1,45× cỡ mắt khóa | 0 |
+| `C.take` | Reaction | cartoon take: lấy đà, bật, mắt to, đáp | `height = 36` | 1.3 | 3 | tất cả | sx sy lift eyePop tilt hands | bruno_gasp bibi_gasp koko_gasp mimi_ooh toro_hum n_tweet n_alert | tối đa một cú mỗi beat | 0 |
+| `C.doubleTake` | Reaction | nhìn, quay đi, giật lại |  | 1.6 | 2 | tất cả | headYaw look eyePop tilt | bruno_gasp bibi_gasp koko_gasp mimi_ooh toro_hum n_tweet n_alert | ≥ 1,5 s | 0 |
+| `A.dizzy` | Recovery | choáng, mắt quay |  | 1.2 | 2 | tất cả | roll tilt look |  |  | 2 |
+| `A.shake` | Recovery | lắc người |  | 1 | 2 | tất cả | roll sx |  |  | 2 |
+| `C.stagger` | Recovery | loạng choạng rồi đứng vững |  | 1.1 | 2 | tất cả | roll tilt look | n_step_soft |  | 0 |
+| `A.windup` | Run | lấy đà sâu trước khi lao |  | 0.5 | 2 | tất cả | sy sx lean tilt |  |  | 2 |
+| `A.wheel` | Run | quay bánh tại chỗ | `rate = 30` | 1.5 | 2 | zipp | spin antenna |  |  | 3 |
+| `A.slide` | Slide | phanh, ngả ra sau |  | 1.2 | 2 | tất cả | lean sx sy feet hands |  |  | 2 |
+| `A.lean` | Turn | ngả thân | `amount` | 1 | 1 | tất cả | lean |  |  | 0 |
+| `A.headSpin` | Turn | quay đầu 360° | `turns = 1` | 0.8 | 2 | zipp | headYaw |  |  | 1 |
+
+### Tự động (không gọi)
+
+| Nhóm | Cách điều khiển | Nhân vật |
+|---|---|---|
+| Idle | thở, chớp, đổi trọng tâm, đuôi/tai/mào riêng | mọi nhân vật |
+| Walk / Run | `x` keyframe; đổi run theo tốc độ (`run`, `runAt`); tiếng bước tự sinh | mọi nhân vật (ZIPP lăn) |
+| Turn | `yaw` bỏ trống thì quay theo hướng đi | mọi nhân vật |
+| Flying | `air` keyframe, `perch`; 4 nhịp/s, tiếng cánh tự sinh | PIPO |
+| Gaze | `watch: [[t, tên]]`, mắt trễ và ổn định | mọi nhân vật |
+| Follow-through | ngả theo gia tốc, nảy khi dừng, bụng/đuôi/tai trễ | mọi nhân vật |
+<!-- catalog:end -->
+
+## Lớp thấp (viết act mới)
+
+`src/engine/anim.js`: `travel gait footsteps blinking ring window01 shotCamera step`. `src/assets/characters/act.js`: `idle locomote fly jump surprise laugh angry fear fall slide reach perform mix`. Tương tác đồ vật: lấy `hand(id, i)` trong `over` rồi vẽ đạo cụ tại đó.
 
 ## Lưu ý
+
 - BIBI: tránh giữ `yaw` khoảng 0,25–0,35 rad (đuôi khuất sau thân); không xoay xuyên qua ±180°.
-- Bước chân không trượt chỉ đúng khi `locomote` nhận đúng quãng đường thân đã đi.
+- Bước không trượt chỉ đúng khi tốc độ trong trần nhịp chân (đi 2, chạy 2,8 vòng/s).
+- Kiểm liên tục: `npm run motion -- <ep>` liệt kê khung cần xem (nhanh có chủ ý cũng bị nêu).

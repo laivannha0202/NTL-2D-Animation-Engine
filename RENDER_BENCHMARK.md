@@ -51,6 +51,10 @@ Giữ raster CPU vì tính xác định; GPU chỉ nhanh hơn khoảng 12%.
 
 QSV 72 fps, VMAF 97,2 so với libx264 54 fps, VMAF 97,5. Worker 1/2/3/4/6: 15,1 / 20,1 / **22,8** / 24,5 / 18,5 fps. Giữ 3 worker (đạt 93% mức tốt nhất, CPU 60%). Preview 26 s 1080p render 1 cảnh: khoảng 45–55 s. Ước tính tập 4 phút (7200 frame, nhiều cảnh chạy song song): 5–8 phút mỗi bản [ngoại suy].
 
+## Đo lại sau nâng cấp hài (2026-12-24, `npm run bench -- comedy-after`, cảnh 60 fps)
+
+QSV 75,6 fps (VMAF 96,6, CPU 39%) so với libx264 63,5 fps (VMAF 97,1, CPU 84%). Worker 1/2/3/4/6: 14,4 / 21,8 / **24,6** / 26,1 / 23,5 fps, RAM 0,4–2,6 GB. Khuyến nghị giữ **3**. Demo 24 s (1440 frame, một cảnh, một worker): 88–89 s render mỗi bản.
+
 ## Ước tính phim 5 phút
 
 9000 frame ở khoảng 28 fps ≈ **5–6 phút** render [ngoại suy, chưa chạy]. RAM không là giới hạn vì frame được stream.

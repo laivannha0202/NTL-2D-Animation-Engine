@@ -5,6 +5,13 @@ import { ROOT } from "./env.mjs";
 import { SETS } from "../src/assets/environments/sets.js";
 import { CAST, SERIES } from "../src/assets/characters/cast.js";
 import { EXPRESSIONS } from "../src/assets/characters/toon.js";
+import * as furniture from "../src/assets/props/furniture.js";
+import * as story from "../src/assets/props/story.js";
+import * as outdoor from "../src/assets/props/outdoor.js";
+import * as effects from "../src/assets/props/effects.js";
+
+// "name(parameters)" for every drawable, so a scene can call one without opening its file.
+const signatures = (module) => Object.entries(module).filter(([, v]) => typeof v === "function").map(([name, fn]) => `${name}(${fn.toString().match(/^function\s*\w*\s*\(([\s\S]*?)\)\s*\{/)[1]})`);
 
 // What the user approved (design v3). tests/characters.test.mjs compares this with
 // CHARACTER_LOCK.json; only a user-approved redesign may rewrite that file.
@@ -26,7 +33,7 @@ export function buildRegistry() {
     series: { name: SERIES, status: "provisional, trademark not cleared", formerName: "BUM & BIBI – Little Trouble" },
     artSystem: ["src/engine/rig.js", "src/assets/characters/toon.js", "src/assets/characters/cast.js", "src/assets/characters/act.js"],
     sets: { source: "src/assets/environments/sets.js", ids: SETS.map((s) => s.id), license: LICENSE },
-    props: { sources: ["src/assets/props/story.js", "src/assets/props/furniture.js", "src/assets/props/outdoor.js"], license: LICENSE },
+    props: { license: LICENSE, modules: Object.fromEntries(Object.entries({ story, furniture, outdoor, effects }).map(([name, module]) => [`src/assets/props/${name}.js`, signatures(module)])) },
     characters: CAST.map((ch) => ({
       id: ch.id, name: ch.name, species: ch.species, role: ch.role, height: ch.height,
       status: "locked (design v3)",

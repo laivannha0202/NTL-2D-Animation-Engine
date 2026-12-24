@@ -8,6 +8,7 @@ import { solveArm } from "../engine/ik.js";
 import { CAST } from "../assets/characters/cast.js";
 import { STYLE, locomote } from "../assets/characters/act.js";
 import { EXPRESSIONS } from "../assets/characters/toon.js";
+import { LIMITS, shape } from "./comedy.js";
 
 const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
 const FLOOR = 880;
@@ -229,12 +230,15 @@ function stride(actor, keys, t) {
     if (t <= t0 - 0.11) break;
     if (easing === "hold") continue;
     const fast = actor.run ?? Math.abs(x1 - x0) / Math.max(t1 - t0, 0.001) > limit;
-    const moved = Math.abs((t >= t1 ? x1 : kf(t, keys)) - x0);
+    // Looking ahead must not count ground the segment has not started covering.
+    const moved = Math.abs((t >= t1 ? x1 : t <= t0 ? x0 : kf(t, keys)) - x0);
     const gait = fast ? "run" : "walk", length = style[gait].stride * scale;
     // A sprint takes longer strides instead of faster ones (eased moves peak at 1.6x).
     const whole = Math.abs(x1 - x0) / length, most = (CADENCE[gait] * (t1 - t0)) / 1.6;
     cycles += (moved / length) * (whole > most ? most / whole : 1);
-    if (t <= t1) run = fast;
+    // A segment that goes nowhere keeps the gait it arrived with: walking() is still
+    // fading the run out, and switching here snapped the arms in one frame.
+    if (t <= t1 && Math.abs(x1 - x0) > 1) run = fast;
   }
   return { run, distance: cycles * style[run ? "run" : "walk"].stride };
 }
@@ -308,8 +312,18 @@ export function actorState2(actor, t, target, portrait = false) {
   const look = gaze(spec, ch, t, target, x, y);
   pose.look = [clamp(pose.look[0] + look[0], -1, 1), clamp(pose.look[1] + look[1], -1, 1)];
   pose.tilt += 0.05 * look[0];
-  const { face, blink } = expression(spec.face, t);
+  let { face, blink } = expression(spec.face, t);
   pose.blink = clamp(Math.max(pose.blink ?? 0, blink));
+  // Eye pop widens the current expression for a moment; the locked design is untouched.
+  if (pose.eyePop > 0) {
+    const pop = Math.min(pose.eyePop, 1.15);
+    face = { ...face, size: Math.min(LIMITS.eyeSize, face.size * (1 + 0.32 * pop)), pupil: face.pupil * (1 - 0.2 * Math.min(pop, 1)), raise: face.raise.map((r) => r + 10 * pop), arc: face.arc && pop < 0.3 };
+  }
+  // Stacked squash layers stay inside the character's limits.
+  if (spec.acts?.some(([, , act]) => act.comedy)) {
+    pose.sy = shape(ch, pose.sy).sy;
+    pose.sx = clamp(pose.sx, ...ch.limits.squash);
+  }
 
   if (arms.wing) {
     const [lat, sy] = arms.shoulder;

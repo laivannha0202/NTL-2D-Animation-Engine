@@ -9,6 +9,7 @@
 - Tên series dự kiến, chưa kiểm tra pháp lý: không công bố, không đăng ký.
 - Đọc `ARCHITECTURE.md` chỉ khi sửa engine/pipeline. Làm tập phim chỉ cần `PRODUCTION_WORKFLOW.md`, `templates/scene.js` và các scene liên quan.
 - Không đọc `cache/`, `output/`, `renders/` (trừ ảnh sheet/frame cần xem).
+- Làm tập hoặc cảnh: đọc `skill://ntl-2d-production` trước, tra catalog thay vì đọc mã engine.
 - Kiểm tra hình bằng `npm run sheet -- <ep>` (một ảnh cho cả tập), không xem từng frame.
 - Kiểm tra video bằng `npm run qa -- <ep>`; không tự phân tích thứ script đã kiểm được.
 - Render xác định: trong `src/` và `episodes/` không dùng `Math.random`, `Date`, hay trạng thái giữa các frame.
