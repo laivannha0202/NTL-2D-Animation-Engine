@@ -1,0 +1,135 @@
+// Canvas drawing primitives, particles, sprites and screen transitions.
+import { TAU, clamp, ease, ik2, rand } from "./math.js";
+
+export const INK = "#1d2547";
+export const LINE = 7;
+
+export function ellipse(c, x, y, rx, ry, fill, { stroke = INK, width = LINE, rot = 0 } = {}) {
+  c.beginPath();
+  c.ellipse(x, y, Math.max(rx, 0.1), Math.max(ry, 0.1), rot, 0, TAU);
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (stroke) { c.lineWidth = width; c.strokeStyle = stroke; c.stroke(); }
+}
+
+export function path(c, points, color, width, cap = "round") {
+  c.beginPath();
+  c.moveTo(...points[0]);
+  for (let i = 1; i < points.length; i++) c.lineTo(...points[i]);
+  c.lineCap = cap; c.lineJoin = "round"; c.lineWidth = width; c.strokeStyle = color; c.stroke();
+}
+
+// Outlined two-bone limb from shoulder/hip towards a target.
+export function limb(c, a, target, l1, l2, width, color, bend) {
+  const { joint, end } = ik2(a[0], a[1], target[0], target[1], l1, l2, bend);
+  path(c, [a, joint, end], INK, width + LINE * 2 - 2);
+  path(c, [a, joint, end], color, width);
+  return end;
+}
+
+export function shadow(c, x, groundY, width, lift) {
+  const k = clamp(1 - lift / 500, 0.35, 1.1);
+  ellipse(c, x, groundY + 4, width * k, width * 0.17 * k, `rgba(20,40,30,${0.28 * k})`, { stroke: null });
+}
+
+const spriteCache = new Map();
+// Pre-render a sprite sheet once per page, then blit frames (cheap for many particles).
+export function sprite(c, key, frames, size, paint, frame, x, y, scale = 1) {
+  let sheet = spriteCache.get(key);
+  if (!sheet) {
+    sheet = new OffscreenCanvas(size * frames, size);
+    const s = sheet.getContext("2d");
+    for (let i = 0; i < frames; i++) {
+      s.save(); s.translate(size * i + size / 2, size / 2); paint(s, i / frames); s.restore();
+    }
+    spriteCache.set(key, sheet);
+  }
+  const i = ((Math.floor(frame) % frames) + frames) % frames;
+  const d = size * scale;
+  c.drawImage(sheet, size * i, 0, size, size, x - d / 2, y - d / 2, d, d);
+}
+
+function starPath(s, r) {
+  s.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * TAU - Math.PI / 2, rr = i % 2 ? r * 0.45 : r;
+    s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+  }
+  s.closePath();
+}
+
+export function dizzyStars(c, x, y, t) {
+  for (let i = 0; i < 4; i++) {
+    const a = t * 4 + (i * TAU) / 4;
+    sprite(c, "star", 8, 64, (s, p) => {
+      s.rotate(p * TAU / 5); starPath(s, 26);
+      s.fillStyle = "#ffe066"; s.fill(); s.lineWidth = 4; s.strokeStyle = INK; s.stroke();
+    }, t * 12 + i * 2, x + Math.cos(a) * 110, y + Math.sin(a) * 28, 0.8 + 0.2 * Math.sin(a));
+  }
+}
+
+export function dust(c, x, y, t, t0) {
+  const p = (t - t0) / 0.6;
+  if (p < 0 || p > 1) return;
+  c.globalAlpha = 1 - p;
+  for (let i = 0; i < 10; i++) {
+    const side = i % 2 ? 1 : -1;
+    const d = 60 + rand(i) * 150;
+    ellipse(c, x + side * (70 + d * ease.outQuad(p)), y - rand(i + 9) * 70 * p, 14 + 26 * p * rand(i + 3), 12 + 22 * p, "#efe3c6", { width: 3 });
+  }
+  c.globalAlpha = 1;
+}
+
+export function leaves(c, x, y, t, t0, count = 22) {
+  const d = t - t0;
+  if (d < 0) return;
+  for (let i = 0; i < count; i++) {
+    const vx = (rand(i + 1) - 0.5) * 420, vy = -120 - rand(i + 2) * 220;
+    const px = x + vx * d * Math.exp(-d * 0.8) + Math.sin(d * 5 + i) * 25;
+    const py = Math.min(y + vy * d * Math.exp(-d) + 190 * d * d, 872 + rand(i + 4) * 20);
+    ellipse(c, px, py, 17, 8, i % 3 ? "#5fae4e" : "#8cc63f", { width: 3, rot: py > 860 ? rand(i) : d * 4 + i });
+  }
+}
+
+export function exclaim(c, x, y, t, t0, t1) {
+  if (t < t0 || t > t1) return;
+  const s = ease.outBack(clamp((t - t0) / 0.25));
+  c.save(); c.translate(x, y); c.scale(s, s); c.rotate(0.15);
+  c.fillStyle = "#ff5a5f"; c.strokeStyle = INK; c.lineWidth = 6;
+  c.beginPath(); c.moveTo(-16, -80); c.lineTo(20, -80); c.lineTo(8, -12); c.lineTo(-6, -12); c.closePath(); c.fill(); c.stroke();
+  ellipse(c, 1, 16, 13, 13, "#ff5a5f", { width: 6 });
+  c.restore();
+}
+
+export function hearts(c, x, y, t, t0) {
+  for (let i = 0; i < 6; i++) {
+    const d = t - t0 - i * 0.22;
+    if (d < 0 || d > 1.4) continue;
+    c.save();
+    c.translate(x + (rand(i + 20) - 0.5) * 260 + Math.sin(d * 6 + i) * 14, y - d * 170);
+    const s = ease.outBack(clamp(d / 0.3)) * (0.7 + rand(i) * 0.5);
+    c.scale(s, s); c.globalAlpha = clamp((1.4 - d) / 0.4);
+    c.beginPath(); c.moveTo(0, 18);
+    c.bezierCurveTo(-42, -10, -18, -42, 0, -18);
+    c.bezierCurveTo(18, -42, 42, -10, 0, 18);
+    c.fillStyle = "#ff6b8b"; c.fill(); c.lineWidth = 5; c.strokeStyle = INK; c.stroke();
+    c.restore();
+  }
+}
+
+// Screen-space transition; p = 0 fully covered, 1 fully visible.
+export function transition(c, type, p, W, H, center = [0.5, 0.5]) {
+  if (p >= 1) return;
+  c.save();
+  c.fillStyle = "#14182e";
+  if (type === "iris") {
+    const x = W * center[0], y = H * center[1];
+    c.beginPath(); c.rect(0, 0, W, H);
+    c.arc(x, y, ease.inOutSine(clamp(p)) * Math.hypot(W, H), 0, TAU, true);
+    c.fill("evenodd");
+  } else if (type === "wipe") {
+    c.fillRect(W * ease.inOutSine(clamp(p)), 0, W, H);
+  } else {
+    c.globalAlpha = 1 - clamp(p); c.fillRect(0, 0, W, H);
+  }
+  c.restore();
+}

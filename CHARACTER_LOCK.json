@@ -1,0 +1,1478 @@
+{
+  "design": "v3",
+  "expressions": {
+    "normal": {
+      "label": "Bình thường",
+      "size": 1,
+      "pupil": 1,
+      "lid": 0,
+      "brow": [
+        0,
+        0
+      ],
+      "raise": [
+        0,
+        0
+      ],
+      "mouth": "smile"
+    },
+    "happy": {
+      "label": "Vui vẻ",
+      "size": 1,
+      "pupil": 1,
+      "lid": 0,
+      "brow": [
+        -0.2,
+        -0.2
+      ],
+      "raise": [
+        8,
+        8
+      ],
+      "mouth": "grin",
+      "arc": true
+    },
+    "sad": {
+      "label": "Buồn",
+      "size": 1,
+      "pupil": 1.15,
+      "lid": 0.22,
+      "brow": [
+        -1,
+        -1
+      ],
+      "raise": [
+        2,
+        2
+      ],
+      "mouth": "frown",
+      "mark": "tear"
+    },
+    "angry": {
+      "label": "Tức giận",
+      "size": 0.95,
+      "pupil": 0.8,
+      "lid": 0.26,
+      "brow": [
+        1,
+        1
+      ],
+      "raise": [
+        -7,
+        -7
+      ],
+      "mouth": "grit"
+    },
+    "surprised": {
+      "label": "Ngạc nhiên",
+      "size": 1.16,
+      "pupil": 0.75,
+      "lid": 0,
+      "brow": [
+        -0.2,
+        -0.2
+      ],
+      "raise": [
+        16,
+        16
+      ],
+      "mouth": "O"
+    },
+    "scared": {
+      "label": "Sợ hãi",
+      "size": 1.1,
+      "pupil": 0.55,
+      "lid": 0,
+      "brow": [
+        -0.8,
+        -0.8
+      ],
+      "raise": [
+        8,
+        8
+      ],
+      "mouth": "wobble",
+      "mark": "sweat"
+    },
+    "confused": {
+      "label": "Bối rối",
+      "size": 1,
+      "pupil": 0.9,
+      "lid": 0.08,
+      "brow": [
+        -0.5,
+        0.45
+      ],
+      "raise": [
+        14,
+        -4
+      ],
+      "mouth": "wavy",
+      "mark": "question"
+    },
+    "smug": {
+      "label": "Đắc ý",
+      "size": 1,
+      "pupil": 1,
+      "lid": 0.45,
+      "brow": [
+        0.55,
+        -0.2
+      ],
+      "raise": [
+        -3,
+        13
+      ],
+      "mouth": "smirk"
+    },
+    "tired": {
+      "label": "Mệt mỏi",
+      "size": 1,
+      "pupil": 0.9,
+      "lid": 0.62,
+      "brow": [
+        -0.35,
+        -0.35
+      ],
+      "raise": [
+        -2,
+        -2
+      ],
+      "mouth": "flat"
+    },
+    "panic": {
+      "label": "Hoảng hốt",
+      "size": 1.24,
+      "pupil": 0.42,
+      "lid": 0,
+      "brow": [
+        -1,
+        -1
+      ],
+      "raise": [
+        20,
+        20
+      ],
+      "mouth": "wail",
+      "mark": "sweat"
+    }
+  },
+  "characters": {
+    "bruno": {
+      "height": 100,
+      "palette": [
+        "#bd824e",
+        "#f6dfb5",
+        "#48a99a",
+        "#54372e"
+      ],
+      "shades": [],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -52,
+            -72,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -52,
+            -24,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            52,
+            -72,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            52,
+            -24,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -78,
+            -166,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -116,
+            -104,
+            14
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            78,
+            -166,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            116,
+            -104,
+            14
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            -82,
+            -86
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -118,
+            0
+          ]
+        },
+        {
+          "name": "scarf",
+          "pivot": [
+            0,
+            -194,
+            0
+          ]
+        },
+        {
+          "name": "scarfEnd",
+          "pivot": [
+            -44,
+            -168,
+            80
+          ]
+        },
+        {
+          "name": "earR",
+          "pivot": [
+            -70,
+            -334,
+            0
+          ]
+        },
+        {
+          "name": "earL",
+          "pivot": [
+            70,
+            -334,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -188,
+            0
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -246,
+            90
+          ]
+        },
+        {
+          "name": "muzzle",
+          "pivot": [
+            0,
+            -236,
+            80
+          ]
+        },
+        {
+          "name": "mouth",
+          "pivot": [
+            0,
+            -228,
+            110
+          ]
+        },
+        {
+          "name": "nose",
+          "pivot": [
+            0,
+            -246,
+            112
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -288,
+            90
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -288,
+            90
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -313,
+            90
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            122,
+            -320,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "puff",
+        "flap"
+      ],
+      "limits": {
+        "tilt": [
+          -0.3,
+          0.3
+        ],
+        "squash": [
+          0.72,
+          1.22
+        ],
+        "lean": [
+          -0.15,
+          0.3
+        ],
+        "armReach": 150,
+        "note": "Nặng: tăng tốc chậm, quán tính cao, bụng nảy trễ 0,1 s."
+      }
+    },
+    "bibi": {
+      "height": 65,
+      "palette": [
+        "#9b83c9",
+        "#e9ddf8",
+        "#d47e9e",
+        "#503b70"
+      ],
+      "shades": [],
+      "parts": [
+        {
+          "name": "tail",
+          "pivot": [
+            10,
+            -46,
+            -34
+          ]
+        },
+        {
+          "name": "legR",
+          "pivot": [
+            -28,
+            -48,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -28,
+            -15,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            28,
+            -48,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            28,
+            -15,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -38,
+            -100,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -62,
+            -76,
+            16
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            38,
+            -100,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            62,
+            -76,
+            16
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -74,
+            0
+          ]
+        },
+        {
+          "name": "earR",
+          "pivot": [
+            -46,
+            -218,
+            0
+          ]
+        },
+        {
+          "name": "earL",
+          "pivot": [
+            46,
+            -218,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -122,
+            0
+          ]
+        },
+        {
+          "name": "forelock",
+          "pivot": [
+            0,
+            -228,
+            20
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -148,
+            62
+          ]
+        },
+        {
+          "name": "muzzle",
+          "pivot": [
+            0,
+            -144,
+            52
+          ]
+        },
+        {
+          "name": "mouth",
+          "pivot": [
+            0,
+            -138,
+            72
+          ]
+        },
+        {
+          "name": "nose",
+          "pivot": [
+            0,
+            -150,
+            74
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -183,
+            62
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -183,
+            62
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -206,
+            62
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            92,
+            -214,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "tail",
+        "tailCurl",
+        "ears"
+      ],
+      "limits": {
+        "tilt": [
+          -0.45,
+          0.45
+        ],
+        "squash": [
+          0.75,
+          1.3
+        ],
+        "lean": [
+          -0.3,
+          0.45
+        ],
+        "armReach": 100,
+        "note": "Nhanh, đổi hướng gắt, anticipation ngắn; đuôi trễ 0,1–0,15 s."
+      }
+    },
+    "koko": {
+      "height": 115,
+      "palette": [
+        "#fff4dc",
+        "#edac4d",
+        "#d95e58",
+        "#55483e"
+      ],
+      "shades": [
+        "#f4e2bd",
+        "#e0963c"
+      ],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -27,
+            -130,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -27,
+            -13,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            27,
+            -130,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            27,
+            -13,
+            0
+          ]
+        },
+        {
+          "name": "wingR",
+          "pivot": [
+            -54,
+            -226,
+            0
+          ]
+        },
+        {
+          "name": "wingL",
+          "pivot": [
+            54,
+            -226,
+            0
+          ]
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            -146,
+            -66
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -178,
+            0
+          ]
+        },
+        {
+          "name": "neck",
+          "pivot": [
+            0,
+            -262,
+            0
+          ]
+        },
+        {
+          "name": "bowtie",
+          "pivot": [
+            0,
+            -264,
+            36
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -300,
+            0
+          ]
+        },
+        {
+          "name": "hairs",
+          "pivot": [
+            0,
+            -412,
+            0
+          ]
+        },
+        {
+          "name": "beak",
+          "pivot": [
+            0,
+            -326,
+            62
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -364,
+            60
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -364,
+            60
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -382,
+            60
+          ]
+        },
+        {
+          "name": "glasses",
+          "pivot": [
+            0,
+            -364,
+            60
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            92,
+            -398,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "spread",
+        "bend",
+        "glasses",
+        "hairs"
+      ],
+      "limits": {
+        "tilt": [
+          -0.3,
+          0.3
+        ],
+        "squash": [
+          0.8,
+          1.2
+        ],
+        "lean": [
+          -0.2,
+          0.25
+        ],
+        "armReach": 150,
+        "note": "Chính xác, cứng khi bình thường; chỉ phóng đại khi mất bình tĩnh."
+      }
+    },
+    "mimi": {
+      "height": 85,
+      "palette": [
+        "#e8a1a6",
+        "#ffe5d5",
+        "#7faf88",
+        "#86566a"
+      ],
+      "shades": [
+        "#5c8a68"
+      ],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -30,
+            -60,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -30,
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            30,
+            -60,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            30,
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -44,
+            -134,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -74,
+            -96,
+            14
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            44,
+            -134,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            74,
+            -96,
+            14
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            -76,
+            -54
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -100,
+            0
+          ]
+        },
+        {
+          "name": "strap",
+          "pivot": [
+            -40,
+            -160,
+            40
+          ]
+        },
+        {
+          "name": "leafBag",
+          "pivot": [
+            58,
+            -92,
+            30
+          ]
+        },
+        {
+          "name": "earR",
+          "pivot": [
+            -32,
+            -298,
+            0
+          ]
+        },
+        {
+          "name": "earL",
+          "pivot": [
+            32,
+            -298,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -164,
+            0
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -208,
+            70
+          ]
+        },
+        {
+          "name": "muzzle",
+          "pivot": [
+            0,
+            -202,
+            60
+          ]
+        },
+        {
+          "name": "mouth",
+          "pivot": [
+            0,
+            -197,
+            80
+          ]
+        },
+        {
+          "name": "nose",
+          "pivot": [
+            0,
+            -210,
+            82
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -243,
+            70
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -243,
+            70
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -267,
+            70
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            104,
+            -270,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "ears"
+      ],
+      "limits": {
+        "tilt": [
+          -0.4,
+          0.4
+        ],
+        "squash": [
+          0.8,
+          1.2
+        ],
+        "lean": [
+          -0.15,
+          0.25
+        ],
+        "armReach": 120,
+        "note": "Mềm, đều; hai tai theo cảm xúc, trễ 0,1 s."
+      }
+    },
+    "toro": {
+      "height": 55,
+      "palette": [
+        "#78956b",
+        "#a9b88a",
+        "#b68a56",
+        "#465c40"
+      ],
+      "shades": [
+        "#8a9a6e",
+        "#8f9aa5",
+        "#b7c0c9",
+        "#d95e58",
+        "#96704a",
+        "#f3c969",
+        "#f7f4ee"
+      ],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -40,
+            -42,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -40,
+            -17,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            40,
+            -42,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            40,
+            -17,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -56,
+            -98,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -86,
+            -64,
+            16
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            56,
+            -98,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            86,
+            -64,
+            16
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "shell",
+          "pivot": [
+            0,
+            -82,
+            -30
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -72,
+            0
+          ]
+        },
+        {
+          "name": "toolBelt",
+          "pivot": [
+            0,
+            -56,
+            40
+          ]
+        },
+        {
+          "name": "neck",
+          "pivot": [
+            0,
+            -112,
+            14
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -112,
+            0
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -134,
+            62
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -158,
+            62
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -158,
+            62
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -173,
+            62
+          ]
+        },
+        {
+          "name": "mouth",
+          "pivot": [
+            0,
+            -128,
+            62
+          ]
+        },
+        {
+          "name": "tool",
+          "pivot": [
+            86,
+            -64,
+            16
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            70,
+            -186,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "retract",
+        "hold"
+      ],
+      "limits": {
+        "tilt": [
+          -0.2,
+          0.2
+        ],
+        "squash": [
+          0.88,
+          1.1
+        ],
+        "lean": [
+          -0.08,
+          0.12
+        ],
+        "armReach": 90,
+        "note": "Chậm, ít động tác thừa; rụt đầu bằng retract 0..1."
+      }
+    },
+    "pipo": {
+      "height": 25,
+      "palette": [
+        "#d9ac43",
+        "#f5db85",
+        "#c87942",
+        "#735a36"
+      ],
+      "shades": [
+        "#b3662f",
+        "#d95e58",
+        "#bf912f",
+        "#f58c9f"
+      ],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -13,
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -13,
+            -5.5,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            13,
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            13,
+            -5.5,
+            0
+          ]
+        },
+        {
+          "name": "wingR",
+          "pivot": [
+            -33,
+            -39,
+            0
+          ]
+        },
+        {
+          "name": "wingL",
+          "pivot": [
+            33,
+            -39,
+            0
+          ]
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            -38,
+            -36
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -50,
+            0
+          ]
+        },
+        {
+          "name": "crest",
+          "pivot": [
+            0,
+            -88,
+            0
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -44,
+            38
+          ]
+        },
+        {
+          "name": "beak",
+          "pivot": [
+            0,
+            -42,
+            40
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -61,
+            38
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -61,
+            38
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -74,
+            38
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            50,
+            -88,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "crest",
+        "button",
+        "beak"
+      ],
+      "limits": {
+        "tilt": [
+          -0.6,
+          0.6
+        ],
+        "squash": [
+          0.75,
+          1.3
+        ],
+        "lean": [
+          -0.4,
+          0.6
+        ],
+        "armReach": 65,
+        "note": "Giật từng nhịp khi nhìn; bay theo cung, vỗ cánh 8–12 Hz."
+      }
+    },
+    "zipp": {
+      "height": 50,
+      "palette": [
+        "#72bbaf",
+        "#c9e9e3",
+        "#344d59",
+        "#f3c969"
+      ],
+      "shades": [
+        "#8ff7e4",
+        "#d95e58"
+      ],
+      "parts": [
+        {
+          "name": "wheelR",
+          "pivot": [
+            -42,
+            -22,
+            0
+          ]
+        },
+        {
+          "name": "wheelL",
+          "pivot": [
+            42,
+            -22,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -66,
+            -108,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -104,
+            -74,
+            10
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            66,
+            -108,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            104,
+            -74,
+            10
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "chassis",
+          "pivot": [
+            0,
+            -36,
+            0
+          ]
+        },
+        {
+          "name": "casing",
+          "pivot": [
+            0,
+            -60,
+            0
+          ]
+        },
+        {
+          "name": "screen",
+          "pivot": [
+            0,
+            -114,
+            56
+          ]
+        },
+        {
+          "name": "antenna",
+          "pivot": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "name": "scanBeam",
+          "pivot": [
+            0,
+            -114,
+            62
+          ]
+        }
+      ],
+      "controls": [
+        "icon",
+        "scan",
+        "spin",
+        "antenna"
+      ],
+      "limits": {
+        "tilt": [
+          -0.25,
+          0.25
+        ],
+        "squash": [
+          0.92,
+          1.08
+        ],
+        "lean": [
+          -0.25,
+          0.35
+        ],
+        "armReach": 300,
+        "note": "Cơ khí: ease ngắn, đầu quay 180° bằng headYaw, tay duỗi tới 300 px."
+      }
+    }
+  }
+}

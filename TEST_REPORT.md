@@ -1,0 +1,40 @@
+# Báo cáo kiểm thử (2026-12-23)
+
+## `npm test`: 21/21 đạt
+
+- **Đơn vị:** keyframe, IK (ngoài tầm, trùng gốc), squash, footfall khớp tiếng bước, vị trí cue theo sample, mọi SFX hữu hạn và nghe được, mix 5 phút đúng độ dài, từ chối tập không hợp lệ, đo lệch audio.
+- **Tích hợp:** preview qua QA; cache (không đổi → 0 cảnh, sửa một cảnh → 1); sửa `ti.js` chỉ làm mới s03, s04; render lỗi giữa chừng không để lại file dở; QSV lỗi → libx264; frame xác định khi render khác thứ tự; bản dọc qua QA.
+- **QA bắt được lỗi cố ý:** frame đen, hình đứng, lệch màu, mất tiếng, tiếng trễ 40 ms.
+
+Lỗi test phát hiện và đã sửa: cùng một frame khác pixel tuỳ thứ tự render do `lineCap`/`lineJoin` rò giữa các frame (`src/engine/stage.js`).
+
+## Phim mẫu `output/ep001-qua-tao-full.mp4`
+
+H.264 High, yuv420p, 1920×1080, 30 fps, 690 frame, AAC LC 48 kHz stereo, 23,000 s, 10,1 MB.
+
+| Kiểm tra QA | Bản ngang | Bản dọc |
+|---|---|---|
+| Codec, kích thước, fps, số frame, độ dài A/V | đạt | đạt |
+| Giải mã toàn file | không lỗi | không lỗi |
+| Frame đen ngoài chuyển cảnh, hình đứng ≥ 0,7 s, nhảy cảnh bất thường | không | không |
+| PSNR nhỏ nhất so với frame nguồn (12 mẫu) | 34,8 dB | 36,0 dB |
+| Loudness / true peak | −15,9 LUFS / −1,4 dBFS | như trên |
+| Lệch audio/timeline | 0,00 ms | 0,00 ms |
+
+- Phát trong Chrome 6 s: 184 frame, **0 frame rớt**, có giải mã audio.
+- Xem bằng mắt: contact sheet 16 frame (ngang và dọc) và 4 frame ở các pha hành động.
+- CLI: `new`, `scene`, `preview`, `audio`, `clean` và các đầu vào sai (thời gian ngoài phim, tập không có, profile sai, `--workers 0`, tên chứa `../`, tạo trùng) đều phản hồi đúng.
+
+## Chưa kiểm thử / giới hạn
+
+- **Chưa ai nghe âm thanh.** Chỉ đo mức và đồng bộ; bạn cần nghe để đánh giá chất lượng và độ hài.
+- **Chưa ai xem trọn phim bằng mắt người.** Độ mượt và nhịp diễn cần bạn duyệt.
+- "Đồng bộ audio" kiểm độ lệch của cả track so với timeline, không kiểm ý đồ diễn xuất từng cue.
+- "Biến dạng ngoài ý muốn" chỉ kiểm bằng mắt trên frame mẫu.
+- Chuyển cảnh `wipe`, `fade` đã viết nhưng phim mẫu và test chỉ dùng `iris`.
+- Chưa render phim dài 5 phút.
+- Chưa có character model sheet/turnaround; rig chỉ có góc nghiêng lật trái/phải.
+- Bản dọc: Bự đi vào khung nên bị cắt mép ở đầu cảnh 1.
+- Ambience riêng và nạp file âm thanh ngoài: chưa có.
+- Tạo ảnh bằng ChatGPT Pro: chưa làm (tài khoản chưa đăng nhập lại); phim mẫu không dùng ảnh AI.
+- Chưa commit Git.

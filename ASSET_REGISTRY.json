@@ -1,0 +1,1564 @@
+{
+  "generatedBy": "npm run registry",
+  "series": {
+    "name": "Chestnut Valley Pals",
+    "status": "provisional, trademark not cleared",
+    "formerName": "BUM & BIBI – Little Trouble"
+  },
+  "artSystem": [
+    "src/engine/rig.js",
+    "src/assets/characters/toon.js",
+    "src/assets/characters/cast.js",
+    "src/assets/characters/act.js"
+  ],
+  "sets": {
+    "source": "src/assets/environments/sets.js",
+    "ids": [
+      "house",
+      "kitchen",
+      "living",
+      "yard",
+      "workshop"
+    ],
+    "license": "Original: drawn by code in this repository"
+  },
+  "props": {
+    "sources": [
+      "src/assets/props/story.js",
+      "src/assets/props/furniture.js",
+      "src/assets/props/outdoor.js"
+    ],
+    "license": "Original: drawn by code in this repository"
+  },
+  "characters": [
+    {
+      "id": "bruno",
+      "name": "BRUNO",
+      "species": "Gấu nâu",
+      "role": "Nhân vật trung tâm",
+      "height": 100,
+      "status": "locked (design v3)",
+      "source": "src/assets/characters/bruno.js",
+      "sheet": "docs/reference/character-v3/bruno.png",
+      "palette": [
+        {
+          "hex": "#bd824e",
+          "use": "lông caramel"
+        },
+        {
+          "hex": "#f6dfb5",
+          "use": "bụng, mõm"
+        },
+        {
+          "hex": "#48a99a",
+          "use": "khăn quàng"
+        },
+        {
+          "hex": "#54372e",
+          "use": "mũi, đệm chân"
+        }
+      ],
+      "shades": [],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -52,
+            -72,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -52,
+            -24,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            52,
+            -72,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            52,
+            -24,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -78,
+            -166,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -116,
+            -104,
+            14
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            78,
+            -166,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            116,
+            -104,
+            14
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            -82,
+            -86
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -118,
+            0
+          ]
+        },
+        {
+          "name": "scarf",
+          "pivot": [
+            0,
+            -194,
+            0
+          ]
+        },
+        {
+          "name": "scarfEnd",
+          "pivot": [
+            -44,
+            -168,
+            80
+          ]
+        },
+        {
+          "name": "earR",
+          "pivot": [
+            -70,
+            -334,
+            0
+          ]
+        },
+        {
+          "name": "earL",
+          "pivot": [
+            70,
+            -334,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -188,
+            0
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -246,
+            90
+          ]
+        },
+        {
+          "name": "muzzle",
+          "pivot": [
+            0,
+            -236,
+            80
+          ]
+        },
+        {
+          "name": "mouth",
+          "pivot": [
+            0,
+            -228,
+            110
+          ]
+        },
+        {
+          "name": "nose",
+          "pivot": [
+            0,
+            -246,
+            112
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -288,
+            90
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -288,
+            90
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -313,
+            90
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            122,
+            -320,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "puff",
+        "flap"
+      ],
+      "poses": [
+        "Xoa bụng",
+        "Ôm đồ ăn",
+        "Chạy",
+        "Lăn tròn",
+        "Vui reo"
+      ],
+      "limits": {
+        "tilt": [
+          -0.3,
+          0.3
+        ],
+        "squash": [
+          0.72,
+          1.22
+        ],
+        "lean": [
+          -0.15,
+          0.3
+        ],
+        "armReach": 150,
+        "note": "Nặng: tăng tốc chậm, quán tính cao, bụng nảy trễ 0,1 s."
+      },
+      "license": "Original: drawn by code in this repository"
+    },
+    {
+      "id": "bibi",
+      "name": "BIBI",
+      "species": "Sóc",
+      "role": "Nhân vật tạo rắc rối",
+      "height": 65,
+      "status": "locked (design v3)",
+      "source": "src/assets/characters/bibi.js",
+      "sheet": "docs/reference/character-v3/bibi.png",
+      "palette": [
+        {
+          "hex": "#9b83c9",
+          "use": "lông lavender"
+        },
+        {
+          "hex": "#e9ddf8",
+          "use": "bụng, mõm, chóp đuôi"
+        },
+        {
+          "hex": "#d47e9e",
+          "use": "mũi, lòng tai"
+        },
+        {
+          "hex": "#503b70",
+          "use": "vằn đuôi, chân mày"
+        }
+      ],
+      "shades": [],
+      "parts": [
+        {
+          "name": "tail",
+          "pivot": [
+            10,
+            -46,
+            -34
+          ]
+        },
+        {
+          "name": "legR",
+          "pivot": [
+            -28,
+            -48,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -28,
+            -15,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            28,
+            -48,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            28,
+            -15,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -38,
+            -100,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -62,
+            -76,
+            16
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            38,
+            -100,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            62,
+            -76,
+            16
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -74,
+            0
+          ]
+        },
+        {
+          "name": "earR",
+          "pivot": [
+            -46,
+            -218,
+            0
+          ]
+        },
+        {
+          "name": "earL",
+          "pivot": [
+            46,
+            -218,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -122,
+            0
+          ]
+        },
+        {
+          "name": "forelock",
+          "pivot": [
+            0,
+            -228,
+            20
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -148,
+            62
+          ]
+        },
+        {
+          "name": "muzzle",
+          "pivot": [
+            0,
+            -144,
+            52
+          ]
+        },
+        {
+          "name": "mouth",
+          "pivot": [
+            0,
+            -138,
+            72
+          ]
+        },
+        {
+          "name": "nose",
+          "pivot": [
+            0,
+            -150,
+            74
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -183,
+            62
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -183,
+            62
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -206,
+            62
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            92,
+            -214,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "tail",
+        "tailCurl",
+        "ears"
+      ],
+      "poses": [
+        "Nảy ý tưởng",
+        "Bật nhảy",
+        "Chạy vút",
+        "Lén quan sát",
+        "Cười khúc khích"
+      ],
+      "limits": {
+        "tilt": [
+          -0.45,
+          0.45
+        ],
+        "squash": [
+          0.75,
+          1.3
+        ],
+        "lean": [
+          -0.3,
+          0.45
+        ],
+        "armReach": 100,
+        "note": "Nhanh, đổi hướng gắt, anticipation ngắn; đuôi trễ 0,1–0,15 s."
+      },
+      "license": "Original: drawn by code in this repository"
+    },
+    {
+      "id": "koko",
+      "name": "KOKO",
+      "species": "Vịt",
+      "role": "Tạo xung đột, phản ứng hài",
+      "height": 115,
+      "status": "locked (design v3)",
+      "source": "src/assets/characters/koko.js",
+      "sheet": "docs/reference/character-v3/koko.png",
+      "palette": [
+        {
+          "hex": "#fff4dc",
+          "use": "lông trắng kem"
+        },
+        {
+          "hex": "#edac4d",
+          "use": "mỏ, chân"
+        },
+        {
+          "hex": "#d95e58",
+          "use": "nơ"
+        },
+        {
+          "hex": "#55483e",
+          "use": "gọng kính"
+        }
+      ],
+      "shades": [
+        "#f4e2bd",
+        "#e0963c"
+      ],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -27,
+            -130,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -27,
+            -13,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            27,
+            -130,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            27,
+            -13,
+            0
+          ]
+        },
+        {
+          "name": "wingR",
+          "pivot": [
+            -54,
+            -226,
+            0
+          ]
+        },
+        {
+          "name": "wingL",
+          "pivot": [
+            54,
+            -226,
+            0
+          ]
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            -146,
+            -66
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -178,
+            0
+          ]
+        },
+        {
+          "name": "neck",
+          "pivot": [
+            0,
+            -262,
+            0
+          ]
+        },
+        {
+          "name": "bowtie",
+          "pivot": [
+            0,
+            -264,
+            36
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -300,
+            0
+          ]
+        },
+        {
+          "name": "hairs",
+          "pivot": [
+            0,
+            -412,
+            0
+          ]
+        },
+        {
+          "name": "beak",
+          "pivot": [
+            0,
+            -326,
+            62
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -364,
+            60
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -364,
+            60
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -382,
+            60
+          ]
+        },
+        {
+          "name": "glasses",
+          "pivot": [
+            0,
+            -364,
+            60
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            92,
+            -398,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "spread",
+        "bend",
+        "glasses",
+        "hairs"
+      ],
+      "poses": [
+        "Chỉnh kính",
+        "Chống hông",
+        "Giậm chân",
+        "Thở dài",
+        "Đứng hình"
+      ],
+      "limits": {
+        "tilt": [
+          -0.3,
+          0.3
+        ],
+        "squash": [
+          0.8,
+          1.2
+        ],
+        "lean": [
+          -0.2,
+          0.25
+        ],
+        "armReach": 150,
+        "note": "Chính xác, cứng khi bình thường; chỉ phóng đại khi mất bình tĩnh."
+      },
+      "license": "Original: drawn by code in this repository"
+    },
+    {
+      "id": "mimi",
+      "name": "MIMI",
+      "species": "Thỏ",
+      "role": "Hòa giải",
+      "height": 85,
+      "status": "locked (design v3)",
+      "source": "src/assets/characters/mimi.js",
+      "sheet": "docs/reference/character-v3/mimi.png",
+      "palette": [
+        {
+          "hex": "#e8a1a6",
+          "use": "lông hồng đào"
+        },
+        {
+          "hex": "#ffe5d5",
+          "use": "bụng, mõm, lòng tai"
+        },
+        {
+          "hex": "#7faf88",
+          "use": "túi lá"
+        },
+        {
+          "hex": "#86566a",
+          "use": "mũi, dây túi"
+        }
+      ],
+      "shades": [
+        "#5c8a68"
+      ],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -30,
+            -60,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -30,
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            30,
+            -60,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            30,
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -44,
+            -134,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -74,
+            -96,
+            14
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            44,
+            -134,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            74,
+            -96,
+            14
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            -76,
+            -54
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -100,
+            0
+          ]
+        },
+        {
+          "name": "strap",
+          "pivot": [
+            -40,
+            -160,
+            40
+          ]
+        },
+        {
+          "name": "leafBag",
+          "pivot": [
+            58,
+            -92,
+            30
+          ]
+        },
+        {
+          "name": "earR",
+          "pivot": [
+            -32,
+            -298,
+            0
+          ]
+        },
+        {
+          "name": "earL",
+          "pivot": [
+            32,
+            -298,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -164,
+            0
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -208,
+            70
+          ]
+        },
+        {
+          "name": "muzzle",
+          "pivot": [
+            0,
+            -202,
+            60
+          ]
+        },
+        {
+          "name": "mouth",
+          "pivot": [
+            0,
+            -197,
+            80
+          ]
+        },
+        {
+          "name": "nose",
+          "pivot": [
+            0,
+            -210,
+            82
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -243,
+            70
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -243,
+            70
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -267,
+            70
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            104,
+            -270,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "ears"
+      ],
+      "poses": [
+        "Nghiêng đầu",
+        "Vỗ tay",
+        "Chăm cây",
+        "Chỉ giải pháp",
+        "Lo lắng"
+      ],
+      "limits": {
+        "tilt": [
+          -0.4,
+          0.4
+        ],
+        "squash": [
+          0.8,
+          1.2
+        ],
+        "lean": [
+          -0.15,
+          0.25
+        ],
+        "armReach": 120,
+        "note": "Mềm, đều; hai tai theo cảm xúc, trễ 0,1 s."
+      },
+      "license": "Original: drawn by code in this repository"
+    },
+    {
+      "id": "toro",
+      "name": "TORO",
+      "species": "Rùa",
+      "role": "Sửa chữa, kỹ thuật",
+      "height": 55,
+      "status": "locked (design v3)",
+      "source": "src/assets/characters/toro.js",
+      "sheet": "docs/reference/character-v3/toro.png",
+      "palette": [
+        {
+          "hex": "#78956b",
+          "use": "da xanh rêu"
+        },
+        {
+          "hex": "#a9b88a",
+          "use": "yếm, ô mai"
+        },
+        {
+          "hex": "#b68a56",
+          "use": "đai dụng cụ"
+        },
+        {
+          "hex": "#465c40",
+          "use": "mai"
+        }
+      ],
+      "shades": [
+        "#8a9a6e",
+        "#8f9aa5",
+        "#b7c0c9",
+        "#d95e58",
+        "#96704a",
+        "#f3c969",
+        "#f7f4ee"
+      ],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -40,
+            -42,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -40,
+            -17,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            40,
+            -42,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            40,
+            -17,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -56,
+            -98,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -86,
+            -64,
+            16
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            56,
+            -98,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            86,
+            -64,
+            16
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "shell",
+          "pivot": [
+            0,
+            -82,
+            -30
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -72,
+            0
+          ]
+        },
+        {
+          "name": "toolBelt",
+          "pivot": [
+            0,
+            -56,
+            40
+          ]
+        },
+        {
+          "name": "neck",
+          "pivot": [
+            0,
+            -112,
+            14
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -112,
+            0
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -134,
+            62
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -158,
+            62
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -158,
+            62
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -173,
+            62
+          ]
+        },
+        {
+          "name": "mouth",
+          "pivot": [
+            0,
+            -128,
+            62
+          ]
+        },
+        {
+          "name": "tool",
+          "pivot": [
+            86,
+            -64,
+            16
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            70,
+            -186,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "retract",
+        "hold"
+      ],
+      "poses": [
+        "Gãi đầu",
+        "Cầm cờ lê",
+        "Rụt vào mai",
+        "Đi chậm",
+        "Xong việc"
+      ],
+      "limits": {
+        "tilt": [
+          -0.2,
+          0.2
+        ],
+        "squash": [
+          0.88,
+          1.1
+        ],
+        "lean": [
+          -0.08,
+          0.12
+        ],
+        "armReach": 90,
+        "note": "Chậm, ít động tác thừa; rụt đầu bằng retract 0..1."
+      },
+      "license": "Original: drawn by code in this repository"
+    },
+    {
+      "id": "pipo",
+      "name": "PIPO",
+      "species": "Chim nhỏ",
+      "role": "Quan sát, gây bất ngờ",
+      "height": 25,
+      "status": "locked (design v3)",
+      "source": "src/assets/characters/pipo.js",
+      "sheet": "docs/reference/character-v3/pipo.png",
+      "palette": [
+        {
+          "hex": "#d9ac43",
+          "use": "lông vàng mù tạt"
+        },
+        {
+          "hex": "#f5db85",
+          "use": "bụng"
+        },
+        {
+          "hex": "#c87942",
+          "use": "mỏ, chân"
+        },
+        {
+          "hex": "#735a36",
+          "use": "mào, đuôi"
+        }
+      ],
+      "shades": [
+        "#b3662f",
+        "#d95e58",
+        "#bf912f",
+        "#f58c9f"
+      ],
+      "parts": [
+        {
+          "name": "legR",
+          "pivot": [
+            -13,
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "footR",
+          "pivot": [
+            -13,
+            -5.5,
+            0
+          ]
+        },
+        {
+          "name": "legL",
+          "pivot": [
+            13,
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "footL",
+          "pivot": [
+            13,
+            -5.5,
+            0
+          ]
+        },
+        {
+          "name": "wingR",
+          "pivot": [
+            -33,
+            -39,
+            0
+          ]
+        },
+        {
+          "name": "wingL",
+          "pivot": [
+            33,
+            -39,
+            0
+          ]
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            -38,
+            -36
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            -50,
+            0
+          ]
+        },
+        {
+          "name": "crest",
+          "pivot": [
+            0,
+            -88,
+            0
+          ]
+        },
+        {
+          "name": "cheeks",
+          "pivot": [
+            0,
+            -44,
+            38
+          ]
+        },
+        {
+          "name": "beak",
+          "pivot": [
+            0,
+            -42,
+            40
+          ]
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            -61,
+            38
+          ]
+        },
+        {
+          "name": "pupils",
+          "pivot": [
+            0,
+            -61,
+            38
+          ]
+        },
+        {
+          "name": "brows",
+          "pivot": [
+            0,
+            -74,
+            38
+          ]
+        },
+        {
+          "name": "mark",
+          "pivot": [
+            50,
+            -88,
+            0
+          ]
+        }
+      ],
+      "controls": [
+        "crest",
+        "button",
+        "beak"
+      ],
+      "poses": [
+        "Nghiêng đầu",
+        "Bay",
+        "Bắt chước",
+        "Gắp nút sáng",
+        "Phấn khích"
+      ],
+      "limits": {
+        "tilt": [
+          -0.6,
+          0.6
+        ],
+        "squash": [
+          0.75,
+          1.3
+        ],
+        "lean": [
+          -0.4,
+          0.6
+        ],
+        "armReach": 65,
+        "note": "Giật từng nhịp khi nhìn; bay theo cung, vỗ cánh 8–12 Hz."
+      },
+      "license": "Original: drawn by code in this repository"
+    },
+    {
+      "id": "zipp",
+      "name": "ZIPP",
+      "species": "Robot nhỏ",
+      "role": "Cứu hộ quá nhiệt tình",
+      "height": 50,
+      "status": "locked (design v3)",
+      "source": "src/assets/characters/zipp.js",
+      "sheet": "docs/reference/character-v3/zipp.png",
+      "palette": [
+        {
+          "hex": "#72bbaf",
+          "use": "vỏ xanh bạc hà"
+        },
+        {
+          "hex": "#c9e9e3",
+          "use": "tấm mặt, tay"
+        },
+        {
+          "hex": "#344d59",
+          "use": "màn hình, bánh"
+        },
+        {
+          "hex": "#f3c969",
+          "use": "đèn, biểu tượng"
+        }
+      ],
+      "shades": [
+        "#8ff7e4",
+        "#d95e58"
+      ],
+      "parts": [
+        {
+          "name": "wheelR",
+          "pivot": [
+            -42,
+            -22,
+            0
+          ]
+        },
+        {
+          "name": "wheelL",
+          "pivot": [
+            42,
+            -22,
+            0
+          ]
+        },
+        {
+          "name": "armR",
+          "pivot": [
+            -66,
+            -108,
+            0
+          ]
+        },
+        {
+          "name": "handR",
+          "pivot": [
+            -104,
+            -74,
+            10
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "armL",
+          "pivot": [
+            66,
+            -108,
+            0
+          ]
+        },
+        {
+          "name": "handL",
+          "pivot": [
+            104,
+            -74,
+            10
+          ],
+          "followsPose": true
+        },
+        {
+          "name": "chassis",
+          "pivot": [
+            0,
+            -36,
+            0
+          ]
+        },
+        {
+          "name": "casing",
+          "pivot": [
+            0,
+            -60,
+            0
+          ]
+        },
+        {
+          "name": "screen",
+          "pivot": [
+            0,
+            -114,
+            56
+          ]
+        },
+        {
+          "name": "antenna",
+          "pivot": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "name": "scanBeam",
+          "pivot": [
+            0,
+            -114,
+            62
+          ]
+        }
+      ],
+      "controls": [
+        "icon",
+        "scan",
+        "spin",
+        "antenna"
+      ],
+      "poses": [
+        "Quét",
+        "Khóa mục tiêu",
+        "Lỗi",
+        "Tăng tốc",
+        "Vươn tay"
+      ],
+      "limits": {
+        "tilt": [
+          -0.25,
+          0.25
+        ],
+        "squash": [
+          0.92,
+          1.08
+        ],
+        "lean": [
+          -0.25,
+          0.35
+        ],
+        "armReach": 300,
+        "note": "Cơ khí: ease ngắn, đầu quay 180° bằng headYaw, tay duỗi tới 300 px."
+      },
+      "license": "Original: drawn by code in this repository"
+    }
+  ],
+  "audio": [
+    {
+      "source": "pipeline/audio.mjs",
+      "kind": "procedural sound effects",
+      "license": "Original: drawn by code in this repository"
+    },
+    {
+      "source": "pipeline/sounds.mjs",
+      "kind": "procedural voices, foley, music and ambience",
+      "license": "Original: drawn by code in this repository"
+    }
+  ],
+  "demo": {
+    "note": "Engine sample episode, not part of the series",
+    "sources": [
+      "episodes/ep001-qua-tao",
+      "src/assets/characters/bu.js",
+      "src/assets/characters/ti.js",
+      "src/assets/characters/face.js",
+      "src/assets/backgrounds/garden.js",
+      "src/assets/props/apple.js"
+    ],
+    "license": "Original: drawn by code in this repository"
+  }
+}

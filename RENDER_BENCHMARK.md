@@ -1,0 +1,56 @@
+# Benchmark render (2026-12-23)
+
+i9-8950HK (6C/12T), 64 GB, UHD 630, FFmpeg 9.1, Chrome 159. Frame thật của `ep001-qua-tao`, 1920×1080, 30 fps.
+Chạy lại: `npm run bench -- ep001-qua-tao` (ghi `cache/bench.json`, `render` tự dùng).
+
+## Encoder (150 frame PNG → H.264, so với bản lossless FFV1)
+
+| Encoder | FPS | Thời gian (s) | CPU % | RAM (MB) | Dung lượng (MB) | SSIM | VMAF |
+|---|---|---|---|---|---|---|---|
+| h264_qsv, global_quality 20 | 76,3 | 1,97 | 43 | 272 | 2,03 | 0,9949 | 98,67 |
+| libx264 medium, crf 19 | 54,1 | 2,78 | 90 | 901 | 2,09 | 0,9964 | 98,84 |
+
+Chọn **QSV**: chất lượng gần bằng, nhanh hơn, CPU còn một nửa. libx264 là fallback tự động.
+FPS gồm cả giải mã PNG. NVENC không dùng (driver không đủ API cho FFmpeg 9.1).
+
+## Số worker (300 frame chia đều, gồm khởi động Chrome)
+
+| Worker | FPS | CPU % | RAM (MB) |
+|---|---|---|---|
+| 1 | 18,4 | 22 | 473 |
+| 2 | 23,5 | 35 | 882 |
+| 3 | 26,7 | 51 | 1338 |
+| 4 | 23,3 | 76 | 1839 |
+| 6 | 22,1 | 91 | 2644 |
+
+Chọn **3**: nhanh nhất và còn nửa CPU cho máy. Quy tắc trong code: số nhỏ nhất đạt ≥ 90% FPS tốt nhất, kế đó giới hạn bởi `maxWorkers`, số luồng − 2 và RAM trống. Tiến trình chạy ở mức ưu tiên BelowNormal.
+CPU % và RAM là của toàn hệ thống nên có nhiễu. **Nhiệt độ không đo được.** Một lần đo khác trước đó cho 2 worker, nên coi 2–3 là vùng tốt.
+
+## Phim mẫu (690 frame, 4 cảnh)
+
+| Cấu hình | Thời gian |
+|---|---|
+| Đường frame PNG, 4 worker (bản đầu) | 46,6 s |
+| Đường frame JPEG, 3 worker | 24,5 s |
+| Bản dọc 1080×1920 | 28,7 s |
+| Preview 640×360 | 14,5 s |
+| Chạy lại, không đổi gì | 3,0 s |
+
+Hai dòng đầu khác cả định dạng lẫn số worker.
+
+## Chi phí một frame (1 tab, cảnh s03, ms)
+
+| Canvas | Raster | + PNG | + JPEG 0.97 | + WebP |
+|---|---|---|---|---|
+| CPU | 29,7 | 73,7 | 51,7 | 273,5 |
+| GPU | 18,0 | 67,5 | 45,7 | 246,3 |
+
+Giữ raster CPU vì tính xác định; GPU chỉ nhanh hơn khoảng 12%.
+
+## Đo lại với cảnh s03 của S01E01 (2026-12-24)
+
+QSV 72 fps, VMAF 97,2 so với libx264 54 fps, VMAF 97,5. Worker 1/2/3/4/6: 15,1 / 20,1 / **22,8** / 24,5 / 18,5 fps. Giữ 3 worker (đạt 93% mức tốt nhất, CPU 60%). Preview 26 s 1080p render 1 cảnh: khoảng 45–55 s. Ước tính tập 4 phút (7200 frame, nhiều cảnh chạy song song): 5–8 phút mỗi bản [ngoại suy].
+
+## Ước tính phim 5 phút
+
+9000 frame ở khoảng 28 fps ≈ **5–6 phút** render [ngoại suy, chưa chạy]. RAM không là giới hạn vì frame được stream.

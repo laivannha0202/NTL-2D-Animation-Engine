@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<canvas id="stage"></canvas>
+<script type="module">
+  import { renderFrame } from "./engine/stage.js";
+  const canvas = document.getElementById("stage");
+  let ctx, scene, fps;
+  window.loadScene = async (url, width, height, rate) => {
+    canvas.width = width; canvas.height = height; fps = rate;
+    // CPU canvas: readback for encoding is the hot path, not rasterisation.
+    ctx ??= canvas.getContext("2d", { alpha: false, willReadFrequently: true });
+    scene = (await import(url)).default;
+    return true;
+  };
+  // JPEG for the encoder feed (much cheaper to compress), PNG for stills and QA references.
+  window.frame = (i, type) => {
+    renderFrame(ctx, scene, i / fps, canvas.width, canvas.height);
+    const url = canvas.toDataURL(`image/${type}`, 0.97);
+    return url.slice(url.indexOf(",") + 1);
+  };
+  window.ready = true;
+</script>

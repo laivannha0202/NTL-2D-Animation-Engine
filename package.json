@@ -1,0 +1,26 @@
+{
+  "name": "phim-hoat-hinh-2d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "doctor": "node pipeline/cli.mjs doctor",
+    "new": "node pipeline/cli.mjs new",
+    "scene": "node pipeline/cli.mjs scene",
+    "frame": "node pipeline/cli.mjs frame",
+    "sheet": "node pipeline/cli.mjs sheet",
+    "preview": "node pipeline/cli.mjs preview",
+    "render": "node pipeline/cli.mjs render",
+    "audio": "node pipeline/cli.mjs audio",
+    "qa": "node pipeline/cli.mjs qa",
+    "bench": "node pipeline/cli.mjs bench",
+    "design": "node pipeline/cli.mjs design",
+    "registry": "node pipeline/cli.mjs registry",
+    "storyboard": "node pipeline/cli.mjs storyboard",
+    "art": "node pipeline/cli.mjs art",
+    "validate": "node --test --test-reporter=spec tests/characters.test.mjs",
+    "clean": "node pipeline/cli.mjs clean",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

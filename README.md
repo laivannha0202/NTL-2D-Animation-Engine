@@ -1,0 +1,35 @@
+# Xưởng phim hoạt hình 2D (OMP-first)
+
+Phim dựng bằng code: Canvas 2D → Chrome đã cài → FFmpeg. Render lại **không gọi AI** và không cần mạng.
+Không có dependency npm, nên không cần `npm install`.
+
+Phim mẫu: *Quả táo cuối cùng*, 23 s, 1080p30, nhân vật "Bự" và "Tí Nị".
+
+## Yêu cầu
+
+Node ≥ 22, Google Chrome, FFmpeg/FFprobe (tự tìm trong PATH hoặc `%LOCALAPPDATA%\VideoTools`).
+
+## Chạy
+
+```bash
+npm run doctor
+npm run render -- ep001-qua-tao                      # output/ep001-qua-tao-full.mp4
+npm run render -- ep001-qua-tao --profile vertical   # 1080x1920
+npm run qa -- ep001-qua-tao
+npm test                                             # khoảng 2–3 phút
+```
+
+## Tài liệu
+
+| File | Nội dung |
+|---|---|
+| `PRODUCTION_WORKFLOW.md` | Làm tập mới |
+| `ARCHITECTURE.md` | Engine và pipeline |
+| `RENDER_BENCHMARK.md` | Số đo encoder, worker |
+| `SECURITY_REPORT.md` | Việc đã làm và **việc bạn cần làm** |
+| `TEST_REPORT.md` | Đã kiểm thử gì, chưa gì |
+| `OMP_CAPABILITY_AUDIT.md` | Kiểm toán OMP (trạng thái trước khi gỡ ninerouter) |
+
+## Bản quyền
+
+Nhân vật, bối cảnh, âm thanh và nhạc đều được viết hoặc tổng hợp trong repo này, không dùng mẫu ngoài.

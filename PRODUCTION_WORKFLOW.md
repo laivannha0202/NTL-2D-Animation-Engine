@@ -1,0 +1,46 @@
+# Quy trình làm một tập
+
+| Bước | Đầu ra | Lệnh | Cần AI? |
+|---|---|---|---|
+| 1. Ý tưởng, kịch bản | 4–10 nhịp, mỗi nhịp một câu | — | có |
+| 2. Khung tập | `episodes/<id>/` | `npm run new -- ep002` | không |
+| 3. Thêm cảnh | `scenes/<tên>.js` | `npm run scene -- ep002 s02` | không |
+| 4. Animatic (storyboard) | pose chính, chưa chau chuốt | `npm run sheet -- ep002` | có |
+| 5. Diễn xuất | keyframe, biểu cảm, `sfx` | `npm run frame -- ep002 3.5` | có |
+| 6. Xem thử | 640×360 | `npm run preview -- ep002` | không |
+| 7. Render | `output/ep002-full.mp4` | `npm run render -- ep002` | không |
+| 8. QA | `output/ep002-full.qa.json` | `npm run qa -- ep002` | không |
+| 9. Bản dọc, HD | | `--profile vertical` / `hd` | không |
+
+Tập Chestnut Valley Pals: viết `episodes/<id>/storyboard.js`, chạy `npm run storyboard -- <id>` để sinh shot list, timeline, bảng và animatic (`<id>-animatic`). Âm thanh: `AUDIO_LIBRARY.md`; chuyển động: `ANIMATION_LIBRARY.md`.
+
+Cảnh nhiều nhân vật: dùng `scene()` của `src/story/director.js` (cast, shots, `see`); tiếng bước chân, máy bám và kiểm tra "không mất nhân vật" suy ra từ cùng dữ liệu. `episode.json` có `filename` thì video ra `<filename>-FULL.mp4` / `-VERTICAL.mp4`. Khi đã có `episode.json`, `storyboard` sinh thêm `*_FINAL_SHOT_LIST.json`, `*_FINAL_STORYBOARD.md` từ cảnh đã dựng (mô tả shot ở `shot-notes.json`). Thumbnail, poster: `art/*.js`, `npm run art -- <id>`.
+
+`npm run audio -- ep002` chỉ tạo WAV. `npm run clean` xoá segment cũ, `clean -- --all` xoá toàn bộ cache.
+Lỗi giữa chừng: chạy lại `render`; cảnh đã xong được giữ.
+
+## Âm thanh
+
+Có sẵn: `step step_small thud bonk boing pop whoosh chop chomp rustle surprise stretch whistle whistle_down stars sparkle hmm giggle laugh`.
+Nhạc: `episode.json` → `music: { bpm, gain, seed }`; bỏ khoá `music` để tắt.
+Thêm tiếng mới: một hàm trong `SFX` ở `pipeline/audio.mjs`.
+Nếu dùng file âm thanh ngoài: ghi nguồn và giấy phép (hiện pipeline chưa hỗ trợ nạp file).
+
+## Nhân vật mới
+
+Tạo `src/assets/characters/<tên>.js` theo mẫu `ti.js`: gốc toạ độ giữa hai chân, `draw(c, pose(t), t)`, dùng chung `face.js`.
+Giữ màu trong hằng số ở đầu file để nhất quán giữa các tập.
+
+## Tiết kiệm token
+
+- Một phiên OMP cho một tập; trạng thái nằm trong file.
+- `AGENTS.md` được OMP nạp tự động, thay cho việc giải thích lại dự án.
+- Xem một contact sheet thay vì nhiều frame; để script QA phán xét phần đo được.
+- Sonnet cho dựng cảnh, Haiku cho việc cơ khí. Không chạy nhiều agent cho cùng một cảnh.
+- Memory backend của OMP đang tắt. Bật `local` sẽ tốn thêm request để tổng hợp; `AGENTS.md` đủ cho hiện tại.
+
+## Lưu ý khi dựng
+
+- Cảnh nối nhau phải khớp vị trí nhân vật (pipeline không tự kiểm).
+- Kiểm tra khung dọc bằng `npm run sheet -- <ep> --profile vertical`.
+- Tập mới từ `npm run new` chạy ngay được; đổi `WALK` và `draw` để bắt đầu.

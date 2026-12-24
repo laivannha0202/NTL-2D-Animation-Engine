@@ -1,0 +1,174 @@
+{
+  "episode": "S01E01",
+  "fps": 30,
+  "duration": 240,
+  "frames": 7200,
+  "scenes": [
+    {
+      "id": "s01",
+      "name": "Một buổi sáng yên bình",
+      "start": 0,
+      "end": 18,
+      "music": "morning",
+      "ambience": "garden",
+      "shots": [
+        "s01-01",
+        "s01-02",
+        "s01-03",
+        "s01-04",
+        "s01-05"
+      ]
+    },
+    {
+      "id": "s02",
+      "name": "Phát minh của BIBI",
+      "start": 18,
+      "end": 42,
+      "music": "sneaky",
+      "ambience": "kitchen",
+      "shots": [
+        "s02-01",
+        "s02-02",
+        "s02-03",
+        "s02-04",
+        "s02-05"
+      ]
+    },
+    {
+      "id": "s03",
+      "name": "Chiếc bánh biết chạy",
+      "start": 42,
+      "end": 68,
+      "music": "sneaky → chase",
+      "ambience": "kitchen",
+      "shots": [
+        "s03-01",
+        "s03-02",
+        "s03-03",
+        "s03-04",
+        "s03-05",
+        "s03-06",
+        "s03-07",
+        "s03-08",
+        "s03-09"
+      ],
+      "animated": "episodes/s01e01/scenes/s03-runaway.js"
+    },
+    {
+      "id": "s04",
+      "name": "Cuộc rượt đuổi trong nhà",
+      "start": 68,
+      "end": 98,
+      "music": "chase",
+      "ambience": "indoor",
+      "shots": [
+        "s04-01",
+        "s04-02",
+        "s04-03",
+        "s04-04",
+        "s04-05"
+      ]
+    },
+    {
+      "id": "s05",
+      "name": "Mất điều khiển",
+      "start": 98,
+      "end": 120,
+      "music": "sneaky → chase",
+      "ambience": "indoor",
+      "shots": [
+        "s05-01",
+        "s05-02",
+        "s05-03",
+        "s05-04",
+        "s05-05"
+      ]
+    },
+    {
+      "id": "s06",
+      "name": "Hỗn loạn trong sân",
+      "start": 120,
+      "end": 150,
+      "music": "chase",
+      "ambience": "garden",
+      "shots": [
+        "s06-01",
+        "s06-02",
+        "s06-03",
+        "s06-04",
+        "s06-05"
+      ]
+    },
+    {
+      "id": "s07",
+      "name": "Robot cứu hộ",
+      "start": 150,
+      "end": 178,
+      "music": "chase",
+      "ambience": "garden",
+      "shots": [
+        "s07-01",
+        "s07-02",
+        "s07-03",
+        "s07-04",
+        "s07-05",
+        "s07-06"
+      ]
+    },
+    {
+      "id": "s08",
+      "name": "Kế hoạch cuối cùng",
+      "start": 178,
+      "end": 204,
+      "music": "sneaky → chase",
+      "ambience": "garden",
+      "shots": [
+        "s08-01",
+        "s08-02",
+        "s08-03",
+        "s08-04",
+        "s08-05"
+      ]
+    },
+    {
+      "id": "s09",
+      "name": "Cú hạ cánh bất ngờ",
+      "start": 204,
+      "end": 220,
+      "music": "morning",
+      "ambience": "garden",
+      "shots": [
+        "s09-01",
+        "s09-02",
+        "s09-03",
+        "s09-04"
+      ]
+    },
+    {
+      "id": "s10",
+      "name": "Chia bánh",
+      "start": 220,
+      "end": 235,
+      "music": "party",
+      "ambience": "garden",
+      "shots": [
+        "s10-01",
+        "s10-02",
+        "s10-03",
+        "s10-04",
+        "s10-05"
+      ]
+    },
+    {
+      "id": "s11",
+      "name": "End card",
+      "start": 235,
+      "end": 240,
+      "music": "party",
+      "ambience": "garden",
+      "shots": [
+        "s11-01"
+      ]
+    }
+  ]
+}

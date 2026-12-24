@@ -1,0 +1,5 @@
+{
+  "title": "Quả táo cuối cùng",
+  "scenes": ["s01-thay-tao", "s02-nhay-hut", "s03-ti-ni", "s04-chia-doi"],
+  "music": { "bpm": 112, "gain": 0.16, "seed": 3 }
+}

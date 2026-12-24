@@ -1,0 +1,70 @@
+# Kiến trúc
+
+```mermaid
+flowchart LR
+  E[episode.json + scenes] --> H[Hash theo scene]
+  H -->|cache trung| S[Segment MP4]
+  H -->|thay doi| C[Chrome headless x N]
+  C --> F[FFmpeg QSV hoac x264]
+  F --> S
+  E --> A[Tong hop am thanh WAV]
+  S --> M[Concat + loudnorm + AAC]
+  A --> M
+  M --> Q[QA]
+```
+
+## Thư mục
+
+| Đường dẫn | Vai trò |
+|---|---|
+| `src/engine/` | `math` (keyframe, easing, IK), `motion` (walk/run, hop, squash, anticipation, blink), `draw` (limb, shadow, particle, sprite sheet, transition), `stage` (camera, parallax, shake, ánh sáng, khung dọc) |
+| `src/assets/` | Nhân vật, đạo cụ, bối cảnh dùng lại giữa các tập |
+| `src/engine/rig.js` | Rig xoay góc: nhân vật là danh sách bộ phận trong không gian (ngang, y, trước), một `yaw` cho mọi góc |
+| `src/design/` | Bảng duyệt và model sheet (`npm run design`), phép đo pixel cho `npm run validate` |
+| `ASSET_REGISTRY.json` | Sinh từ module nhân vật (`npm run registry`), không sửa tay |
+| `episodes/<id>/` | `episode.json` và `scenes/*.js` |
+| `pipeline/` | CLI, render, CDP, audio, QA, benchmark |
+| `cache/`, `output/`, `renders/` | Sinh ra được, không vào Git |
+
+## Bất biến
+
+- **Frame là hàm thuần của `t`.** Không `Math.random`, không đồng hồ. Nhiễu dùng `rand(n)`. `renderFrame` bọc `save/restore` để state canvas không rò sang frame sau.
+- **Chuyển động phụ** (râu, chỏm lông) lấy mẫu pose ở `t - 0.1`, nên không cần state.
+- **Một nguồn thời gian.** `sfx` của scene dùng cùng hằng số với animation; vị trí sample = `(frameBắtĐầu/fps + t) * 48000`.
+- **Toạ độ world 1920×1080**, mặt đất `y=880`. Khung dọc dùng `scene.vertical(t) → {x, w}`.
+
+## Định dạng scene
+
+```js
+export default {
+  id, duration,                       // giây
+  transitionIn, transitionOut,        // "iris" | "wipe" | "fade"
+  irisAt, shake: [[t, cường độ]],
+  camera: (t) => ({ x, y, zoom, rot }),
+  vertical: (t) => ({ x, w }),
+  sfx: [[t, "boing", { gain, rate, pan, dur }]],
+  cuts: [t],                          // cắt máy có chủ ý, QA cho phép
+  music: [[t, mood, bpm]], ambience,  // nhạc và âm nền theo cảnh
+  light: false,                       // tắt lớp ánh sáng (bảng thiết kế)
+  draw(g, t) {},                      // g.c = context, g.layer(depth, fn) = parallax
+};
+```
+
+## Cache
+
+Khoá = SHA-256 của scene, mọi file nó `import` (đệ quy), `stage.js`, `player.html`, kích thước, fps, encoder, chất lượng và số frame.
+Segment ghi vào `*.partial.mp4` rồi mới đổi tên, nên render bị ngắt sẽ chạy tiếp được.
+Chuyển cảnh nằm trong từng scene, nên các scene độc lập với nhau.
+
+## Quyết định
+
+| Chọn | Lý do |
+|---|---|
+| CDP qua pipe, tự viết | Không cần `puppeteer-core`: không thêm dependency, không mở cổng TCP |
+| Canvas 2D raster CPU | Kết quả xác định; readback rẻ |
+| JPEG 0.97 cho đường frame, PNG cho ảnh tĩnh và QA | JPEG nén nhanh hơn PNG (52 so với 74 ms/frame) |
+| Một Chrome mỗi worker | Lỗi một worker không kéo theo worker khác |
+| Không dùng SVG, GSAP, Remotion, HyperFrames | Canvas đủ cho rig hiện tại |
+
+Chrome chạy với profile tạm, chặn phân giải DNS, và `--allow-file-access-from-files` để nạp ES module.
+Scene là code thực thi: **chỉ chạy scene bạn tin tưởng.**

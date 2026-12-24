@@ -1,0 +1,109 @@
+{
+  "old": {
+    "arms": {
+      "bruno": {
+        "reachMin": 60.3,
+        "reachMax": 132.1,
+        "maxStep": 128.6,
+        "jumps": 10
+      },
+      "bibi": {
+        "reachMin": 17.3,
+        "reachMax": 111.6,
+        "maxStep": 119.6,
+        "jumps": 18
+      },
+      "zipp": {
+        "reachMin": 29.6,
+        "reachMax": 87.7,
+        "maxStep": 38.3,
+        "jumps": 14
+      }
+    },
+    "pipo": {
+      "beatsPerSecond": 9.08,
+      "maxWingTurnPerFrame": 80.9
+    },
+    "press": {
+      "wanted": 4,
+      "seen": 0,
+      "sounds": 0,
+      "contactFrames": [],
+      "soundFrames": [],
+      "maxOffsetFrames": null
+    },
+    "steps": {
+      "footfalls": 12,
+      "sounds": 0,
+      "maxOffsetFrames": null
+    }
+  },
+  "new": {
+    "arms": {
+      "bruno": {
+        "reachMin": 66.7,
+        "reachMax": 101.8,
+        "boneError": 0,
+        "elbowMin": 81.7,
+        "elbowMax": 172,
+        "maxStep": 20.7,
+        "jumps": 0
+      },
+      "bibi": {
+        "reachMin": 56.9,
+        "reachMax": 61.8,
+        "boneError": 0,
+        "elbowMin": 133.2,
+        "elbowMax": 172,
+        "maxStep": 25.8,
+        "jumps": 0
+      },
+      "zipp": {
+        "reachMin": 50.2,
+        "reachMax": 65.8,
+        "boneError": 0,
+        "elbowMin": 81.8,
+        "elbowMax": 172,
+        "maxStep": 16.8,
+        "jumps": 0
+      }
+    },
+    "pipo": {
+      "beatsPerSecond": 4,
+      "maxWingTurnPerFrame": 39.6
+    },
+    "press": {
+      "wanted": 4,
+      "seen": 4,
+      "sounds": 4,
+      "contactFrames": [
+        312,
+        333,
+        362,
+        380
+      ],
+      "soundFrames": [
+        312,
+        333,
+        362,
+        380
+      ],
+      "maxOffsetFrames": 0
+    },
+    "steps": {
+      "footfalls": 12,
+      "sounds": 12,
+      "maxOffsetFrames": 0
+    }
+  },
+  "onsetMs": {
+    "n_click": 0.1,
+    "n_step": 0.9,
+    "n_step_soft": 0.6,
+    "n_motor": 10.9,
+    "n_whoosh": 56.3,
+    "n_thud": 0.4,
+    "n_alert": 0.1,
+    "n_flap": 14.2
+  }
+}

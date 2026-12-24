@@ -1,0 +1,16 @@
+{
+  "fps": 30,
+  "chrome": "auto",
+  "ffmpeg": "auto",
+  "encoder": "auto",
+  "workers": "auto",
+  "maxWorkers": 6,
+  "quality": { "h264_qsv": 20, "libx264": 19 },
+  "loudness": { "I": -16, "TP": -1.5, "LRA": 11 },
+  "profiles": {
+    "full": { "width": 1920, "height": 1080 },
+    "hd": { "width": 1280, "height": 720 },
+    "vertical": { "width": 1080, "height": 1920 },
+    "preview": { "width": 640, "height": 360 }
+  }
+}

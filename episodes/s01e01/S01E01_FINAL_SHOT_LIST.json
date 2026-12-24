@@ -1,0 +1,3691 @@
+[
+  {
+    "shotId": "s01-01",
+    "sceneId": "s01-morning",
+    "start": 0,
+    "end": 5,
+    "duration": 5,
+    "action": "Bình minh trên thung lũng, mặt trời lên sau nhà; máy đẩy chậm vào.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 540,
+        "zoom": 1
+      },
+      "to": {
+        "x": 930.01,
+        "y": 589.99,
+        "zoom": 1.28
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 910,
+        "w": 860,
+        "anchor": 0.68
+      },
+      "to": {
+        "x": 910,
+        "w": 860,
+        "anchor": 0.68
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_tweet",
+      "pipo_sing",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s01-02",
+    "sceneId": "s01-morning",
+    "start": 5,
+    "end": 7.4,
+    "duration": 2.4,
+    "action": "BRUNO trong bếp, đeo găng, mở cửa lò đã tắt.",
+    "camera": {
+      "from": {
+        "x": 230,
+        "y": 640,
+        "zoom": 1.65
+      },
+      "to": {
+        "x": 230,
+        "y": 640,
+        "zoom": 1.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 160,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 160,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "bruno_hmm",
+      "n_servo",
+      "n_ding"
+    ]
+  },
+  {
+    "shotId": "s01-03",
+    "sceneId": "s01-morning",
+    "start": 7.4,
+    "end": 9,
+    "duration": 1.6,
+    "action": "BRUNO bưng bánh ra, hơi ấm bốc lên.",
+    "camera": {
+      "from": {
+        "x": 270,
+        "y": 650,
+        "zoom": 2
+      },
+      "to": {
+        "x": 270,
+        "y": 650,
+        "zoom": 2.2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 215,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 215,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "bruno_yum",
+      "n_servo"
+    ]
+  },
+  {
+    "shotId": "s01-04",
+    "sceneId": "s01-morning",
+    "start": 9,
+    "end": 12,
+    "duration": 3,
+    "action": "Đặc tả bánh kem dâu đặt trên bàn, lấp lánh.",
+    "camera": {
+      "from": {
+        "x": 885,
+        "y": 640,
+        "zoom": 2.2
+      },
+      "to": {
+        "x": 885,
+        "y": 620.02,
+        "zoom": 2.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 850,
+        "w": 500,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 850,
+        "w": 500,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "cake"
+    ],
+    "soundCues": [
+      "n_chime",
+      "n_sparkle",
+      "n_pop",
+      "bruno_gasp",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s01-05",
+    "sceneId": "s01-morning",
+    "start": 12,
+    "end": 15,
+    "duration": 3,
+    "action": "BRUNO hít mùi bánh, mắt sáng, bụng réo.",
+    "camera": {
+      "from": {
+        "x": 760,
+        "y": 650,
+        "zoom": 2
+      },
+      "to": {
+        "x": 760,
+        "y": 650,
+        "zoom": 2.15
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 765,
+        "w": 540,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 765,
+        "w": 540,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "cake"
+    ],
+    "soundCues": [
+      "n_cloth",
+      "stomach",
+      "bruno_cheer"
+    ]
+  },
+  {
+    "shotId": "s01-06",
+    "sceneId": "s01-morning",
+    "start": 15,
+    "end": 18,
+    "duration": 3,
+    "action": "BRUNO bày đĩa chuẩn bị bàn.",
+    "camera": {
+      "from": {
+        "x": 767.63,
+        "y": 703.53,
+        "zoom": 1.7
+      },
+      "to": {
+        "x": 1220.66,
+        "y": 681.36,
+        "zoom": 1.51
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 659.26,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1547.32,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "n_clink",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s02-01",
+    "sceneId": "s02-invention",
+    "start": 36,
+    "end": 42,
+    "duration": 6,
+    "action": "BIBI lao vào bếp, lái thử xe mini.",
+    "camera": {
+      "from": {
+        "x": -82.32,
+        "y": 680,
+        "zoom": 1.5
+      },
+      "to": {
+        "x": 620.01,
+        "y": 680,
+        "zoom": 1.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": -82.32,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 578.16,
+        "w": 548.73,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi"
+    ],
+    "soundCues": [
+      "n_motor",
+      "bibi_chirp",
+      "bibi_giggle",
+      "n_spring",
+      "n_step_soft",
+      "n_click",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s02-02",
+    "sceneId": "s02-invention",
+    "start": 42,
+    "end": 46,
+    "duration": 4,
+    "action": "BRUNO mải rót nước, xe chạy ngang sau lưng.",
+    "camera": {
+      "from": {
+        "x": 1520,
+        "y": 660,
+        "zoom": 1.55
+      },
+      "to": {
+        "x": 1520,
+        "y": 660,
+        "zoom": 1.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1600,
+        "w": 700,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1600,
+        "w": 700,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_splash",
+      "bruno_hmm",
+      "n_whoosh"
+    ]
+  },
+  {
+    "shotId": "s02-03",
+    "sceneId": "s02-invention",
+    "start": 46,
+    "end": 50,
+    "duration": 4,
+    "action": "BIBI nhìn bánh, nảy ra ý tưởng.",
+    "camera": {
+      "from": {
+        "x": 610,
+        "y": 690,
+        "zoom": 2.3
+      },
+      "to": {
+        "x": 610,
+        "y": 690,
+        "zoom": 2.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 605,
+        "w": 500,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 605,
+        "w": 500,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_gasp",
+      "n_chime",
+      "n_cloth",
+      "bibi_laugh",
+      "n_step_soft"
+    ]
+  },
+  {
+    "shotId": "s02-04",
+    "sceneId": "s02-invention",
+    "start": 50,
+    "end": 55,
+    "duration": 5,
+    "action": "BIBI đặt đĩa bánh lên xe.",
+    "camera": {
+      "from": {
+        "x": 840,
+        "y": 670,
+        "zoom": 1.9
+      },
+      "to": {
+        "x": 859.99,
+        "y": 670,
+        "zoom": 2.05
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 810,
+        "w": 540,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 810,
+        "w": 540,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi"
+    ],
+    "soundCues": [
+      "n_whoosh",
+      "n_thud",
+      "n_cloth",
+      "n_motor",
+      "n_pop",
+      "n_squeak",
+      "bibi_chirp",
+      "n_step_soft"
+    ]
+  },
+  {
+    "shotId": "s02-05",
+    "sceneId": "s02-invention",
+    "start": 55,
+    "end": 60,
+    "duration": 5,
+    "action": "BIBI nấp sau đảo bếp; BRUNO quay lại với cái nĩa.",
+    "camera": {
+      "from": {
+        "x": 930,
+        "y": 640,
+        "zoom": 1.3
+      },
+      "to": {
+        "x": 760,
+        "y": 640,
+        "zoom": 1.72
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1397.8,
+        "w": 860,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 534.83,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_pop",
+      "n_clink",
+      "bruno_yum",
+      "n_step_soft",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s03-01",
+    "sceneId": "s03-runaway",
+    "start": 84,
+    "end": 88.2,
+    "duration": 4.2,
+    "action": "Bụng réo; BRUNO vung nĩa lấy đà.",
+    "camera": {
+      "from": {
+        "x": 730,
+        "y": 670,
+        "zoom": 1.72
+      },
+      "to": {
+        "x": 759.99,
+        "y": 670,
+        "zoom": 1.84
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 790,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 790,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "cake"
+    ],
+    "soundCues": [
+      "stomach",
+      "bruno_yum",
+      "n_cloth"
+    ]
+  },
+  {
+    "shotId": "s03-02",
+    "sceneId": "s03-runaway",
+    "start": 88.2,
+    "end": 89.2,
+    "duration": 1,
+    "action": "BIBI ló lên, bấm nút.",
+    "camera": {
+      "from": {
+        "x": 300,
+        "y": 725,
+        "zoom": 2.7
+      },
+      "to": {
+        "x": 300,
+        "y": 725,
+        "zoom": 2.95
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 365,
+        "w": 460,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 365,
+        "w": 460,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi"
+    ],
+    "soundCues": [
+      "n_click"
+    ]
+  },
+  {
+    "shotId": "s03-03",
+    "sceneId": "s03-runaway",
+    "start": 89.2,
+    "end": 93.6,
+    "duration": 4.4,
+    "action": "Bánh lăn đi, nĩa hụt; BRUNO khựng rồi rón rén lại.",
+    "camera": {
+      "from": {
+        "x": 790,
+        "y": 665,
+        "zoom": 1.74
+      },
+      "to": {
+        "x": 814.99,
+        "y": 665,
+        "zoom": 1.74
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 820,
+        "w": 600,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 820,
+        "w": 600,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "cake"
+    ],
+    "soundCues": [
+      "n_motor",
+      "bruno_hmm",
+      "n_whoosh",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s03-04",
+    "sceneId": "s03-runaway",
+    "start": 93.6,
+    "end": 95.4,
+    "duration": 1.8,
+    "action": "Bánh vọt xa hơn, BRUNO giật nảy.",
+    "camera": {
+      "from": {
+        "x": 880,
+        "y": 650,
+        "zoom": 1.65
+      },
+      "to": {
+        "x": 880,
+        "y": 650,
+        "zoom": 1.65
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 900,
+        "w": 740,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 900,
+        "w": 740,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "cake"
+    ],
+    "soundCues": [
+      "n_motor",
+      "bruno_gasp",
+      "n_clink",
+      "n_click",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s03-05",
+    "sceneId": "s03-runaway",
+    "start": 95.4,
+    "end": 97.6,
+    "duration": 2.2,
+    "action": "BRUNO đặt nĩa, dụi mắt không tin.",
+    "camera": {
+      "from": {
+        "x": 800,
+        "y": 630,
+        "zoom": 2.3
+      },
+      "to": {
+        "x": 800,
+        "y": 630,
+        "zoom": 2.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 790,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 790,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "n_cloth"
+    ]
+  },
+  {
+    "shotId": "s03-06",
+    "sceneId": "s03-runaway",
+    "start": 97.6,
+    "end": 100,
+    "duration": 2.4,
+    "action": "BIBI cố nhịn cười.",
+    "camera": {
+      "from": {
+        "x": 310,
+        "y": 715,
+        "zoom": 2.4
+      },
+      "to": {
+        "x": 310,
+        "y": 715,
+        "zoom": 2.65
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 360,
+        "w": 470,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 360,
+        "w": 470,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_giggle"
+    ]
+  },
+  {
+    "shotId": "s03-07",
+    "sceneId": "s03-runaway",
+    "start": 100,
+    "end": 103,
+    "duration": 3,
+    "action": "BRUNO phồng má thủ thế; bánh lắc trêu.",
+    "camera": {
+      "from": {
+        "x": 930,
+        "y": 665,
+        "zoom": 1.85
+      },
+      "to": {
+        "x": 959.98,
+        "y": 665,
+        "zoom": 1.95
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 940,
+        "w": 660,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 940,
+        "w": 660,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "cake"
+    ],
+    "soundCues": [
+      "n_squeak",
+      "bruno_grr",
+      "n_motor",
+      "n_click"
+    ]
+  },
+  {
+    "shotId": "s03-08",
+    "sceneId": "s03-runaway",
+    "start": 103,
+    "end": 104.05,
+    "duration": 1.05,
+    "action": "Xe rồ máy, phi khỏi bàn, đáp xuống sàn.",
+    "camera": {
+      "from": {
+        "x": 1100,
+        "y": 650,
+        "zoom": 1.5
+      },
+      "to": {
+        "x": 1350,
+        "y": 650,
+        "zoom": 1.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1000,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1400,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "cake"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_whoosh",
+      "n_fall"
+    ]
+  },
+  {
+    "shotId": "s03-09",
+    "sceneId": "s03-runaway",
+    "start": 104.05,
+    "end": 104.55,
+    "duration": 0.5,
+    "action": "Phản ứng cận của BRUNO.",
+    "camera": {
+      "from": {
+        "x": 800,
+        "y": 640,
+        "zoom": 2.35
+      },
+      "to": {
+        "x": 800,
+        "y": 640,
+        "zoom": 2.59
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 780,
+        "w": 500,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 780,
+        "w": 500,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "n_thud",
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s03-10",
+    "sceneId": "s03-runaway",
+    "start": 104.55,
+    "end": 105,
+    "duration": 0.45,
+    "action": "BRUNO lấy đà lao theo.",
+    "camera": {
+      "from": {
+        "x": 1100,
+        "y": 660,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 1293.14,
+        "y": 660,
+        "zoom": 1.6
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1000,
+        "w": 820,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1241.43,
+        "w": 820,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s03-11",
+    "sceneId": "s03-runaway",
+    "start": 105,
+    "end": 105.4,
+    "duration": 0.4,
+    "action": "Rượt đuổi: máy giữ BRUNO, bánh vọt trước.",
+    "camera": {
+      "from": {
+        "x": 1399.87,
+        "y": 692.5,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 1534.05,
+        "y": 699.5,
+        "zoom": 1.66
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1250.96,
+        "w": 860,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1520.46,
+        "w": 860,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "cake"
+    ],
+    "soundCues": [
+      "bibi_chirp",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s03-12",
+    "sceneId": "s03-runaway",
+    "start": 105.4,
+    "end": 108.8,
+    "duration": 3.4,
+    "action": "Máy bám BRUNO và bánh; trượt phanh.",
+    "camera": {
+      "from": {
+        "x": 1560.03,
+        "y": 703.49,
+        "zoom": 1.7
+      },
+      "to": {
+        "x": 1388.5,
+        "y": 737.14,
+        "zoom": 2.1
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1560.03,
+        "w": 860,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1388.5,
+        "w": 560,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "cake"
+    ],
+    "soundCues": [
+      "n_skid",
+      "n_motor",
+      "n_spring",
+      "bibi_giggle",
+      "n_whoosh",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s03-13",
+    "sceneId": "s03-runaway",
+    "start": 108.8,
+    "end": 110,
+    "duration": 1.2,
+    "action": "BRUNO lao ra khỏi khung, BIBI chạy theo.",
+    "camera": {
+      "from": {
+        "x": 1405.73,
+        "y": 737.14,
+        "zoom": 2.1
+      },
+      "to": {
+        "x": 2291.64,
+        "y": 737.14,
+        "zoom": 2.1
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1405.73,
+        "w": 560,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 2291.64,
+        "w": 560,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s04-01",
+    "sceneId": "s04-chase",
+    "start": 136,
+    "end": 138.3,
+    "duration": 2.3,
+    "action": "Bánh chạy quanh bếp, BRUNO đuổi.",
+    "camera": {
+      "from": {
+        "x": -240.57,
+        "y": 680,
+        "zoom": 1.5
+      },
+      "to": {
+        "x": 1408.53,
+        "y": 680,
+        "zoom": 1.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": -240.57,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1429.95,
+        "w": 531.18,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_motor",
+      "bibi_chirp",
+      "bruno_gasp",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s04-02",
+    "sceneId": "s04-chase",
+    "start": 138.3,
+    "end": 139.9,
+    "duration": 1.6,
+    "action": "BRUNO va ghế, xoay một vòng.",
+    "camera": {
+      "from": {
+        "x": 1500,
+        "y": 660,
+        "zoom": 1.7
+      },
+      "to": {
+        "x": 1500,
+        "y": 660,
+        "zoom": 1.85
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1490,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1490,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_thud",
+      "n_whoosh",
+      "n_sparkle",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s04-03",
+    "sceneId": "s04-chase",
+    "start": 139.9,
+    "end": 142,
+    "duration": 2.1,
+    "action": "Đuổi tiếp ra phòng khách.",
+    "camera": {
+      "from": {
+        "x": 1151.33,
+        "y": 673.1,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": -252.95,
+        "y": 673.1,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1425.91,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": -350,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_motor",
+      "bruno_grr",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s04-04",
+    "sceneId": "s04-chase",
+    "start": 142,
+    "end": 144.4,
+    "duration": 2.4,
+    "action": "Xe chui qua gầm sofa.",
+    "camera": {
+      "from": {
+        "x": 1100,
+        "y": 690,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 924.1,
+        "y": 690,
+        "zoom": 1.58
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 711.4,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 661.42,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_motor",
+      "n_pop",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s04-05",
+    "sceneId": "s04-chase",
+    "start": 144.4,
+    "end": 146.55,
+    "duration": 2.15,
+    "action": "BRUNO phanh, cúi xuống chui theo.",
+    "camera": {
+      "from": {
+        "x": 1000,
+        "y": 700,
+        "zoom": 1.7
+      },
+      "to": {
+        "x": 1000,
+        "y": 700,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1010,
+        "w": 700,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1010,
+        "w": 700,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "n_skid",
+      "bruno_hmm",
+      "n_cloth",
+      "n_whoosh",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s04-06",
+    "sceneId": "s04-chase",
+    "start": 146.55,
+    "end": 149.2,
+    "duration": 2.65,
+    "action": "BRUNO kẹt dưới sofa, chỉ còn mông ngọ nguậy.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 740,
+        "zoom": 2.1
+      },
+      "to": {
+        "x": 960,
+        "y": 740,
+        "zoom": 2.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1000,
+        "w": 560,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1000,
+        "w": 560,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "sofa"
+    ],
+    "soundCues": [
+      "n_thud",
+      "n_squeak",
+      "bruno_grr"
+    ]
+  },
+  {
+    "shotId": "s04-07",
+    "sceneId": "s04-chase",
+    "start": 149.2,
+    "end": 151.6,
+    "duration": 2.4,
+    "action": "BRUNO bật ra 'pop', choáng nhẹ.",
+    "camera": {
+      "from": {
+        "x": 1087.44,
+        "y": 640,
+        "zoom": 1.7
+      },
+      "to": {
+        "x": 1420,
+        "y": 640,
+        "zoom": 1.7
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1087.44,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1420,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_pop",
+      "bruno_oh",
+      "n_thud",
+      "n_sparkle",
+      "n_step",
+      "n_step_soft"
+    ]
+  },
+  {
+    "shotId": "s04-08",
+    "sceneId": "s04-chase",
+    "start": 151.6,
+    "end": 153.6,
+    "duration": 2,
+    "action": "BRUNO lảo đảo đi ra khỏi phòng.",
+    "camera": {
+      "from": {
+        "x": 1000,
+        "y": 650,
+        "zoom": 1.3
+      },
+      "to": {
+        "x": 1000,
+        "y": 650,
+        "zoom": 1.3
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1420,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1499.85,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_step",
+      "n_step_soft",
+      "n_click"
+    ]
+  },
+  {
+    "shotId": "s04-09",
+    "sceneId": "s04-chase",
+    "start": 153.6,
+    "end": 157.2,
+    "duration": 3.6,
+    "action": "KOKO đang quét dọn gọn gàng; sách bay.",
+    "camera": {
+      "from": {
+        "x": 1330,
+        "y": 660,
+        "zoom": 1.55
+      },
+      "to": {
+        "x": 1300.02,
+        "y": 660,
+        "zoom": 1.65
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1240,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1240,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": [
+      "n_motor",
+      "bibi_laugh",
+      "n_cloth",
+      "koko_quack",
+      "n_click",
+      "n_tick"
+    ]
+  },
+  {
+    "shotId": "s04-10",
+    "sceneId": "s04-chase",
+    "start": 157.2,
+    "end": 159.9,
+    "duration": 2.7,
+    "action": "KOKO đứng hình giữa đống bừa bộn.",
+    "camera": {
+      "from": {
+        "x": 1180,
+        "y": 640,
+        "zoom": 1.35
+      },
+      "to": {
+        "x": 1180,
+        "y": 640,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1200,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1200,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": [
+      "koko_gasp",
+      "n_thud",
+      "n_leaves",
+      "n_cloth",
+      "n_step",
+      "n_step_soft"
+    ]
+  },
+  {
+    "shotId": "s04-11",
+    "sceneId": "s04-chase",
+    "start": 159.9,
+    "end": 163.4,
+    "duration": 3.5,
+    "action": "KOKO nổi giận: xoè cánh, giậm chân.",
+    "camera": {
+      "from": {
+        "x": 1240,
+        "y": 580,
+        "zoom": 2
+      },
+      "to": {
+        "x": 1240,
+        "y": 565.01,
+        "zoom": 2.3
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1240,
+        "w": 540,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1240,
+        "w": 540,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": [
+      "koko_angry",
+      "n_thud",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s04-12",
+    "sceneId": "s04-chase",
+    "start": 163.4,
+    "end": 166,
+    "duration": 2.6,
+    "action": "KOKO lao theo chiếc bánh.",
+    "camera": {
+      "from": {
+        "x": 1280,
+        "y": 640,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 1599.65,
+        "y": 640,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1240,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 2113.33,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "koko_quack",
+      "n_whoosh",
+      "n_flap",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s05-01",
+    "sceneId": "s05-control",
+    "start": 196,
+    "end": 200.2,
+    "duration": 4.2,
+    "action": "BIBI đắc chí bấm remote.",
+    "camera": {
+      "from": {
+        "x": 1100,
+        "y": 700,
+        "zoom": 2
+      },
+      "to": {
+        "x": 1100,
+        "y": 700,
+        "zoom": 2.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1100,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1100,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_laugh",
+      "bibi_giggle",
+      "n_tweet",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s05-02",
+    "sceneId": "s05-control",
+    "start": 200.2,
+    "end": 202.6,
+    "duration": 2.4,
+    "action": "PIPO đậu trên khung tranh quan sát.",
+    "camera": {
+      "from": {
+        "x": 1000,
+        "y": 330,
+        "zoom": 2.1
+      },
+      "to": {
+        "x": 1000,
+        "y": 330,
+        "zoom": 2.4
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 985,
+        "w": 520,
+        "anchor": 1
+      },
+      "to": {
+        "x": 985,
+        "w": 520,
+        "anchor": 1
+      }
+    },
+    "onScreen": [
+      "pipo"
+    ],
+    "soundCues": [
+      "pipo_mimic",
+      "n_sparkle",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s05-03",
+    "sceneId": "s05-control",
+    "start": 202.6,
+    "end": 205.4,
+    "duration": 2.8,
+    "action": "PIPO sà xuống giật remote.",
+    "camera": {
+      "from": {
+        "x": 1070,
+        "y": 500,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 1070,
+        "y": 500,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1063.33,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 868.58,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi",
+      "pipo"
+    ],
+    "soundCues": [
+      "n_whoosh",
+      "n_pop",
+      "bibi_gasp",
+      "pipo_sing",
+      "n_flap",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s05-04",
+    "sceneId": "s05-control",
+    "start": 205.4,
+    "end": 208.2,
+    "duration": 2.8,
+    "action": "PIPO bay vòng với remote, BIBI với theo.",
+    "camera": {
+      "from": {
+        "x": 850,
+        "y": 520,
+        "zoom": 1.4
+      },
+      "to": {
+        "x": 760.09,
+        "y": 520,
+        "zoom": 1.4
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 900,
+        "w": 820,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 640.25,
+        "w": 820,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "pipo"
+    ],
+    "soundCues": [
+      "n_spring",
+      "n_flap",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s05-05",
+    "sceneId": "s05-control",
+    "start": 208.2,
+    "end": 209.6,
+    "duration": 1.4,
+    "action": "PIPO mổ nút: cận cảnh.",
+    "camera": {
+      "from": {
+        "x": 780,
+        "y": 600,
+        "zoom": 2
+      },
+      "to": {
+        "x": 780,
+        "y": 600,
+        "zoom": 2.2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 780,
+        "w": 540,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 780,
+        "w": 540,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "pipo"
+    ],
+    "soundCues": [
+      "n_beep",
+      "n_click",
+      "n_tweet",
+      "n_motor",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s05-06",
+    "sceneId": "s05-control",
+    "start": 209.6,
+    "end": 212,
+    "duration": 2.4,
+    "action": "Xe quay tít, mất kiểm soát.",
+    "camera": {
+      "from": {
+        "x": 700,
+        "y": 700,
+        "zoom": 1.35
+      },
+      "to": {
+        "x": 700,
+        "y": 700,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 640,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 640,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "cake"
+    ],
+    "soundCues": [
+      "n_click",
+      "n_beep",
+      "n_motor",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s05-07",
+    "sceneId": "s05-control",
+    "start": 212,
+    "end": 218,
+    "duration": 6,
+    "action": "Bánh phóng ra sân, BIBI đuổi theo.",
+    "camera": {
+      "from": {
+        "x": -8.87,
+        "y": 673.1,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 2267.43,
+        "y": 673.1,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 32.12,
+        "w": 634.74,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 2322.24,
+        "w": 694.83,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_motor",
+      "bibi_gasp",
+      "bruno_oh",
+      "koko_angry",
+      "n_whoosh",
+      "bruno_gasp",
+      "n_step_soft",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s06-01",
+    "sceneId": "s06-yard",
+    "start": 240,
+    "end": 243.7,
+    "duration": 3.7,
+    "action": "MIMI tưới hoa cạnh bàn trà.",
+    "camera": {
+      "from": {
+        "x": 900,
+        "y": 650,
+        "zoom": 1.55
+      },
+      "to": {
+        "x": 900,
+        "y": 650,
+        "zoom": 1.65
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 830,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 830,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "mimi"
+    ],
+    "soundCues": [
+      "mimi_ooh",
+      "n_splash",
+      "n_motor",
+      "n_spring",
+      "n_whoosh",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s06-02",
+    "sceneId": "s06-yard",
+    "start": 243.7,
+    "end": 246,
+    "duration": 2.3,
+    "action": "MIMI nhảy tránh bánh rồi vỗ tay.",
+    "camera": {
+      "from": {
+        "x": 830,
+        "y": 660,
+        "zoom": 2
+      },
+      "to": {
+        "x": 830,
+        "y": 660,
+        "zoom": 2.2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 820,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 820,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "mimi"
+    ],
+    "soundCues": [
+      "mimi_cheer",
+      "n_clink",
+      "n_clap"
+    ]
+  },
+  {
+    "shotId": "s06-03",
+    "sceneId": "s06-yard",
+    "start": 246,
+    "end": 248.1,
+    "duration": 2.1,
+    "action": "BRUNO đuổi ra vườn.",
+    "camera": {
+      "from": {
+        "x": -157.88,
+        "y": 640,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 996.98,
+        "y": 640,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": -157.88,
+        "w": 700,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 996.98,
+        "w": 700,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_skid",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s06-04",
+    "sceneId": "s06-yard",
+    "start": 248.1,
+    "end": 250.6,
+    "duration": 2.5,
+    "action": "BRUNO khoái chí giữa vòi phun.",
+    "camera": {
+      "from": {
+        "x": 1000,
+        "y": 650,
+        "zoom": 1.75
+      },
+      "to": {
+        "x": 1000,
+        "y": 650,
+        "zoom": 1.9
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1000,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1000,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "n_splash",
+      "bruno_cheer",
+      "n_cloth"
+    ]
+  },
+  {
+    "shotId": "s06-05",
+    "sceneId": "s06-yard",
+    "start": 250.6,
+    "end": 252,
+    "duration": 1.4,
+    "action": "BRUNO tiếp tục đuổi.",
+    "camera": {
+      "from": {
+        "x": 1009.58,
+        "y": 640,
+        "zoom": 1.4
+      },
+      "to": {
+        "x": 1984.27,
+        "y": 640,
+        "zoom": 1.4
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1009.58,
+        "w": 700,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1984.27,
+        "w": 700,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "bruno_yum",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s06-06",
+    "sceneId": "s06-yard",
+    "start": 252,
+    "end": 255.3,
+    "duration": 3.3,
+    "action": "KOKO trượt cỏ ướt, xoay tròn.",
+    "camera": {
+      "from": {
+        "x": -210,
+        "y": 640,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 1076.89,
+        "y": 640,
+        "zoom": 1.6
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": -210,
+        "w": 700,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1076.89,
+        "w": 700,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "koko_angry",
+      "n_skid",
+      "koko_gasp",
+      "n_whoosh",
+      "n_step",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s06-07",
+    "sceneId": "s06-yard",
+    "start": 255.3,
+    "end": 256.95,
+    "duration": 1.65,
+    "action": "KOKO ngồi bệt mềm, nảy dậy.",
+    "camera": {
+      "from": {
+        "x": 1080,
+        "y": 690,
+        "zoom": 2
+      },
+      "to": {
+        "x": 1080,
+        "y": 690,
+        "zoom": 2.2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1080,
+        "w": 560,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1080,
+        "w": 560,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": [
+      "n_thud",
+      "n_splash",
+      "n_sparkle",
+      "koko_quack",
+      "n_spring",
+      "n_step",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s06-08",
+    "sceneId": "s06-yard",
+    "start": 256.95,
+    "end": 258,
+    "duration": 1.05,
+    "action": "KOKO hậm hực đi tiếp.",
+    "camera": {
+      "from": {
+        "x": 1102.43,
+        "y": 660,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 1917.53,
+        "y": 660,
+        "zoom": 1.6
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1102.43,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1917.53,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_motor",
+      "koko_grumble",
+      "n_thud",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s06-09",
+    "sceneId": "s06-yard",
+    "start": 258,
+    "end": 259.4,
+    "duration": 1.4,
+    "action": "TORO đang vặn ốc.",
+    "camera": {
+      "from": {
+        "x": 1180,
+        "y": 680,
+        "zoom": 1.75
+      },
+      "to": {
+        "x": 1180,
+        "y": 680,
+        "zoom": 1.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1180,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1180,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "toro"
+    ],
+    "soundCues": [
+      "n_servo",
+      "n_clink",
+      "toro_hum"
+    ]
+  },
+  {
+    "shotId": "s06-10",
+    "sceneId": "s06-yard",
+    "start": 259.4,
+    "end": 262.9,
+    "duration": 3.5,
+    "action": "Bánh lượn quanh TORO; TORO chỉ quay đầu nhìn.",
+    "camera": {
+      "from": {
+        "x": 1170,
+        "y": 690,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 1170,
+        "y": 690,
+        "zoom": 1.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1160,
+        "w": 660,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1160,
+        "w": 660,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "toro"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_whoosh"
+    ]
+  },
+  {
+    "shotId": "s06-11",
+    "sceneId": "s06-yard",
+    "start": 262.9,
+    "end": 264.6,
+    "duration": 1.7,
+    "action": "TORO ngáp.",
+    "camera": {
+      "from": {
+        "x": 1160,
+        "y": 730,
+        "zoom": 2.5
+      },
+      "to": {
+        "x": 1160,
+        "y": 730,
+        "zoom": 2.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1160,
+        "w": 460,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1160,
+        "w": 460,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "toro"
+    ],
+    "soundCues": [
+      "toro_yawn"
+    ]
+  },
+  {
+    "shotId": "s06-12",
+    "sceneId": "s06-yard",
+    "start": 264.6,
+    "end": 267,
+    "duration": 2.4,
+    "action": "PIPO mỏi cánh, thả remote; BIBI bắt được.",
+    "camera": {
+      "from": {
+        "x": 800,
+        "y": 560,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 800,
+        "y": 560,
+        "zoom": 1.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 800,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 800,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "toro_hum",
+      "n_tweet",
+      "pipo_sing",
+      "n_fall",
+      "n_pop",
+      "n_flap",
+      "n_step_soft"
+    ]
+  },
+  {
+    "shotId": "s06-13",
+    "sceneId": "s06-yard",
+    "start": 267,
+    "end": 270,
+    "duration": 3,
+    "action": "BIBI bấm liên tục nhưng xe không nghe.",
+    "camera": {
+      "from": {
+        "x": 860,
+        "y": 660,
+        "zoom": 1.75
+      },
+      "to": {
+        "x": 860,
+        "y": 660,
+        "zoom": 2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 810,
+        "w": 560,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 810,
+        "w": 560,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_cloth",
+      "n_beep",
+      "n_flap",
+      "n_click"
+    ]
+  },
+  {
+    "shotId": "s07-01",
+    "sceneId": "s07-robot",
+    "start": 300,
+    "end": 303.3,
+    "duration": 3.3,
+    "action": "Trong xưởng, ZIPP khởi động.",
+    "camera": {
+      "from": {
+        "x": 1560,
+        "y": 730,
+        "zoom": 2.1
+      },
+      "to": {
+        "x": 1560,
+        "y": 730,
+        "zoom": 2.3
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1600,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1600,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp"
+    ],
+    "soundCues": [
+      "n_beep",
+      "n_servo",
+      "n_scan"
+    ]
+  },
+  {
+    "shotId": "s07-02",
+    "sceneId": "s07-robot",
+    "start": 303.3,
+    "end": 305,
+    "duration": 1.7,
+    "action": "ZIPP lăn ra ngoài.",
+    "camera": {
+      "from": {
+        "x": 1618.36,
+        "y": 680,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 950.24,
+        "y": 680,
+        "zoom": 1.6
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1618.36,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 950.24,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp"
+    ],
+    "soundCues": [
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s07-03",
+    "sceneId": "s07-robot",
+    "start": 305,
+    "end": 307.1,
+    "duration": 2.1,
+    "action": "ZIPP quét chiếc bánh.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 720,
+        "zoom": 2
+      },
+      "to": {
+        "x": 960,
+        "y": 720,
+        "zoom": 2.11
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 932.8,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 923.12,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp",
+      "cake"
+    ],
+    "soundCues": [
+      "n_scan",
+      "n_beep"
+    ]
+  },
+  {
+    "shotId": "s07-04",
+    "sceneId": "s07-robot",
+    "start": 307.1,
+    "end": 308.8,
+    "duration": 1.7,
+    "action": "Màn hình khoá mục tiêu.",
+    "camera": {
+      "from": {
+        "x": 900,
+        "y": 735,
+        "zoom": 2.15
+      },
+      "to": {
+        "x": 890.03,
+        "y": 735,
+        "zoom": 2.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 900.4,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 900.4,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp",
+      "cake"
+    ],
+    "soundCues": [
+      "n_alert",
+      "n_beep"
+    ]
+  },
+  {
+    "shotId": "s07-05",
+    "sceneId": "s07-robot",
+    "start": 308.8,
+    "end": 310,
+    "duration": 1.2,
+    "action": "ZIPP tăng tốc.",
+    "camera": {
+      "from": {
+        "x": 970,
+        "y": 720,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 970,
+        "y": 720,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 922.75,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 922.75,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp",
+      "cake"
+    ],
+    "soundCues": [
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s07-06",
+    "sceneId": "s07-robot",
+    "start": 310,
+    "end": 316,
+    "duration": 6,
+    "action": "ZIPP rượt theo bánh quanh vườn.",
+    "camera": {
+      "from": {
+        "x": 434.84,
+        "y": 686.45,
+        "zoom": 1.55
+      },
+      "to": {
+        "x": 1374.83,
+        "y": 686.45,
+        "zoom": 1.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 356.56,
+        "w": 642.54,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1278.2,
+        "w": 729.82,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_whoosh",
+      "n_beep",
+      "n_skid"
+    ]
+  },
+  {
+    "shotId": "s07-07",
+    "sceneId": "s07-robot",
+    "start": 316,
+    "end": 319,
+    "duration": 3,
+    "action": "Cả nhóm chạy tới; ZIPP vào vị trí.",
+    "camera": {
+      "from": {
+        "x": 920,
+        "y": 660,
+        "zoom": 1.35
+      },
+      "to": {
+        "x": 939.98,
+        "y": 660,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 803.77,
+        "w": 900,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1027.66,
+        "w": 777.42,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp",
+      "cake"
+    ],
+    "soundCues": [
+      "bruno_hmm",
+      "n_servo",
+      "mimi_ooh",
+      "n_motor",
+      "n_step",
+      "n_step_soft"
+    ]
+  },
+  {
+    "shotId": "s07-08",
+    "sceneId": "s07-robot",
+    "start": 319,
+    "end": 320.9,
+    "duration": 1.9,
+    "action": "BRUNO, BIBI, KOKO reo cổ vũ khi tay ZIPP vươn ra.",
+    "camera": {
+      "from": {
+        "x": 470,
+        "y": 670,
+        "zoom": 1.7
+      },
+      "to": {
+        "x": 470,
+        "y": 670,
+        "zoom": 1.85
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 450,
+        "w": 720,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 450,
+        "w": 720,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "bibi",
+      "koko"
+    ],
+    "soundCues": [
+      "n_cloth",
+      "n_servo",
+      "bibi_giggle",
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s07-09",
+    "sceneId": "s07-robot",
+    "start": 320.9,
+    "end": 322.4,
+    "duration": 1.5,
+    "action": "Tay máy chạm xe: bánh vọt nhanh hơn.",
+    "camera": {
+      "from": {
+        "x": 1240,
+        "y": 720,
+        "zoom": 2
+      },
+      "to": {
+        "x": 1240,
+        "y": 720,
+        "zoom": 2.2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1330,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1330,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "cake"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_chime",
+      "n_pop",
+      "n_thud",
+      "bruno_gasp",
+      "koko_gasp"
+    ]
+  },
+  {
+    "shotId": "s07-10",
+    "sceneId": "s07-robot",
+    "start": 322.4,
+    "end": 323.6,
+    "duration": 1.2,
+    "action": "ZIPP báo lỗi.",
+    "camera": {
+      "from": {
+        "x": 1000,
+        "y": 700,
+        "zoom": 1.9
+      },
+      "to": {
+        "x": 1000,
+        "y": 700,
+        "zoom": 1.9
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1010,
+        "w": 600,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1010,
+        "w": 600,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp"
+    ],
+    "soundCues": [
+      "n_beep",
+      "n_alert",
+      "n_motor",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s07-11",
+    "sceneId": "s07-robot",
+    "start": 323.6,
+    "end": 326.4,
+    "duration": 2.8,
+    "action": "Cả nhóm đứng hình chớp mắt.",
+    "camera": {
+      "from": {
+        "x": 620,
+        "y": 660,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 620,
+        "y": 660,
+        "zoom": 1.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 610,
+        "w": 920,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 610,
+        "w": 920,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "bibi",
+      "koko",
+      "zipp"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_beep"
+    ]
+  },
+  {
+    "shotId": "s07-12",
+    "sceneId": "s07-robot",
+    "start": 326.4,
+    "end": 328,
+    "duration": 1.6,
+    "action": "Lại đuổi theo.",
+    "camera": {
+      "from": {
+        "x": 800,
+        "y": 660,
+        "zoom": 1.3
+      },
+      "to": {
+        "x": 1198.85,
+        "y": 660,
+        "zoom": 1.3
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 775.82,
+        "w": 683.72,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1817.35,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_motor",
+      "n_alert",
+      "koko_angry",
+      "n_whoosh",
+      "n_step",
+      "n_step_soft"
+    ]
+  },
+  {
+    "shotId": "s08-01",
+    "sceneId": "s08-plan",
+    "start": 356,
+    "end": 358.6,
+    "duration": 2.6,
+    "action": "TORO nhận remote, xem xét.",
+    "camera": {
+      "from": {
+        "x": 690,
+        "y": 740,
+        "zoom": 1.85
+      },
+      "to": {
+        "x": 719.97,
+        "y": 740,
+        "zoom": 2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 700,
+        "w": 660,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 700,
+        "w": 660,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "toro"
+    ],
+    "soundCues": [
+      "bibi_gasp",
+      "n_clink",
+      "toro_hum",
+      "n_pop",
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s08-02",
+    "sceneId": "s08-plan",
+    "start": 358.6,
+    "end": 360.3,
+    "duration": 1.7,
+    "action": "Đặc tả: tua vít bật nút bị kẹt.",
+    "camera": {
+      "from": {
+        "x": 790,
+        "y": 780,
+        "zoom": 3
+      },
+      "to": {
+        "x": 790,
+        "y": 780,
+        "zoom": 3.3
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 785,
+        "w": 400,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 785,
+        "w": 400,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "remote"
+    ],
+    "soundCues": [
+      "n_clink",
+      "n_servo",
+      "n_pop",
+      "n_chime"
+    ]
+  },
+  {
+    "shotId": "s08-03",
+    "sceneId": "s08-plan",
+    "start": 360.3,
+    "end": 362,
+    "duration": 1.7,
+    "action": "Nút đã sửa: bóng đèn ý tưởng.",
+    "camera": {
+      "from": {
+        "x": 640,
+        "y": 700,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 640,
+        "y": 700,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 620,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 620,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "toro",
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_chirp",
+      "n_clink",
+      "n_step_soft",
+      "n_thud",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s08-04",
+    "sceneId": "s08-plan",
+    "start": 362,
+    "end": 365,
+    "duration": 3,
+    "action": "MIMI chỉ vào khăn bàn.",
+    "camera": {
+      "from": {
+        "x": 1100,
+        "y": 670,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 1100,
+        "y": 670,
+        "zoom": 1.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1120,
+        "w": 700,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1120,
+        "w": 700,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "mimi"
+    ],
+    "soundCues": [
+      "mimi_ooh",
+      "mimi_cheer",
+      "bruno_gasp",
+      "bruno_cheer",
+      "koko_quack",
+      "n_step",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s08-05",
+    "sceneId": "s08-plan",
+    "start": 365,
+    "end": 368,
+    "duration": 3,
+    "action": "BRUNO và KOKO căng khăn, mỗi người một việc.",
+    "camera": {
+      "from": {
+        "x": 880,
+        "y": 630,
+        "zoom": 1.25
+      },
+      "to": {
+        "x": 899.98,
+        "y": 630,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 332.99,
+        "w": 660,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 921.03,
+        "w": 662.85,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_whoosh",
+      "n_cloth",
+      "bruno_hmm",
+      "n_step_soft",
+      "n_thud",
+      "n_step"
+    ]
+  },
+  {
+    "shotId": "s08-06",
+    "sceneId": "s08-plan",
+    "start": 368,
+    "end": 370,
+    "duration": 2,
+    "action": "Hai người hạ khăn thấp chờ xe.",
+    "camera": {
+      "from": {
+        "x": 890,
+        "y": 690,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 890,
+        "y": 690,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 890,
+        "w": 720,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 890,
+        "w": 720,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "koko"
+    ],
+    "soundCues": [
+      "koko_quack",
+      "mimi_cheer",
+      "n_motor",
+      "n_clap"
+    ]
+  },
+  {
+    "shotId": "s08-07",
+    "sceneId": "s08-plan",
+    "start": 370,
+    "end": 374.6,
+    "duration": 4.6,
+    "action": "BIBI lái, ZIPP chỉ đường, PIPO dẫn lối: xe vào khăn.",
+    "camera": {
+      "from": {
+        "x": 850,
+        "y": 620,
+        "zoom": 1.12
+      },
+      "to": {
+        "x": 850,
+        "y": 620,
+        "zoom": 1.12
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": -248.58,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 506.5,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bibi",
+      "bruno",
+      "koko"
+    ],
+    "soundCues": [
+      "n_beep",
+      "n_servo",
+      "n_motor",
+      "n_tweet",
+      "pipo_sing",
+      "n_clap",
+      "n_click",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s08-08",
+    "sceneId": "s08-plan",
+    "start": 374.6,
+    "end": 376.6,
+    "duration": 2,
+    "action": "Xe lao tới khăn.",
+    "camera": {
+      "from": {
+        "x": 885,
+        "y": 720,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 885,
+        "y": 720,
+        "zoom": 2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 521.49,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 847.18,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "cake"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_scan",
+      "bruno_grr",
+      "n_click",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s08-09",
+    "sceneId": "s08-plan",
+    "start": 376.6,
+    "end": 382,
+    "duration": 5.4,
+    "action": "Bánh bật lên, bay chậm trên không.",
+    "camera": {
+      "from": {
+        "x": 885,
+        "y": 620,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 885,
+        "y": 510.03,
+        "zoom": 1.6
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 885,
+        "w": 700,
+        "anchor": 0.72
+      },
+      "to": {
+        "x": 885,
+        "w": 700,
+        "anchor": 0.72
+      }
+    },
+    "onScreen": [
+      "cake"
+    ],
+    "soundCues": [
+      "n_spring",
+      "n_thud",
+      "n_whoosh",
+      "n_sparkle",
+      "mimi_ooh",
+      "bibi_gasp",
+      "bruno_oh",
+      "n_flap",
+      "n_step_soft",
+      "n_clap"
+    ]
+  },
+  {
+    "shotId": "s09-01",
+    "sceneId": "s09-landing",
+    "start": 408,
+    "end": 412,
+    "duration": 4,
+    "action": "Cả nhóm ngước theo chiếc bánh.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 520,
+        "zoom": 1.1
+      },
+      "to": {
+        "x": 960,
+        "y": 539.99,
+        "zoom": 1.14
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 820,
+        "w": 940,
+        "anchor": 0.72
+      },
+      "to": {
+        "x": 820,
+        "w": 940,
+        "anchor": 0.72
+      }
+    },
+    "onScreen": [
+      "cake",
+      "bruno",
+      "bibi"
+    ],
+    "soundCues": [
+      "mimi_ooh",
+      "n_sparkle",
+      "n_tweet",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s09-02",
+    "sceneId": "s09-landing",
+    "start": 412,
+    "end": 416,
+    "duration": 4,
+    "action": "BRUNO dang tay đón bánh, lùi rồi ngã mềm.",
+    "camera": {
+      "from": {
+        "x": 677.61,
+        "y": 520,
+        "zoom": 1.2
+      },
+      "to": {
+        "x": 1044.43,
+        "y": 520,
+        "zoom": 1.2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 678.06,
+        "w": 700,
+        "anchor": 0.74
+      },
+      "to": {
+        "x": 1044.43,
+        "w": 700,
+        "anchor": 0.74
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "cake"
+    ],
+    "soundCues": [
+      "n_fall",
+      "bruno_cheer",
+      "n_step",
+      "n_whoosh",
+      "bruno_oh",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s09-03",
+    "sceneId": "s09-landing",
+    "start": 416,
+    "end": 418,
+    "duration": 2,
+    "action": "Bánh đáp gọn xuống bàn.",
+    "camera": {
+      "from": {
+        "x": 1330,
+        "y": 640,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 1330,
+        "y": 659.96,
+        "zoom": 2.05
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1330,
+        "w": 620,
+        "anchor": 0.7
+      },
+      "to": {
+        "x": 1330,
+        "w": 620,
+        "anchor": 0.7
+      }
+    },
+    "onScreen": [
+      "cake"
+    ],
+    "soundCues": [
+      "n_thud",
+      "n_motor",
+      "n_chime",
+      "n_spring",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s09-04",
+    "sceneId": "s09-landing",
+    "start": 418,
+    "end": 419.6,
+    "duration": 1.6,
+    "action": "Xe chui vào bụi cây; ZIPP báo xong.",
+    "camera": {
+      "from": {
+        "x": 1560,
+        "y": 720,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 1619.83,
+        "y": 720,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1660,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1660,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [],
+    "soundCues": [
+      "n_leaves",
+      "n_thud",
+      "n_beep",
+      "mimi_cheer",
+      "n_flap",
+      "n_clap"
+    ]
+  },
+  {
+    "shotId": "s09-05",
+    "sceneId": "s09-landing",
+    "start": 419.6,
+    "end": 421.5,
+    "duration": 1.9,
+    "action": "Cả nhóm thở phào.",
+    "camera": {
+      "from": {
+        "x": 900,
+        "y": 700,
+        "zoom": 1.13
+      },
+      "to": {
+        "x": 900,
+        "y": 700,
+        "zoom": 1.13
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 700,
+        "w": 940,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 999.39,
+        "w": 800.29,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "bibi",
+      "koko",
+      "mimi",
+      "toro"
+    ],
+    "soundCues": [
+      "bruno_hmm",
+      "toro_yawn",
+      "bibi_gasp",
+      "n_flap",
+      "n_step_soft"
+    ]
+  },
+  {
+    "shotId": "s09-06",
+    "sceneId": "s09-landing",
+    "start": 421.5,
+    "end": 424,
+    "duration": 2.5,
+    "action": "BIBI trao remote cho BRUNO: lời xin lỗi không thoại.",
+    "camera": {
+      "from": {
+        "x": 1040,
+        "y": 700,
+        "zoom": 1.9
+      },
+      "to": {
+        "x": 1040,
+        "y": 700,
+        "zoom": 2.1
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1040,
+        "w": 560,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1040,
+        "w": 560,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "bibi"
+    ],
+    "soundCues": [
+      "n_clink",
+      "bruno_cheer",
+      "bibi_chirp",
+      "n_sparkle",
+      "n_flap",
+      "n_step_soft",
+      "n_thud"
+    ]
+  },
+  {
+    "shotId": "s10-01",
+    "sceneId": "s10-share",
+    "start": 440,
+    "end": 444,
+    "duration": 4,
+    "action": "Chia bánh: đủ bảy phần.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 720,
+        "zoom": 1.6
+      },
+      "to": {
+        "x": 960,
+        "y": 720,
+        "zoom": 1.68
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 960,
+        "w": 900,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 960,
+        "w": 900,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "bibi",
+      "koko",
+      "mimi",
+      "toro",
+      "zipp",
+      "pipo"
+    ],
+    "soundCues": [
+      "n_clink",
+      "bruno_cheer",
+      "mimi_cheer",
+      "bibi_chirp",
+      "koko_quack",
+      "n_chime",
+      "n_flap",
+      "n_clap",
+      "n_cloth",
+      "n_tick"
+    ]
+  },
+  {
+    "shotId": "s10-02",
+    "sceneId": "s10-share",
+    "start": 444,
+    "end": 447,
+    "duration": 3,
+    "action": "BRUNO thưởng thức miếng của mình.",
+    "camera": {
+      "from": {
+        "x": 740,
+        "y": 660,
+        "zoom": 2.3
+      },
+      "to": {
+        "x": 740,
+        "y": 660,
+        "zoom": 2.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 740,
+        "w": 520,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 740,
+        "w": 520,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "bruno_yum",
+      "n_tweet",
+      "n_cloth",
+      "toro_yawn",
+      "bruno_hmm",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s10-03",
+    "sceneId": "s10-share",
+    "start": 447,
+    "end": 449.4,
+    "duration": 2.4,
+    "action": "ZIPP gợi ý thêm một xe bánh tự chạy.",
+    "camera": {
+      "from": {
+        "x": 1150,
+        "y": 800,
+        "zoom": 1.55
+      },
+      "to": {
+        "x": 1080.09,
+        "y": 800,
+        "zoom": 1.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1497.67,
+        "w": 620,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1172.6,
+        "w": 620,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "zipp"
+    ],
+    "soundCues": [
+      "n_motor",
+      "n_beep",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s10-04",
+    "sceneId": "s10-share",
+    "start": 449.4,
+    "end": 451.8,
+    "duration": 2.4,
+    "action": "BRUNO ôm chặt đĩa.",
+    "camera": {
+      "from": {
+        "x": 730,
+        "y": 680,
+        "zoom": 2.2
+      },
+      "to": {
+        "x": 730,
+        "y": 680,
+        "zoom": 2.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 730,
+        "w": 500,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 730,
+        "w": 500,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "bruno_gasp",
+      "n_whoosh",
+      "bruno_grr",
+      "n_squeak",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s10-05",
+    "sceneId": "s10-share",
+    "start": 451.8,
+    "end": 455,
+    "duration": 3.2,
+    "action": "Cả nhóm cười; đứng hình, khép iris.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 720,
+        "zoom": 1.5
+      },
+      "to": {
+        "x": 960,
+        "y": 720,
+        "zoom": 1.68
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 965,
+        "w": 930,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 965,
+        "w": 900.02,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "bibi",
+      "koko",
+      "mimi",
+      "toro",
+      "zipp",
+      "pipo"
+    ],
+    "soundCues": [
+      "bibi_laugh",
+      "pipo_mimic",
+      "koko_quack",
+      "mimi_cheer",
+      "bruno_cheer",
+      "toro_hum",
+      "n_beep",
+      "laugh",
+      "n_chime",
+      "n_flap"
+    ]
+  },
+  {
+    "shotId": "s11-01",
+    "sceneId": "s11-end",
+    "start": 470,
+    "end": 475,
+    "duration": 5,
+    "action": "Thẻ kết: logo, cả nhóm vẫy, PIPO bay ngang.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 680,
+        "zoom": 1.18
+      },
+      "to": {
+        "x": 960,
+        "y": 680,
+        "zoom": 1.22
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 970,
+        "w": 700,
+        "anchor": 0.7
+      },
+      "to": {
+        "x": 970,
+        "w": 700,
+        "anchor": 0.7
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "bibi",
+      "koko",
+      "mimi",
+      "toro",
+      "zipp"
+    ],
+    "soundCues": [
+      "n_chime",
+      "n_sparkle",
+      "bruno_cheer",
+      "bibi_giggle",
+      "pipo_sing",
+      "mimi_cheer",
+      "n_flap"
+    ]
+  }
+]

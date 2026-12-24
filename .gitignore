@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+__pycache__/
+
+# Render artifacts (all reproducible from source)
+cache/
+renders/
+output/
+*.mp4
+*.wav
+*.y4m
+*.log
+
+# Secrets and local overrides
+.env
+.env.*
+*.key
+*.pem
+*.p12
+config/*.local.json
+models.yml
+auth*.json
+.omp/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.vscode/

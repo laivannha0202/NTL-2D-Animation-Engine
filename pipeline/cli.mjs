@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statfsSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import os from "node:os";
+import { ROOT, config, tools, run, encoderWorks } from "./env.mjs";
+import { loadEpisode } from "./episode.mjs";
+
+const USAGE = `usage: node pipeline/cli.mjs <command>
+  doctor                                   check tools and encoders
+  new <episode>                            create episodes/<episode>
+  scene <episode> <name>                   add a scene from the template
+  frame <episode> <seconds> [--profile p]  one PNG frame
+  sheet <episode> [--profile p]            contact sheet (4 frames per scene)
+  preview <episode>                        fast 640x360 render
+  render <episode> [--profile p] [--encoder e] [--workers n]
+  audio <episode>                          audio mix (WAV) only
+  qa <episode> [--profile p]               automated checks
+  bench <episode>                          encoder and worker benchmark
+  design [lineup|character]                character approval board and model sheets
+  registry                                 regenerate ASSET_REGISTRY.json
+  storyboard <episode>                     shot list, timeline, boards and animatic
+  art <episode>                            thumbnail and poster PNGs from episodes/<id>/art/
+  clean [--all]                            drop stale cached segments (--all: whole cache)`;
+
+const { values: opt, positionals: [command, ...args] } = parseArgs({
+  allowPositionals: true,
+  options: { profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" } },
+});
+const need = (v, what) => { if (!v) throw new Error(`missing ${what}\n${USAGE}`); return v; };
+const safeName = (v) => { if (!/^[\w-]+$/.test(v)) throw new Error(`use letters, digits, - or _: ${v}`); return v; };
+
+async function doctor() {
+  const t = tools();
+  const version = async (cmd) => (await run(cmd, ["-version"])).out.split("\n")[0].trim();
+  console.log(`node     ${process.version}`);
+  console.log(`cpu      ${os.cpus()[0].model.trim()} (${os.availableParallelism()} threads)`);
+  console.log(`ram      ${(os.totalmem() / 2 ** 30).toFixed(1)} GB, free ${(os.freemem() / 2 ** 30).toFixed(1)} GB`);
+  const fsinfo = statfsSync(ROOT);
+  console.log(`disk     free ${((fsinfo.bavail * fsinfo.bsize) / 2 ** 30).toFixed(0)} GB`);
+  console.log(`chrome   ${t.chrome}`);
+  console.log(`ffmpeg   ${await version(t.ffmpeg)}`);
+  console.log(`ffprobe  ${await version(t.ffprobe)}`);
+  for (const e of ["h264_qsv", "libx264"]) console.log(`${e.padEnd(9)}${encoderWorks(e) ? "ok" : "FAILED"}`);
+}
+
+function createEpisode(id) {
+  const dir = join(ROOT, "episodes", safeName(id));
+  if (existsSync(dir)) throw new Error(`${id} already exists`);
+  mkdirSync(join(dir, "scenes"), { recursive: true });
+  writeFileSync(join(dir, "episode.json"), JSON.stringify({ title: id, scenes: [], music: { bpm: 112, gain: 0.16, seed: 1 } }, null, 2) + "\n");
+  addScene(id, "s01");
+}
+
+function addScene(id, name) {
+  const dir = join(ROOT, "episodes", safeName(id));
+  const file = join(dir, "scenes", `${safeName(name)}.js`);
+  if (existsSync(file)) throw new Error(`${name} already exists`);
+  const manifest = JSON.parse(readFileSync(join(dir, "episode.json"), "utf8"));
+  writeFileSync(file, readFileSync(join(ROOT, "templates", "scene.js"), "utf8").replace("__NAME__", name));
+  manifest.scenes.push(name);
+  writeFileSync(join(dir, "episode.json"), JSON.stringify(manifest, null, 2) + "\n");
+  console.log(`created ${file}`);
+}
+
+async function stills(id, profile, times) {
+  const { openRenderer } = await import("./chrome.mjs");
+  const episode = await loadEpisode(id, config.fps);
+  const { fps } = episode;
+  const size = config.profiles[profile];
+  if (!size) throw new Error(`unknown profile ${profile}`);
+  const dir = join(ROOT, "renders", `${id}-${profile}`);
+  mkdirSync(dir, { recursive: true });
+  const renderer = await openRenderer();
+  const files = [];
+  try {
+    let loaded;
+    for (const index of times(episode, fps)) {
+      const s = episode.scenes.findLast((x) => x.start <= index);
+      if (loaded !== s) { await renderer.load(s.path, size.width, size.height, fps); loaded = s; }
+      const file = join(dir, `frame-${String(index).padStart(5, "0")}.png`);
+      writeFileSync(file, await renderer.frame(index - s.start));
+      files.push(file);
+    }
+  } finally {
+    await renderer.close();
+  }
+  return { dir, files, size };
+}
+
+async function sheet(id, profile) {
+  const fractions = [0.12, 0.38, 0.64, 0.9];
+  const { dir, files, size } = await stills(id, profile, (ep) => ep.scenes.flatMap((s) => fractions.map((f) => s.start + Math.floor(s.frames * f))));
+  files.forEach((f, i) => copyFileSync(f, join(dir, `sheet-${String(i).padStart(3, "0")}.png`)));
+  const rows = files.length / fractions.length;
+  const out = join(ROOT, "renders", `${id}-${profile}-sheet.png`);
+  const width = size.height > size.width ? 270 : 480;
+  await run(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", join(dir, "sheet-%03d.png"),
+    "-vf", `scale=${width}:-1,tile=${fractions.length}x${rows}:padding=4`, "-frames:v", "1", out]);
+  rmSync(dir, { recursive: true, force: true });
+  console.log(out);
+}
+
+async function clean(all) {
+  if (all) {
+    for (const d of ["segments", "qa", "bench"]) rmSync(join(ROOT, "cache", d), { recursive: true, force: true });
+    return console.log("cache cleared (output/ untouched)");
+  }
+  // Remove only segments that no current episode/profile/encoder would reuse.
+  const { segmentJobs } = await import("./render.mjs");
+  const base = join(ROOT, "cache", "segments");
+  if (!existsSync(base)) return console.log("nothing to clean");
+  let removed = 0;
+  for (const id of readdirSync(base)) {
+    const episode = existsSync(join(ROOT, "episodes", id)) ? await loadEpisode(id, config.fps) : null;
+    for (const profile of readdirSync(join(base, id))) {
+      const keep = new Set(episode && config.profiles[profile]
+        ? ["h264_qsv", "libx264"].flatMap((e) => segmentJobs(episode, profile, e, episode.fps).map((j) => j.file))
+        : []);
+      for (const f of readdirSync(join(base, id, profile))) {
+        const full = join(base, id, profile, f);
+        if (f.endsWith(".mp4") && !keep.has(full)) { rmSync(full, { force: true }); removed++; }
+      }
+    }
+    // A deleted episode leaves nothing worth keeping (including concat lists).
+    if (!episode) rmSync(join(base, id), { recursive: true, force: true });
+  }
+  console.log(`removed ${removed} stale segment(s)`);
+}
+
+async function main() {
+  const profile = opt.profile ?? "full";
+  switch (command) {
+    case "doctor": return doctor();
+    case "new": return createEpisode(need(args[0], "episode"));
+    case "scene": return addScene(need(args[0], "episode"), need(args[1], "scene name"));
+    case "frame": {
+      const seconds = Number(need(args[1], "seconds"));
+      const { files } = await stills(need(args[0], "episode"), profile, (ep, fps) => {
+        const i = Math.round(seconds * fps);
+        if (!(i >= 0 && i < ep.frames)) throw new Error(`time must be within 0..${(ep.frames - 1) / fps}s`);
+        return [i];
+      });
+      return console.log(files[0]);
+    }
+    case "sheet": return sheet(need(args[0], "episode"), profile);
+    case "preview":
+    case "render": {
+      const { render } = await import("./render.mjs");
+      const workers = opt.workers === undefined ? undefined : Number(opt.workers);
+      if (workers !== undefined && !(Number.isInteger(workers) && workers > 0)) throw new Error("--workers must be a positive integer");
+      const r = await render(need(args[0], "episode"), { profile: command === "preview" ? "preview" : profile, encoder: opt.encoder, workers });
+      return console.log(`${r.file}\n${r.rendered} scene(s) rendered in ${r.seconds.toFixed(1)}s (${r.encoder})`);
+    }
+    case "audio": {
+      const { mix, writeWav } = await import("./audio.mjs");
+      const episode = await loadEpisode(need(args[0], "episode"), config.fps);
+      mkdirSync(join(ROOT, "output"), { recursive: true });
+      const file = join(ROOT, "output", `${episode.id}.wav`);
+      writeWav(file, mix(episode, episode.fps));
+      return console.log(file);
+    }
+    case "qa": {
+      const { qa } = await import("./qa.mjs");
+      const r = await qa(need(args[0], "episode"), { profile });
+      for (const c of r.checks) console.log(`${c.pass ? "PASS" : "FAIL"}  ${c.name}: ${c.detail}`);
+      if (!r.passed) process.exitCode = 1;
+      return;
+    }
+    case "bench": {
+      const { bench } = await import("./bench.mjs");
+      const r = await bench(need(args[0], "episode"));
+      return console.log(`recommended workers: ${r.recommendedWorkers}`);
+    }
+    case "design": {
+      const { design } = await import("./design.mjs");
+      return design(args[0]);
+    }
+    case "registry": {
+      const { writeRegistry } = await import("./registry.mjs");
+      return console.log(writeRegistry());
+    }
+    case "art": {
+      const { art } = await import("./art.mjs");
+      return console.log((await art(safeName(need(args[0], "episode")))).join("\n"));
+    }
+    case "storyboard": {
+      const { storyboard } = await import("./storyboard.mjs");
+      const r = await storyboard(safeName(need(args[0], "episode")));
+      return console.log(`${r.shots} shots, ${r.seconds}s, ${r.pages} board page(s) in ${r.dir}`);
+    }
+    case "clean": return clean(opt.all);
+    default: console.log(USAGE); if (command) process.exitCode = 1;
+  }
+}
+
+main().catch((error) => { console.error(`error: ${error.message}`); process.exitCode = 1; });

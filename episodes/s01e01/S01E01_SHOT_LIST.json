@@ -1,0 +1,1767 @@
+[
+  {
+    "shotId": "s01-01",
+    "sceneId": "s01",
+    "start": 0,
+    "end": 5,
+    "duration": 5,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Dolly chậm vào nhà",
+    "camera": {
+      "from": [
+        960,
+        540,
+        1
+      ],
+      "to": [
+        940,
+        560,
+        1.18
+      ]
+    },
+    "characterPositions": "—",
+    "characterActions": "Mặt trời mọc sau nhà BRUNO, chim hót.",
+    "facialExpressions": "—",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng sớm ấm, mềm",
+    "soundCues": [
+      "pipo_tweet"
+    ],
+    "transition": "iris",
+    "animationNotes": "Mặt trời lên, mây trôi, lá cây đung đưa."
+  },
+  {
+    "shotId": "s01-02",
+    "sceneId": "s01",
+    "start": 5,
+    "end": 9,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        330,
+        640,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=330",
+    "characterActions": "BRUNO đeo găng bếp, mở cửa lò (đã tắt).",
+    "facialExpressions": "BRUNO: happy",
+    "background": "kitchen",
+    "props": [
+      "mitt",
+      "mitt"
+    ],
+    "lighting": "Nắng sớm ấm, mềm",
+    "soundCues": [
+      "oven_ding",
+      "mechanical"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Lấy đà cúi người, mở cửa lò mềm."
+  },
+  {
+    "shotId": "s01-03",
+    "sceneId": "s01",
+    "start": 9,
+    "end": 12,
+    "duration": 3,
+    "cameraAngle": "Cận cảnh đặc tả",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        880,
+        640,
+        2.4
+      ],
+      "to": [
+        880,
+        620,
+        2.7
+      ]
+    },
+    "characterPositions": "—",
+    "characterActions": "Chiếc bánh kem dâu hiện ra, lấp lánh.",
+    "facialExpressions": "—",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cake"
+    ],
+    "lighting": "Nắng sớm ấm, mềm",
+    "soundCues": [
+      "success"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Bánh rung nhẹ rồi đứng yên."
+  },
+  {
+    "shotId": "s01-04",
+    "sceneId": "s01",
+    "start": 12,
+    "end": 15,
+    "duration": 3,
+    "cameraAngle": "Cận cảnh phản ứng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        720,
+        620,
+        2.2
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=660",
+    "characterActions": "BRUNO hít mùi bánh, mắt sáng; bụng réo.",
+    "facialExpressions": "BRUNO: happy",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cake"
+    ],
+    "lighting": "Nắng sớm ấm, mềm",
+    "soundCues": [
+      "bruno_yum",
+      "stomach"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Ngửa mũi, nhón chân; bụng rung."
+  },
+  {
+    "shotId": "s01-05",
+    "sceneId": "s01",
+    "start": 15,
+    "end": 18,
+    "duration": 3,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        860,
+        660,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=520→700",
+    "characterActions": "BRUNO bày đĩa, chuẩn bị bàn.",
+    "facialExpressions": "BRUNO: happy",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cake",
+      "plate"
+    ],
+    "lighting": "Nắng sớm ấm, mềm",
+    "soundCues": [
+      "clink"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Đi nặng, bụng nảy."
+  },
+  {
+    "shotId": "s02-01",
+    "sceneId": "s02",
+    "start": 18,
+    "end": 24,
+    "duration": 6,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Lia theo xe",
+    "camera": {
+      "from": [
+        960,
+        600,
+        1.15
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=250→620; BRUNO x=-100→-100",
+    "characterActions": "BIBI vào bếp, lái thử xe mini chạy quanh.",
+    "facialExpressions": "BIBI: happy; BRUNO: normal",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "car"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "motor",
+      "bibi_chirp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "BIBI bật nhảy theo xe, đuôi lắc."
+  },
+  {
+    "shotId": "s02-02",
+    "sceneId": "s02",
+    "start": 24,
+    "end": 28,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1600,
+        640,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=1620",
+    "characterActions": "BRUNO mải rót nước, không để ý; xe chạy ngang sau lưng.",
+    "facialExpressions": "BRUNO: happy",
+    "background": "kitchen",
+    "props": [
+      "cup"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "motor",
+      "bruno_hmm"
+    ],
+    "transition": "cắt",
+    "animationNotes": "BRUNO lắc lư theo nhạc."
+  },
+  {
+    "shotId": "s02-03",
+    "sceneId": "s02",
+    "start": 28,
+    "end": 32,
+    "duration": 4,
+    "cameraAngle": "Cận cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        600,
+        700,
+        2.4
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=600",
+    "characterActions": "BIBI nhìn bánh, nhướng một bên mày, xoa tay: có ý tưởng.",
+    "facialExpressions": "BIBI: smug",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "zipp_done"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Một mày nhướng, tay xoa vòng, đuôi dựng."
+  },
+  {
+    "shotId": "s02-04",
+    "sceneId": "s02",
+    "start": 32,
+    "end": 38,
+    "duration": 6,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        860,
+        660,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=720",
+    "characterActions": "BIBI nâng đĩa bánh đặt lên xe mini.",
+    "facialExpressions": "BIBI: smug",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cake",
+      "car"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "clink",
+      "squeak"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Rón rén; bánh chao rồi yên."
+  },
+  {
+    "shotId": "s02-05",
+    "sceneId": "s02",
+    "start": 38,
+    "end": 42,
+    "duration": 4,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        860,
+        640,
+        1.35
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=720→345; BRUNO x=1500→690",
+    "characterActions": "BIBI nấp sau đảo bếp; BRUNO quay lại, cầm nĩa.",
+    "facialExpressions": "BIBI: happy; BRUNO: happy",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cakeCar",
+      "counter"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "whoosh",
+      "step"
+    ],
+    "transition": "cắt",
+    "animationNotes": "BIBI lao đi rồi thụt xuống; BRUNO ung dung."
+  },
+  {
+    "shotId": "s03-01",
+    "sceneId": "s03",
+    "start": 42,
+    "end": 46.2,
+    "duration": 4.2,
+    "cameraAngle": "Trung cảnh đôi",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        730,
+        670,
+        1.72
+      ],
+      "to": [
+        760,
+        670,
+        1.84
+      ]
+    },
+    "characterPositions": "BIBI x=345; BRUNO x=690",
+    "characterActions": "Bụng réo, BRUNO xoa bụng, nhún vui, vung nĩa lấy đà.",
+    "facialExpressions": "BIBI: normal; BRUNO: happy",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cakeCar",
+      "counter"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "stomach",
+      "bruno_yum",
+      "stretch"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Anticipation lớn; BIBI ló lên từ sau đảo."
+  },
+  {
+    "shotId": "s03-02",
+    "sceneId": "s03",
+    "start": 46.2,
+    "end": 47.2,
+    "duration": 1,
+    "cameraAngle": "Đặc tả",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        300,
+        725,
+        2.8
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=345",
+    "characterActions": "BIBI bấm nút.",
+    "facialExpressions": "BIBI: smug",
+    "background": "kitchen",
+    "props": [
+      "counter",
+      "remote"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "click"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Ngón ấn, nghiêng đầu."
+  },
+  {
+    "shotId": "s03-03",
+    "sceneId": "s03",
+    "start": 47.2,
+    "end": 51.6,
+    "duration": 4.4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        790,
+        665,
+        1.74
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=690",
+    "characterActions": "Bánh lăn đi; nĩa hụt. BRUNO khựng, nhìn trái phải, rón rén lại.",
+    "facialExpressions": "BRUNO: surprised",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "motor",
+      "surprise",
+      "blink",
+      "bruno_hmm"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Giữ hình phản ứng, hai lần chớp mắt."
+  },
+  {
+    "shotId": "s03-04",
+    "sceneId": "s03",
+    "start": 51.6,
+    "end": 53.4,
+    "duration": 1.8,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        880,
+        650,
+        1.65
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=770",
+    "characterActions": "Bánh vọt xa hơn; BRUNO giật nảy.",
+    "facialExpressions": "BRUNO: panic",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "click",
+      "motor",
+      "boing",
+      "bruno_gasp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Pop up, squash and stretch."
+  },
+  {
+    "shotId": "s03-05",
+    "sceneId": "s03",
+    "start": 53.4,
+    "end": 55.6,
+    "duration": 2.2,
+    "cameraAngle": "Cận cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        800,
+        630,
+        2.4
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=770",
+    "characterActions": "Đặt nĩa xuống, dụi mắt, nhìn lại không tin.",
+    "facialExpressions": "BRUNO: tired",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "fork",
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "rub",
+      "blink"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Dụi vòng tròn, chớp, trố mắt."
+  },
+  {
+    "shotId": "s03-06",
+    "sceneId": "s03",
+    "start": 55.6,
+    "end": 58,
+    "duration": 2.4,
+    "cameraAngle": "Cận cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        310,
+        715,
+        2.5
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=345",
+    "characterActions": "BIBI cố nhịn cười.",
+    "facialExpressions": "BIBI: happy",
+    "background": "kitchen",
+    "props": [
+      "counter"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "bibi_giggle"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Che miệng, rung vai."
+  },
+  {
+    "shotId": "s03-07",
+    "sceneId": "s03",
+    "start": 58,
+    "end": 61,
+    "duration": 3,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        930,
+        665,
+        1.85
+      ],
+      "to": [
+        960,
+        665,
+        1.95
+      ]
+    },
+    "characterPositions": "BRUNO x=770",
+    "characterActions": "BRUNO phồng má, thủ thế; bánh lắc trêu.",
+    "facialExpressions": "BRUNO: angry",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "fork",
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "squeak",
+      "bruno_grr",
+      "click"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Crouch sâu trước khi lao."
+  },
+  {
+    "shotId": "s03-08",
+    "sceneId": "s03",
+    "start": 61,
+    "end": 63,
+    "duration": 2,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Lia theo bánh",
+    "camera": {
+      "from": [
+        1100,
+        650,
+        1.45
+      ],
+      "to": [
+        1420,
+        650,
+        1.45
+      ]
+    },
+    "characterPositions": "BRUNO x=770→900",
+    "characterActions": "Xe rồ máy, phi khỏi bàn, đáp xuống sàn.",
+    "facialExpressions": "BRUNO: surprised",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "motor",
+      "whoosh",
+      "land"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Bay cung, squash khi đáp."
+  },
+  {
+    "shotId": "s03-09",
+    "sceneId": "s03",
+    "start": 63,
+    "end": 68,
+    "duration": 5,
+    "cameraAngle": "Theo đuổi",
+    "cameraMovement": "Tracking",
+    "camera": {
+      "from": [
+        1450,
+        660,
+        1.38
+      ],
+      "to": [
+        1880,
+        660,
+        1.38
+      ]
+    },
+    "characterPositions": "BRUNO x=960→1900; BIBI x=560→1300",
+    "characterActions": "Rượt đuổi qua lại; BRUNO trượt thắng; BIBI chạy theo.",
+    "facialExpressions": "BRUNO: angry; BIBI: happy",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày, ấm",
+    "soundCues": [
+      "step",
+      "skid",
+      "motor",
+      "bibi_chirp",
+      "whoosh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Bụng nảy, đuôi trễ nhịp."
+  },
+  {
+    "shotId": "s04-01",
+    "sceneId": "s04",
+    "start": 68,
+    "end": 74,
+    "duration": 6,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1000,
+        620,
+        1.15
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=500→1500",
+    "characterActions": "Bánh chạy vòng quanh bàn; BRUNO quệt ghế, xoay một vòng.",
+    "facialExpressions": "BRUNO: panic",
+    "background": "kitchen",
+    "props": [
+      "table",
+      "chair",
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày, trong nhà",
+    "soundCues": [
+      "motor",
+      "boing",
+      "whoosh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Va nhẹ, xoay tít, không đau."
+  },
+  {
+    "shotId": "s04-02",
+    "sceneId": "s04",
+    "start": 74,
+    "end": 80,
+    "duration": 6,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        700,
+        680,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=260→640",
+    "characterActions": "Bánh chui qua gầm sofa.",
+    "facialExpressions": "BRUNO: surprised",
+    "background": "living",
+    "props": [
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày, trong nhà",
+    "soundCues": [
+      "motor",
+      "skid"
+    ],
+    "transition": "cắt",
+    "animationNotes": "BRUNO phanh, cúi sâu."
+  },
+  {
+    "shotId": "s04-03",
+    "sceneId": "s04",
+    "start": 80,
+    "end": 86,
+    "duration": 6,
+    "cameraAngle": "Cận cảnh hài",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        700,
+        690,
+        1.8
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=790",
+    "characterActions": "BRUNO chui theo, chỉ kẹt phần mông; ngọ nguậy rồi bật ra 'pop'.",
+    "facialExpressions": "BRUNO: tired",
+    "background": "living",
+    "props": [
+      "sofaFront"
+    ],
+    "lighting": "Ban ngày, trong nhà",
+    "soundCues": [
+      "squeak",
+      "pop",
+      "bruno_hmm"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Đầu cổ không kẹt; bật ra mềm, cười được."
+  },
+  {
+    "shotId": "s04-04",
+    "sceneId": "s04",
+    "start": 86,
+    "end": 92,
+    "duration": 6,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1200,
+        660,
+        1.45
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=1250; BIBI x=720",
+    "characterActions": "KOKO đang quét dọn gọn gàng; BIBI vẫn điều khiển.",
+    "facialExpressions": "KOKO: normal; BIBI: smug",
+    "background": "living",
+    "props": [
+      "broom",
+      "remote"
+    ],
+    "lighting": "Ban ngày, trong nhà",
+    "soundCues": [
+      "rub",
+      "koko_quack"
+    ],
+    "transition": "cắt",
+    "animationNotes": "KOKO quét đều tăm tắp, chỉnh kính."
+  },
+  {
+    "shotId": "s04-05",
+    "sceneId": "s04",
+    "start": 92,
+    "end": 98,
+    "duration": 6,
+    "cameraAngle": "Cận cảnh phản ứng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1250,
+        560,
+        2
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=1250",
+    "characterActions": "Phòng bừa bộn: KOKO đứng hình, rồi nổi giận, nhập cuộc.",
+    "facialExpressions": "KOKO: angry",
+    "background": "living",
+    "props": [
+      "book",
+      "book",
+      "pot"
+    ],
+    "lighting": "Ban ngày, trong nhà",
+    "soundCues": [
+      "koko_grumble"
+    ],
+    "transition": "wipe",
+    "animationNotes": "Đứng hình 1 nhịp, xoè cánh, giậm chân."
+  },
+  {
+    "shotId": "s05-01",
+    "sceneId": "s05",
+    "start": 98,
+    "end": 102,
+    "duration": 4,
+    "cameraAngle": "Cận cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        600,
+        700,
+        2
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=600",
+    "characterActions": "BIBI cười quá đà, tay cầm lỏng.",
+    "facialExpressions": "BIBI: happy",
+    "background": "living",
+    "props": [
+      "remote"
+    ],
+    "lighting": "Ban ngày",
+    "soundCues": [
+      "bibi_giggle",
+      "bibi_giggle"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Cười rung cả đuôi."
+  },
+  {
+    "shotId": "s05-02",
+    "sceneId": "s05",
+    "start": 102,
+    "end": 106,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        700,
+        560,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "PIPO x=1000→700; BIBI x=600",
+    "characterActions": "PIPO thấy nút sáng, bay tới.",
+    "facialExpressions": "PIPO: surprised; BIBI: normal",
+    "background": "living",
+    "props": [
+      "remote"
+    ],
+    "lighting": "Ban ngày",
+    "soundCues": [
+      "pipo_tweet"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Đầu nghiêng giật, cánh vỗ nhanh."
+  },
+  {
+    "shotId": "s05-03",
+    "sceneId": "s05",
+    "start": 106,
+    "end": 110,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        650,
+        560,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=600; PIPO x=680→1100",
+    "characterActions": "PIPO gắp mất bộ điều khiển; BIBI hoảng.",
+    "facialExpressions": "BIBI: panic; PIPO: happy",
+    "background": "living",
+    "props": [
+      "remote"
+    ],
+    "lighting": "Ban ngày",
+    "soundCues": [
+      "whoosh",
+      "bibi_chirp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "BIBI giật nảy, đuôi xù."
+  },
+  {
+    "shotId": "s05-04",
+    "sceneId": "s05",
+    "start": 110,
+    "end": 114,
+    "duration": 4,
+    "cameraAngle": "Đặc tả",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1000,
+        480,
+        2.4
+      ],
+      "to": null
+    },
+    "characterPositions": "PIPO x=1000",
+    "characterActions": "PIPO mổ loạn các nút.",
+    "facialExpressions": "PIPO: happy",
+    "background": "living",
+    "props": [
+      "remote"
+    ],
+    "lighting": "Ban ngày",
+    "soundCues": [
+      "click",
+      "zipp_beep",
+      "click",
+      "pipo_tweet"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Mỏ mổ theo nhịp beep."
+  },
+  {
+    "shotId": "s05-05",
+    "sceneId": "s05",
+    "start": 114,
+    "end": 120,
+    "duration": 6,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        620,
+        1.1
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=-100→900; BRUNO x=-450→600; KOKO x=-800→250",
+    "characterActions": "Xe tăng tốc ra sân; BIBI, BRUNO, KOKO đuổi theo — BIBI giờ cũng là nạn nhân.",
+    "facialExpressions": "BIBI: panic; BRUNO: panic; KOKO: angry",
+    "background": "yard",
+    "props": [
+      "cakeCar"
+    ],
+    "lighting": "Ban ngày",
+    "soundCues": [
+      "motor",
+      "whoosh",
+      "step"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Ba kiểu chạy khác nhau."
+  },
+  {
+    "shotId": "s06-01",
+    "sceneId": "s06",
+    "start": 120,
+    "end": 126,
+    "duration": 6,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        640,
+        1.4
+      ],
+      "to": null
+    },
+    "characterPositions": "MIMI x=900",
+    "characterActions": "MIMI đang tưới hoa thì bánh lao qua; MIMI nhảy tránh.",
+    "facialExpressions": "MIMI: surprised",
+    "background": "yard",
+    "props": [
+      "can",
+      "cakeCar"
+    ],
+    "lighting": "Trưa sáng, ngoài trời",
+    "soundCues": [
+      "motor",
+      "mimi_ooh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Nhảy thỏ nhẹ, tai bay theo."
+  },
+  {
+    "shotId": "s06-02",
+    "sceneId": "s06",
+    "start": 126,
+    "end": 132,
+    "duration": 6,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1000,
+        620,
+        1.2
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=300→1700",
+    "characterActions": "BRUNO chạy xuyên vòi phun, ướt nhẹp mà khoái.",
+    "facialExpressions": "BRUNO: happy",
+    "background": "yard",
+    "props": [
+      "sprinkler"
+    ],
+    "lighting": "Trưa sáng, ngoài trời",
+    "soundCues": [
+      "splash",
+      "bruno_yum"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Lắc người văng nước."
+  },
+  {
+    "shotId": "s06-03",
+    "sceneId": "s06",
+    "start": 132,
+    "end": 138,
+    "duration": 6,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1000,
+        660,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=700→1200",
+    "characterActions": "KOKO trượt trên cỏ ướt, xoay vòng rồi ngồi phịch mềm, bật dậy.",
+    "facialExpressions": "KOKO: panic",
+    "background": "yard",
+    "props": [
+      "sprinkler"
+    ],
+    "lighting": "Trưa sáng, ngoài trời",
+    "soundCues": [
+      "skid",
+      "koko_quack",
+      "land"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Cánh xoè giữ thăng bằng."
+  },
+  {
+    "shotId": "s06-04",
+    "sceneId": "s06",
+    "start": 138,
+    "end": 145,
+    "duration": 7,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1200,
+        660,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=1200",
+    "characterActions": "Bánh chạy vòng quanh TORO; TORO điềm tĩnh nhìn theo.",
+    "facialExpressions": "TORO: normal",
+    "background": "yard",
+    "props": [
+      "toolbox",
+      "cakeCar"
+    ],
+    "lighting": "Trưa sáng, ngoài trời",
+    "soundCues": [
+      "motor",
+      "toro_hum"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Chỉ đầu quay chậm, mắt lim dim."
+  },
+  {
+    "shotId": "s06-05",
+    "sceneId": "s06",
+    "start": 145,
+    "end": 150,
+    "duration": 5,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        800,
+        620,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "PIPO x=760→900; BIBI x=760",
+    "characterActions": "PIPO thả bộ điều khiển; BIBI nhặt, bấm mãi xe không nghe.",
+    "facialExpressions": "PIPO: normal; BIBI: confused",
+    "background": "yard",
+    "props": [
+      "remote"
+    ],
+    "lighting": "Trưa sáng, ngoài trời",
+    "soundCues": [
+      "whistle_down",
+      "click",
+      "click"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Bấm liên hồi, lắc, nghe."
+  },
+  {
+    "shotId": "s07-01",
+    "sceneId": "s07",
+    "start": 150,
+    "end": 155,
+    "duration": 5,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1100,
+        660,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "ZIPP x=1500→1100",
+    "characterActions": "ZIPP lăn ra khỏi xưởng.",
+    "facialExpressions": "ZIPP: happy",
+    "background": "workshop",
+    "props": [],
+    "lighting": "Ngoài trời",
+    "soundCues": [
+      "zipp_beep",
+      "motor"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Phanh gấp, ăng-ten rung."
+  },
+  {
+    "shotId": "s07-02",
+    "sceneId": "s07",
+    "start": 155,
+    "end": 160,
+    "duration": 5,
+    "cameraAngle": "Đặc tả màn hình",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        760,
+        760,
+        2.6
+      ],
+      "to": null
+    },
+    "characterPositions": "ZIPP x=760",
+    "characterActions": "ZIPP quét bánh; màn hình hiện biểu tượng mục tiêu: 'thu hồi vật đang chạy'.",
+    "facialExpressions": "ZIPP: normal",
+    "background": "yard",
+    "props": [
+      "cakeCar"
+    ],
+    "lighting": "Ngoài trời",
+    "soundCues": [
+      "zipp_scan",
+      "zipp_done"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Tia quét, biểu tượng khoá."
+  },
+  {
+    "shotId": "s07-03",
+    "sceneId": "s07",
+    "start": 160,
+    "end": 166,
+    "duration": 6,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Tracking",
+    "camera": {
+      "from": [
+        1000,
+        640,
+        1.25
+      ],
+      "to": null
+    },
+    "characterPositions": "ZIPP x=300→1400",
+    "characterActions": "ZIPP tăng tốc đuổi.",
+    "facialExpressions": "ZIPP: angry",
+    "background": "yard",
+    "props": [
+      "cakeCar"
+    ],
+    "lighting": "Ngoài trời",
+    "soundCues": [
+      "motor",
+      "whoosh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Đổ người, bánh xe quay tít."
+  },
+  {
+    "shotId": "s07-04",
+    "sceneId": "s07",
+    "start": 166,
+    "end": 172,
+    "duration": 6,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1100,
+        660,
+        1.3
+      ],
+      "to": null
+    },
+    "characterPositions": "ZIPP x=800; BRUNO x=250; BIBI x=450; KOKO x=620",
+    "characterActions": "Tay ZIPP duỗi dài sắp chộp; cả ba tưởng đã cứu được.",
+    "facialExpressions": "ZIPP: happy; BRUNO: happy; BIBI: happy; KOKO: happy",
+    "background": "yard",
+    "props": [
+      "cakeCar"
+    ],
+    "lighting": "Ngoài trời",
+    "soundCues": [
+      "mechanical",
+      "success"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Tay kéo dài từ từ, mọi người nhón chân."
+  },
+  {
+    "shotId": "s07-05",
+    "sceneId": "s07",
+    "start": 172,
+    "end": 175,
+    "duration": 3,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1300,
+        660,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "ZIPP x=900",
+    "characterActions": "ZIPP chạm phải đuôi xe, đẩy nó chạy nhanh hơn.",
+    "facialExpressions": "ZIPP: surprised",
+    "background": "yard",
+    "props": [
+      "cakeCar"
+    ],
+    "lighting": "Ngoài trời",
+    "soundCues": [
+      "pop",
+      "motor",
+      "zipp_boop"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Cú đẩy, xe bật lên."
+  },
+  {
+    "shotId": "s07-06",
+    "sceneId": "s07",
+    "start": 175,
+    "end": 178,
+    "duration": 3,
+    "cameraAngle": "Toàn cảnh đứng hình",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        640,
+        1.2
+      ],
+      "to": null
+    },
+    "characterPositions": "ZIPP x=900; BRUNO x=300; BIBI x=520; KOKO x=1350",
+    "characterActions": "Tất cả đứng hình một nhịp... rồi lại đuổi.",
+    "facialExpressions": "ZIPP: confused; BRUNO: surprised; BIBI: surprised; KOKO: surprised",
+    "background": "yard",
+    "props": [],
+    "lighting": "Ngoài trời",
+    "soundCues": [
+      "blink",
+      "blink"
+    ],
+    "transition": "wipe",
+    "animationNotes": "Giữ hình, chỉ chớp mắt."
+  },
+  {
+    "shotId": "s08-01",
+    "sceneId": "s08",
+    "start": 178,
+    "end": 183,
+    "duration": 5,
+    "cameraAngle": "Cận cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        700,
+        700,
+        2.2
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=700",
+    "characterActions": "TORO soi bộ điều khiển, thấy nút bị kẹt.",
+    "facialExpressions": "TORO: confused",
+    "background": "yard",
+    "props": [
+      "remote",
+      "toolbox"
+    ],
+    "lighting": "Chiều vàng nhẹ",
+    "soundCues": [
+      "toro_hum",
+      "click",
+      "clink"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Gãi đầu, gõ nhẹ bằng tua vít."
+  },
+  {
+    "shotId": "s08-02",
+    "sceneId": "s08",
+    "start": 183,
+    "end": 187,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        660,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "MIMI x=800",
+    "characterActions": "MIMI chỉ vào khăn trải bàn.",
+    "facialExpressions": "MIMI: happy",
+    "background": "yard",
+    "props": [
+      "partyTable"
+    ],
+    "lighting": "Chiều vàng nhẹ",
+    "soundCues": [
+      "mimi_ooh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Tai dựng, tay chỉ."
+  },
+  {
+    "shotId": "s08-03",
+    "sceneId": "s08",
+    "start": 187,
+    "end": 192,
+    "duration": 5,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        640,
+        1.2
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=620; KOKO x=1150; MIMI x=330",
+    "characterActions": "Cả nhóm hiểu ý: BRUNO và KOKO căng hai đầu khăn.",
+    "facialExpressions": "BRUNO: angry; KOKO: angry; MIMI: happy",
+    "background": "yard",
+    "props": [
+      "cloth"
+    ],
+    "lighting": "Chiều vàng nhẹ",
+    "soundCues": [
+      "stretch",
+      "bruno_hmm",
+      "koko_quack"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Khăn võng, căng dần."
+  },
+  {
+    "shotId": "s08-04",
+    "sceneId": "s08",
+    "start": 192,
+    "end": 198,
+    "duration": 6,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        620,
+        1.1
+      ],
+      "to": null
+    },
+    "characterPositions": "BIBI x=1500; ZIPP x=200; PIPO x=960",
+    "characterActions": "BIBI dẫn xe, ZIPP tạo đường dẫn, PIPO canh trên cao.",
+    "facialExpressions": "BIBI: smug; ZIPP: normal; PIPO: normal",
+    "background": "yard",
+    "props": [
+      "cakeCar"
+    ],
+    "lighting": "Chiều vàng nhẹ",
+    "soundCues": [
+      "zipp_beep",
+      "pipo_tweet",
+      "motor"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Phối hợp theo nhịp beep–chíp."
+  },
+  {
+    "shotId": "s08-05",
+    "sceneId": "s08",
+    "start": 198,
+    "end": 204,
+    "duration": 6,
+    "cameraAngle": "Trung cảnh chậm",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        885,
+        560,
+        1.5
+      ],
+      "to": [
+        885,
+        480,
+        1.7
+      ]
+    },
+    "characterPositions": "BRUNO x=620; KOKO x=1150",
+    "characterActions": "Xe chui vào khăn, bánh bật bay lên, chậm lại giữa trời.",
+    "facialExpressions": "BRUNO: surprised; KOKO: surprised",
+    "background": "yard",
+    "props": [
+      "cloth",
+      "cake"
+    ],
+    "lighting": "Chiều vàng nhẹ",
+    "soundCues": [
+      "boing",
+      "whoosh",
+      "stars"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Slow motion: bánh xoay nhẹ, mắt mọi người dõi theo."
+  },
+  {
+    "shotId": "s09-01",
+    "sceneId": "s09",
+    "start": 204,
+    "end": 208,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        620,
+        1.3
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=500; BIBI x=750; KOKO x=980; MIMI x=1200; TORO x=1420",
+    "characterActions": "Mọi người cùng ngước nhìn.",
+    "facialExpressions": "BRUNO: surprised; BIBI: surprised; KOKO: surprised; MIMI: surprised; TORO: surprised",
+    "background": "yard",
+    "props": [],
+    "lighting": "Chiều vàng",
+    "soundCues": [
+      "whistle_down"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Đầu ngửa lệch nhịp nhau."
+  },
+  {
+    "shotId": "s09-02",
+    "sceneId": "s09",
+    "start": 208,
+    "end": 212,
+    "duration": 4,
+    "cameraAngle": "Cận cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        700,
+        620,
+        1.9
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=700",
+    "characterActions": "BRUNO dang tay... bánh rơi lệch qua.",
+    "facialExpressions": "BRUNO: happy",
+    "background": "yard",
+    "props": [
+      "cake"
+    ],
+    "lighting": "Chiều vàng",
+    "soundCues": [
+      "whistle"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Loạng choạng theo bánh."
+  },
+  {
+    "shotId": "s09-03",
+    "sceneId": "s09",
+    "start": 212,
+    "end": 216,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1100,
+        640,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=750",
+    "characterActions": "Bánh đáp nguyên vẹn xuống bàn tiệc; xe chạy thẳng vào bụi cây.",
+    "facialExpressions": "BRUNO: surprised",
+    "background": "yard",
+    "props": [
+      "partyTable",
+      "cake",
+      "bush",
+      "car"
+    ],
+    "lighting": "Chiều vàng",
+    "soundCues": [
+      "land",
+      "success",
+      "leaves"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Bánh nảy một nhịp; bụi rung."
+  },
+  {
+    "shotId": "s09-04",
+    "sceneId": "s09",
+    "start": 216,
+    "end": 220,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        640,
+        1.4
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=600; BIBI x=850; KOKO x=1100; MIMI x=1300",
+    "characterActions": "Cả nhóm thở phào; BRUNO mỉm cười.",
+    "facialExpressions": "BRUNO: happy; BIBI: tired; KOKO: tired; MIMI: happy",
+    "background": "yard",
+    "props": [],
+    "lighting": "Chiều vàng",
+    "soundCues": [
+      "bruno_hmm",
+      "mimi_ooh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Vai rũ xuống cùng lúc."
+  },
+  {
+    "shotId": "s10-01",
+    "sceneId": "s10",
+    "start": 220,
+    "end": 224,
+    "duration": 4,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        640,
+        1.2
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=360; BIBI x=600; KOKO x=800; MIMI x=1020; TORO x=1220; PIPO x=1400; ZIPP x=1560",
+    "characterActions": "BRUNO chia bánh cho tất cả; bảy người quây quần.",
+    "facialExpressions": "BRUNO: happy; BIBI: happy; KOKO: happy; MIMI: happy; TORO: happy; PIPO: happy; ZIPP: happy",
+    "background": "yard",
+    "props": [
+      "partyTable",
+      "slices"
+    ],
+    "lighting": "Hoàng hôn ấm",
+    "soundCues": [
+      "clink",
+      "clink",
+      "success"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Đĩa được chuyền tay."
+  },
+  {
+    "shotId": "s10-02",
+    "sceneId": "s10",
+    "start": 224,
+    "end": 227,
+    "duration": 3,
+    "cameraAngle": "Cận cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        560,
+        640,
+        2
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=560",
+    "characterActions": "BRUNO sắp ăn phần của mình.",
+    "facialExpressions": "BRUNO: happy",
+    "background": "yard",
+    "props": [
+      "slice"
+    ],
+    "lighting": "Hoàng hôn ấm",
+    "soundCues": [
+      "bruno_yum"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Liếm môi, mắt híp."
+  },
+  {
+    "shotId": "s10-03",
+    "sceneId": "s10",
+    "start": 227,
+    "end": 230,
+    "duration": 3,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        660,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "ZIPP x=1150; BRUNO x=620",
+    "characterActions": "ZIPP hào hứng đưa ra một chiếc đĩa tự động khác.",
+    "facialExpressions": "ZIPP: happy; BRUNO: surprised",
+    "background": "yard",
+    "props": [
+      "car"
+    ],
+    "lighting": "Hoàng hôn ấm",
+    "soundCues": [
+      "zipp_done",
+      "motor"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Đĩa bánh xe lăn tới."
+  },
+  {
+    "shotId": "s10-04",
+    "sceneId": "s10",
+    "start": 230,
+    "end": 233,
+    "duration": 3,
+    "cameraAngle": "Cận cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        620,
+        640,
+        2
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=620",
+    "characterActions": "BRUNO ôm chặt phần bánh.",
+    "facialExpressions": "BRUNO: panic",
+    "background": "yard",
+    "props": [],
+    "lighting": "Hoàng hôn ấm",
+    "soundCues": [
+      "boing",
+      "bruno_gasp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Giật mình, co người quanh đĩa."
+  },
+  {
+    "shotId": "s10-05",
+    "sceneId": "s10",
+    "start": 233,
+    "end": 235,
+    "duration": 2,
+    "cameraAngle": "Toàn cảnh đứng hình",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        640,
+        1.2
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=360; BIBI x=600; KOKO x=800; MIMI x=1020; TORO x=1220; PIPO x=1400; ZIPP x=1560",
+    "characterActions": "BIBI bật cười, cả nhóm cười; đứng hình.",
+    "facialExpressions": "BRUNO: happy; BIBI: happy; KOKO: happy; MIMI: happy; TORO: happy; PIPO: happy; ZIPP: happy",
+    "background": "yard",
+    "props": [
+      "partyTable",
+      "slices"
+    ],
+    "lighting": "Hoàng hôn ấm",
+    "soundCues": [
+      "bibi_giggle",
+      "laugh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "Freeze frame ở nhịp cười cao nhất (nhạc vẫn chạy)."
+  },
+  {
+    "shotId": "s11-01",
+    "sceneId": "s11",
+    "start": 235,
+    "end": 240,
+    "duration": 5,
+    "cameraAngle": "Bảng tên",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        540,
+        1
+      ],
+      "to": null
+    },
+    "characterPositions": "—",
+    "characterActions": "Logo Chestnut Valley Pals, nhạc kết, mờ dần.",
+    "facialExpressions": "—",
+    "background": "yard",
+    "props": [
+      "logo"
+    ],
+    "lighting": "Hoàng hôn",
+    "soundCues": [
+      "success"
+    ],
+    "transition": "fade",
+    "animationNotes": "Logo nảy vào."
+  }
+]

@@ -1,0 +1,190 @@
+// Turns a compact scene description into a renderable scene: actors with automatic gaits and
+// footsteps, shot cameras for landscape and portrait, and the framing data QA checks.
+import { kf, clamp, lerp } from "../engine/math.js";
+import { smooth, travel } from "../engine/anim.js";
+import { CAST } from "../assets/characters/cast.js";
+import { perform } from "../assets/characters/act.js";
+import { cakeOnCar, car } from "../assets/props/story.js";
+import { actorState2, soundEvents } from "./motion2.js";
+import { blob, oval } from "../engine/rig.js";
+import { INK } from "../assets/characters/toon.js";
+import bibi from "../assets/characters/bibi.js";
+import { remote } from "../assets/props/story.js";
+
+export const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
+const FLOOR = 880;
+
+const track = (t, value, fallback) => (value === undefined ? fallback : Array.isArray(value) ? kf(t, value) : value);
+const keysOf = (value) => (Array.isArray(value) ? value : [[0, value]]);
+
+// World position of hand `i` (0 is screen-left in front view).
+export const handOf = (state, i = 0) => state.hand(i);
+
+// BIBI's remote in her paws; the striking paw is drawn over it so the contact shows.
+export function drawPressing(c, s, down) {
+  const [x, y] = s.hand(0), side = Math.sin(s.yaw) >= 0 ? 1 : -1;
+  remote(c, x + side * 16, y - 4, { press: down ? 1 : 0, scale: 0.72, lit: down });
+  blob(c, oval(...s.hand(1), 10, 11), bibi.palette[0][0], { ink: INK, line: 4.5, size: 11 });
+}
+
+// The remote-controlled car following x (and optionally y) keyframes.
+export function rolling(t, x, y = FLOOR) {
+  const { distance, speed } = travel(t, keysOf(x));
+  return {
+    x: track(t, x), y: track(t, y, FLOOR), speed,
+    spin: distance / 17,
+    dir: speed < -30 ? -1 : 1,
+    jiggle: clamp(-speed / 900, -0.8, 0.8) + 0.04 * Math.sin(t * 5),
+  };
+}
+
+// Draw the car (with the cake unless `bare`), leaning antenna and speed lines.
+export function drawRolling(c, r, { scale = 0.88, bare = false, squash = 1, dir = r.dir } = {}) {
+  const antenna = clamp(-r.speed / 800, -0.6, 0.6);
+  if (bare) car(c, r.x, r.y, { dir, spin: r.spin, antenna, scale });
+  else cakeOnCar(c, r.x, r.y, { dir, spin: r.spin, antenna, jiggle: r.jiggle, squash, scale });
+  if (Math.abs(r.speed) < 380) return;
+  c.strokeStyle = "rgba(255,255,255,0.9)"; c.lineWidth = 7; c.lineCap = "round";
+  for (const [dy, len] of [[-30, 90], [-74, 130], [-126, 70]]) {
+    c.beginPath(); c.moveTo(r.x - dir * 110 * scale, r.y + dy * scale); c.lineTo(r.x - dir * (110 + len) * scale, r.y + dy * scale); c.stroke();
+  }
+}
+
+// Motor sound for every keyframe segment in which the car actually moves.
+export function motors(keys, gain = 0.6) {
+  return keys.slice(1).flatMap(([t1, x1], i) => {
+    const [t0, x0] = keys[i];
+    const distance = Math.abs(x1 - x0), dur = Math.round((t1 - t0) * 100) / 100;
+    if (distance < 40 || dur <= 0) return [];
+    return [[t0, "n_motor", { dur: Math.min(dur, 3), rate: clamp(0.75 + distance / dur / 2400, 0.75, 1.15), gain: gain * 0.75 }]];
+  });
+}
+
+export function scene(spec) {
+  // `spec.watch` is what everyone without a focus of their own keeps an eye on.
+  const cast = (spec.cast ?? []).map((a) => (a.watch || !spec.watch ? a : { ...a, watch: spec.watch }));
+  const setAt = (t) => (typeof spec.set === "function" ? spec.set(t) : spec.set);
+  const byId = new Map(cast.map((c) => [c.id ?? c.who, c]));
+  // Where an actor's eyes should go when it watches someone or something.
+  const watch = (name, t) => {
+    const actor = byId.get(name);
+    if (actor) return [kf(t, keysOf(actor.x)), (actor.y === undefined ? FLOOR : track(t, actor.y)) - 200 - (actor.air ? kf(t, actor.air) : 0)];
+    return spec.things[name](t, {});
+  };
+  const poseOf = (actor, t, portrait = false) => actorState2(actor, t, watch, portrait);
+  const stateOf = (id, t, portrait = false) => poseOf(byId.get(id), t, portrait);
+
+  // Where a named actor or thing is: { x, y (centre), w, h }.
+  const locate = (name, t, portrait) => {
+    const actor = byId.get(name);
+    if (actor) {
+      const s = poseOf(actor, t, portrait);
+      const h = s.ch.height * 3.6 * s.scale;
+      return { x: s.x, y: s.y - (s.pose.lift ?? 0) * s.scale - h / 2, w: h * 0.55, h };
+    }
+    const thing = spec.things?.[name];
+    if (!thing) throw new Error(`${spec.id}: unknown subject "${name}"`);
+    const [x, y, w = 160, h = 180] = thing(t, { actor: (id) => stateOf(id, t, portrait), portrait });
+    return { x, y, w, h };
+  };
+
+  const shots = spec.shots;
+  const shotAt = (t) => shots.findLast((s) => s.t <= t + 1e-6) ?? shots[0];
+  const endOf = (shot) => shots[shots.indexOf(shot) + 1]?.t ?? spec.duration;
+
+  // Smoothed bounding span of the followed subjects.
+  function span(names, t, portrait, shot) {
+    let left = 0, right = 0, lead = 0, n = 0;
+    for (let i = -4; i <= 4; i++) {
+      const at = clamp(t + i * 0.07, shot.t, endOf(shot) - 0.01);
+      const found = names.map((name) => locate(name, at, portrait));
+      left += Math.min(...found.map((f) => f.x - f.w / 2));
+      right += Math.max(...found.map((f) => f.x + f.w / 2));
+      lead += found[0].x;
+      n++;
+    }
+    return { left: left / n, right: right / n, lead: lead / n };
+  }
+
+  function view(t, portrait) {
+    const shot = shotAt(t);
+    // A shot may compute its own camera.
+    if (shot.at) return shot.at(t, portrait);
+    const p = smooth(clamp((t - shot.t) / Math.max((shot.hold ?? endOf(shot) - shot.t), 0.001)));
+    const v = portrait ? (shot.v ?? {}) : shot;
+    const follow = portrait ? (v.follow ?? shot.follow) : shot.follow;
+    const to = v.to ?? {};
+    if (follow) {
+      const { left, right, lead } = span(follow, t, portrait, shot);
+      const need = right - left + (v.pad ?? (portrait ? 40 : 320));
+      if (portrait) {
+        const w = clamp(need, v.min ?? 520, v.max ?? 820);
+        // Too wide for a phone: stay with the lead subject.
+        const x = clamp((left + right) / 2, lead - w * 0.27, lead + w * 0.27);
+        return { x, w, anchor: v.anchor ?? 0.66 };
+      }
+      const zoom = clamp(1920 / need, v.min ?? 1.15, v.zoom ?? 1.9);
+      return { x: (left + right) / 2, y: v.y ?? FLOOR - 300 / zoom, zoom };
+    }
+    if (portrait) {
+      const x = v.x ?? shot.x, w = v.w ?? (1920 / shot.zoom) * 0.6;
+      return { x: lerp(x, to.x ?? (v.x === undefined ? (shot.to?.x ?? x) : x), p), w: lerp(w, to.w ?? w, p), anchor: v.anchor ?? 0.66 };
+    }
+    const end = { ...shot, ...shot.to };
+    return { x: lerp(shot.x, end.x, p), y: lerp(shot.y, end.y, p), zoom: lerp(shot.zoom, end.zoom, p) };
+  }
+
+  // Body sounds sit where they happen on screen; those far outside the frame are dropped.
+  const body = soundEvents(cast, spec.duration).flatMap(([t, sound, { x, ...opts }]) => {
+    const cam = view(t, false), half = 960 / cam.zoom, off = (x - cam.x) / half;
+    return Math.abs(off) > 1.25 ? [] : [[t, sound, { pan: Math.round(clamp(off, -1, 1) * 45) / 100, ...opts }]];
+  });
+
+  return {
+    id: spec.id,
+    duration: spec.duration,
+    shots,
+    cuts: shots.slice(1).map((s) => s.t),
+    ...(spec.transitionIn && { transitionIn: spec.transitionIn }),
+    ...(spec.transitionOut && { transitionOut: spec.transitionOut }),
+    ...(spec.irisAt && { irisAt: spec.irisAt }),
+    ...(spec.shake && { shake: spec.shake }),
+    music: spec.music,
+    ambience: spec.ambience,
+    sfx: [...(spec.sfx ?? []), ...body].filter(([t]) => t >= 0 && t < spec.duration),
+    // Posed actor at time t, for measurements and tests.
+    actor: (id, t) => stateOf(id, t),
+    camera: (t) => view(t, false),
+    vertical: (t) => view(t, true),
+    // Subjects each shot promises to keep on screen (checked by QA in both formats).
+    subjects(t, portrait) {
+      const shot = shotAt(t);
+      const names = (portrait ? (shot.v?.see ?? shot.see) : shot.see) ?? [];
+      return names.map((name) => ({ name, ...locate(name, t, portrait) }));
+    },
+    draw(g, now) {
+      const { c } = g;
+      // A freeze frame holds the action while the camera keeps easing in.
+      const t = Math.min(now, spec.freezeAt ?? Infinity);
+      const portrait = Boolean(g.portrait);
+      const api = { c, t, portrait, actor: (id) => stateOf(id, t, portrait), hand: (id, i) => handOf(stateOf(id, t, portrait), i), shot: shotAt(t) };
+      const set = setAt(t);
+      set.back(g, t + (spec.clock ?? 0), spec.state?.(t) ?? {});
+      spec.under?.(api);
+      const present = cast
+        .filter((a) => t >= (a.from ?? 0) && t < (a.to ?? Infinity))
+        .map((a) => ({ a, s: poseOf(a, t, portrait) }))
+        .sort((p, q) => (p.a.z ?? p.s.y) - (q.a.z ?? q.s.y));
+      let between = false;
+      for (const { a, s } of present) {
+        // Props at depth `spec.split` sit between actors behind and in front of them.
+        if (!between && spec.split !== undefined && (a.z ?? s.y) > spec.split) { spec.middle?.(api); between = true; }
+        perform(c, s.ch, { ...s, t });
+      }
+      if (!between) spec.middle?.(api);
+      spec.over?.(api);
+      set.front(g, t + (spec.clock ?? 0), spec.state?.(t) ?? {});
+      spec.hud?.(api);
+    },
+  };
+}

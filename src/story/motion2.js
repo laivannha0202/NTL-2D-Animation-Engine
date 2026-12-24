@@ -1,0 +1,401 @@
+// The performance layer behind every directed scene: fixed-length arms, eased state blends
+// with anticipation, overshoot and settle, living idles, eye tracking, soft expression
+// changes, and sound events produced by the same data that moves the body.
+// Everything is a pure function of time.
+import { kf, clamp, lerp, ease, progress, rand } from "../engine/math.js";
+import { smooth, travel, ring, blinking, step, window01 } from "../engine/anim.js";
+import { solveArm } from "../engine/ik.js";
+import { CAST } from "../assets/characters/cast.js";
+import { STYLE, locomote } from "../assets/characters/act.js";
+import { EXPRESSIONS } from "../assets/characters/toon.js";
+
+const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
+const FLOOR = 880;
+export const FPS = 30;
+export const snap = (t) => Math.round(t * FPS) / FPS;
+
+// Shoulders in rig space and the total arm length (upper + forearm). Birds have wings:
+// their length is the farthest a wing tip may sit from the wing root.
+export const ARMS = {
+  bruno: { shoulder: [78, -166], length: 104 },
+  bibi: { shoulder: [38, -100], length: 62 },
+  mimi: { shoulder: [44, -134], length: 78 },
+  toro: { shoulder: [56, -98], length: 66 },
+  zipp: { shoulder: [66, -108], length: 66 },
+  koko: { shoulder: [54, -226], length: 135, wing: true },
+  pipo: { shoulder: [33, -39], length: 46, wing: true },
+};
+
+// --- Easing ------------------------------------------------------------------
+
+/**
+ * Weight of a move over time: dips below zero (anticipation), rushes past one
+ * (overshoot), holds, eases out and rings once (settle). Position and speed are both
+ * continuous, so nothing starts or stops with a jolt.
+ */
+export function envelope(t, t0, t1, { rise = 0.3, fall = 0.36, anticipate = 0.14, overshoot = 1.5 } = {}) {
+  const lead = anticipate ? 0.18 : 0;
+  if (t < t0 - lead) return 0;
+  if (t < t0) return -anticipate * ease.inOutSine((t - t0 + lead) / lead);
+  if (t < t1) {
+    const p = clamp((t - t0) / rise), s = p * p * p * (p * (p * 6 - 15) + 10);
+    return -anticipate + (1 + anticipate) * (s + overshoot * 0.3 * p * Math.sin(Math.PI * p) ** 2);
+  }
+  if (t < t1 + fall) return 1 - ease.inOutSine((t - t1) / fall);
+  const p = (t - t1 - fall) / 0.3;
+  return p < 1 ? -0.06 * Math.sin(Math.PI * p) ** 2 : 0;
+}
+
+// Smooth deterministic noise in [-1, 1]: nothing repeats on a fixed beat.
+export function noise(t, seed) {
+  const i = Math.floor(t), f = smooth(t - i);
+  return lerp(rand(i + seed * 131.7), rand(i + 1 + seed * 131.7), f) * 2 - 1;
+}
+
+// Hands travel on arcs around the shoulder instead of straight through the body. When
+// the two directions nearly oppose, the arc swings out to the side, so it never flips.
+function arc(shoulder, from, to, w) {
+  const a = from.map((v, i) => v - shoulder[i]), b = to.map((v, i) => v - shoulder[i]);
+  const la = Math.hypot(...a) || 1, lb = Math.hypot(...b) || 1;
+  const ua = a.map((v) => v / la), ub = b.map((v) => v / lb);
+  const apart = (1 - ua.reduce((sum, v, i) => sum + v * ub[i], 0)) / 2;
+  const out = [Math.sign(shoulder[0]) * 1.3 * apart, 0, 0.7 * apart];
+  const mixed = ua.map((v, i) => (1 - w) * v + w * ub[i] + 2 * w * (1 - w) * out[i]);
+  const lm = Math.hypot(...mixed) || 1, radius = lerp(la, lb, clamp(w, -0.2, 1.15));
+  return mixed.map((v, i) => shoulder[i] + (v / lm) * radius);
+}
+
+const DEFAULTS = { sx: 1, sy: 1 };
+const lerpAny = (a, b, w) => (Array.isArray(b) ? b.map((v, i) => lerpAny(a?.[i] ?? 0, v, w)) : lerp(a ?? 0, b, w));
+
+// Move `pose` toward `fragment` by weight w. lift adds and sx/sy multiply so layers stack.
+function blend(who, pose, fragment, w) {
+  if (w === 0) return pose;
+  const out = { ...pose }, arms = ARMS[who], [lat, y] = arms.shoulder;
+  for (const [key, value] of Object.entries(fragment)) {
+    if (value === undefined) continue;
+    if (key === "lift") out.lift = (out.lift ?? 0) + value * w;
+    else if (key === "sx" || key === "sy") out[key] = (out[key] ?? 1) * lerp(1, value, w);
+    else if (key === "blink") out.blink = Math.max(out.blink ?? 0, value * clamp(w));
+    else if (key === "hands") out.hands = value.map((h, i) => arc([(i ? 1 : -1) * lat, y, 0], pose.hands[i], h, w));
+    else if (typeof value === "number" || Array.isArray(value)) out[key] = lerpAny(pose[key] ?? DEFAULTS[key], value, w);
+    else if (w > 0.5) out[key] = value;
+  }
+  return out;
+}
+
+// --- Idle, walking, flying ---------------------------------------------------
+
+const PERSONA = {
+  bruno: { rate: 0.45, sway: 5, head: 0.05 },
+  bibi: { rate: 1.5, sway: 4, head: 0.09 },
+  koko: { rate: 0.55, sway: 3, head: 0.035 },
+  mimi: { rate: 0.9, sway: 5, head: 0.08 },
+  toro: { rate: 0.3, sway: 3, head: 0.035 },
+  pipo: { rate: 1.3, sway: 2, head: 0.24 },
+  zipp: { rate: 0.8, sway: 2.5, head: 0.05 },
+};
+
+function idle(ch, t) {
+  const { seed, weight } = STYLE[ch.id], { rate, sway, head } = PERSONA[ch.id];
+  const n = (k, speed = 1) => noise(t * rate * speed + k * 7.3, seed + k);
+  const breathe = 1 + 0.017 * Math.sin((t * 2.5) / weight + n(1, 0.5));
+  // PIPO's head snaps from angle to angle; everyone else drifts.
+  const tilt = ch.id === "pipo" ? lerp(noise(Math.floor(t * 1.4), 9), noise(Math.floor(t * 1.4) + 1, 9), smooth(clamp(((t * 1.4) % 1) * 5 - 4))) : n(2, 0.8);
+  const pose = {
+    ...ch.pose,
+    sx: 1 / Math.sqrt(breathe), sy: breathe, lift: 0, lean: 0.012 * n(3, 0.7), roll: 0, tilt: head * tilt,
+    blink: blinking(t, seed), look: [0, 0], headYaw: 0,
+    hands: ch.pose.hands.map(([x, y, z], i) => [x + sway * n(4 + i, 1.2), y + sway * n(6 + i, 1.4), z]),
+  };
+  if (ch.id === "bibi") Object.assign(pose, { tail: 0.13 * n(8, 1.1), tailCurl: 0.3 * n(9, 0.8), ears: 0.2 * Math.max(0, n(10, 1.6)) });
+  if (ch.id === "mimi") pose.ears = 0.08 + 0.1 * n(8, 1.3);
+  if (ch.id === "koko") Object.assign(pose, { hairs: 0.25 * n(8, 1.5), spread: [0, 0], bend: [16, 16] });
+  if (ch.id === "pipo") pose.crest = 0.35 * n(8, 2);
+  if (ch.id === "zipp") pose.antenna = 0.2 * n(8, 1.6);
+  return pose;
+}
+
+// Relaxed arms hang nearly straight: idle and walking hands sit at almost full length.
+function relax(who, pose) {
+  const { shoulder: [lat, y], length, wing } = ARMS[who];
+  if (wing) return pose;
+  return {
+    ...pose,
+    hands: pose.hands.map((h, i) => {
+      const root = [(i ? 1 : -1) * lat, y, 0], d = h.map((v, j) => v - root[j]), l = Math.hypot(...d) || 1;
+      return d.map((v, j) => root[j] + (v / l) * length * 0.93);
+    }),
+  };
+}
+
+const speedAt = (keys, t) => travel(t, keys).speed;
+// How much of the walk pose applies: eases in and out instead of switching.
+function walking(keys, t) {
+  let sum = 0;
+  for (let i = -3; i <= 3; i++) sum += Math.abs(speedAt(keys, t + i * 0.035));
+  return smooth(clamp(sum / 7 / 150));
+}
+// Moments the actor comes to rest, for the follow-through after a stop.
+const stops = (keys) => keys.slice(1).filter(([, x], i) => Math.abs(x - keys[i][1]) > 30 && (keys[i + 2] === undefined || Math.abs(keys[i + 2][1] - x) < 8)).map(([t]) => t);
+
+const airAt = (actor, t) => (actor.air ? kf(t, actor.air) : 0);
+export const FLAP_HZ = 4;
+
+// 1 while PIPO sits on something above the floor (`perch: [[from, to]]`).
+const perched = (actor, t) => (actor.perch ?? []).reduce((most, [a, b]) => Math.max(most, window01(t, a, b - 0.2, 0.2, 0.2)), 0);
+
+// PIPO in the air: readable 4 Hz beats, body bobbing against the wings, a flare to land.
+function flight(pose, actor, t) {
+  const air = airAt(actor, t), w = smooth(clamp(air / 90)) * (1 - perched(actor, t));
+  if (!w) return pose;
+  const falling = clamp((airAt(actor, t - 0.06) - airAt(actor, t + 0.06)) / 24);
+  const flare = falling * (1 - smooth(clamp((air - 40) / 160)));
+  const beat = Math.sin(t * Math.PI * 2 * FLAP_HZ);
+  const angle = lerp(0.15 + 0.85 * beat, 1.05 + 0.2 * beat, flare);
+  const [lat, y] = ARMS.pipo.shoulder;
+  return blend("pipo", pose, {
+    hands: [-1, 1].map((side) => [side * (lat + 42 * Math.cos(angle)), y - 42 * Math.sin(angle), 0]),
+    feet: [[-10, -12, -8 + 22 * flare], [10, -12, -8 + 22 * flare]],
+    lift: -7 * Math.sin(t * Math.PI * 2 * FLAP_HZ - 0.7),
+    lean: 0.18 * (1 - flare) - 0.14 * flare,
+    crest: -0.5,
+  }, w);
+}
+
+// --- One actor at time t -----------------------------------------------------
+
+function expression(keys, t) {
+  const list = typeof keys === "string" || keys === undefined ? [[0, keys ?? "normal"]] : keys;
+  let i = 0;
+  while (i + 1 < list.length && list[i + 1][0] <= t) i++;
+  const next = EXPRESSIONS[list[i][1]], p = i ? progress(t, list[i][0], list[i][0] + 0.26) : 1;
+  if (p >= 1) return { face: next, blink: 0 };
+  const prev = EXPRESSIONS[list[i - 1][1]], w = ease.inOutSine(p);
+  const face = { ...(p < 0.5 ? prev : next) };
+  for (const key of ["size", "pupil", "lid", "brow", "raise"]) face[key] = lerpAny(prev[key], next[key], w);
+  // A half blink hides the moment the mouth and eyelid shape change.
+  return { face, blink: clamp(1 - Math.abs(p - 0.5) / 0.3) };
+}
+
+// Where the eyes go. `target(name, t)` gives the screen position of anything watchable.
+function gaze(actor, ch, t, target, x, y) {
+  if (!actor.watch) return [0, 0];
+  let dx = 0, dy = 0;
+  // Averaging the recent past makes the eyes lag and settle like real attention.
+  for (let i = 0; i < 6; i++) {
+    const at = Math.max(0, t - i * 0.05);
+    const name = actor.watch.findLast(([from]) => from <= at)?.[1];
+    if (!name) continue;
+    const [tx, ty] = target(name, at);
+    dx += clamp((tx - x) / 280, -1, 1);
+    dy += clamp((ty - (y - ch.height * 2.6)) / 240, -1, 1);
+  }
+  return [dx / 6, dy / 6];
+}
+
+const keysOf = (value) => (Array.isArray(value) ? value : [[0, value]]);
+const track = (t, value, fallback) => (value === undefined ? fallback : Array.isArray(value) ? kf(t, value) : value);
+
+function facing(spec, keys, t) {
+  if (spec.yaw !== undefined) return track(t, spec.yaw);
+  // Automatic: face the way you walk, turn through the front, rest half turned.
+  let sum = 0;
+  for (let i = -5; i <= 5; i++) {
+    const at = Math.max(0, t + i * 0.06);
+    const speed = speedAt(keys, at);
+    if (Math.abs(speed) > 25) sum += Math.sign(speed) * 1.25;
+    else {
+      let way = spec.look ?? 1;
+      const before = keys.filter(([k]) => k <= at);
+      if (spec.look === undefined) for (let j = 1; j < before.length; j++) if (before[j][1] !== before[j - 1][1]) way = Math.sign(before[j][1] - before[j - 1][1]);
+      sum += way * (spec.who === "bibi" ? 0.6 : 0.45);
+    }
+  }
+  return sum / 11;
+}
+
+// Walk or run is decided per keyframe segment, and the gait phase accumulates across
+// segments, so changing pace never makes the feet jump.
+// Fastest gait cycles per second that still read as legs and arms rather than a blur.
+const CADENCE = { walk: 2, run: 2.8 };
+function stride(actor, keys, t) {
+  const limit = (actor.runAt ?? (actor.who === "toro" ? 200 : 260)) * (actor.scale ?? 1) * 0.75;
+  const scale = actor.scale ?? 1, style = STYLE[actor.who];
+  let cycles = 0, run = Boolean(actor.run);
+  for (let i = 1; i < keys.length; i++) {
+    const [t0, x0] = keys[i - 1], [t1, x1, easing] = keys[i];
+    // walking() looks 0.1 s ahead, so the gait has to be chosen that early too.
+    if (t <= t0 - 0.11) break;
+    if (easing === "hold") continue;
+    const fast = actor.run ?? Math.abs(x1 - x0) / Math.max(t1 - t0, 0.001) > limit;
+    const moved = Math.abs((t >= t1 ? x1 : kf(t, keys)) - x0);
+    const gait = fast ? "run" : "walk", length = style[gait].stride * scale;
+    // A sprint takes longer strides instead of faster ones (eased moves peak at 1.6x).
+    const whole = Math.abs(x1 - x0) / length, most = (CADENCE[gait] * (t1 - t0)) / 1.6;
+    cycles += (moved / length) * (whole > most ? most / whole : 1);
+    if (t <= t1) run = fast;
+  }
+  return { run, distance: cycles * style[run ? "run" : "walk"].stride };
+}
+
+const wrap = (angle) => angle - Math.PI * 2 * Math.round(angle / (Math.PI * 2));
+const tidy = (fragment) => {
+  const out = { ...fragment };
+  if (out.roll !== undefined) out.roll = wrap(out.roll);
+  if (out.headYaw !== undefined) out.headYaw = wrap(out.headYaw);
+  return out;
+};
+
+export function actorState2(actor, t, target, portrait = false) {
+  const ch = CHARACTERS[actor.who], arms = ARMS[actor.who];
+  const over = (portrait && actor.portrait) || {};
+  const spec = { ...actor, ...over };
+  const scale = spec.scale ?? 1;
+  const keys = keysOf(spec.x);
+  const speed = speedAt(keys, t);
+  const x = kf(t, keys) + (over.dx ?? 0), y = track(t, spec.y, FLOOR);
+  const yaw = facing(spec, keys, t);
+  const context = { yaw, x, y, scale };
+  let pose = idle(ch, t + (spec.phase ?? 0));
+
+  const w = spec.air || spec.gait === "none" ? 0 : walking(keys, t);
+  if (w > 0) {
+    const { run, distance } = stride(spec, keys, t);
+    const gait = locomote(ch, distance, { run, yaw, t });
+    delete gait.blink;
+    // A calmer arm swing: at full size on a short arm it reads as flicker.
+    gait.hands = gait.hands.map((h, i) => [h[0], h[1], ch.pose.hands[i][2] + (h[2] - ch.pose.hands[i][2]) * 0.42]);
+    if (spec.who === "koko" && !run) Object.assign(gait, { hands: undefined, spread: undefined, bend: undefined });
+    pose = blend(spec.who, pose, gait, w);
+  }
+  pose = relax(spec.who, pose);
+  // Timing: lean into a start, lean back into a stop, then bounce and let the loose parts
+  // arrive late.
+  if (spec.who !== "pipo") {
+    const side = Math.sign(Math.sin(yaw)) || 1;
+    const accel = (speedAt(keys, t + 0.09) - speedAt(keys, t - 0.09)) / 0.18;
+    pose.lean += clamp((accel * side) / 8000, -0.13, 0.13);
+  }
+  const lag = Math.abs(speedAt(keys, t - 0.16));
+  let settle = 0;
+  for (const at of stops(keys)) settle += ring(t, at, 2.4, 5);
+  pose.sy *= 1 - 0.09 * settle;
+  pose.sx *= 1 + 0.06 * settle;
+  if (spec.who === "bruno") pose.flap = (pose.flap ?? 0) + Math.min(lag / 18, 50) + 26 * settle;
+  if (spec.who === "bibi") {
+    const turning = facing(spec, keys, t - 0.14) - yaw;
+    pose.tail += clamp(lag / 1400, 0, 0.3) + 0.35 * settle + 0.16 * clamp(turning, -1.5, 1.5);
+    pose.tailCurl += 0.5 * settle - 0.2 * clamp(turning, -1.5, 1.5);
+    pose.ears += clamp(lag / 900, 0, 0.45);
+  }
+  if (spec.who === "mimi") pose.ears += clamp(lag / 900, 0, 0.4) + 0.4 * settle;
+  if (spec.who === "zipp") Object.assign(pose, { antenna: pose.antenna - clamp(lag / 800, 0, 0.8) * (Math.sign(speed) || 1) + 0.8 * settle, spin: stride(spec, keys, t).distance / 23 });
+
+  // Scene acts: [from, to, act] held for that window and eased in and out.
+  for (const [t0, t1, act] of spec.acts ?? []) {
+    const timing = { rise: Math.min(0.28, (t1 - t0) / 3), fall: 0.3, anticipate: 0, overshoot: 0.6, ...act.timing };
+    const k = envelope(t, t0, t1, timing);
+    if (k !== 0) pose = blend(spec.who, pose, tidy(act(ch, clamp(t, t0, t1 - 0.001), t0, t1, context)), k);
+  }
+  for (const move of spec.moves ?? []) {
+    const k = envelope(t, move.t0, move.t1, move);
+    if (k !== 0) pose = blend(spec.who, pose, tidy(move.pose(t, context)), k);
+  }
+  if (spec.who === "pipo") pose = flight(pose, spec, t);
+  pose.lift = (pose.lift ?? 0) + airAt(spec, t) / scale;
+
+  const look = gaze(spec, ch, t, target, x, y);
+  pose.look = [clamp(pose.look[0] + look[0], -1, 1), clamp(pose.look[1] + look[1], -1, 1)];
+  pose.tilt += 0.05 * look[0];
+  const { face, blink } = expression(spec.face, t);
+  pose.blink = clamp(Math.max(pose.blink ?? 0, blink));
+
+  if (arms.wing) {
+    const [lat, sy] = arms.shoulder;
+    pose.hands = pose.hands.map((h, i) => {
+      const root = [(i ? 1 : -1) * lat, sy, 0], d = h.map((v, j) => v - root[j]), l = Math.hypot(...d);
+      return l > arms.length ? d.map((v, j) => root[j] + (v / l) * arms.length) : h;
+    });
+    if (pose.spread) pose.spread = pose.spread.map((v) => clamp(v));
+    pose.wingRoot = spec.who === "koko";
+  } else pose.armLength = arms.length;
+
+  const state = { who: spec.who, ch, x, y, scale, yaw, pose, face, speed };
+  state.hand = (i) => handWorld(state, i);
+  return state;
+}
+
+// Screen position of a hand after every transform the rig applies, so held props stay in it.
+export function handWorld({ who, ch, x, y, scale, yaw, pose }, i) {
+  const { shoulder: [lat, sy] } = ARMS[who], side = i ? 1 : -1;
+  const wrist = pose.armLength ? solveArm([side * lat, sy, 0], pose.hands[i], pose.armLength + (pose.stretch?.[i] ?? 0), side).wrist : pose.hands[i];
+  let px = (wrist[0] * Math.cos(yaw) + wrist[2] * Math.sin(yaw)) * pose.sx, py = wrist[1] * pose.sy;
+  const turn = (angle) => { [px, py] = [px * Math.cos(angle) - py * Math.sin(angle), px * Math.sin(angle) + py * Math.cos(angle)]; };
+  turn((pose.lean ?? 0) * Math.sin(yaw));
+  py += ch.center;
+  turn(pose.roll ?? 0);
+  py -= ch.center;
+  return [x + px * scale, y + (py - (pose.lift ?? 0)) * scale];
+}
+
+// --- Sound events from the same motion ---------------------------------------
+
+/**
+ * Every sound the cast's bodies make, as [time, sound, options]. Footfalls and landings are
+ * read from the pose that is drawn; acts and moves declare their own contacts. `options.x`
+ * is where it happens, so the scene can place it left or right.
+ */
+export function soundEvents(cast, duration) {
+  const events = [];
+  for (const actor of cast) {
+    const from = actor.from ?? 0, to = Math.min(duration, actor.to ?? duration);
+    const bare = { ...actor, watch: undefined };
+    const keys = keysOf(actor.x), style = STYLE[actor.who];
+    const add = (t, sound, opts = {}) => {
+      const at = snap(t);
+      if (at >= from && at < to) events.push([at, sound, { x: kf(at, keys), ...opts }]);
+    };
+    for (const [t0, t1, act] of actor.acts ?? []) for (const [t, sound, opts] of act.events?.(t0, t1, actor) ?? []) add(t, sound, opts);
+    for (const move of actor.moves ?? []) for (const [t, sound, opts] of move.events ?? []) add(t, sound, opts);
+    if (actor.who === "zipp") {
+      for (let i = 1; i < keys.length; i++) {
+        const [t0, x0] = keys[i - 1], [t1, x1, easing] = keys[i];
+        if (easing !== "hold" && Math.abs(x1 - x0) > 40) add(t0, "n_motor", { dur: Math.min(t1 - t0, 3), rate: 0.8, gain: 0.3 });
+      }
+      continue;
+    }
+    let before, peak = [0, 0], air = 0, high = 0, flying = false;
+    for (let f = Math.ceil(from * FPS); f < to * FPS; f++) {
+      const t = f / FPS, { ch, pose } = actorState2(bare, t);
+      if (actor.who === "pipo") {
+        const up = airAt(actor, t) > 4 && !perched(actor, t);
+        if (up && !flying && f > from * FPS) add(t, "n_takeoff", { gain: 0.3 });
+        if (!up && flying) add(t, "n_step_soft", { gain: 0.3 });
+        // A wing beat is heard where the wing starts its way down.
+        const phase = (v) => Math.floor(v * FLAP_HZ - 0.25);
+        if (up && flying && phase(t) !== phase(t - 1 / FPS)) add(t, "n_flap", { gain: 0.11 });
+        flying = up;
+        continue;
+      }
+      const lift = pose.lift ?? 0;
+      high = Math.max(high, lift);
+      // Coming down from a real jump or tumble.
+      if (lift < 6 && air >= 6 && high > 40) add(t, "n_thud", { gain: clamp(0.25 + high / 500, 0.25, 0.65) * clamp(style.weight, 0.6, 1.2) });
+      if (lift < 6) high = 0;
+      air = lift;
+      const feet = pose.feet.map((foot) => ch.pose.feet[0][1] - foot[1]);
+      feet.forEach((h, i) => {
+        peak[i] = Math.max(peak[i], h);
+        if (before && h < 0.5 && before[i] >= 0.5 && Math.abs(lift) < 40) {
+          // As loud as the step was high.
+          const size = clamp(peak[i] / style.walk.lift);
+          add(t, style.weight < 0.8 ? "n_step_soft" : "n_step", { gain: clamp(0.45 * style.weight, 0.3, 0.7) * (0.4 + 0.6 * size) });
+          peak[i] = 0;
+        }
+      });
+      before = feet;
+    }
+  }
+  return events.sort((a, b) => a[0] - b[0]);
+}
