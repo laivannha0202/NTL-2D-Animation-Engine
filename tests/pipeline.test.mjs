@@ -1,7 +1,7 @@
 // Integration tests with the installed Chrome and FFmpeg. Uses a throwaway episode.
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
-import { copyFileSync, cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, config, tools, run } from "../pipeline/env.mjs";
 import { render, segmentJobs, renderSlot, renderSegment, drawInOrder } from "../pipeline/render.mjs";
@@ -19,7 +19,12 @@ const cleanup = () => {
   rmSync(join(ROOT, "cache", "qa"), { recursive: true, force: true });
   for (const f of readdirSync(join(ROOT, "output"))) if (f.startsWith(ID)) rmSync(join(ROOT, "output", f));
 };
-before(() => { cleanup(); cpSync(join(ROOT, "episodes", "ep001-qua-tao"), dir, { recursive: true }); });
+before(() => {
+  // A fresh clone has no output folder yet (git ignores it).
+  mkdirSync(join(ROOT, "output"), { recursive: true });
+  cleanup();
+  cpSync(join(ROOT, "episodes", "ep001-qua-tao"), dir, { recursive: true });
+});
 after(cleanup);
 
 let good;
