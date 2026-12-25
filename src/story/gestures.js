@@ -137,7 +137,8 @@ export const point = (ch, dx, yaw) => {
   const way = Math.sign(dx) || 1, sin = Math.sin(yaw);
   const i = Math.abs(sin) > 0.85 ? (sin > 0 ? 0 : 1) : way > 0 ? 1 : 0;
   const contacts = [null, null];
-  contacts[i] = { dir: [Math.cos(yaw) * way, -0.14, sin * way], thrust: 0.32 };
+  // ZIPP's arm goes out below its screen, level rather than rising.
+  contacts[i] = { dir: [Math.cos(yaw) * way, ch.id === "zipp" ? 0.02 : -0.14, sin * way], thrust: 0.32, under: true };
   return {
     contacts, elbow: elbows(0), look: [way, -0.1], headYaw: 0.45 * way * Math.cos(yaw), mouth: "O",
     lean: lean(ch, 0.14 * way * sin), roll: 0.07 * way * Math.cos(yaw), tilt: tilt(ch, 0.1 * way),

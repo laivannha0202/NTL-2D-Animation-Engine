@@ -64,7 +64,7 @@ export function applyContacts(pose, ch, { shoulder: [lat, sy], length }, yaw, ar
   // First what each contact needs from the shoulder and the head at full weight.
   const plans = pose.contacts.map((c) => {
     const side = c.i ? 1 : -1;
-    const slide = c.mark && c.mark !== "eye" && c.mark !== "temple" && c.mark !== "cheek" ? SLIDE[ch.id] ?? 0 : 0;
+    const slide = c.under || (c.mark && c.mark !== "eye" && c.mark !== "temple" && c.mark !== "cheek") ? SLIDE[ch.id] ?? 0 : 0;
     const base = add(add([side * lat, sy, 0], given[c.i]), [0, slide, 0]);
     let shift = add([0, -(c.shrug ?? 0) * length, 0], c.thrust ? unit(c.dir) : [0, 0, 0], (c.thrust ?? 0) * length), bow = 0;
     if (c.mark) {
