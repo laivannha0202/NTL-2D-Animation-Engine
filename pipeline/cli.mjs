@@ -173,7 +173,7 @@ async function main() {
     case "motion": {
       const { motionCheck } = await import("./motion-check.mjs");
       for (const { scene, actors } of await motionCheck(need(args[0], "episode"))) {
-        for (const a of actors) console.log(`${scene}\t${a.id}\tbone ${a.boneError}\tlimits ${a.limitFrames}\t${a.flags.join("; ") || "ok"}`);
+        for (const a of actors) console.log(`${scene}\t${a.id}\tbone ${a.boneError}\tlimits ${a.limitFrames}\tfoot ${a.feet ? `slide ${a.feet.slide} (mean ${a.feet.mean}) float ${a.feet.float} px` : "-"}\t${a.flags.join("; ") || "ok"}`);
       }
       return;
     }

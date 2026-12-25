@@ -1,6 +1,6 @@
 // Chestnut Valley Pals art system: outline colour, the ten expressions, eyes, mouths, limbs.
 import { TAU } from "../../engine/math.js";
-import { solveArm } from "../../engine/ik.js";
+import { solveArm, solveKnee } from "../../engine/ik.js";
 import { drawRig, blob, oval, stroke, taper } from "../../engine/rig.js";
 
 export const INK = "#4a3040";
@@ -79,7 +79,9 @@ export function eyeParts({ rx, rz, y, phi, ew, eh, pupil, skin, brow = INK, line
         }
         if (lashes && !ex.arc) stroke(c, [[x + side * w * 0.75, y - h * 0.62], [x + side * (w + 9 * s.squeeze), y - h * 0.95]], INK, line * 0.7);
         const i = side < 0 ? 0 : 1;
-        const by = y - eh * ex.size - browGap - ex.raise[i];
+        // A brow never rides higher above its eye than in the widest approved expression,
+        // so a popped eye cannot lift it off the face.
+        const by = y - Math.min(eh * ex.size + browGap + ex.raise[i], eh * EXPRESSIONS.panic.size + browGap + EXPRESSIONS.panic.raise[i]);
         // outer end, inner end
         stroke(c, [
           [x + side * w * 0.85, by - ex.brow[i] * 10],
@@ -209,7 +211,13 @@ export function legParts({ side, hip: [lat, y], r, color, foot, footColor = colo
     {
       name: `leg${suffix}`, pivot: [side * lat, y, 0], depth,
       draw(c, { v, p }) {
-        taper(c, [v.at(side * lat, y), v.at(...p.feet[i])], () => r, color, { line, ink: INK });
+        const a = v.at(side * lat, y), b = v.at(...p.feet[i]);
+        if (!p.legLength) return taper(c, [a, b], () => r, color, { line, ink: INK });
+        // With `pose.legLength` the leg has a knee; `pose.knee` (0..1) fades the bend in,
+        // so the standing silhouette stays exactly as designed.
+        const [kx, ky] = v.at(...solveKnee([side * lat, y, 0], p.feet[i], p.legLength, p.kneeBend));
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, k = 1.25 * (p.knee ?? 0);
+        taper(c, [a, [mx + (kx - mx) * k, my + (ky - my) * k], b], () => r, color, { line, ink: INK });
       },
     },
     {

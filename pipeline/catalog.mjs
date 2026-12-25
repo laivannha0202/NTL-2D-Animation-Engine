@@ -41,6 +41,7 @@ const ACTS = {
   "A.adjustGlasses": ["Interaction", "chỉnh kính", 1.6, 1, ["koko"]],
   "A.sweep": ["Interaction", "quét nhà", 2.5, 1, ["koko"], "vẽ chổi trong `over`"],
   "A.yawn": ["Emotion", "ngáp, vươn vai", 2, 1],
+  "A.sleep": ["Emotion", "ngủ gật, thở chậm", 3, 1],
   "A.think": ["Emotion", "gãi đầu nghĩ", 1.6, 1],
   "A.wrench": ["Interaction", "cầm cờ lê", 2, 1, ["toro"]],
   "A.point": ["Interaction", "chỉ về một phía", 1.4, 1],
@@ -71,6 +72,9 @@ const AUTOMATIC = [
   ["Turn", "`yaw` bỏ trống thì quay theo hướng đi", "mọi nhân vật"],
   ["Flying", "`air` keyframe, `perch`; 4 nhịp/s, tiếng cánh tự sinh", "PIPO"],
   ["Gaze", "`watch: [[t, tên]]`, mắt trễ và ổn định", "mọi nhân vật"],
+  ["Planted feet (`motion: 3`)", "lịch bước từ `x`/`y`: chân trụ đứng yên trên đất, gối IK, bước chỉnh khi dừng và xoay tại chỗ", "trừ ZIPP và PIPO đang bay"],
+  ["Gaze chain (`motion: 3`)", "mắt trước, đầu sau theo `REACTION` từng nhân vật, thân sau cùng; chớp khi đổi chú ý; không có `watch` thì thỉnh thoảng liếc", "trừ PIPO"],
+  ["Anticipation / Brake / Sprint (`motion: 3`)", "nhún trước khi lao, hạ thân khi phanh, đổ người khi nước rút, nảy theo bước, bụi `step` khi chạy nhanh", "nhân vật có chân"],
   ["Follow-through", "ngả theo gia tốc, nảy khi dừng, bụng/đuôi/tai trễ", "mọi nhân vật"],
 ];
 

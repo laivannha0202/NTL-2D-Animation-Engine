@@ -82,6 +82,11 @@ export const A = {
   }, { timing: { rise: 0.45, fall: 0.4, overshoot: 0.5 }, events: (t0, t1) => [[t0, "n_cloth", { gain: 0.35 }], [t0 + (t1 - t0) * 0.65, "n_tick", { gain: 0.45 }]] }),
   // Broom strokes held in both wings.
   sweep: () => made((ch, t) => ({ hands: [[-30 + Math.sin(t * 5) * 24, -170, 80], [50 + Math.sin(t * 5) * 24, -130, 80]], spread: [0.2, 0.2], bend: [26, 26], lean: 0.08, look: [0.4, 0.8] }), { events: (t0, t1) => Array.from({ length: Math.floor((t1 - t0) / 1.26) }, (_, i) => [t0 + 0.3 + i * 1.26, "n_cloth", { gain: 0.3 }]) }),
+  // Dozing on the feet: eyes shut, head nodding, slow deep breaths.
+  sleep: () => (ch, t, t0, t1) => {
+    const k = env(t, t0, t1, 0.5), breath = Math.sin((t - t0) * 2.1);
+    return { blink: k > 0.6 ? 1 : 0, tilt: 0.19 * k + 0.02 * breath, sy: 1 - 0.035 * k + 0.02 * breath, sx: 1 + 0.02 * k - 0.01 * breath };
+  },
   yawn: () => (ch, t, t0, t1) => {
     const k = env(t, t0, t1, 0.4);
     return { ...hands(ch, [[-92, -150, 10], [34, -168, 70]], k), tilt: -0.14 * k, sy: 1 + 0.08 * k, blink: k > 0.45 ? 1 : 0 };

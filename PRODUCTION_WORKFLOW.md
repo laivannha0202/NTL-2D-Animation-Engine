@@ -8,7 +8,7 @@
 | 4. Animatic (storyboard) | pose chính, chưa chau chuốt | `npm run sheet -- ep002` | có |
 | 5. Diễn xuất | keyframe, biểu cảm, `sfx` | `npm run frame -- ep002 3.5` | có |
 | 6. Xem thử | 640×360 | `npm run preview -- ep002` | không |
-| 6b. Liên tục | khung tay, đuôi, squash cần xem lại | `npm run motion -- ep002` | có |
+| 6b. Liên tục | khung tay, đuôi, squash cần xem lại; chân trượt (px/frame) | `npm run motion -- ep002` | có |
 | 7. Render | `output/ep002-full.mp4` | `npm run render -- ep002` | không |
 | 8. QA | `output/ep002-full.qa.json` | `npm run qa -- ep002` | không |
 | 9. Bản dọc, HD | | `--profile vertical` / `hd` | không |

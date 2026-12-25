@@ -21,13 +21,19 @@ description: Sản xuất tập hoặc cảnh hoạt hình 2D không lời bằn
 | Lệnh | `PRODUCTION_WORKFLOW.md` |
 
 Không đọc `src/engine/`, `src/story/`, `src/assets/characters/` để làm một tập. Chỉ mở khi catalog không đủ hoặc engine lỗi.
+Không đọc `cache/`, `output/`, `renders/` (trừ ảnh sheet cần xem), tài liệu `*_REPORT.md`, hay scene của tập khác ngoài `templates/scene.js`.
+Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/common.js`.
+
+## Engine cho cảnh mới
+
+`motion: 3` trong `scene()` (template đã bật): chân trụ đứng yên, gối gập, bước chỉnh khi dừng, mắt → đầu → thân, tự lấy đà và phanh. Đừng thêm `run`, `lean` hay `sfx` bước chân để giả những thứ này. Cảnh đã duyệt không bật, giữ nguyên hình.
 
 ## Luồng
 
 1. Ý tưởng → nhịp → người dùng duyệt nếu là tập mới.
 2. `npm run new -- <id>`; điền `episodes/<id>/storyboard.js`; `npm run storyboard -- <id>`.
 3. Dựng từng cảnh: `npm run scene -- <id> <tên>`. Chọn act và đạo cụ có sẵn trước khi viết pose mới.
-4. `npm run sheet -- <id>` (và `--profile vertical`), `npm run motion -- <id>`.
+4. `npm run sheet -- <id>` (và `--profile vertical`), `npm run motion -- <id>` (cột `foot slide` phải bằng 0 với `motion: 3`).
 5. `npm run render -- <id>`, `npm run qa -- <id>`.
 6. Giao video cho người dùng xem và nghe. Không tự nhận là tự nhiên, hài hay nghe ổn.
 

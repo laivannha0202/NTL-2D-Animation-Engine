@@ -13,6 +13,7 @@
 - Kiểm tra hình bằng `npm run sheet -- <ep>` (một ảnh cho cả tập), không xem từng frame.
 - Kiểm tra video bằng `npm run qa -- <ep>`; không tự phân tích thứ script đã kiểm được.
 - Render xác định: trong `src/` và `episodes/` không dùng `Math.random`, `Date`, hay trạng thái giữa các frame.
+- Cảnh mới dùng `motion: 3`; không bật cho cảnh đã duyệt khi người dùng chưa đồng ý.
 - Âm thanh khai báo trong `sfx` của scene bằng cùng hằng số thời gian với chuyển động.
 - Sửa `src/` hoặc `pipeline/`: chạy `npm test`.
 - Một agent làm một việc. Không cài dependency hay skill mới khi chưa được duyệt.

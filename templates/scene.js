@@ -11,6 +11,7 @@ export default scene({
   id: "__NAME__",
   duration: 6,
   set: yard, // house kitchen living yard workshop
+  motion: 3, // planted feet, knees, eyes → head → body, anticipation and brake
   cast: [
     {
       who: "bruno", x: [[0, 560], [AT.run, 560], [AT.stop, 960, "outQuad"]],

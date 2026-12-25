@@ -1,4 +1,4 @@
-# Benchmark render (2026-12-23)
+# Benchmark render
 
 i9-8950HK (6C/12T), 64 GB, UHD 630, FFmpeg 9.1, Chrome 159. Frame thật của `ep001-qua-tao`, 1920×1080, 30 fps.
 Chạy lại: `npm run bench -- ep001-qua-tao` (ghi `cache/bench.json`, `render` tự dùng).
@@ -54,6 +54,10 @@ QSV 72 fps, VMAF 97,2 so với libx264 54 fps, VMAF 97,5. Worker 1/2/3/4/6: 15,1
 ## Đo lại sau nâng cấp hài (2026-12-24, `npm run bench -- comedy-after`, cảnh 60 fps)
 
 QSV 75,6 fps (VMAF 96,6, CPU 39%) so với libx264 63,5 fps (VMAF 97,1, CPU 84%). Worker 1/2/3/4/6: 14,4 / 21,8 / **24,6** / 26,1 / 23,5 fps, RAM 0,4–2,6 GB. Khuyến nghị giữ **3**. Demo 24 s (1440 frame, một cảnh, một worker): 88–89 s render mỗi bản.
+
+## Đo lại với `motion: 3` (2026-12-25, `npm run bench -- acting-after`, cảnh 36 s 30 fps)
+
+QSV 75,2 fps (VMAF 96,7, CPU 42%) so với libx264 66,8 fps (VMAF 97,3, CPU 88%). Worker 1/2/3/4/6: 13,3 / **20,1** / 18,1 / 17,5 / 17,4 fps, RAM 0,5–2,7 GB. Lần đo này khuyến nghị **2** (`cache/bench.json`, `render` tự dùng). Số dao động giữa các lần đo; nhiệt độ không đo được. Demo 1080 frame, một worker: 81–83 s mỗi bản.
 
 ## Ước tính phim 5 phút
 

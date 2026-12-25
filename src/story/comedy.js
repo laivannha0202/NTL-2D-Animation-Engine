@@ -125,9 +125,12 @@ export function smear(c, state, weight, direction) {
   // Each streak leaves from behind the body: coloured blade first, a white line inside it.
   for (const [level, length, thick, alpha] of [[0.78, 0.8, 0.12, 0.7], [0.5, 1.15, 0.17, 0.8], [0.22, 0.65, 0.1, 0.65]]) {
     const top = y - height * level, half = height * thick * 0.5;
-    const near = x - direction * height * 0.22, far = near - direction * height * length * weight;
+    // The blade starts inside the body, which is drawn over it, and thins out behind.
+    const near = x - direction * height * 0.04, far = x - direction * height * (0.22 + length * weight);
+    const fade = c.createLinearGradient(near, top, far, top);
+    fade.addColorStop(0.45, color); fade.addColorStop(1, `${color}00`);
     c.globalAlpha = alpha * weight;
-    c.fillStyle = color;
+    c.fillStyle = fade;
     c.beginPath(); c.moveTo(near, top - half); c.quadraticCurveTo((near + far) / 2, top - half * 0.8, far, top);
     c.quadraticCurveTo((near + far) / 2, top + half * 0.8, near, top + half); c.closePath(); c.fill();
     c.strokeStyle = "#fff"; c.lineWidth = 6; c.lineCap = "round";
@@ -141,6 +144,8 @@ export function smear(c, state, weight, direction) {
 // --- Dust and impact ---------------------------------------------------------
 
 export const FX = {
+  // A footfall at speed; the step itself is already heard.
+  step: { life: 0.35, sounds: [] },
   takeoff: { life: 0.5, sounds: [["n_whoosh", 0.45]] },
   skid: { life: 0.7, sounds: [["n_skid", 0.6]] },
   land: { life: 0.6, sounds: [["n_thud", 0.55]] },
@@ -158,7 +163,13 @@ export function drawFx(c, kind, x, y, age, direction = 1) {
   if (p < 0 || p >= 1) return;
   c.save();
   const fade = 1 - p * p, out = ease.outQuad(p);
-  if (kind === "skid") {
+  if (kind === "step") {
+    // Three grains thrown back off the sole: they rise, then fall under their own weight.
+    for (let i = 0; i < 3; i++) {
+      const vx = -direction * (60 + rand(i + 3) * 120), vy = -(110 + rand(i + 7) * 90);
+      puff(c, x - direction * 14 + vx * age, Math.min(y, y - 6 + vy * age + 420 * age * age), 6 + 9 * p * (0.5 + rand(i)), 5 + 7 * p, fade);
+    }
+  } else if (kind === "skid") {
     for (let i = 0; i < 9; i++) {
       // Puffs are born one after another along the braking distance.
       const born = i * 0.05, q = (age - born) / (FX.skid.life - born);

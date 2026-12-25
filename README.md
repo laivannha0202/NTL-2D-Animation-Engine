@@ -18,6 +18,9 @@ npm run render -- ep001-qua-tao --profile vertical   # 1080x1920
 npm run qa -- ep001-qua-tao
 npm test                                             # khoảng 2–3 phút
 npm run render -- comedy-after                       # demo hài 24 s
+npm run render -- acting-after                       # demo diễn xuất 36 s (motion: 3)
+node pipeline/compare.mjs acting-before acting-after acting-compare   # so sánh trái/phải
+npm run motion -- acting-after                       # sai số chân trượt, giật tay
 ```
 
 ## Tài liệu

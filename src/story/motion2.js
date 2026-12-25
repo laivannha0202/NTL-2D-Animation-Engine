@@ -1,7 +1,8 @@
 // The performance layer behind every directed scene: fixed-length arms, eased state blends
 // with anticipation, overshoot and settle, living idles, eye tracking, soft expression
 // changes, and sound events produced by the same data that moves the body.
-// Everything is a pure function of time.
+// `motion: 3` adds planted feet with knees, the eyes → head → body gaze chain and body
+// accents from the legs. Everything is a pure function of time.
 import { kf, clamp, lerp, ease, progress, rand } from "../engine/math.js";
 import { smooth, travel, ring, blinking, step, window01 } from "../engine/anim.js";
 import { solveArm } from "../engine/ik.js";
@@ -9,6 +10,7 @@ import { CAST } from "../assets/characters/cast.js";
 import { STYLE, locomote } from "../assets/characters/act.js";
 import { EXPRESSIONS } from "../assets/characters/toon.js";
 import { LIMITS, shape } from "./comedy.js";
+import { LEGS, planSteps, stepsAt, lockFeet, lastFootfall, locomotionState, bodyAccent } from "./locomotion.js";
 
 const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
 const FLOOR = 880;
@@ -251,6 +253,90 @@ const tidy = (fragment) => {
   return out;
 };
 
+// --- motion: 3 ---------------------------------------------------------------
+
+// Seconds a character needs before the head follows the eyes.
+export const REACTION = { bruno: 0.14, bibi: 0.05, koko: 0.09, mimi: 0.1, toro: 0.24, pipo: 0.03, zipp: 0.08 };
+
+// One footstep plan per actor and format: built from its keyframes, then only read.
+const plans = new WeakMap();
+function planFor(actor, spec, keys, portrait) {
+  if (!(spec.motion >= 3) || !LEGS[spec.who] || spec.air || spec.gait === "none") return null;
+  let formats = plans.get(actor);
+  if (!formats) plans.set(actor, (formats = []));
+  const key = Number(portrait && Boolean(actor.portrait));
+  const dx = (portrait && actor.portrait?.dx) || 0;
+  const tracks = [keys, spec.y, spec.yaw].filter(Array.isArray);
+  return (formats[key] ??= planSteps({
+    who: spec.who,
+    at: (t) => [kf(t, keys) + dx, track(t, spec.y, FLOOR)],
+    yaw: (t) => facing(spec, keys, t),
+    scale: spec.scale ?? 1,
+    feet: CHARACTERS[spec.who].pose.feet,
+    style: STYLE[spec.who],
+    runAbove: (spec.runAt ?? (spec.who === "toro" ? 200 : 260)) * 0.75,
+    run: spec.run,
+    end: Math.max(...tracks.map((list) => list.at(-1)[0]), 0) + 2,
+  }));
+}
+
+// Average of a sampled plan value around t, so walk and run never switch in one frame.
+const around = (read, t) => { let sum = 0; for (let i = -3; i <= 3; i++) sum += read(Math.max(0, t + i * 0.04)); return sum / 7; };
+
+// The walk/run pose whose arms, bob and tail share the feet's phase. Feet are left to the plan.
+function stepping(ch, plan, steps, yaw, t) {
+  const run = smooth(around((at) => Number(stepsAt(plan, at).run), t));
+  const of = (running) => locomote(ch, steps.phase * STYLE[ch.id][running ? "run" : "walk"].stride, { run: running, yaw, t });
+  const walk = of(false), fast = of(true);
+  const mixed = {};
+  for (const key of Object.keys(walk)) {
+    if (key === "feet" || key === "blink") continue;
+    const a = walk[key], b = fast[key];
+    mixed[key] = typeof a === "number" || Array.isArray(a) ? lerpAny(a, b ?? a, run) : run > 0.5 ? b : a;
+  }
+  for (const key of Object.keys(fast)) if (!(key in walk) && key !== "feet" && key !== "blink") mixed[key] = fast[key];
+  return mixed;
+}
+
+// Dip before a dash, brace while braking, flatten at a sprint, and feel every footfall.
+function accents(pose, who, plan, steps, yaw, t) {
+  const { windup, brake, sprint } = bodyAccent(plan, t);
+  const side = Math.sign(Math.sin(yaw)) || 1;
+  pose.sy *= 1 - 0.13 * windup - 0.07 * brake;
+  pose.sx *= 1 + 0.07 * windup + 0.035 * brake;
+  pose.lean += 0.08 * windup + 0.07 * sprint;
+  const since = t - lastFootfall(plan, t), weight = STYLE[who].weight;
+  if (since >= 0 && since < 0.4) {
+    const beat = 0.022 * weight * clamp(steps.speed / 300) * Math.exp(-11 * since) * Math.sin(since * 30);
+    pose.sy *= 1 - beat;
+    pose.sx *= 1 + beat * 0.6;
+  }
+  return { windup, brake, side };
+}
+
+// Eyes lead (in `gaze`), the head follows a moment later, the body last.
+function attend(actor, ch, pose, t, target, x, y, yaw, walkWeight) {
+  const wait = REACTION[ch.id];
+  if (!actor.watch) {
+    // Nothing to watch: now and then the eyes go looking.
+    const { seed } = STYLE[ch.id], slot = Math.floor((t + seed * 0.9) / 2.6), local = t + seed * 0.9 - slot * 2.6;
+    if (rand(slot + seed * 31) < 0.55) {
+      const k = window01(local, 0.5, 1.2 + rand(slot + seed) * 0.6, 0.1, 0.18) * (1 - walkWeight);
+      pose.look = [clamp(pose.look[0] + (rand(slot + seed * 7) - 0.5) * 1.6 * k, -1, 1), pose.look[1]];
+      pose.tilt += (rand(slot + seed * 13) - 0.5) * 0.12 * k;
+    }
+    return;
+  }
+  const head = gaze(actor, ch, Math.max(0, t - wait - 0.1), target, x, y)[0];
+  const turn = clamp((head * 0.8 - Math.sin(yaw)) * 0.55, -0.45, 0.45) * smooth(clamp(Math.abs(head) / 0.3));
+  pose.headYaw += turn * (1 - 0.5 * walkWeight);
+  const body = gaze(actor, ch, Math.max(0, t - wait * 2 - 0.22), target, x, y)[0];
+  pose.lean += 0.05 * body * Math.sin(yaw) * (1 - walkWeight);
+  // Attention jumping to something new comes with a blink.
+  const since = t - (actor.watch.findLast(([from]) => from <= t)?.[0] ?? 0);
+  if (since < 0.14 && t >= 0.14) pose.blink = Math.max(pose.blink ?? 0, Math.sin((since / 0.14) * Math.PI));
+}
+
 export function actorState2(actor, t, target, portrait = false) {
   const ch = CHARACTERS[actor.who], arms = ARMS[actor.who];
   const over = (portrait && actor.portrait) || {};
@@ -263,10 +349,13 @@ export function actorState2(actor, t, target, portrait = false) {
   const context = { yaw, x, y, scale };
   let pose = idle(ch, t + (spec.phase ?? 0));
 
-  const w = spec.air || spec.gait === "none" ? 0 : walking(keys, t);
+  const plan = planFor(actor, spec, keys, portrait);
+  const steps = plan && stepsAt(plan, t);
+  const w = plan ? smooth(clamp((around((at) => stepsAt(plan, at).speed, t) * scale) / 150)) : spec.air || spec.gait === "none" ? 0 : walking(keys, t);
   if (w > 0) {
-    const { run, distance } = stride(spec, keys, t);
-    const gait = locomote(ch, distance, { run, yaw, t });
+    const legacy = !plan && stride(spec, keys, t);
+    const run = plan ? steps.run : legacy.run;
+    const gait = plan ? stepping(ch, plan, steps, yaw, t) : locomote(ch, legacy.distance, { run, yaw, t });
     delete gait.blink;
     // A calmer arm swing: at full size on a short arm it reads as flicker.
     gait.hands = gait.hands.map((h, i) => [h[0], h[1], ch.pose.hands[i][2] + (h[2] - ch.pose.hands[i][2]) * 0.42]);
@@ -295,6 +384,14 @@ export function actorState2(actor, t, target, portrait = false) {
   }
   if (spec.who === "mimi") pose.ears += clamp(lag / 900, 0, 0.4) + 0.4 * settle;
   if (spec.who === "zipp") Object.assign(pose, { antenna: pose.antenna - clamp(lag / 800, 0, 0.8) * (Math.sign(speed) || 1) + 0.8 * settle, spin: stride(spec, keys, t).distance / 23 });
+  if (spec.motion >= 3) {
+    if (spec.who === "koko") pose.glasses = (pose.glasses ?? 0) + 6 * Math.abs(settle);
+    if (spec.who === "toro") pose.retract = (pose.retract ?? 0) + 0.14 * Math.max(0, settle);
+  }
+  const accent = plan && accents(pose, spec.who, plan, steps, yaw, t);
+  // What the body itself does to feet and hips, before any act has its say.
+  const carried = plan && { lift: pose.lift ?? 0, feet: (pose.feet ?? ch.pose.feet).map((f) => [...f]) };
+  pose.feet ??= ch.pose.feet;
 
   // Scene acts: [from, to, act] held for that window and eased in and out.
   for (const [t0, t1, act] of spec.acts ?? []) {
@@ -307,11 +404,14 @@ export function actorState2(actor, t, target, portrait = false) {
     if (k !== 0) pose = blend(spec.who, pose, tidy(move.pose(t, context)), k);
   }
   if (spec.who === "pipo") pose = flight(pose, spec, t);
+  // Height the acts and the flight added: a body that is off the ground takes its feet along.
+  const air = (pose.lift ?? 0) - (carried?.lift ?? 0) + airAt(spec, t) / scale;
   pose.lift = (pose.lift ?? 0) + airAt(spec, t) / scale;
 
   const look = gaze(spec, ch, t, target, x, y);
   pose.look = [clamp(pose.look[0] + look[0], -1, 1), clamp(pose.look[1] + look[1], -1, 1)];
   pose.tilt += 0.05 * look[0];
+  if (spec.motion >= 3 && spec.who !== "pipo") attend(spec, ch, pose, t, target, x, y, yaw, w);
   let { face, blink } = expression(spec.face, t);
   pose.blink = clamp(Math.max(pose.blink ?? 0, blink));
   // Eye pop widens the current expression for a moment; the locked design is untouched.
@@ -335,7 +435,17 @@ export function actorState2(actor, t, target, portrait = false) {
     pose.wingRoot = spec.who === "koko";
   } else pose.armLength = arms.length;
 
-  const state = { who: spec.who, ch, x, y, scale, yaw, pose, face, speed };
+  const state = { who: spec.who, ch, x, y, scale, yaw, pose, face, speed, air };
+  if (plan) {
+    const release = smooth(clamp(Math.max((air - 8) / 18, Math.abs(pose.roll ?? 0) / 0.3)));
+    const own = pose.feet.map((f, i) => f.map((v, j) => v - carried.feet[i][j]));
+    lockFeet(state, steps, { own, release });
+    pose.knee = clamp(Math.max(w, accent.windup, accent.brake));
+    state.contacts = steps.feet.map((foot) => ({ ...foot, planted: foot.planted && release === 0 }));
+    const turning = (facing(spec, keys, t + 0.05) - facing(spec, keys, Math.max(0, t - 0.05))) / 0.1;
+    state.locomotion = locomotionState(plan, t, turning);
+    state.plan = plan;
+  }
   state.hand = (i) => handWorld(state, i);
   return state;
 }
@@ -366,8 +476,8 @@ export function soundEvents(cast, duration) {
     const from = actor.from ?? 0, to = Math.min(duration, actor.to ?? duration);
     const bare = { ...actor, watch: undefined };
     const keys = keysOf(actor.x), style = STYLE[actor.who];
-    const add = (t, sound, opts = {}) => {
-      const at = snap(t);
+    const add = (t, sound, opts = {}, round = snap) => {
+      const at = round(t);
       if (at >= from && at < to) events.push([at, sound, { x: kf(at, keys), ...opts }]);
     };
     for (const [t0, t1, act] of actor.acts ?? []) for (const [t, sound, opts] of act.events?.(t0, t1, actor) ?? []) add(t, sound, opts);
@@ -379,9 +489,17 @@ export function soundEvents(cast, duration) {
       }
       continue;
     }
+    const plan = planFor(bare, bare, keys, false);
+    // Planned feet: a step sounds on the first frame that shows the foot down.
+    for (const { t, foot, speed, settle } of plan?.landings ?? []) {
+      const state = actorState2(bare, Math.ceil(t * FPS - 1e-6) / FPS);
+      if (!state.contacts[foot].planted) continue;
+      const force = settle ? 0.45 : clamp(0.55 + speed / 900, 0.55, 1.2);
+      add(t, style.weight < 0.8 ? "n_step_soft" : "n_step", { gain: Math.round(clamp(0.45 * style.weight, 0.3, 0.7) * force * 100) / 100 }, (v) => Math.ceil(v * FPS - 1e-6) / FPS);
+    }
     let before, peak = [0, 0], air = 0, high = 0, flying = false;
     for (let f = Math.ceil(from * FPS); f < to * FPS; f++) {
-      const t = f / FPS, { ch, pose } = actorState2(bare, t);
+      const t = f / FPS, state = actorState2(bare, t), { ch, pose } = state;
       if (actor.who === "pipo") {
         const up = airAt(actor, t) > 4 && !perched(actor, t);
         if (up && !flying && f > from * FPS) add(t, "n_takeoff", { gain: 0.3 });
@@ -392,12 +510,13 @@ export function soundEvents(cast, duration) {
         flying = up;
         continue;
       }
-      const lift = pose.lift ?? 0;
+      const lift = plan ? state.air : (pose.lift ?? 0);
       high = Math.max(high, lift);
       // Coming down from a real jump or tumble.
       if (lift < 6 && air >= 6 && high > 40) add(t, "n_thud", { gain: clamp(0.25 + high / 500, 0.25, 0.65) * clamp(style.weight, 0.6, 1.2) });
       if (lift < 6) high = 0;
       air = lift;
+      if (plan) continue;
       const feet = pose.feet.map((foot) => ch.pose.feet[0][1] - foot[1]);
       feet.forEach((h, i) => {
         peak[i] = Math.max(peak[i], h);

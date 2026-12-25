@@ -7,6 +7,7 @@ import { perform } from "../assets/characters/act.js";
 import { cakeOnCar, car } from "../assets/props/story.js";
 import { actorState2, soundEvents } from "./motion2.js";
 import { FX, drawFx, smear, smearWeight, timeWarp } from "./comedy.js";
+import { stepsAt } from "./locomotion.js";
 import { blob, oval } from "../engine/rig.js";
 import { INK } from "../assets/characters/toon.js";
 import bibi from "../assets/characters/bibi.js";
@@ -63,7 +64,8 @@ export function motors(keys, gain = 0.6) {
 
 export function scene(spec) {
   // `spec.watch` is what everyone without a focus of their own keeps an eye on.
-  const cast = (spec.cast ?? []).map((a) => (a.watch || !spec.watch ? a : { ...a, watch: spec.watch }));
+  // `spec.motion: 3` turns on planted feet, knees and the gaze chain for the whole cast.
+  const cast = (spec.cast ?? []).map((a) => ({ ...a, ...(spec.motion && { motion: spec.motion }), ...(!a.watch && spec.watch && { watch: spec.watch }) }));
   const setAt = (t) => (typeof spec.set === "function" ? spec.set(t) : spec.set);
   const byId = new Map(cast.map((c) => [c.id ?? c.who, c]));
   // Where an actor's eyes should go when it watches someone or something.
@@ -144,6 +146,17 @@ export function scene(spec) {
     const before = kf(Math.max(0, at - 0.12), keys), after = kf(at + 0.12, keys), x = kf(at, keys);
     return { at, kind, x, y: track(at, byId.get(who).y, FLOOR), direction: Math.sign(after - before) || 1 };
   });
+
+  // Hard running kicks up a little dust from exactly where each foot comes down.
+  for (const actor of cast) {
+    const plan = poseOf(actor, 0).plan;
+    for (const { t: at, foot, speed, settle } of plan?.landings ?? []) {
+      if (settle || speed * (actor.scale ?? 1) < 480 || at >= spec.duration) continue;
+      const down = stepsAt(plan, at + 0.001).feet[foot];
+      const before = stepsAt(plan, Math.max(0, at - 0.05)).feet[foot];
+      effects.push({ at, kind: "step", x: down.x, y: down.y, direction: Math.sign(down.x - before.x) || 1 });
+    }
+  }
 
   // Body sounds sit where they happen on screen; those far outside the frame are dropped.
   const placed = [

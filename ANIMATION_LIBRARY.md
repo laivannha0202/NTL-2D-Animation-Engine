@@ -17,10 +17,18 @@ import { C } from "../../../src/story/comedy.js";
 - Hiệu ứng cấp cảnh: `fx` = `takeoff skid land bump` (kèm tiếng, sống ≤ 0,7 s); `smears` ≤ 0,3 s; `holds` ≤ 0,2 s (hành động đứng, camera và bụi vẫn chạy, sau đó đuổi kịp).
 - Scene không dùng hài thì hình không đổi.
 
+## `motion: 3` (bật theo cảnh: `scene({ motion: 3, ... })`)
+
+- **Chân** (`src/story/locomotion.js`): lịch bước lập một lần từ `x`/`y`; chân trụ giữ toạ độ world, chân vung đi theo cung tới chỗ đặt tiếp theo; chạy có pha bay; gối IK chiều dài cố định; hông hạ xuống thay vì kéo dài chân; dừng và quay tại chỗ thì bước chỉnh. Nhảy (`lift` từ act) thì chân rời đất theo thân.
+- **Trạng thái chân** `scene.actor(id, t).locomotion`: `idle walk run sprint brake pivot`, suy từ đường đi; lấy đà, phanh, đổ người là trọng số liên tục, không có bước nhảy giữa trạng thái.
+- **Ánh mắt**: mắt → đầu (trễ theo nhân vật) → thân; đổi `watch` kèm chớp mắt.
+- **Chưa bật cho**: ZIPP (bánh xe), PIPO đang bay.
+- **Thứ tự ưu tiên act**: act khai sau đè act khai trước trên đúng những khoá nó trả về.
+
 ## Danh mục
 
 <!-- catalog:start -->
-44 diễn xuất `A.*` (`src/story/acts.js`) và 6 hài `C.*` (`src/story/comedy.js`). Cột "Dùng" = số lần gọi trong các scene.
+45 diễn xuất `A.*` (`src/story/acts.js`) và 6 hài `C.*` (`src/story/comedy.js`). Cột "Dùng" = số lần gọi trong các scene.
 
 | ID | Nhóm | Ý nghĩa | Tham số | s | Mạnh | Nhân vật | Điều khiển | Tiếng tự sinh | Giới hạn | Dùng |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -38,6 +46,7 @@ import { C } from "../../../src/story/comedy.js";
 | `A.scheme` | Emotion | xoa tay, nảy ý |  | 2 | 1 | bibi | hands tilt tail |  |  | 1 |
 | `A.puff` | Emotion | phồng má thủ thế |  | 2 | 2 | bruno | puff hands |  |  | 1 |
 | `A.yawn` | Emotion | ngáp, vươn vai |  | 2 | 1 | tất cả | hands tilt sy blink |  |  | 3 |
+| `A.sleep` | Emotion | ngủ gật, thở chậm |  | 3 | 1 | tất cả | blink tilt sy sx |  |  | 0 |
 | `A.think` | Emotion | gãi đầu nghĩ |  | 1.6 | 1 | tất cả | hands tilt |  |  | 2 |
 | `A.clap` | Emotion | vỗ tay nhịp không đều |  | 2 | 2 | tất cả | hands sy | n_clap |  | 5 |
 | `A.tail` | Emotion | đuôi dựng, cụp, cuộn | `swing, curl = 0` | 1.2 | 1 | bibi | tail tailCurl |  |  | 0 |
@@ -84,6 +93,9 @@ import { C } from "../../../src/story/comedy.js";
 | Turn | `yaw` bỏ trống thì quay theo hướng đi | mọi nhân vật |
 | Flying | `air` keyframe, `perch`; 4 nhịp/s, tiếng cánh tự sinh | PIPO |
 | Gaze | `watch: [[t, tên]]`, mắt trễ và ổn định | mọi nhân vật |
+| Planted feet (`motion: 3`) | lịch bước từ `x`/`y`: chân trụ đứng yên trên đất, gối IK, bước chỉnh khi dừng và xoay tại chỗ | trừ ZIPP và PIPO đang bay |
+| Gaze chain (`motion: 3`) | mắt trước, đầu sau theo `REACTION` từng nhân vật, thân sau cùng; chớp khi đổi chú ý; không có `watch` thì thỉnh thoảng liếc | trừ PIPO |
+| Anticipation / Brake / Sprint (`motion: 3`) | nhún trước khi lao, hạ thân khi phanh, đổ người khi nước rút, nảy theo bước, bụi `step` khi chạy nhanh | nhân vật có chân |
 | Follow-through | ngả theo gia tốc, nảy khi dừng, bụng/đuôi/tai trễ | mọi nhân vật |
 <!-- catalog:end -->
 

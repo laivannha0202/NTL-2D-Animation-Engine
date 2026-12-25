@@ -20,7 +20,9 @@
 - Sau: `output/comedy-after-full.mp4`
 - So sánh: `output/comedy-compare.mp4` (trái trước, phải sau; **tiếng của bản sau**)
 
-Dựng lại: `npm run render -- comedy-before`, `npm run render -- comedy-after`, `node episodes/comedy-after/compare.mjs`.
+Dựng lại: `npm run render -- comedy-before`, `npm run render -- comedy-after`, `node pipeline/compare.mjs comedy-before comedy-after comedy-compare`.
+
+Ngày 2026-12-25: smear đổi thành vệt mờ dần bắt đầu trong thân (không còn mảng rời); lông mày không vượt mức biểu cảm `panic` khi eye pop; thêm `FX.step`. Các video hài đã xuất chưa render lại.
 
 Diễn biến: BRUNO ngửi hoa → xe bánh chạy vào, mắt nhìn theo → double take → lấy đà → đuổi (stretch, smear, bụi) → phanh, đổi hướng → va bụi cây (hold, squash) → KOKO phản ứng trễ → choáng, hồi phục → bánh quay lại, take → vui cười.
 

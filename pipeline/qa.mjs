@@ -137,6 +137,13 @@ export async function qa(id, { profile = "full", file } = {}) {
   check("audio present and normalised", lufs > -20 && lufs < -13, `${lufs} LUFS`);
   check("no clipping", peak <= -0.5, `true peak ${peak} dBFS`);
 
+  // The natural mix always carries a garden bed, so silence there means a hole in the track.
+  if (episode.mix === "natural") {
+    const quiet = (await ff(["-i", file, "-vn", "-af", "silencedetect=n=-60dB:d=1", "-f", "null", "-"])).err;
+    const holes = numbers(quiet, /silence_start: ([\d.]+)/g);
+    check("no dead air", !holes.length, holes.length ? `silence at ${holes.join(", ")}s` : "none >= 1s");
+  }
+
   const reference = join(work, "mix.wav");
   writeWav(reference, mix(episode, fps));
   const lag = bestLag(await pcm(file, work, "out"), await pcm(reference, work, "ref"));

@@ -1,4 +1,51 @@
-# Nâng cấp engine (2026-12-24)
+# Nâng cấp engine
+
+## 2026-12-25: `motion: 3` — chân trụ, gối, chuỗi ánh mắt
+
+Điểm khôi phục: commit `6f56cd1` (working tree sạch trước khi sửa). Bật theo cảnh, nên phim đã duyệt giữ nguyên hình.
+
+### Kiểm toán
+
+| Chức năng | Hiện trạng trước | Vấn đề | Hướng xử lý |
+|---|---|---|---|
+| Rig xoay góc, xương tay IK, giới hạn khuỷu | tốt | — | giữ |
+| Chân | một ống từ hông tới cổ chân | không gối, dài ngắn tuỳ bước | gối IK, chiều dài cố định, chỉ khi `motion: 3` |
+| Gait, foot lock | pha theo quãng đường | trần nhịp làm trượt; `lift`, `lean`, squash kéo chân khỏi đất; chỉ tính trục x | lịch bước + khoá world sau cùng |
+| Pose blending, envelope act | tốt | — | giữ |
+| State machine | act `[t0, t1, act]` + tự động idle/walk/run | thiếu sprint, brake, pivot, anticipation, sleep | trạng thái chân liên tục + `A.sleep`; không thêm hệ trạng thái thứ hai |
+| Ánh mắt | mắt trễ, đầu chỉ nghiêng nhẹ | đầu và thân không theo | chuỗi mắt → đầu → thân theo `REACTION` |
+| Biểu cảm, chớp mắt | tốt | eye pop đẩy lông mày ra khỏi đầu | chặn ở mức `panic` |
+| Idle | nhiễu không lặp | không nhìn quanh | liếc ngẫu nhiên xác định |
+| Secondary, follow-through | tốt | — | thêm nảy theo bước, kính KOKO, cổ TORO |
+| Squash, stretch, eye pop, take, double take, stagger, hold | có (opt-in) | — | giữ |
+| Smear | vệt đặc | đọc như mảng rời | vệt mờ dần từ trong thân |
+| Bụi | takeoff, skid, land, bump | không gắn bước chạy | `FX.step` có trọng lực, đúng chỗ đặt chân |
+| Camera, parallax, shake, khung dọc | tốt | — | giữ |
+| Âm thanh từ chuyển động | tốt | tiếng bước suy từ pose | lấy từ lịch bước |
+| Cache, render, QA | tốt | QA không bắt khoảng lặng | thêm "no dead air" |
+
+### Sai số chân trượt (BRUNO, px màn hình mỗi frame 30 fps, lớn nhất)
+
+| px/s | cũ ngang | cũ chéo | cũ quay lại | `motion: 3` (cả ba) |
+|---|---|---|---|---|
+| 100 | 10,6 | 10,1 | 11,6 | 0 |
+| 300 | 27,7 | 24,7 | 21,2 | 0 |
+| 600 | 50,7 | 49,5 | 29,0 | 0 |
+| 900 | 39,0 | 39,9 | 29,1 | 0 |
+| 1200 | 56,1 | 49,6 | 35,1 | 0 |
+
+Cách đo (`pipeline/motion-check.mjs`): chỉ các frame liên tiếp mà chân được coi là đang đỡ. Bản cũ: pose để chân ở độ cao nghỉ; bản mới: lịch bước nói chân đang đặt. Trong demo 36 s: BRUNO 20,6 → 0; KOKO 7,6 → 0. Số 0 là do cách dựng (chân khoá rồi nghịch đảo), không chứng minh dáng đi đẹp.
+
+### Giới hạn còn lại
+
+- Chân vung được phép tụt lại nhưng bị kẹp ở chiều dài chân; chân trụ có thể tới 1,03× ở tốc độ cao.
+- Chạy 1200 px/s: mỗi lần đặt chân chỉ khoảng 2–3 frame ở 30 fps.
+- Trên đường chéo, chân trụ nằm ở độ cao đất tại chỗ đặt, không phải dưới thân.
+- Chưa có khuỷu/gối giới hạn cho ZIPP (bánh xe) và PIPO đang bay.
+- Portrait dùng lịch bước riêng khi cảnh có `portrait` override.
+- S01E01 chưa bật; bật sẽ đổi chuyển động và tiếng bước, chờ bạn duyệt.
+
+# Đợt 2026-12-24
 
 Nguyên tắc: dùng lại trước, mở rộng sau, tạo mới cuối cùng.
 

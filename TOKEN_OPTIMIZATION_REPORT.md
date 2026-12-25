@@ -2,6 +2,8 @@
 
 **Token trước/sau: chưa đo.** Không có hai phiên sản xuất cùng nhiệm vụ để so, nên không đưa tỷ lệ tiết kiệm.
 
+2026-12-25: `SKILL.md` thêm danh sách file không đọc và file chỉ mở khi cần; chân, ánh mắt, lấy đà, tiếng bước do engine lo nên cảnh mới không phải viết tay. Chưa đo token.
+
 ## Đã làm
 
 - Skill theo lớp: chỉ mô tả nằm sẵn trong prompt; `SKILL.md` 2,4 KB; ba reference 1,1–2,0 KB đọc khi cần.

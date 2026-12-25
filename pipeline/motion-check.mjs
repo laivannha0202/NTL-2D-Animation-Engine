@@ -3,6 +3,7 @@
 import { loadEpisode } from "./episode.mjs";
 import { solveArm } from "../src/engine/ik.js";
 import { ARMS } from "../src/story/motion2.js";
+import { LEGS, footWorld } from "../src/story/locomotion.js";
 
 // Per 1/30 s: wrist travel in the character's own px, tail swing and body shape change.
 export const THRESHOLDS = { hand: 30, tail: 0.35, shape: 0.2, eyes: 0.25 };
@@ -12,6 +13,35 @@ const wrist = ({ who, pose }, i) => {
   const { shoulder: [lat, y] } = ARMS[who], side = i ? 1 : -1;
   return pose.armLength ? solveArm([side * lat, y, 0], pose.hands[i], pose.armLength + (pose.stretch?.[i] ?? 0), side).wrist : pose.hands[i];
 };
+
+// Foot contact error in screen px per frame: how far a supporting foot drifts and how far it
+// floats above its resting height. `motion: 3` says when a foot is down; the earlier gait
+// means it to be down whenever the pose leaves the foot at rest height.
+export function footContact(scene, id, from, to, fps = FPS) {
+  const out = { slide: 0, slideAt: 0, mean: 0, float: 0, frames: 0 };
+  let before, total = 0;
+  for (let f = Math.ceil(from * fps); f < to * fps; f++) {
+    const t = f / fps, s = scene.actor(id, t);
+    if (!LEGS[s.who] || !s.pose.feet) return null;
+    const now = [0, 1].map((i) => {
+      const down = s.contacts ? s.contacts[i].planted : Math.abs(s.pose.feet[i][1] - s.ch.pose.feet[i][1]) < 0.5 && (s.air ?? 0) < 8;
+      return { down, plant: s.contacts?.[i].plant, at: footWorld(s, i), floor: s.y + s.ch.pose.feet[i][1] * s.scale };
+    });
+    for (const [i, foot] of now.entries()) {
+      if (!foot.down) continue;
+      out.float = Math.max(out.float, foot.floor - foot.at[1]);
+      const last = before?.[i];
+      if (!last?.down || last.plant !== foot.plant) continue;
+      const slide = Math.hypot(foot.at[0] - last.at[0], foot.at[1] - last.at[1]);
+      if (slide > out.slide) [out.slide, out.slideAt] = [slide, t];
+      total += slide;
+      out.frames++;
+    }
+    before = now;
+  }
+  out.mean = out.frames ? total / out.frames : 0;
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, Math.round(v * 100) / 100]));
+}
 
 export function measureScene(scene) {
   const rows = [];
@@ -45,7 +75,7 @@ export function measureScene(scene) {
     }
     const round = (v) => Math.round(v * 100) / 100;
     const flags = Object.entries(worst).filter(([key, [v]]) => v > THRESHOLDS[key]).map(([key, [v, t]]) => `${key} ${round(v)} at ${round(t)}s`);
-    rows.push({ id, worst: Object.fromEntries(Object.entries(worst).map(([k, [v, t]]) => [k, [round(v), round(t)]])), boneError: round(out.bone), limitFrames: out.limits, flags });
+    rows.push({ id, feet: footContact(scene, id, from, to), worst: Object.fromEntries(Object.entries(worst).map(([k, [v, t]]) => [k, [round(v), round(t)]])), boneError: round(out.bone), limitFrames: out.limits, flags });
   }
   return rows;
 }

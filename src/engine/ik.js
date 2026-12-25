@@ -8,6 +8,20 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const len = (a) => Math.hypot(a[0], a[1], a[2]);
 const unit = (a) => mul(a, 1 / (len(a) || 1));
 
+/**
+ * Knee for a hip, a placed ankle and the total leg length, in rig space. `bend` is +1 for
+ * a knee that folds forward, -1 for a bird's backward hock. The ankle is never moved: the
+ * caller keeps it within reach.
+ */
+export function solveKnee(hip, ankle, length, bend = 1) {
+  const bone = length / 2, raw = sub(ankle, hip), reach = Math.min(len(raw), length);
+  const dir = len(raw) < 1e-6 ? [0, 1, 0] : unit(raw);
+  let pole = [0, 0, bend];
+  pole = unit(sub(pole, mul(dir, dot(pole, dir))));
+  const out = Math.sqrt(Math.max(0, bone * bone - (reach / 2) ** 2));
+  return add(add(hip, mul(dir, reach / 2)), mul(pole, out));
+}
+
 // Interior elbow angle limits (degrees) and how far behind the body a hand may go.
 export const ELBOW = { min: 35, max: 172 };
 export const BACK_LIMIT = -0.75;

@@ -1,5 +1,14 @@
 # Báo cáo kiểm thử
 
+## 2026-12-25: `motion: 3`
+
+- `npm test`: xem dòng cuối mục này. Test mới `tests/locomotion.test.mjs` (12): chân trụ không trượt ở 100/300/600/900/1200 px/s, ngang, chéo, quay lại (6 nhân vật có chân); không chui đất (ngang, quay lại), chân không dài quá 1,03×; pha bay và sải chân; tiếng bước đúng frame chạm đất; bước chỉnh sau dừng/xoay; nhảy; không phụ thuộc thứ tự frame; trạng thái chân; xương gối; thứ tự mắt → đầu → thân; trần lông mày; demo (chân, xương, giới hạn, khung ngang và dọc); hài cùng chân khoá.
+- QA có thêm mục "no dead air" cho mix `natural`.
+- Demo `acting-before`, `acting-after` (1920×1080, 30 fps, 36 s): QA 17/17 mỗi bản; `acting-after` bản dọc 17/17.
+- Phim đã duyệt: so 6 frame mỗi cảnh, `sfx` và mix âm thanh của `s01e01`, `ep001-qua-tao`, `comedy-before`, `motion-test` với commit `6f56cd1`: giống nhau (một frame `s04` lệch khi dùng chung tab render giữa hai bản, giống hệt khi mỗi bản một trình duyệt).
+- **Chưa ai xem chạy liền ở 1x hoặc nghe.** Chỉ xem khung tĩnh và chuỗi frame.
+- `npm test` sau cùng: 62/62.
+
 ## 2026-12-24: nâng cấp hài, catalog, skill, template
 
 - `npm test`: **50/50** (trước nâng cấp: 39/39). Gồm `npm run validate` (thiết kế nhân vật không đổi).

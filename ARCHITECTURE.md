@@ -28,13 +28,14 @@ flowchart LR
 
 ## Lớp diễn (`src/story/`)
 
-`director.js` (cảnh, máy quay, khung dọc) → `motion2.js` (pose từng diễn viên, tay cố định độ dài, ánh mắt, tiếng từ chuyển động) → `acts.js`, `comedy.js` (diễn xuất; hài opt-in gồm `timeWarp`, smear, bụi). `animatic.js` phát `storyboard.js` của bất kỳ tập nào. `director.js` và `motion2.js` còn gắn với dàn nhân vật `src/assets/characters/cast.js`: series khác cần thay cast, `ARMS`, `STYLE`, `PERSONA`, `VOCAL`.
+`director.js` (cảnh, máy quay, khung dọc) → `motion2.js` (pose từng diễn viên, tay cố định độ dài, ánh mắt, tiếng từ chuyển động) → `locomotion.js` (`motion: 3`: lịch bước, khoá chân, IK gối), `acts.js`, `comedy.js` (diễn xuất; hài opt-in gồm `timeWarp`, smear, bụi). `animatic.js` phát `storyboard.js` của bất kỳ tập nào. `director.js` và `motion2.js` còn gắn với dàn nhân vật `src/assets/characters/cast.js`: series khác cần thay cast, `ARMS`, `STYLE`, `PERSONA`, `VOCAL`.
 
 Catalog (`pipeline/catalog.mjs`) và `pipeline/motion-check.mjs` đọc cùng mã đang chạy.
 
 ## Bất biến
 
 - **Frame là hàm thuần của `t`.** Không `Math.random`, không đồng hồ. Nhiễu dùng `rand(n)`. `renderFrame` bọc `save/restore` để state canvas không rò sang frame sau.
+- **Lịch bước** mô phỏng 240 Hz trên toàn đường đi, một lần cho mỗi diễn viên và khổ hình, rồi chỉ đọc; kết quả không phụ thuộc thứ tự hỏi frame. Khoá chân là bước cuối, sau mọi act: nghịch đảo đúng phép biến đổi của `drawRig`.
 - **Chuyển động phụ** (râu, chỏm lông) lấy mẫu pose ở `t - 0.1`, nên không cần state.
 - **Một nguồn thời gian.** `sfx` của scene dùng cùng hằng số với animation; vị trí sample = `(frameBắtĐầu/fps + t) * 48000`.
 - **Toạ độ world 1920×1080**, mặt đất `y=880`. Khung dọc dùng `scene.vertical(t) → {x, w}`.
