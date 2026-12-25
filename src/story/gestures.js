@@ -22,22 +22,24 @@ const rest = (ch) => ch.pose.feet;
 export const rub = (ch, t) => ({
   contacts: both((i) => touch("eye", [Math.sin(t * 11 + i * 2) * 5, Math.cos(t * 11 + i * 2) * 4, 7])),
   elbow: elbows(1.7, -0.5, 0.75), nod: nod(ch, 0.22), blink: 1, mouth: "flat",
-  ...squash(ch, 0.93), lean: lean(ch, 0.08), tilt: tilt(ch, 0.05 * Math.sin(t * 6)),
-  ...feathers(ch, 0.25, 40), ...loose(ch, { bibi: { ears: 0.5 }, mimi: { ears: 0.4 } }),
+  ...squash(ch, 0.9), lean: lean(ch, 0.08), tilt: tilt(ch, 0.05 * Math.sin(t * 6)),
+  feet: rest(ch).map(([x, y, z]) => [x * 0.5, y, z]),
+  ...feathers(ch, 0.25, 40), ...loose(ch, { bibi: { ears: 0.9, tail: 1, tailCurl: -0.4 }, mimi: { ears: 1 } }),
 });
 
 export const nibble = (ch, t) => {
   const bite = Math.sin(t * 14);
   return {
     contacts: both(() => touch("mouth", [9, 6, 3])),
-    elbow: elbows(0.5, 0.9), nod: nod(ch, 0.07 + 0.02 * bite, -0.06), mouth: bite > 0 ? "O" : "chew",
-    ...squash(ch, 1 + 0.035 * bite), lean: lean(ch, 0.14), tilt: tilt(ch, 0.07 * Math.sin(t * 3.5)),
-    ...feathers(ch, 0.15, 30),
+    elbow: elbows(0.5, 0.9), nod: nod(ch, 0.05 + 0.02 * bite, -0.06), mouth: bite > 0 ? "O" : "chew",
+    ...squash(ch, 1.04 + 0.035 * bite), lean: lean(ch, 0.14), tilt: tilt(ch, 0.07 * Math.sin(t * 3.5)),
+    puff: true, ...feathers(ch, 0.15, 30), ...loose(ch, { bibi: { tail: -0.3, tailCurl: 0.3, ears: -0.2 }, mimi: { ears: -0.1 } }),
   };
 };
 
 export const hug = (ch, t) => ({
-  contacts: both((i, side) => touch("chest", [0, i ? 6 : -6, 7], { side: -side })),
+  // Arms cross the chest; ZIPP's are too short and straight to, so they stay on their own side.
+  contacts: both((i, side) => touch("chest", [0, ch.id === "zipp" ? (i ? 8 : 4) : i ? 6 : -6, 7], { side: ch.id === "zipp" ? side : -side })),
   elbow: elbows(1.5, 0.4, 0.4), nod: nod(ch, 0.08), tilt: tilt(ch, 0.34 + 0.03 * Math.sin(t * 3)),
   ...squash(ch, 0.9, 0.93), lean: lean(ch, -0.05), blink: 0.9, mouth: "smile",
   // Knees and toes turn in: the whole body curls round what it holds.
@@ -46,17 +48,21 @@ export const hug = (ch, t) => ({
 });
 
 export const scheme = (ch, t) => ({
-  contacts: both((i) => touch("belly", [Math.sin(t * 14) * 4 * (i ? -1 : 1), 8, 8])),
+  contacts: both((i) => touch("belly", [Math.sin(t * 14) * 4 * (i ? -1 : 1), ch.id === "pipo" ? -7 : 8, 8])),
   shoulder: both(() => [0, -0.09 * unitHeight(ch), 0]), elbow: elbows(1.9, 0.1, 0.7),
-  nod: nod(ch, 0.15, -0.14), tilt: tilt(ch, 0.13), lean: lean(ch, 0.26), mouth: "smirk",
-  ...squash(ch, 0.86, 1.1), crouch: 1,
-  feet: rest(ch).map(([x, y, z]) => [x * 1.35, y, z]),
-  ...feathers(ch, 0.2, 55), ...loose(ch, { bibi: { tail: -0.25, ears: -0.15 }, mimi: { ears: 0.2 } }),
+  nod: nod(ch, 0.15, -0.14), tilt: tilt(ch, 0.24), lean: lean(ch, 0.26), mouth: "smirk", headYaw: 0.35,
+  ...squash(ch, 0.82, 1.17), crouch: 1, roll: 0.07,
+  feet: rest(ch).map(([x, y, z]) => [x * 1.7, y, z]),
+  ...feathers(ch, 0.45, 66), ...loose(ch, { bibi: { tail: 0.55, tailCurl: -0.9, ears: -0.3 }, mimi: { ears: -0.2 } }),
 });
 
-// `open` is 1 with the hands wide apart and 0 where they meet.
-export const clap = (ch, t, open) => ({
-  contacts: both(() => touch("chest", [0, 4, 9], { reach: [1, -0.12, 0.3], open })),
+// `open` is 1 with the hands wide apart and 0 where they meet. Seen from the front they part
+// sideways; in profile one goes high and one low, so the gap still shows.
+export const clap = (ch, t, open, yaw = 0) => ({
+  contacts: both((i) => {
+    const profile = Math.abs(Math.sin(yaw)), near = i === (Math.sin(yaw) > 0 ? 0 : 1);
+    return touch("chest", [0, 4, 9], { reach: [Math.abs(Math.cos(yaw)), -0.12 + (near ? (["toro", "pipo"].includes(ch.id) ? -0.1 : -0.55) : 0.9) * profile, 0.3 + 0.6 * profile], open });
+  }),
   elbow: elbows(0.4 + open, 0.5), ...squash(ch, 1 + 0.05 * open), tilt: tilt(ch, 0.06 * Math.sin(t * 6)),
   nod: nod(ch, -0.02), mouth: "grin", ...feathers(ch, 0.5 + 0.5 * open, 8 + 40 * (1 - open)),
 });
@@ -64,20 +70,21 @@ export const clap = (ch, t, open) => ({
 export const fear = (ch, t) => {
   const shake = Math.sin(t * 48);
   return {
-    contacts: both(() => touch("mouth", [9, 9, 2])),
+    contacts: both(() => touch("mouth", [7, 7, 2])),
     elbow: elbows(-0.2, 1.2, 0.3), nod: nod(ch, 0.05, 0.16), mouth: "wobble",
     ...squash(ch, 0.87 + 0.012 * shake, 1.02), lean: lean(ch, -0.15), tilt: tilt(ch, -0.1 + 0.03 * shake),
     lift: -0.09 * unitHeight(ch), crouch: 1,
-    // Knocking knees, one foot drawn back.
-    feet: rest(ch).map(([x, y, z], i) => [x * 0.45, y, z - (i ? 0.2 * unitHeight(ch) : 0)]),
+    // Recoiling: the whole body tips away and one foot comes off the ground.
+    roll: -0.17 + 0.012 * shake,
+    feet: rest(ch).map(([x, y, z], i) => (i ? [x * 2.1, y - 0.34 * unitHeight(ch), z + 0.2 * unitHeight(ch)] : [x * 0.4, y, z])),
     ...feathers(ch, 0.2, 45),
-    ...loose(ch, { bibi: { ears: 0.95, tail: 0.5, tailCurl: 0.9 }, mimi: { ears: 0.95 } }),
+    ...loose(ch, { bibi: { ears: 0.95, tail: -0.45, tailCurl: -1 }, mimi: { ears: 0.95 } }),
     ...(ch.id === "toro" && { retract: 0.3 }),
   };
 };
 
 export const yawn = (ch, t, k) => ({
-  contacts: [reach(0.42, -0.9, 0.05, { shrug: 0.25 }), touch("mouth", [3, 9, 7])],
+  contacts: [reach(0.55, -0.85, -0.45, { shrug: 0.25 }), touch("mouth", [3, 9, 7])],
   elbow: elbows(0.8, 0.2), mouth: "yawn", blink: k > 0.45 ? 1 : 0,
   ...squash(ch, 1.09, 0.95), lean: lean(ch, -0.12), tilt: tilt(ch, -0.16), nod: nod(ch, 0.02, 0.1),
   ...feathers(ch, 0.6, 20), ...loose(ch, { bibi: { ears: 0.5 }, mimi: { ears: 0.6 } }),
@@ -100,10 +107,12 @@ export const laugh = (ch, t) => {
   // Fold over the belly, then throw the head back.
   const p = Math.sin(t * 5), fold = Math.max(p, 0), back = Math.max(-p, 0), shake = Math.abs(Math.sin(t * 13));
   return {
-    contacts: both(() => touch("belly", [5, 0, 7])),
+    contacts: both(() => touch("belly", ch.id === "zipp" ? [3, 10, 4] : [5, 0, 7])),
     elbow: elbows(1.9, -0.2, 0.75), mouth: "grin", blink: 1,
     ...squash(ch, 1 - 0.1 * fold + 0.07 * back), lean: lean(ch, 0.24 * p), lift: 5 * shake,
-    nod: nod(ch, 0.18 * fold, 0.14 * back - 0.1 * fold), tilt: tilt(ch, -0.26 * back + 0.04 * Math.sin(t * 13)),
+    nod: nod(ch, 0.18 * fold, 0.14 * back - 0.1 * fold), tilt: tilt(ch, -0.26 * back + 0.14 * fold + 0.04 * Math.sin(t * 13)),
+    roll: 0.2 * p,
+    feet: rest(ch).map(([x, y, z], i) => (i === (p > 0 ? 0 : 1) ? [x * 2.4, y - 0.3 * unitHeight(ch) * Math.abs(p), z] : [x, y, z])),
     ...feathers(ch, 0.3, 50), ...loose(ch, { bibi: { tail: 0.2 * Math.sin(t * 13) }, mimi: { ears: 0.3 * fold } }),
     ...(ch.id === "pipo" && { beak: 0.25 + 0.55 * shake }),
   };
@@ -116,12 +125,12 @@ export const cheer = (ch, t, hop, k) => ({
   ...feathers(ch, 1, 10), ...loose(ch, { bibi: { tail: -0.3, ears: -0.2 }, mimi: { ears: -0.2 } }),
 });
 
-// The arm on the side pointed at; turned well sideways, the near arm.
+// The arm on the side pointed at; in full profile, the near arm.
 export const point = (ch, dx, yaw) => {
   const way = Math.sign(dx) || 1, sin = Math.sin(yaw);
-  const i = Math.abs(sin) > 0.5 ? (sin > 0 ? 0 : 1) : way > 0 ? 1 : 0;
+  const i = Math.abs(sin) > 0.85 ? (sin > 0 ? 0 : 1) : way > 0 ? 1 : 0;
   const contacts = [null, null];
-  contacts[i] = { dir: [Math.cos(yaw) * way, -0.14, sin * way] };
+  contacts[i] = { dir: [Math.cos(yaw) * way, -0.14, sin * way], thrust: 0.32 };
   return {
     contacts, elbow: elbows(0), look: [way, -0.1], headYaw: 0.45 * way * Math.cos(yaw), mouth: "O",
     lean: lean(ch, 0.14 * way * sin), roll: 0.07 * way * Math.cos(yaw), tilt: tilt(ch, 0.1 * way),

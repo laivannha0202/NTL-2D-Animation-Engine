@@ -104,7 +104,7 @@ export const A = {
   point: (dx = 1) => (ch, t, t0, t1, state) => (acting(state) ? G.point(ch, dx, state.yaw) : hands(ch, [ch.pose.hands[0], [138 * dx, -178, 30]], env(t, t0, t1))),
   clap: () => made((ch, t, t0, t1, state) => {
     const nearest = Math.min(...clapTimes(t0, t1).map((p) => Math.abs(t - p)), 0.16), open = Math.sin((nearest / 0.16) * (Math.PI / 2));
-    if (acting(state)) return G.clap(ch, t, open);
+    if (acting(state)) return G.clap(ch, t, open, state.yaw);
     return { hands: [[-10 - 30 * open, -132, 80], [10 + 30 * open, -132, 80]], sy: 1 + 0.03 * open };
   }, { events: (t0, t1) => clapTimes(t0, t1).map((p) => [p, "n_clap", { gain: 0.45 }]) }),
   peck: () => (ch, t) => ({ beak: 0.5 + 0.5 * Math.sin(t * 26), tilt: 0.3 + 0.2 * Math.sin(t * 13), lean: 0.25 }),

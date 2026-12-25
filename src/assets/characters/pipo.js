@@ -63,10 +63,10 @@ export default {
     eye: { at: [17, -61, 29], head: true },
     mouth: { at: [0, -36, 52], head: true },
     cheek: { at: [31, -44, 23], head: true },
-    temple: { at: [30, -74, 16], head: true },
+    temple: { at: [36, -80, 10], head: true },
     crown: { at: [0, -90, 0], head: true },
     chest: { at: [8, -38, 38], head: true },
-    belly: { at: [10, -24, 34], head: true },
+    belly: { at: [10, -31, 36], head: true },
     hip: { at: [36, -26, 6], head: true },
   },
   parts: [

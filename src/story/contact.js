@@ -6,6 +6,9 @@ import { clamp } from "../engine/math.js";
 // How far each head can come down before it leaves its body.
 export const MAX_BOW = { bruno: 72, bibi: 62, mimi: 80, toro: 30, zipp: 8, koko: 62, pipo: 12 };
 const HEAD_MARKS = new Set(["eye", "mouth", "cheek", "temple", "crown"]);
+// ZIPP's shoulders ride down the casing for any hold below the screen, so the straight arms
+// pass under it instead of across its face.
+const SLIDE = { zipp: 56 };
 // A bow lowers the face and draws it back toward the shoulders.
 const BOW = [0, 1, -0.35];
 
@@ -40,7 +43,8 @@ export function markAt(ch, name, side, pose, yaw) {
  * Put the hands where `pose.contacts` ask, each by its own weight `w`. A contact is
  *   { i, w, mark, side, off: [outward, y, forward] }   touch a mark of the body
  *   { i, w, reach: [outward, y, forward] }             arm straight out in that direction
- *   { i, w, dir: [lateral, y, forward] }               the same, not mirrored per side
+ *   { i, w, dir: [lateral, y, forward], thrust }       the same, not mirrored per side; `thrust`
+ *                                                      pushes the shoulder after it (arm lengths)
  * plus `open` (0..1, from the mark toward `reach`), `over` (bow so the crown is under the hand).
  */
 export function applyContacts(pose, ch, { shoulder: [lat, sy], length }, yaw, arc) {
@@ -60,8 +64,9 @@ export function applyContacts(pose, ch, { shoulder: [lat, sy], length }, yaw, ar
   // First what each contact needs from the shoulder and the head at full weight.
   const plans = pose.contacts.map((c) => {
     const side = c.i ? 1 : -1;
-    const base = add([side * lat, sy, 0], given[c.i]);
-    let shift = [0, -(c.shrug ?? 0) * length, 0], bow = 0;
+    const slide = c.mark && c.mark !== "eye" && c.mark !== "temple" && c.mark !== "cheek" ? SLIDE[ch.id] ?? 0 : 0;
+    const base = add(add([side * lat, sy, 0], given[c.i]), [0, slide, 0]);
+    let shift = add([0, -(c.shrug ?? 0) * length, 0], c.thrust ? unit(c.dir) : [0, 0, 0], (c.thrust ?? 0) * length), bow = 0;
     if (c.mark) {
       const target = onMark(c, side, { ...pose, nod });
       const gap = sub(target, base), over = size(gap) - reachMax;
@@ -82,7 +87,7 @@ export function applyContacts(pose, ch, { shoulder: [lat, sy], length }, yaw, ar
       const hand = straight(c, add(base, shift), side);
       bow = clamp(hand[1] - markAt(ch, "crown", 1, { ...pose, nod }, yaw)[1] + 8, 0, cap);
     }
-    return { c, side, shift, bow };
+    return { c, side, shift: add(shift, [0, slide, 0]), bow };
   });
   const most = (over) => plans.reduce((m, p) => (Boolean(p.c.over) === over ? Math.max(m, p.bow * p.c.w) : m), 0);
   const bent = add(add(nod, BOW, most(false)), [0, most(true), 0]);
