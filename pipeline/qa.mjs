@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, config, tools, run } from "./env.mjs";
-import { loadEpisode, outputName } from "./episode.mjs";
+import { endGags, loadEpisode, outputName } from "./episode.mjs";
 import { cameraFor } from "../src/engine/stage.js";
 import { openRenderer } from "./chrome.mjs";
 import { mix, writeWav, RATE } from "./audio.mjs";
@@ -54,7 +54,7 @@ export function framingProblems(episode, size, fps) {
 }
 
 export async function qa(id, { profile = "full", file } = {}) {
-  const episode = await loadEpisode(id, config.fps);
+  const episode = await loadEpisode(id, config.fps, { profile });
   const { fps } = episode;
   const size = config.profiles[profile];
   file ??= join(ROOT, "output", `${outputName(episode, profile)}.mp4`);
@@ -161,6 +161,12 @@ export async function qa(id, { profile = "full", file } = {}) {
 
   const framing = framingProblems(episode, size, fps);
   if (framing) check("subjects stay in frame", !framing.lost.length, framing.lost.length ? framing.lost.slice(0, 12).join("; ") : `${framing.samples} samples`);
+
+  const { endcard } = episode.scenes.at(-1).scene;
+  if (endcard) {
+    const twins = Object.entries(await endGags()).filter(([other, gag]) => other !== id && gag === endcard.gag).map(([other]) => other);
+    check("end card gag is this episode's own", !twins.length, twins.length ? `"${endcard.gag}" is also in ${twins.join(", ")}` : endcard.gag);
+  }
 
   const report = { file, episode: id, profile, passed: checks.every((c) => c.pass), checks };
   writeFileSync(join(ROOT, "output", `${outputName(episode, profile)}.qa.json`), JSON.stringify(report, null, 2));

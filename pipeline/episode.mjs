@@ -1,12 +1,16 @@
 // Episode manifest loading, timeline and content hashing.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { ROOT } from "./env.mjs";
+import { ROOT, config } from "./env.mjs";
 
-export async function loadEpisode(id, fps, root = ROOT) {
-  const dir = join(root, "episodes", id);
+// The closing card of an episode whose manifest says `"endcard": true`: each format has its
+// own scene, so the two cuts of a film may differ in length.
+const endName = (profile) => (config.profiles[profile]?.height > config.profiles[profile]?.width ? "end-vertical" : "end");
+
+export async function loadEpisode(id, fps, { profile = "full", endcard = true } = {}) {
+  const dir = join(ROOT, "episodes", id);
   const file = join(dir, "episode.json");
   if (!/^[\w-]+$/.test(id) || !existsSync(file)) throw new Error(`episode not found: ${id}`);
   const manifest = JSON.parse(readFileSync(file, "utf8"));
@@ -14,7 +18,7 @@ export async function loadEpisode(id, fps, root = ROOT) {
   const rate = manifest.fps ?? fps;
   let start = 0;
   const scenes = [];
-  for (const name of manifest.scenes) {
+  for (const name of [...manifest.scenes, ...(manifest.endcard && endcard ? [endName(profile)] : [])]) {
     const path = join(dir, "scenes", `${name}.js`);
     const scene = (await import(pathToFileURL(path).href)).default;
     const frames = Math.round(scene.duration * rate);
@@ -28,19 +32,30 @@ export async function loadEpisode(id, fps, root = ROOT) {
   return { id, dir, ...manifest, fps: rate, scenes, frames: start };
 }
 
+// Which end card gag each episode closes with: { episode: gag }.
+export async function endGags() {
+  const gags = {};
+  for (const id of readdirSync(join(ROOT, "episodes"))) {
+    const file = join(ROOT, "episodes", id, "scenes", "end.js");
+    if (existsSync(file)) gags[id] = (await import(pathToFileURL(file).href)).default.endcard.gag;
+  }
+  return gags;
+}
+
 // Output name without extension: manifests may set a release `filename`.
 export const outputName = (episode, profile) => (episode.filename ? `${episode.filename}-${profile.toUpperCase()}` : `${episode.id}-${profile}`);
 
-// Hash of a file and everything it imports with relative specifiers.
+// Hash of a file and everything it imports, or loads with `new URL`, by relative path.
 export function sourceHash(entries, extra = "") {
   const seen = new Set();
   const hash = createHash("sha256").update(extra);
   const visit = (file) => {
     if (seen.has(file)) return;
     seen.add(file);
-    const text = readFileSync(file, "utf8");
-    hash.update(relative(ROOT, file)).update("\0").update(text).update("\0");
-    for (const m of text.matchAll(/(?:\bfrom\s+|\bimport\s*\(?\s*)["'](\.{1,2}\/[^"']+)["']/g)) visit(resolve(dirname(file), m[1]));
+    const data = readFileSync(file);
+    hash.update(relative(ROOT, file)).update("\0").update(data).update("\0");
+    if (!/\.m?js$/.test(file)) return;
+    for (const m of data.toString("utf8").matchAll(/(?:\bfrom\s+|\bimport\s*\(?\s*|\bnew URL\(\s*)["'](\.{1,2}\/[^"']+)["']/g)) visit(resolve(dirname(file), m[1]));
   };
   entries.forEach(visit);
   return hash.digest("hex").slice(0, 16);

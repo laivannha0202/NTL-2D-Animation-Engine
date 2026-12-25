@@ -57,6 +57,14 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 
 `motion: 3` trong `scene()` (template đã bật): chân trụ đứng yên, gối gập, bước chỉnh khi dừng, mắt → đầu → thân, tự lấy đà và phanh. Đừng thêm `run`, `lean` hay `sfx` bước chân để giả những thứ này. Cảnh đã duyệt không bật, giữ nguyên hình.
 
+## Cảnh kết của kênh (bắt buộc cho tập mới)
+
+`npm run new` tự tạo `episodes/<id>/scenes/end.js` (ngang, 5 giây), `episodes/<id>/scenes/end-vertical.js` (Shorts, 3 giây) và `"endcard": true` trong `episodes/<id>/episode.json`; render, qa, sheet, motion tự chọn bản theo khung. Đừng thêm hai cảnh này vào `scenes`.
+
+- Đổi cú hài, khách mời hoặc thời lượng ở `card` trong `episodes/<id>/scenes/end.js`; danh sách cú hài: `GAGS` trong `src/story/endcard.js`.
+- **Mỗi tập một cú hài khác**: `npm run new` phát cú chưa dùng, `npm run qa` và `npm test` báo lỗi khi trùng. Hết thì thêm một mục mới vào `GAGS`, không dùng lại.
+- Bản dọc dàn riêng; chừa trống 20% dưới và 15% phải. Không vẽ nút hay logo YouTube, không nhắc bình luận hay chuông.
+
 ## Luồng
 
 1. Brief → ý tưởng → nhịp → **duyệt** nếu là tập mới.

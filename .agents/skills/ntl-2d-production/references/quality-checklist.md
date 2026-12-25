@@ -11,6 +11,7 @@
 - Không tay/cánh rời thân, không chân chìm, không đạo cụ che mặt.
 - Hiệu ứng không che nhân vật; khung dọc không cắt người.
 - An toàn trẻ em theo bảng trong `SERIES_BIBLE.md`.
+- Cảnh kết: chữ đủ dấu, biểu tượng nảy lần lượt, cú hài đọc được; bản dọc trống 20% dưới và 15% phải.
 
 ## Âm thanh
 - Đối chiếu `output/*.cues.json` với sự kiện trên hình: đủ tiếng, không thừa, không chồng ở khoảnh khắc chính. Bước chân chỉ khi chạm đất.

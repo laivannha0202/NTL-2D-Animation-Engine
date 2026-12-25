@@ -86,7 +86,8 @@ export async function storyboard(id) {
 // Final shot list, storyboard and boards, read from the built scenes themselves.
 // `shot-notes.json` holds one line of action per shot, in scene order.
 async function finalBoards(id, code) {
-  const episode = await loadEpisode(id, config.fps), dir = episode.dir;
+  // The end card is the same for every episode, so it is not part of the boards.
+  const episode = await loadEpisode(id, config.fps, { endcard: false }), dir = episode.dir;
   const notes = JSON.parse(readFileSync(join(dir, "shot-notes.json"), "utf8"));
   const out = join(dir, "storyboard-final"), work = join(ROOT, "cache", "storyboard-final");
   rmSync(out, { recursive: true, force: true });

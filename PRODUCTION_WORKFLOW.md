@@ -3,7 +3,7 @@
 | Bước | Đầu ra | Lệnh | Cần AI? |
 |---|---|---|---|
 | 1. Ý tưởng, kịch bản | 4–10 nhịp, mỗi nhịp một câu | — | có |
-| 2. Khung tập | `episodes/<id>/` (`episode.json`, `storyboard.js`, `scenes/s01.js` từ `templates/`) | `npm run new -- ep002` | không |
+| 2. Khung tập | `episodes/<id>/` (`episode.json`, `storyboard.js`, `scenes/s01.js`, cảnh kết `scenes/end.js` và `end-vertical.js` từ `templates/`) | `npm run new -- ep002` | không |
 | 3. Thêm cảnh | `scenes/<tên>.js` | `npm run scene -- ep002 s02` | không |
 | 4. Animatic (storyboard) | pose chính, chưa chau chuốt | `npm run sheet -- ep002` | có |
 | 5. Diễn xuất | keyframe, biểu cảm, `sfx` | `npm run frame -- ep002 3.5` | có |

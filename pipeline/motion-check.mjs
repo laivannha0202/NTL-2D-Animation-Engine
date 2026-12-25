@@ -95,6 +95,8 @@ export function measureScene(scene) {
 }
 
 export async function motionCheck(id) {
-  const episode = await loadEpisode(id, FPS);
-  return episode.scenes.filter((s) => s.scene.actors).map(({ name, scene }) => ({ scene: name, actors: measureScene(scene) }));
+  const { scenes } = await loadEpisode(id, FPS);
+  // The portrait cut may close with a scene of its own.
+  const portrait = (await loadEpisode(id, FPS, { profile: "vertical" })).scenes.filter((s) => !scenes.some((own) => own.path === s.path));
+  return [...scenes, ...portrait].filter((s) => s.scene.actors).map(({ name, scene }) => ({ scene: name, actors: measureScene(scene) }));
 }

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import os from "node:os";
 import { ROOT, config, tools, run, encoderWorks } from "./env.mjs";
-import { loadEpisode } from "./episode.mjs";
+import { endGags, loadEpisode } from "./episode.mjs";
 
 const USAGE = `usage: node pipeline/cli.mjs <command>
   doctor                                   check tools and encoders
@@ -14,7 +14,7 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   sheet <episode> [--profile p]            contact sheet (4 frames per scene)
   preview <episode>                        fast 640x360 render
   render <episode> [--profile p] [--encoder e] [--workers n]
-  audio <episode> [--stems]                audio mix (WAV) only, optionally one WAV per stem
+  audio <episode> [--stems] [--profile p]  audio mix (WAV) only, optionally one WAV per stem
   qa <episode> [--profile p]               automated checks
   motion <episode>                         per-actor continuity report (flags to review, not pass/fail)
   bench <episode>                          encoder and worker benchmark
@@ -47,11 +47,14 @@ async function doctor() {
   for (const e of ["h264_qsv", "libx264"]) console.log(`${e.padEnd(9)}${encoderWorks(e) ? "ok" : "FAILED"}`);
 }
 
-function createEpisode(id) {
+async function createEpisode(id) {
   const dir = join(ROOT, "episodes", safeName(id));
   if (existsSync(dir)) throw new Error(`${id} already exists`);
+  const { nextGag } = await import("../src/story/endcard.js");
+  const gag = nextGag(Object.values(await endGags()));
   mkdirSync(join(dir, "scenes"), { recursive: true });
-  writeFileSync(join(dir, "episode.json"), JSON.stringify({ title: id, mix: "natural", fps: 60, scenes: [] }, null, 2) + "\n");
+  writeFileSync(join(dir, "episode.json"), JSON.stringify({ title: id, mix: "natural", fps: 60, scenes: [], endcard: true }, null, 2) + "\n");
+  for (const name of ["end", "end-vertical"]) writeFileSync(join(dir, "scenes", `${name}.js`), readFileSync(join(ROOT, "templates", `${name}.js`), "utf8").replace("__GAG__", gag));
   writeFileSync(join(dir, "storyboard.js"), readFileSync(join(ROOT, "templates", "storyboard.js"), "utf8").replaceAll("__CODE__", id.toUpperCase()));
   addScene(id, "s01");
 }
@@ -69,7 +72,7 @@ function addScene(id, name) {
 
 async function stills(id, profile, times) {
   const { openRenderer } = await import("./chrome.mjs");
-  const episode = await loadEpisode(id, config.fps);
+  const episode = await loadEpisode(id, config.fps, { profile });
   const { fps } = episode;
   const size = config.profiles[profile];
   if (!size) throw new Error(`unknown profile ${profile}`);
@@ -116,8 +119,9 @@ async function clean(all) {
   if (!existsSync(base)) return console.log("nothing to clean");
   let removed = 0;
   for (const id of readdirSync(base)) {
-    const episode = existsSync(join(ROOT, "episodes", id)) ? await loadEpisode(id, config.fps) : null;
+    const known = existsSync(join(ROOT, "episodes", id));
     for (const profile of readdirSync(join(base, id))) {
+      const episode = known && await loadEpisode(id, config.fps, { profile });
       const keep = new Set(episode && config.profiles[profile]
         ? ["h264_qsv", "libx264"].flatMap((e) => segmentJobs(episode, profile, e, episode.fps).map((j) => j.file))
         : []);
@@ -127,7 +131,7 @@ async function clean(all) {
       }
     }
     // A deleted episode leaves nothing worth keeping (including concat lists).
-    if (!episode) rmSync(join(base, id), { recursive: true, force: true });
+    if (!known) rmSync(join(base, id), { recursive: true, force: true });
   }
   console.log(`removed ${removed} stale segment(s)`);
 }
@@ -158,7 +162,7 @@ async function main() {
     }
     case "audio": {
       const { mix, writeWav } = await import("./audio.mjs");
-      const episode = await loadEpisode(need(args[0], "episode"), config.fps);
+      const episode = await loadEpisode(need(args[0], "episode"), config.fps, { profile });
       mkdirSync(join(ROOT, "output"), { recursive: true });
       const file = join(ROOT, "output", `${episode.id}.wav`);
       const master = mix(episode, episode.fps);

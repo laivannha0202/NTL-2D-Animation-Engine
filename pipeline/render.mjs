@@ -185,7 +185,7 @@ export async function mux(episode, jobs, profile, fps) {
 }
 
 export async function render(id, { profile = "full", encoder, workers, log = console.log } = {}) {
-  const episode = await loadEpisode(id, config.fps);
+  const episode = await loadEpisode(id, config.fps, { profile });
   const { fps } = episode;
   const fast = profile === "preview";
   let chosen = pickEncoder(encoder ?? config.encoder);
