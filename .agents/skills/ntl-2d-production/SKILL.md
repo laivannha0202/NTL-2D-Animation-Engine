@@ -47,6 +47,7 @@ Engine không tự chặn: dừng lại chờ người dùng ở mỗi cổng, t
 | Tên âm thanh | `AUDIO_LIBRARY.md` |
 | Nhân vật | bảng trong `CHARACTER_BIBLE.md` |
 | Đạo cụ, bối cảnh (chữ ký hàm) | khối `props`, `sets` của `ASSET_REGISTRY.json` |
+| Đạo cụ, nước, `look`, máy quay, chuyển cảnh, nhạc theo cảm xúc | `PRODUCTION_GUIDE.md` |
 | Lệnh | `PRODUCTION_WORKFLOW.md` |
 
 Không đọc `src/engine/`, `src/story/`, `src/assets/characters/` để làm một tập. Chỉ mở khi catalog không đủ hoặc engine lỗi.
@@ -62,7 +63,7 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 `npm run new` tự tạo `episodes/<id>/scenes/end.js` (ngang, 5 giây), `episodes/<id>/scenes/end-vertical.js` (Shorts, 3 giây) và `"endcard": true` trong `episodes/<id>/episode.json`; render, qa, sheet, motion tự chọn bản theo khung. Đừng thêm hai cảnh này vào `scenes`.
 
 - Đổi cú hài, khách mời hoặc thời lượng ở `card` trong `episodes/<id>/scenes/end.js`; danh sách cú hài: `GAGS` trong `src/story/endcard.js`.
-- **Mỗi tập một cú hài khác**: `npm run new` phát cú chưa dùng, `npm run qa` và `npm test` báo lỗi khi trùng. Hết thì thêm một mục mới vào `GAGS`, không dùng lại.
+- **Không lặp cú hài**: chữ ký của cảnh kết là `gag/guest/variant`; cùng chữ ký chỉ được trở lại sau 12 tập, cùng `gag` sau 2 tập. `npm run new` tự phát thẻ hợp lệ, `npm run qa` và `npm test` báo khi trùng. Cú hài riêng của tập: `gag: { id, play }`.
 - Bản dọc dàn riêng; chừa trống 20% dưới và 15% phải. Không vẽ nút hay logo YouTube, không nhắc bình luận hay chuông.
 
 ## Luồng
@@ -70,8 +71,8 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 1. Brief → ý tưởng → nhịp → **duyệt** nếu là tập mới.
 2. `npm run new -- <id>`; điền `episodes/<id>/storyboard.js`; `npm run storyboard -- <id>` → **duyệt** storyboard và animatic.
 3. Dựng từng cảnh: `npm run scene -- <id> <tên>`. Chọn act và đạo cụ có sẵn trước khi viết pose mới.
-4. `npm run sheet -- <id>` (và `--profile vertical`), `npm run motion -- <id>` (cột `foot slide` phải bằng 0 với `motion: 3`).
-5. `npm run render -- <id>`, `npm run qa -- <id>`.
+4. `npm run check -- <id>` và `--profile vertical` (hết `CRITICAL`, `HIGH`), rồi `npm run sheet -- <id>` (và `--profile vertical`), `npm run motion -- <id>` (cột `foot slide` phải bằng 0 với `motion: 3`).
+5. `npm run render -- <id>`, `npm run qa -- <id>`; hoặc cả vòng: `npm run improve -- <id> --final`. Tập đã duyệt: `npm run approve -- <id>`.
 6. Giao video cho người dùng xem và nghe. Không tự nhận là tự nhiên, hài hay nghe ổn.
 
 ## Bất biến
@@ -98,5 +99,6 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 
 - Âm thanh: nhạc và tiếng nền chỉ có khi khai báo (`music`, `ambience`); mặt đất bằng `surface`; chi tiết ở `AUDIO_LIBRARY.md`.
 - Giọng là tổng hợp (mỗi lần phát đổi nhẹ cao độ); muốn tự nhiên hơn cần file tự thu hoặc có giấy phép. Chưa có EQ, compressor; nhạc tổng hợp là mono.
-- Không có ràng buộc tay–đạo cụ, va chạm vật lý, mưa, on-twos, dissolve, bóng đổ theo hướng sáng, vùng an toàn chữ/UI.
+- Đạo cụ cầm, trao, đặt, rơi: **bắt buộc** khai trong `props` của `scene()` (không vẽ tay trong `over`), để tay bám đúng và `npm run check` kiểm được. Nhặt vật ở quá tầm tay thì check báo `grip`: đưa nhân vật lại gần.
+- Không có va chạm vật lý giữa hai vật thể, vải và dây mô phỏng, mưa, on-twos. Bóng đổ theo hướng sáng và bảng màu: `look`.
 - `motion: 3` không khoá chân cho ZIPP và PIPO đang bay.

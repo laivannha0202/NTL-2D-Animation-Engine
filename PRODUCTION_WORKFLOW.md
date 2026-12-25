@@ -9,9 +9,12 @@
 | 5. Diễn xuất | keyframe, biểu cảm, `sfx` | `npm run frame -- ep002 3.5` | có |
 | 6. Xem thử | 640×360 | `npm run preview -- ep002` | không |
 | 6b. Liên tục | khung tay, đuôi, squash cần xem lại; chân trượt (px/frame) | `npm run motion -- ep002` | có |
+| 6c. Kiểm trước khi render | đạo cụ, liên tục, máy quay, tiếng; `CRITICAL`/`HIGH` phải hết | `npm run check -- ep002` (và `--profile vertical`) | không |
 | 7. Render | `output/ep002-full.mp4` | `npm run render -- ep002` | không |
 | 8. QA | `output/ep002-full.qa.json` | `npm run qa -- ep002` | không |
 | 9. Bản dọc, HD | | `--profile vertical` / `hd` | không |
+| 9b. Trọn vòng 6c–9 | báo cáo `quality/episodes/ep002.json` | `npm run improve -- ep002 --final` | không |
+| 10. Người dùng duyệt | khoá tập khỏi sửa tự động | `npm run approve -- ep002` | — |
 
 Tập Chestnut Valley Pals: viết `episodes/<id>/storyboard.js`, chạy `npm run storyboard -- <id>` để sinh shot list, timeline, bảng và animatic (`<id>-animatic`). Âm thanh: `AUDIO_LIBRARY.md`; chuyển động: `ANIMATION_LIBRARY.md`.
 
@@ -24,7 +27,7 @@ Lỗi giữa chừng: chạy lại `render`; cảnh đã xong được giữ.
 
 Danh mục: `AUDIO_LIBRARY.md`. Nhạc theo cảnh: `music: [[t, mood, bpm]]`; không khai báo thì không có.
 Thêm tiếng mới: một hàm trong `FOLEY` (`pipeline/foley.mjs`), một dòng trong `pipeline/catalog.mjs`, rồi `npm run catalog`.
-Nếu dùng file âm thanh ngoài: ghi nguồn và giấy phép (hiện pipeline chưa hỗ trợ nạp file).
+File âm thanh ngoài: ghi nguồn và giấy phép vào `src/assets/audio/licenses.json`, thiếu thì pipeline từ chối. Kiểm kê: `npm run sounds`.
 
 ## Nhân vật mới
 
@@ -42,6 +45,6 @@ Giữ màu trong hằng số ở đầu file để nhất quán giữa các tậ
 
 ## Lưu ý khi dựng
 
-- Cảnh nối nhau phải khớp vị trí nhân vật (pipeline không tự kiểm).
+- Cảnh nối nhau phải khớp vị trí nhân vật và đạo cụ; `npm run check` kiểm việc này với đạo cụ khai trong `props`. Thời gian trôi giữa hai cảnh: khai `lapse` và một chuyển cảnh.
 - Kiểm tra khung dọc bằng `npm run sheet -- <ep> --profile vertical`.
 - Tập mới từ `npm run new` chạy ngay được; điền `storyboard.js` rồi sửa cảnh mẫu.

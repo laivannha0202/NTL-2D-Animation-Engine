@@ -25,7 +25,7 @@ Chestnut Valley Pals. 18 shot, 60 giây. Sinh từ `storyboard.js` bằng `npm r
 |---|---|---|---|---|---|
 | s02-01 | 14–16 | Cận | Koko bực, giậm chân, quyết úp xô bắt lá. | motion 3, tay góc 3/4 | koko_grumble |
 | s02-02 | 16–20 | Trung cảnh | Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất. | motion 3, tay góc 3/4 | n_whoosh, n_skid, n_thud |
-| s02-03 | 20–23.5 | Trung cảnh | Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai. | motion 3, tay góc 3/4 | koko_gasp |
+| s02-03 | 20–23.5 | Cận trung | Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai. | motion 3, tay góc 3/4 | koko_gasp |
 | s02-04 | 23.5–26 | Trung cảnh | Bibi cười trừ nhún vai; Koko nổi đóa. | motion 3, tay góc 3/4 | bibi_giggle, koko_grumble |
 
 ## S03 – Vòng xoáy
@@ -36,7 +36,7 @@ Chestnut Valley Pals. 18 shot, 60 giây. Sinh từ `storyboard.js` bằng `npm r
 
 | Shot | Thời gian | Cỡ cảnh | Hành động | Ghi chú diễn hoạt | Âm thanh |
 |---|---|---|---|---|---|
-| s03-01 | 26–28 | Cận trung | Koko giậm chân, chộp chổi. | motion 3, tay góc 3/4 | koko_angry |
+| s03-01 | 26–28 | Cận trung | Koko giậm chân, chạy lại chộp chổi. | motion 3, tay góc 3/4 | koko_angry |
 | s03-02 | 28–32.2 | Trung cảnh | Koko quét điên cuồng tạo vòng xoáy; Bibi thấy hay, vung đuôi phụ. | motion 3, tay góc 3/4 | n_whoosh, n_leaves |
 | s03-03 | 32.2–34.2 | Toàn cảnh | Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn. | motion 3, tay góc 3/4 | n_whoosh, n_fall |
 | s03-04 | 34.2–38 | Trung cảnh | Koko ngã mềm ngồi phịch, mắc mông vào xô. | motion 3, tay góc 3/4 | n_thud, stars |
@@ -49,7 +49,7 @@ Chestnut Valley Pals. 18 shot, 60 giây. Sinh từ `storyboard.js` bằng `npm r
 
 | Shot | Thời gian | Cỡ cảnh | Hành động | Ghi chú diễn hoạt | Âm thanh |
 |---|---|---|---|---|---|
-| s04-01 | 38–41.6 | Trung cảnh | Koko bật khỏi xô cái 'póc', thở dài; Bibi cụp đuôi áy náy. | motion 3, tay góc 3/4 | n_pop, koko_grumble |
+| s04-01 | 38–41.6 | Cận trung | Koko bật khỏi xô cái 'póc', thở dài; Bibi cụp đuôi áy náy. | motion 3, tay góc 3/4 | n_pop, koko_grumble |
 | s04-02 | 41.6–47 | Trung cảnh | Bibi dựng chậu hoa, rồi lùi từng bước, đuôi đẩy lá và đất thành đống, hất gọn vào xô. | motion 3, tay góc 3/4 | n_cloth, n_leaves, n_sparkle |
 | s04-03 | 47–51 | Cận trung | Koko vỗ cánh reo mừng rồi ôm Bibi. | motion 3, tay góc 3/4 | n_clap, n_chime |
 

@@ -1,8 +1,8 @@
 {
   "episode": "TAP-02",
   "fps": 30,
-  "duration": 60,
-  "frames": 1800,
+  "duration": 62.2,
+  "frames": 1866,
   "scenes": [
     {
       "id": "s01",
@@ -52,7 +52,7 @@
       "id": "s04",
       "name": "Pipo mở nắp",
       "start": 39,
-      "end": 52,
+      "end": 54.2,
       "music": "morning",
       "ambience": "kitchen",
       "shots": [
@@ -60,14 +60,16 @@
         "s04-02",
         "s04-03",
         "s04-04",
-        "s04-05"
+        "s04-05",
+        "s04-06",
+        "s04-07"
       ]
     },
     {
       "id": "s05",
       "name": "Vặn lại",
-      "start": 52,
-      "end": 60,
+      "start": 54.2,
+      "end": 62.2,
       "music": "morning",
       "ambience": "kitchen",
       "shots": [

@@ -21,7 +21,7 @@ export const SCENES = [
     shot(3.8, "Trung cảnh rộng", [900, 690, 1.35], { x: 880, w: 780 }, ["toro", "jug"], "Toro thong thả đi tới bàn, bụng réo, muốn uống nước ép.", { tf: "happy", sfx: ["stomach"], to: [920, 700, 1.5], vsee: ["jug"] }),
     shot(3.2, "Cận trung", [905, 745, 2.0], { x: 910, w: 560 }, ["toro", "jug"], "Toro dùng tay vặn: nắp không nhúc nhích.", { tf: "angry", sfx: ["n_squeak", "toro_hum"] }),
     shot(2.9, "Cận trung", [870, 745, 1.85], { x: 860, w: 620 }, ["toro", "jug"], "Toro kẹp cờ lê, cờ lê trượt cái tạch; Toro giật mình rụt vào mai, trượt lùi.", { tf: "surprised", sfx: ["n_tick", "n_skid"] }),
-    shot(3.1, "Trung cảnh", [920, 720, 1.7], { x: 900, w: 720 }, ["toro", "pipo", "jug"], "Pipo bay xuống, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.", { toro: 700, sfx: ["n_flap", "n_tick", "pipo_tweet"], vsee: ["pipo", "jug"] }),
+    shot(3.1, "Trung cảnh", [920, 720, 1.7], { x: 935, w: 800 }, ["toro", "pipo", "jug"], "Pipo bay xuống, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.", { toro: 700, sfx: ["n_flap", "n_tick", "pipo_tweet"], vsee: ["pipo", "jug"] }),
   ], "morning"),
   day("s02", "Con quay gấu", [
     shot(4.2, "Trung cảnh rộng", [960, 660, 1.35], { x: 960, w: 860 }, ["toro", "jug"], "Bruno đi vào, thèm nước ép, tự tin mời Toro tránh sang bên.", { toro: 700, bruno: 1060, bf: "happy", sfx: ["stomach", "bruno_yum"], vsee: ["jug"] }),
@@ -41,12 +41,14 @@ export const SCENES = [
     shot(2.4, "Trung cảnh rộng", [955, 690, 1.35], { x: 955, w: 860 }, ["toro", "bruno", "pipo", "jug"], "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu.", { toro: 620, bruno: 1290, tf: "tired", bf: "tired", sfx: ["n_sparkle", "pipo_tweet"], vsee: ["pipo", "jug"] }),
     shot(3.0, "Cận", [965, 720, 2.4], { x: 965, w: 480 }, ["pipo", "jug"], "Pipo vỗ cánh xoay tròn trên nắp; nắp xoay theo… bốp! Nắp bật ra.", { beat: "Bé nhất mở được", sfx: ["n_flap", "n_pop"] }),
     shot(2.4, "Trung cảnh", [955, 690, 1.45], { x: 955, w: 860 }, ["toro", "bruno", "jug"], "Toro và Bruno tròn mắt nhìn lại lần hai, vội chạy tới.", { toro: 700, bruno: 1200, tf: "surprised", bf: "surprised", sfx: ["toro_hum", "bruno_gasp"], vsee: ["jug"] }),
-    shot(2.6, "Cận trung", [975, 735, 1.9], { x: 985, w: 620 }, ["toro", "jug"], "Toro rót nước ép ra hai cốc và một giọt lên đĩa cho Pipo.", { bruno: 1090, tf: "happy", bf: "happy", sfx: ["n_splash"] }),
-    shot(2.6, "Trung cảnh", [975, 690, 1.6], { x: 975, w: 740 }, ["toro", "bruno", "pipo"], "Cả ba reo mừng, cụng cốc.", { bruno: 1090, tf: "happy", bf: "happy", sfx: ["n_clink", "bruno_cheer"], vsee: ["toro", "pipo"] }),
+    shot(2.6, "Cận trung", [975, 735, 1.9], { x: 985, w: 560, y: 790 }, ["toro", "jug"], "Bruno nâng bình rót đầy hai cốc và một giọt lên đĩa cho Pipo; Toro nhấp nhổm rồi vỗ tay mừng.", { bruno: 1090, tf: "happy", bf: "happy", sfx: ["n_splash"] }),
+    shot(1.7, "Trung cảnh", [965, 700, 1.7], { x: 935, w: 600, y: 760 }, ["toro", "bruno", "cupA"], "Bruno nhấc cả hai cốc, đưa cho Toro một cốc.", { toro: 800, bruno: 1015, tf: "happy", bf: "happy", sfx: ["cup"], vsee: ["cupA", "cupB"] }),
+    shot(0.9, "Cận chèn", [890, 730, 2.7], { x: 885, w: 430, y: 745 }, ["cupA", "cupB", "clink"], "Hai cốc lấy đà rồi chạm miệng nhau: keng!", { toro: 800, bruno: 1015, tf: "happy", bf: "happy", beat: "Cụng cốc", sfx: ["clink", "n_chime"] }),
+    shot(2.2, "Trung cảnh", [955, 695, 1.75], { x: 940, w: 620, y: 740 }, ["toro", "bruno", "pipo"], "Cả hai ngửa cổ uống gần cạn rồi đặt cốc xuống; Pipo mổ giọt nước ép trên đĩa.", { toro: 800, bruno: 1015, tf: "happy", bf: "happy", sfx: ["bruno_cheer", "cup"], vsee: ["toro", "cupB"] }),
   ], "morning"),
   day("s05", "Vặn lại", [
-    shot(4.4, "Trung cảnh", [980, 690, 1.6], { x: 980, w: 700 }, ["toro", "bruno", "jug"], "Bruno hài lòng, tốt bụng 'bảo quản giúp': vặn nắp lại RẮC… RẮC… RẮC!", { bruno: 1070, tf: "happy", bf: "happy", sfx: ["n_tick", "bruno_hmm"], vsee: ["bruno", "jug"] }),
-    shot(3.6, "Cận trung", [905, 745, 1.8], { x: 900, w: 620 }, ["toro", "jug"], "Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn.", { bruno: 1070, tf: "surprised", bf: "happy", beat: "Callback cái nắp", sfx: ["blink", "toro_hum"], to: [870, 770, 2.2] }),
+    shot(4.4, "Trung cảnh", [980, 690, 1.6], { x: 960, w: 700 }, ["toro", "bruno", "jug"], "Bruno hài lòng, tốt bụng 'bảo quản giúp': vặn nắp lại RẮC… RẮC… RẮC!", { bruno: 1070, tf: "happy", bf: "happy", sfx: ["n_tick", "bruno_hmm"], vsee: ["bruno", "jug"] }),
+    shot(3.6, "Cận trung", [880, 745, 1.8], { x: 860, w: 620 }, ["toro", "jug"], "Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn.", { bruno: 1070, tf: "surprised", bf: "happy", beat: "Callback cái nắp", sfx: ["blink", "toro_hum"], to: [850, 770, 2.2] }),
   ], "morning"),
 ];
 

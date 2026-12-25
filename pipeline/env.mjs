@@ -1,5 +1,5 @@
 // Configuration and tool discovery.
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { spawn, spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,12 +20,18 @@ function findFfTool(name) {
   return hit;
 }
 
+// Where Chrome may be on each system, most likely first.
+export function chromeCandidates(platform = process.platform, env = process.env) {
+  if (platform === "win32") return [env.PROGRAMFILES, env["PROGRAMFILES(X86)"], env.LOCALAPPDATA].filter(Boolean).map((d) => join(d, "Google", "Chrome", "Application", "chrome.exe"));
+  if (platform === "darwin") return ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium"];
+  const names = ["google-chrome-stable", "google-chrome", "chromium", "chromium-browser", "chrome"];
+  const dirs = [...(env.PATH ?? "").split(":").filter(Boolean), "/usr/bin", "/usr/local/bin", "/opt/google/chrome", "/snap/bin"];
+  return names.flatMap((name) => dirs.map((d) => `${d}/${name}`));
+}
+
 function findChrome() {
   if (config.chrome !== "auto") return config.chrome;
-  const hit = [process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA]
-    .filter(Boolean)
-    .map((d) => join(d, "Google", "Chrome", "Application", "chrome.exe"))
-    .find(existsSync);
+  const hit = chromeCandidates().find(existsSync);
   if (!hit) throw new Error('Chrome not found; set "chrome" in config/render.json');
   return hit;
 }
@@ -33,8 +39,22 @@ function findChrome() {
 let cached;
 export const tools = () => (cached ??= { ffmpeg: findFfTool("ffmpeg"), ffprobe: findFfTool("ffprobe"), chrome: findChrome() });
 
+// Every running helper process and temporary folder. Whatever ends this process (a finished
+// job, an error, Ctrl+C), none of them outlives it.
+const running = new Set(), scratch = new Set();
+export const liveChildren = () => running.size;
+export const track = (folder) => { scratch.add(folder); return () => scratch.delete(folder); };
+process.on("exit", () => {
+  for (const child of running) child.kill("SIGKILL");
+  for (const folder of scratch) try { rmSync(folder, { recursive: true, force: true }); } catch { /* still held by a dying browser */ }
+});
+for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]]) process.on(signal, () => process.exit(code));
+
 // Keep the desktop responsive while rendering. Children inherit this priority on Windows.
 export function lowPriority(child) {
+  running.add(child);
+  child.once("close", () => running.delete(child));
+  child.once("error", () => { if (child.pid === undefined) running.delete(child); });
   try { os.setPriority(child.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* process already exited */ }
   return child;
 }
@@ -50,13 +70,19 @@ export function run(cmd, args, options = {}) {
   });
 }
 
+// Hardware first, software last: the order in which encoders are tried.
+export const ENCODERS = ["h264_qsv", "h264_nvenc", "libx264"];
+
 export function encoderArgs(encoder, fps, { fast = false } = {}) {
   const q = config.quality[encoder];
+  if (!ENCODERS.includes(encoder)) throw new Error(`unknown encoder "${encoder}" (${ENCODERS.join(", ")})`);
   const color = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"];
   const pix = encoder === "h264_qsv" ? "nv12" : "yuv420p";
-  const codec = encoder === "h264_qsv"
-    ? ["-c:v", "h264_qsv", "-preset", fast ? "veryfast" : "medium", "-global_quality", String(q)]
-    : ["-c:v", "libx264", "-preset", fast ? "veryfast" : "medium", "-crf", String(q)];
+  const codec = {
+    h264_qsv: ["-c:v", "h264_qsv", "-preset", fast ? "veryfast" : "medium", "-global_quality", String(q)],
+    h264_nvenc: ["-c:v", "h264_nvenc", "-preset", fast ? "p2" : "p5", "-rc", "vbr", "-cq", String(q), "-b:v", "0"],
+    libx264: ["-c:v", "libx264", "-preset", fast ? "veryfast" : "medium", "-crf", String(q)],
+  }[encoder];
   // The JPEG feed is tagged full-range BT.601, and frame tags override the output options:
   // convert the matrix and range, then label the frames themselves. Canvas pixels are sRGB,
   // which shares BT.709 primaries; they are labelled bt709 transfer, the usual web delivery.
@@ -64,12 +90,18 @@ export function encoderArgs(encoder, fps, { fast = false } = {}) {
   return ["-vf", vf, ...codec, "-g", String(fps * 2), ...color];
 }
 
-export function encoderWorks(encoder) {
-  const r = spawnSync(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "color=s=640x360:d=0.2", ...encoderArgs(encoder, 30), "-f", "null", "-"], { windowsHide: true });
-  return r.status === 0;
+// Being listed by FFmpeg proves nothing: encode a few frames and say why it failed.
+const probes = new Map();
+export function encoderStatus(encoder) {
+  if (!probes.has(encoder)) {
+    const r = spawnSync(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "color=s=640x360:d=0.2", ...encoderArgs(encoder, 30), "-f", "null", "-"], { windowsHide: true, encoding: "utf8", timeout: 30000 });
+    probes.set(encoder, { ok: r.status === 0, reason: r.status === 0 ? "" : (r.stderr || r.error?.message || "no output").trim().split("\n").slice(0, 3).map((l) => l.replace(/^\[[^\]]*\]\s*/, "")).join("; ").slice(0, 300) });
+  }
+  return probes.get(encoder);
 }
+export const encoderWorks = (encoder) => encoderStatus(encoder).ok;
 
 export function pickEncoder(requested = config.encoder) {
   if (requested !== "auto") return requested;
-  return encoderWorks("h264_qsv") ? "h264_qsv" : "libx264";
+  return ENCODERS.find(encoderWorks) ?? "libx264";
 }

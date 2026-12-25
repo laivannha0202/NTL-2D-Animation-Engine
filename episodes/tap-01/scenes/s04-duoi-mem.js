@@ -20,7 +20,9 @@ export default K.recorded(scene({
   id: "s04-duoi-mem",
   duration: K.durationOf("s04"),
   set: house,
+  look: "summerMorning",
   motion: 3,
+  transitionOut: { type: "leaves", duration: 0.45, direction: -1 },
   music: [[3.6, "morning", 92, { fadeIn: 0.8 }]],
   cast: [
     {
@@ -42,6 +44,10 @@ export default K.recorded(scene({
         [AT.sweep - 0.2, AT.done, K.pose((t) => ({ tail: tailAt(t), tailCurl: -0.35, lean: -0.06, hands: [[-70, -104, 34], [70, -104, 34]] }))], [AT.hug, 13, K.pose((t) => ({ hands: [[-70, -112, 70], [70, -112, 70]], tilt: -0.12, tail: 0.15 * Math.sin(t * 7) }))]],
     },
   ],
+  props: {
+    broom: K.broomProp([{ t: 0, at: [1560, K.FLOOR - 6, 1.5 + 4 * Math.PI] }]),
+    pail: K.pailProp([{ t: 0, at: K.stood(670) }, { t: AT.pop, at: K.stood(PAIL), over: 0.4, arc: 16 }], (t) => K.clamp((t - AT.toss - 0.3) / 0.35)),
+  },
   things: {
     bucket: () => [PAIL, 850, 100, 110],
     soil: () => [990, 920, 300, 60],
@@ -49,14 +55,11 @@ export default K.recorded(scene({
     pot: () => [K.POT, 850, 120, 140],
   },
   under: ({ c, t }) => {
-    K.broom(c, 1560, K.FLOOR - 6, 1.5);
     K.pot(c, 1 - K.clamp((t - AT.pot - 0.2) / 0.6), t);
     K.heap(c, edge(t), 0, PAIL, 0, true);
   },
   over: ({ c, t }) => {
-    const x = t < AT.pop ? 670 : K.lerp(670, PAIL, K.clamp((t - AT.pop) / 0.4));
     K.heap(c, edge(t), K.clamp((t - AT.toss - 0.06) / 0.55), PAIL, t >= AT.sweep && t < AT.toss ? Math.sin(Math.PI * K.clamp((beat(t) - 0.12) / 0.5)) : 0);
-    K.pail(c, x, K.FLOOR, { full: K.clamp((t - AT.toss - 0.3) / 0.35) });
   },
   sfx: [[AT.sigh + 0.2, "koko_grumble", { rate: 0.85, gain: 0.6 }], [2.8, "bibi_chirp", { rate: 0.75, gain: 0.5 }], [AT.done, "n_sparkle"], [AT.clap, "n_chime"], [AT.hug + 0.3, "bibi_giggle"]],
   shots: K.shotsOf("s04"),

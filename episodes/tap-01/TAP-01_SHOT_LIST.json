@@ -208,13 +208,13 @@
     "start": 20,
     "end": 23.5,
     "duration": 3.5,
-    "cameraAngle": "Trung cảnh",
+    "cameraAngle": "Cận trung",
     "cameraMovement": "Giữ, đẩy rất nhẹ",
     "camera": {
       "from": [
-        920,
-        690,
-        1.45
+        930,
+        675,
+        1.75
       ],
       "to": null
     },
@@ -284,7 +284,7 @@
       "to": null
     },
     "characterPositions": "KOKO x=760",
-    "characterActions": "Koko giậm chân, chộp chổi.",
+    "characterActions": "Koko giậm chân, chạy lại chộp chổi.",
     "facialExpressions": "KOKO: angry",
     "background": "house",
     "props": [],
@@ -294,7 +294,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Koko giậm chân, chộp chổi.",
+    "purpose": "Koko giậm chân, chạy lại chộp chổi.",
     "gaze": "Nhìn chiếc lá",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -406,13 +406,13 @@
     "start": 38,
     "end": 41.6,
     "duration": 3.6,
-    "cameraAngle": "Trung cảnh",
+    "cameraAngle": "Cận trung",
     "cameraMovement": "Giữ, đẩy rất nhẹ",
     "camera": {
       "from": [
         900,
-        690,
-        1.45
+        680,
+        1.6
       ],
       "to": null
     },

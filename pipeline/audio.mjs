@@ -82,29 +82,39 @@ export const stemOf = (sound) => (VOICE.test(sound) || GENERIC_VOICE.test(sound)
 // A value that changes over a scene: a constant, or [[seconds, value], ...] switching there.
 const stepAt = (spec, t) => (Array.isArray(spec) ? spec.findLast(([at]) => at <= t)?.[1] : spec);
 
-// Every cue with its absolute sample position, derived from the same scene timeline as the
-// picture, with the stem it belongs to, the space it is heard in and what a step lands on.
+// Corrections of `npm run improve`: { "sound@seconds in the scene": shift in seconds }.
+const shifted = (scene, sound, t) => t + (scene.cueShift?.[`${sound}@${Math.round(t * 1000) / 1000}`] ?? 0);
+
+/**
+ * Every sound of the film except the music, with its absolute sample position, derived from the
+ * same scene timeline as the picture: the stem it belongs to, the space it is heard in, what a
+ * step lands on, and for recordings the `file` and its length. `lead` starts a cue earlier, over
+ * the end of the scene before (a J-cut).
+ */
 export function cueSheet(episode, fps) {
-  return episode.scenes.flatMap(({ name, scene, start }) =>
-    (scene.sfx ?? []).map(([t, sound, opts = {}]) => {
+  return episode.scenes.flatMap((entry) => {
+    const { name, scene, start } = entry;
+    const cue = (t, sound, opts) => {
+      const time = Math.max(0, start / fps + shifted(entry, sound, t) - (opts.lead ?? 0));
+      return { scene: name, sound, stem: opts.stem ?? stemOf(sound), time, sample: Math.round(time * RATE), gain: opts.gain ?? 1, rate: opts.rate, pan: opts.pan ?? 0 };
+    };
+    const synthesised = (scene.sfx ?? []).map(([t, sound, opts = {}]) => {
       const space = scene.ambience ?? scene.spaceAt?.(t);
       const step = /step/.test(sound) && (opts.surface ?? scene.surfaceAt?.(t) ?? stepAt(scene.surface, t) ?? ENVIRONMENTS[space]?.surface ?? "grass");
       return {
-        scene: name,
-        sound,
-        stem: stemOf(sound),
-        time: start / fps + t,
-        sample: Math.round((start / fps + t) * RATE),
-        gain: opts.gain ?? 1,
-        rate: opts.rate,
-        pan: opts.pan ?? 0,
+        ...cue(t, sound, opts),
         ...(space && { space }),
         ...(step && { surface: step }),
         ...(opts.weight !== undefined && { weight: opts.weight }),
         ...(opts.dur !== undefined && { dur: opts.dur }),
       };
-    }),
-  );
+    });
+    const recorded = (scene.recordings ?? []).map(([t, file, opts]) => {
+      if (!STEMS.includes(opts.stem) || opts.stem === "music") throw new Error(`${name}: recording "${file}" needs a stem other than music (${STEMS.join(", ")})`);
+      return { ...cue(t, opts.sound ?? file, opts), file, dur: opts.bed ? entry.frames / fps : opts.dur, ...(opts.bed && { bed: true }), ...(opts.from && { from: opts.from }), fadeIn: opts.fadeIn ?? 0.002, fadeOut: opts.fadeOut ?? 0.01 };
+    });
+    return [...synthesised, ...recorded];
+  });
 }
 
 function decode(file, channels) {
@@ -116,7 +126,8 @@ function decode(file, channels) {
 
 /**
  * Recorded or licensed audio that replaces synthesis: `voices/<id>.wav` or `sfx/<id>.wav`,
- * with extra takes as `<id>.2.wav`, `<id>.3.wav`; `music/<file>` for music cues. Every
+ * with extra takes as `<id>.2.wav`, `<id>.3.wav`; `music/<file>` for music cues and
+ * `recordings/<file>` for a scene's `recordings`. Every
  * file needs an entry in `licenses.json`: { "voices/<id>.wav": { "source", "license" } }.
  */
 export function soundLibrary(dir = join(ROOT, "src", "assets", "audio")) {
@@ -148,6 +159,7 @@ export function soundLibrary(dir = join(ROOT, "src", "assets", "audio")) {
     // Take `n` of sound `id`, or null when it is synthesised.
     take: (id, n) => (takes.has(id) ? load(takes.get(id)[n % takes.get(id).length], 1, 0.5)[0] : null),
     music: (file) => load(`music/${file}`, 2, 0.5),
+    recording: (file) => load(`recordings/${file}`, 2, 0.5),
   };
 }
 
@@ -176,7 +188,7 @@ function playCues(stems, episode, fps, library) {
   const natural = episode.mix === "natural";
   const used = new Map();
   let speaking = 0;
-  for (const cue of cueSheet(episode, fps).sort((a, b) => a.sample - b.sample)) {
+  for (const cue of cueSheet(episode, fps).filter((c) => !c.file).sort((a, b) => a.sample - b.sample)) {
     if (!SFX[cue.sound]) throw new Error(`${cue.scene}: unknown sound "${cue.sound}"`);
     const n = used.get(cue.sound) ?? 0;
     used.set(cue.sound, n + 1);
@@ -189,6 +201,40 @@ function playCues(stems, episode, fps, library) {
       speaking = Math.max(speaking, cue.sample + samples.length * 0.8);
     }
     addPanned(stems[cue.stem], samples, cue.sample, gain, cue.pan);
+  }
+}
+
+// `length` samples of a clip from `from`, repeated with a crossfade when it is too short.
+function looped(side, from, length) {
+  const out = new Float32Array(length), blend = Math.min(Math.round(RATE * 0.4), side.length >> 2), turn = side.length - blend;
+  for (let i = 0; i < length; i++) {
+    const n = i + from, k = n % turn, lap = n >= turn;
+    out[i] = side[k];
+    if (lap && k < blend) { const p = (k / blend) * (Math.PI / 2); out[i] = side[k] * Math.sin(p) + side[turn + k] * Math.cos(p); }
+  }
+  return out;
+}
+
+// Recordings already carry the room they were made in, so they are laid after the reflections.
+// A room recording crosses over into the next scene's.
+function layRecordings(stems, episode, fps, library) {
+  const total = stems.foley[0].length, half = Math.round(RATE * 0.1);
+  for (const cue of cueSheet(episode, fps).filter((c) => c.file)) {
+    let sides = library.recording(cue.file);
+    let { sample } = cue, length = Math.round(cue.dur * RATE), fades = [cue.fadeIn * RATE, cue.fadeOut * RATE];
+    if (cue.bed) {
+      const before = sample > 0 ? half : 0, after = sample + length < total ? half : 0;
+      sample -= before;
+      length += before + after;
+      sides = sides.map((side) => looped(side, 0, length));
+      sides.forEach((side) => { for (let i = 0; i < 2 * half; i++) { const g = Math.sin((i / (2 * half)) * (Math.PI / 2)); if (before) side[i] *= g; if (after) side[length - 1 - i] *= g; } });
+      fades = [before ? 0 : RATE * 0.02, after ? 0 : RATE * 0.02];
+    } else {
+      const from = Math.round((cue.from ?? 0) * RATE), rate = cue.rate ?? 1;
+      sides = sides.map((side) => resample(side.subarray(from), rate).slice(0, length));
+    }
+    fade(sides, Math.round(fades[0]), Math.round(fades[1]));
+    sides.forEach((side, c) => mixInto(stems[cue.stem][c], side, sample, cue.gain));
   }
 }
 
@@ -297,6 +343,7 @@ export function mix(episode, fps, { library = soundLibrary() } = {}) {
   const stems = Object.fromEntries(STEMS.map((name) => [name, stereo(total)]));
   playCues(stems, episode, fps, library);
   reverberate(stems, episode, fps);
+  layRecordings(stems, episode, fps, library);
   layAmbience(stems.ambience, episode, fps);
   const unducked = layMusic(stems.music, episode, fps, library);
   duck(stems.ambience, [stems.vocal], 0.3);

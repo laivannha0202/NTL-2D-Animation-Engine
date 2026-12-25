@@ -7,15 +7,15 @@
 
 | Shot | Thời gian (s) | Hành động | Trên hình | Âm thanh |
 |---|---|---|---|---|
-| s01-01 | 0–6.2 | Koko tỉ mỉ quét đúng một chiếc lá vào xô. | koko, leaf, bucket | — |
-| s01-02 | 6.2–9.2 | Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn. | koko, bibi | bibi_chirp, n_tick |
+| s01-01 | 0–6.2 | Koko nhấc chổi, tỉ mỉ quét đúng một chiếc lá vào xô, rồi mang chổi đi. | koko, leaf, bucket | — |
+| s01-02 | 6.2–9.2 | Koko dựng chổi xuống, chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn. | koko, bibi | bibi_chirp, n_tick |
 | s01-03 | 9.2–11.4 | Bibi tự tin vung đuôi phẩy giúp: gió thổi lá bay ngược ra lối đá. | koko, bibi, leaf | — |
 | s01-04 | 11.4–14 | Koko giật mình quay một vòng; lá nằm giữa lối đá. | koko | bibi_chirp |
 | s02-01 | 14–16 | Koko bực, giậm chân, quyết úp xô bắt lá. | koko | — |
 | s02-02 | 16–20 | Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất. | koko, bibi | bibi_gasp, n_skid, n_pop |
 | s02-03 | 20–23.5 | Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai. | koko, bibi | — |
 | s02-04 | 23.5–26 | Bibi cười trừ nhún vai; Koko nổi đóa. | koko, bibi | bibi_giggle |
-| s03-01 | 26–28 | Koko giậm chân, chộp chổi. | koko | — |
+| s03-01 | 26–28 | Koko giậm chân, chạy lại chộp chổi. | koko | — |
 | s03-02 | 28–32.2 | Koko quét điên cuồng tạo vòng xoáy; Bibi thấy hay, vung đuôi phụ. | koko, bibi | n_clap |
 | s03-03 | 32.2–34.2 | Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn. | koko | n_fall, bibi_gasp |
 | s03-04 | 34.2–38 | Koko ngã mềm ngồi phịch, mắc mông vào xô. | koko | stars |

@@ -1,15 +1,32 @@
 // The closing card: one gag per episode, a length per format, and Shorts' covered edges.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { endGags, loadEpisode } from "../pipeline/episode.mjs";
+import { endCards, loadEpisode } from "../pipeline/episode.mjs";
 import { measureScene } from "../pipeline/motion-check.mjs";
-import { GAGS, LAYOUTS, SHORTS_COVERED, endcard, endcardVertical, nextGag } from "../src/story/endcard.js";
+import { COOLDOWN, GAGS, LAYOUTS, NEARBY, SHORTS_COVERED, cards, endcard, endcardVertical, nextCard, repeats, signatureOf } from "../src/story/endcard.js";
 
-test("no two episodes close with the same gag, and a new one gets an unused gag", async () => {
-  const gags = Object.values(await endGags());
-  assert.equal(new Set(gags).size, gags.length, gags.join());
-  assert.equal(nextGag(["steal"]), Object.keys(GAGS)[1]);
-  assert.throws(() => nextGag(Object.keys(GAGS)), /add a new one/);
+test("no episode repeats the end card of another", async () => {
+  const used = await endCards();
+  for (const { id } of used) assert.equal(repeats(used, id), null, id);
+});
+
+test("a hundred new episodes all get a card, never the same one or the same gag too soon", () => {
+  const used = [];
+  for (let n = 1; n <= 100; n++) {
+    const card = nextCard(used);
+    used.push({ id: `ep${n}`, gag: card.gag, signature: signatureOf(card) });
+  }
+  for (const { id } of used) assert.equal(repeats(used, id), null, id);
+  assert.equal(new Set(used.map((u) => u.signature)).size, cards().length, "every card gets its turn");
+  assert.match(repeats([...used, { ...used.at(-1), id: "copy" }], "copy"), /is also in ep100/);
+  assert.ok(cards().length > COOLDOWN + NEARBY);
+});
+
+test("an episode can bring a gag of its own", () => {
+  const card = endcard({ gag: { id: "wave", play: () => ({ sfx: [[3, "n_pop"]] }) } });
+  assert.equal(card.endcard.signature, "own:wave/-/0");
+  assert.throws(() => endcard({ gag: { play: () => ({}) } }), /needs an id/);
+  assert.throws(() => endcard({ gag: "boo", variant: 9 }), /3 variant/);
 });
 
 test("each format closes with its own cut", async () => {
@@ -35,9 +52,10 @@ test("Shorts: nothing that matters sits under the platform's buttons", () => {
 });
 
 test("every gag and guest moves cleanly in both layouts", () => {
-  for (const [gag, { guests }] of Object.entries(GAGS)) for (const guest of guests.length ? guests : [undefined]) for (const make of [endcard, endcardVertical]) {
-    for (const row of measureScene(make({ gag, guest }))) {
-      const where = `${gag} ${guest ?? ""} ${make.name} ${row.id}`;
+  assert.ok(Object.keys(GAGS).length >= 6);
+  for (const card of cards()) for (const make of [endcard, endcardVertical]) {
+    for (const row of measureScene(make(card))) {
+      const where = `${signatureOf(card)} ${make.name} ${row.id}`;
       assert.equal(row.boneError, 0, where);
       assert.equal(row.limitFrames, 0, where);
       assert.equal(row.feet?.slide ?? 0, 0, where);

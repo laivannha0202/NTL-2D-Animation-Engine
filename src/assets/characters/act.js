@@ -74,11 +74,15 @@ export function fly(ch, t) {
 }
 
 // Crouch, launch, fly, land with a squash. Returns lift plus body shape.
-export function jump(t, t0, airtime, height) {
+// `soft` spreads the release of the crouch over a few frames instead of one.
+export function jump(t, t0, airtime, height, soft = false) {
   const air = progress(t, t0, t0 + airtime);
   if (t < t0 - 0.22) return {};
   if (t < t0) return sq(1 - 0.2 * ease.outQuad(progress(t, t0 - 0.22, t0)));
-  if (air < 1) return { lift: 4 * height * air * (1 - air), ...sq(1 + 0.16 * Math.abs(1 - 2 * air)) };
+  if (air < 1) {
+    const stretch = 1 + 0.16 * Math.abs(1 - 2 * air), release = soft ? progress(t, t0, t0 + 0.1) : 1;
+    return { lift: 4 * height * air * (1 - air), ...sq(0.8 + (stretch - 0.8) * release) };
+  }
   return sq(1 - 0.24 * Math.exp(-7 * (t - t0 - airtime)) * Math.cos((t - t0 - airtime) * 20));
 }
 
@@ -145,8 +149,16 @@ export function slide(ch, t, t0, t1) {
 export const reach = (yaw, dx, y, near = 20) => [dx * Math.cos(yaw) - near * Math.sin(yaw), y, dx * Math.sin(yaw) + near * Math.cos(yaw)];
 
 // Draw a performing character: contact shadow, then the rig. y is the floor under it.
-export function perform(c, ch, { x, y = 880, scale = 1, yaw = 0, face = "normal", pose = {}, t = 0 }) {
+// `sun` { dx, length, alpha } also throws a soft shadow away from the light.
+export function perform(c, ch, { x, y = 880, scale = 1, yaw = 0, face = "normal", pose = {}, t = 0, sun }) {
   const lift = (pose.lift ?? 0) * scale;
+  if (sun?.alpha) {
+    const tall = ch.height * 3.6 * scale, reach = tall * sun.length, near = (ch.id === "pipo" ? 30 : ch.id === "bibi" ? 62 : 86) * scale;
+    const k = clamp(1 - lift / 600, 0.25, 1);
+    c.save(); c.fillStyle = `rgba(34,52,96,${sun.alpha * k})`;
+    c.beginPath(); c.ellipse(x + sun.dx * (reach / 2 + lift * 0.3), y + 6 + reach * 0.035, near * 0.85 * k + reach / 2, near * 0.2 + reach * 0.045, sun.dx * 0.05, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
   shadow(c, x, y, (ch.id === "pipo" ? 34 : ch.id === "bibi" ? 70 : 96) * scale, lift);
   // `face` is an expression name, or an already blended expression.
   drawRig(c, ch, { x, y, scale, yaw, pose, expression: typeof face === "string" ? EXPRESSIONS[face] : face, t });

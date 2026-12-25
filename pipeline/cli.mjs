@@ -3,8 +3,8 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import os from "node:os";
-import { ROOT, config, tools, run, encoderWorks } from "./env.mjs";
-import { endGags, loadEpisode } from "./episode.mjs";
+import { ENCODERS, ROOT, config, tools, run, encoderStatus } from "./env.mjs";
+import { endCards, loadEpisode } from "./episode.mjs";
 
 const USAGE = `usage: node pipeline/cli.mjs <command>
   doctor                                   check tools and encoders
@@ -16,8 +16,13 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   render <episode> [--profile p] [--encoder e] [--workers n]
   audio <episode> [--stems] [--profile p]  audio mix (WAV) only, optionally one WAV per stem
   qa <episode> [--profile p]               automated checks
+  check <episode> [--profile p] [--json]   motion, props, continuity, camera and sound events, without rendering
+  improve <episode> [--final]              check, correct what has a safe rule, render, check again, keep or put back
+  approve <episode>                        mark as accepted: improve never changes it
+  regress [episode...] [--update]          compare sampled frames of every film with the accepted ones
   motion <episode>                         per-actor continuity report (flags to review, not pass/fail)
   bench <episode>                          encoder and worker benchmark
+  sounds                                   inventory of every audio file (quality/audio-inventory.json)
   design [lineup|character]                character approval board and model sheets
   poses                                    acting pose sheets (colour and silhouette, 3 angles)
   registry                                 regenerate ASSET_REGISTRY.json
@@ -28,7 +33,7 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
 
 const { values: opt, positionals: [command, ...args] } = parseArgs({
   allowPositionals: true,
-  options: { profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, stems: { type: "boolean" }, json: { type: "boolean" } },
+  options: { profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, stems: { type: "boolean" }, json: { type: "boolean" }, final: { type: "boolean" }, update: { type: "boolean" } },
 });
 const need = (v, what) => { if (!v) throw new Error(`missing ${what}\n${USAGE}`); return v; };
 const safeName = (v) => { if (!/^[\w-]+$/.test(v)) throw new Error(`use letters, digits, - or _: ${v}`); return v; };
@@ -44,17 +49,20 @@ async function doctor() {
   console.log(`chrome   ${t.chrome}`);
   console.log(`ffmpeg   ${await version(t.ffmpeg)}`);
   console.log(`ffprobe  ${await version(t.ffprobe)}`);
-  for (const e of ["h264_qsv", "libx264"]) console.log(`${e.padEnd(9)}${encoderWorks(e) ? "ok" : "FAILED"}`);
+  for (const e of ENCODERS) {
+    const { ok, reason } = encoderStatus(e);
+    console.log(`${e.padEnd(11)}${ok ? "ok" : `unavailable: ${reason}`}`);
+  }
 }
 
 async function createEpisode(id) {
   const dir = join(ROOT, "episodes", safeName(id));
   if (existsSync(dir)) throw new Error(`${id} already exists`);
-  const { nextGag } = await import("../src/story/endcard.js");
-  const gag = nextGag(Object.values(await endGags()));
+  const { nextCard } = await import("../src/story/endcard.js");
+  const card = Object.entries(nextCard(await endCards())).map(([key, value]) => `${key}: ${JSON.stringify(value)}`).join(", ");
   mkdirSync(join(dir, "scenes"), { recursive: true });
   writeFileSync(join(dir, "episode.json"), JSON.stringify({ title: id, mix: "natural", fps: 60, scenes: [], endcard: true }, null, 2) + "\n");
-  for (const name of ["end", "end-vertical"]) writeFileSync(join(dir, "scenes", `${name}.js`), readFileSync(join(ROOT, "templates", `${name}.js`), "utf8").replace("__GAG__", gag));
+  for (const name of ["end", "end-vertical"]) writeFileSync(join(dir, "scenes", `${name}.js`), readFileSync(join(ROOT, "templates", `${name}.js`), "utf8").replace("__CARD__", card));
   writeFileSync(join(dir, "storyboard.js"), readFileSync(join(ROOT, "templates", "storyboard.js"), "utf8").replaceAll("__CODE__", id.toUpperCase()));
   addScene(id, "s01");
 }
@@ -84,7 +92,7 @@ async function stills(id, profile, times) {
     let loaded;
     for (const index of times(episode, fps)) {
       const s = episode.scenes.findLast((x) => x.start <= index);
-      if (loaded !== s) { await renderer.load(s.path, size.width, size.height, fps); loaded = s; }
+      if (loaded !== s) { await renderer.load(s.path, size.width, size.height, fps, s.extra); loaded = s; }
       const file = join(dir, `frame-${String(index).padStart(5, "0")}.png`);
       writeFileSync(file, await renderer.frame(index - s.start));
       files.push(file);
@@ -123,11 +131,11 @@ async function clean(all) {
     for (const profile of readdirSync(join(base, id))) {
       const episode = known && await loadEpisode(id, config.fps, { profile });
       const keep = new Set(episode && config.profiles[profile]
-        ? ["h264_qsv", "libx264"].flatMap((e) => segmentJobs(episode, profile, e, episode.fps).map((j) => j.file))
+        ? ENCODERS.flatMap((e) => segmentJobs(episode, profile, e, episode.fps).flatMap((j) => [j.file, `${j.file}.sha256`]))
         : []);
       for (const f of readdirSync(join(base, id, profile))) {
         const full = join(base, id, profile, f);
-        if (f.endsWith(".mp4") && !keep.has(full)) { rmSync(full, { force: true }); removed++; }
+        if (/\.mp4(\.sha256)?$/.test(f) && !keep.has(full)) { rmSync(full, { force: true }); removed++; }
       }
     }
     // A deleted episode leaves nothing worth keeping (including concat lists).
@@ -181,6 +189,43 @@ async function main() {
       const r = await qa(need(args[0], "episode"), { profile });
       for (const c of r.checks) console.log(`${c.pass ? "PASS" : "FAIL"}  ${c.name}: ${c.detail}`);
       if (!r.passed) process.exitCode = 1;
+      return;
+    }
+    case "check": {
+      const { inspect } = await import("./check.mjs");
+      const { BLOCKING, count, line } = await import("./issues.mjs");
+      const issues = await inspect(need(args[0], "episode"), { profile });
+      console.log(opt.json ? JSON.stringify(issues, null, 2) : [...issues.map(line), JSON.stringify(count(issues))].join("\n"));
+      if (issues.some((i) => BLOCKING.has(i.severity))) process.exitCode = 1;
+      return;
+    }
+    case "sounds": {
+      const { auditAudio } = await import("./audio-audit.mjs");
+      const { summary, rows } = await auditAudio();
+      console.log(JSON.stringify(summary));
+      for (const r of rows.filter((x) => !x.licence || x.broken || x.duplicateOf || x.headSilence > 30)) console.log(`${r.file}: ${[!r.licence && "no licence", r.broken && "broken", r.duplicateOf && `same as ${r.duplicateOf}`, r.headSilence > 30 && `${r.headSilence} ms of silence first`].filter(Boolean).join(", ")}`);
+      return;
+    }
+    case "improve": {
+      const { improve } = await import("./improve.mjs");
+      const { line } = await import("./issues.mjs");
+      const r = await improve(need(args[0], "episode"), { final: opt.final });
+      console.log(`before ${JSON.stringify(r.before)}\nafter  ${JSON.stringify(r.after)}\nstopped: ${r.stopped}; report: quality/episodes/${args[0]}.json`);
+      for (const i of r.open.slice(0, 12)) console.log(line(i));
+      if (r.qa.some((q) => q.failed.length)) process.exitCode = 1;
+      return;
+    }
+    case "approve": {
+      const { approve } = await import("./improve.mjs");
+      await loadEpisode(need(args[0], "episode"), config.fps);
+      approve(args[0]);
+      return console.log(`${args[0]} is approved: npm run improve will leave it alone`);
+    }
+    case "regress": {
+      const { regress } = await import("./regress.mjs");
+      const report = await regress(args, { update: opt.update });
+      for (const r of report) console.log(`${r.status.padEnd(8)}${r.id}: ${r.changed.length}/${r.frames} frames differ${r.changed.length ? ` (${r.changed.slice(0, 4).join(", ")})` : ""}`);
+      if (!opt.update && report.some((r) => r.status === "changed")) process.exitCode = 1;
       return;
     }
     case "motion": {

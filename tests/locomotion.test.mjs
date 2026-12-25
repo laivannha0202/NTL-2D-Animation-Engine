@@ -183,3 +183,9 @@ test("comedy acts still stay in limits with planted feet", () => {
   assert.equal(row.limitFrames, 0);
   assert.ok(row.feet.slide < 0.05, `slide ${row.feet.slide}`);
 });
+
+test("arms join the walk without a jump, whatever the walker did before", () => {
+  const s = scene({ id: "t", duration: 5, set: yard, motion: 3, shots: [{ t: 0, x: 960, y: 540, zoom: 1 }], cast: [{ who: "bruno", x: [[0, 560], [3.8, 560], [4.9, 960, "outQuad"]] }] });
+  const [row] = measureScene(s, 60);
+  assert.deepEqual(row.pops.filter((p) => p.key === "hand"), []);
+});

@@ -28,7 +28,7 @@ import { C } from "../../../src/story/comedy.js";
 ## Danh mục
 
 <!-- catalog:start -->
-45 diễn xuất `A.*` (`src/story/acts.js`) và 6 hài `C.*` (`src/story/comedy.js`). Cột "Dùng" = số lần gọi trong các scene.
+51 diễn xuất `A.*` (`src/story/acts.js`) và 6 hài `C.*` (`src/story/comedy.js`). Cột "Dùng" = số lần gọi trong các scene.
 
 | ID | Nhóm | Ý nghĩa | Tham số | s | Mạnh | Nhân vật | Điều khiển | Tiếng tự sinh | Giới hạn | Dùng |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -50,6 +50,9 @@ import { C } from "../../../src/story/comedy.js";
 | `A.think` | Emotion | gãi đầu nghĩ |  | 1.6 | 1 | tất cả | hands tilt |  |  | 3 |
 | `A.clap` | Emotion | vỗ tay nhịp không đều |  | 2 | 2 | tất cả | hands sy | n_clap |  | 9 |
 | `A.tail` | Emotion | đuôi dựng, cụp, cuộn | `swing, curl = 0` | 1.2 | 1 | bibi | tail tailCurl |  |  | 0 |
+| `A.relief` | Emotion | thở phào, vai hạ, mỉm cười |  | 1.4 | 1 |  |  |  |  | 0 |
+| `A.shy` | Emotion | xấu hổ: nhìn đi chỗ khác, mũi chân vẽ đất |  | 1.8 | 1 |  |  |  |  | 0 |
+| `A.droop` | Emotion | thất vọng, mọi thứ rũ xuống | `depth = 1` | 1.6 | 1 |  |  |  |  | 0 |
 | `A.fall` | Fall | ngã lộn rồi bật dậy ngay |  | 1.6 | 3 | tất cả | roll lift sx sy |  |  | 1 |
 | `A.wings` | Flying | đặt trạng thái cánh | `state, lift = 0` | 1 | 1 | koko | hands spread bend lift |  |  | 1 |
 | `A.flap` | Flying | vỗ cánh 3 nhịp/s |  | 1.1 | 2 | koko | hands spread bend hairs | n_flap |  | 4 |
@@ -66,6 +69,8 @@ import { C } from "../../../src/story/comedy.js";
 | `A.extend` | Interaction | tay ống lồng vươn ra | `length = 250` | 2.5 | 2 | zipp | hands stretch antenna | n_servo |  | 3 |
 | `A.nibble` | Interaction | gặm miếng nhỏ |  | 2 | 1 | tất cả | hands tilt sy |  | không nhét đầy miệng | 1 |
 | `A.hug` | Interaction | ôm vào ngực |  | 2 | 1 | bruno | hands lean tilt puff |  |  | 1 |
+| `A.push` | Interaction | đẩy, hoặc `pull` để kéo, theo từng nhịp gắng | `side = 1, { pull = false, rate = 1.1 } = {}` | 2 | 2 |  |  |  |  | 0 |
+| `A.sit` | Interaction | ngồi bệt, duỗi chân |  | 2 | 1 | tất cả | feet lift lean sy | n_thud |  | 0 |
 | `A.jump` | Jump | nhún, bật, tiếp đất bẹp | `height = 120, air = 0.55` | 0.9 | 2 | tất cả | lift sx sy |  |  | 17 |
 | `A.surprise` | Reaction | giật mình, nảy lên, giơ tay |  | 1.4 | 2 | tất cả | sx sy hands |  |  | 10 |
 | `A.rub` | Reaction | dụi mắt không tin |  | 1.2 | 1 | tất cả | hands blink sy tilt | n_cloth |  | 1 |
@@ -77,6 +82,7 @@ import { C } from "../../../src/story/comedy.js";
 | `C.doubleTake` | Reaction | nhìn, quay đi, giật lại |  | 1.6 | 2 | tất cả | headYaw look eyePop tilt | bruno_gasp bibi_gasp koko_gasp mimi_ooh toro_hum n_tweet n_alert | ≥ 1,5 s | 1 |
 | `A.dizzy` | Recovery | choáng, mắt quay |  | 1.2 | 2 | tất cả | roll tilt look |  |  | 3 |
 | `A.shake` | Recovery | lắc người |  | 1 | 2 | tất cả | roll sx |  |  | 4 |
+| `A.pant` | Recovery | thở dốc rồi dịu dần, tay chống hông |  | 2 | 1 |  |  |  |  | 0 |
 | `C.stagger` | Recovery | loạng choạng rồi đứng vững |  | 1.1 | 2 | tất cả | roll tilt look | n_step_soft |  | 0 |
 | `A.windup` | Run | lấy đà sâu trước khi lao |  | 0.5 | 2 | tất cả | sy sx lean tilt |  |  | 6 |
 | `A.wheel` | Run | quay bánh tại chỗ | `rate = 30` | 1.5 | 2 | zipp | spin antenna |  |  | 3 |

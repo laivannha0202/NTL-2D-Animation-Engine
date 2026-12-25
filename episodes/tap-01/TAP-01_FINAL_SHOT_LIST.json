@@ -5,7 +5,7 @@
     "start": 0,
     "end": 6.2,
     "duration": 6.2,
-    "action": "Koko tỉ mỉ quét đúng một chiếc lá vào xô.",
+    "action": "Koko nhấc chổi, tỉ mỉ quét đúng một chiếc lá vào xô, rồi mang chổi đi.",
     "camera": {
       "from": {
         "x": 960,
@@ -43,7 +43,7 @@
     "start": 6.2,
     "end": 9.2,
     "duration": 3,
-    "action": "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn.",
+    "action": "Koko dựng chổi xuống, chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn.",
     "camera": {
       "from": {
         "x": 760,
@@ -98,13 +98,13 @@
     },
     "verticalCamera": {
       "from": {
-        "x": 770,
-        "w": 760,
+        "x": 800,
+        "w": 880,
         "anchor": 0.66
       },
       "to": {
-        "x": 770,
-        "w": 760,
+        "x": 800,
+        "w": 880,
         "anchor": 0.66
       }
     },
@@ -210,13 +210,13 @@
     },
     "verticalCamera": {
       "from": {
-        "x": 1000,
-        "w": 800,
+        "x": 698.27,
+        "w": 840,
         "anchor": 0.66
       },
       "to": {
-        "x": 1000,
-        "w": 800,
+        "x": 985.25,
+        "w": 840,
         "anchor": 0.66
       }
     },
@@ -239,14 +239,14 @@
     "action": "Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai.",
     "camera": {
       "from": {
-        "x": 920,
-        "y": 690,
-        "zoom": 1.45
+        "x": 930,
+        "y": 675,
+        "zoom": 1.75
       },
       "to": {
-        "x": 920,
-        "y": 690,
-        "zoom": 1.45
+        "x": 930,
+        "y": 675,
+        "zoom": 1.75
       }
     },
     "verticalCamera": {
@@ -312,7 +312,7 @@
     "start": 26,
     "end": 28,
     "duration": 2,
-    "action": "Koko giậm chân, chộp chổi.",
+    "action": "Koko giậm chân, chạy lại chộp chổi.",
     "camera": {
       "from": {
         "x": 780,
@@ -327,13 +327,13 @@
     },
     "verticalCamera": {
       "from": {
-        "x": 780,
-        "w": 640,
+        "x": 850,
+        "w": 700,
         "anchor": 0.66
       },
       "to": {
-        "x": 780,
-        "w": 640,
+        "x": 547.89,
+        "w": 700,
         "anchor": 0.66
       }
     },
@@ -363,12 +363,12 @@
     },
     "verticalCamera": {
       "from": {
-        "x": 980,
+        "x": 580.1,
         "w": 820,
         "anchor": 0.66
       },
       "to": {
-        "x": 980,
+        "x": 835.86,
         "w": 820,
         "anchor": 0.66
       }
@@ -468,13 +468,13 @@
     "camera": {
       "from": {
         "x": 900,
-        "y": 690,
-        "zoom": 1.45
+        "y": 680,
+        "zoom": 1.6
       },
       "to": {
         "x": 900,
-        "y": 690,
-        "zoom": 1.45
+        "y": 680,
+        "zoom": 1.6
       }
     },
     "verticalCamera": {
@@ -518,13 +518,13 @@
     },
     "verticalCamera": {
       "from": {
-        "x": 1130,
-        "w": 860,
+        "x": 1002,
+        "w": 1070,
         "anchor": 0.66
       },
       "to": {
-        "x": 860.07,
-        "w": 860,
+        "x": 860.04,
+        "w": 860.05,
         "anchor": 0.66
       }
     },

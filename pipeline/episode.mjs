@@ -16,6 +16,9 @@ export async function loadEpisode(id, fps, { profile = "full", endcard = true } 
   const manifest = JSON.parse(readFileSync(file, "utf8"));
   if (!manifest.scenes?.length) throw new Error(`${id}: episode.json lists no scenes`);
   const rate = manifest.fps ?? fps;
+  // Small corrections found by `npm run improve`, kept apart from the scenes they adjust.
+  const tuned = join(dir, "tuning.json");
+  const tuning = existsSync(tuned) ? JSON.parse(readFileSync(tuned, "utf8")) : {};
   let start = 0;
   const scenes = [];
   for (const name of [...manifest.scenes, ...(manifest.endcard && endcard ? [endName(profile)] : [])]) {
@@ -26,20 +29,26 @@ export async function loadEpisode(id, fps, { profile = "full", endcard = true } 
     for (const [t, sound] of scene.sfx ?? []) {
       if (t < 0 || t >= scene.duration) throw new Error(`${name}: sfx "${sound}" at ${t}s is outside the scene`);
     }
-    scenes.push({ name, path, scene, frames, start });
+    const extra = {
+      ...(tuning.scenes?.[name]?.camera && { tuning: tuning.scenes[name].camera }),
+      ...(scene.transitionIn === "dissolve" && scenes.length && { previous: scenes.at(-1).path }),
+    };
+    scenes.push({ name, path, scene, frames, start, ...(Object.keys(extra).length && { extra }), ...(tuning.scenes?.[name]?.cues && { cueShift: tuning.scenes[name].cues }) });
     start += frames;
   }
-  return { id, dir, ...manifest, fps: rate, scenes, frames: start };
+  return { id, dir, ...manifest, ...(tuning.loudness && { loudness: { ...manifest.loudness, ...tuning.loudness } }), fps: rate, scenes, frames: start };
 }
 
-// Which end card gag each episode closes with: { episode: gag }.
-export async function endGags() {
-  const gags = {};
-  for (const id of readdirSync(join(ROOT, "episodes"))) {
+// The end card of every episode that has one, in episode order: [{ id, gag, signature }].
+export async function endCards() {
+  const cards = [], ids = readdirSync(join(ROOT, "episodes")).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  for (const id of ids) {
     const file = join(ROOT, "episodes", id, "scenes", "end.js");
-    if (existsSync(file)) gags[id] = (await import(pathToFileURL(file).href)).default.endcard.gag;
+    if (!existsSync(file)) continue;
+    const { gag, signature } = (await import(pathToFileURL(file).href)).default.endcard;
+    cards.push({ id, gag, signature });
   }
-  return gags;
+  return cards;
 }
 
 // Output name without extension: manifests may set a release `filename`.

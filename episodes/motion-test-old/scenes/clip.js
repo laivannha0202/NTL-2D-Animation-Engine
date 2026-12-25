@@ -16,7 +16,7 @@ export default scene({
   cast: [
     { who: "koko", x: X.koko, yaw: YAW.koko, face: [[0, "normal"], [7.5, "smug"], [10.5, "surprised"], [12.9, "happy"]], acts: [[7.4, 8.4, A.adjustGlasses()], [10.5, 11.3, A.surprise()], [13.2, 14.2, A.adjustGlasses()]] },
     { who: "bruno", x: X.bruno, yaw: YAW.bruno, face: [[0, "happy"], [3.9, "normal"], [5.5, "happy"], [10.55, "surprised"], [12.9, "happy"]], acts: [[5.8, 7.5, (ch, t, t0, t1, { yaw }) => ({ hands: [reach(yaw, -20, -120, 50), reach(yaw, 175, -176, 40)], lean: 0.13 })], [10.55, 11.4, A.surprise()]] },
-    { who: "bibi", x: X.bibi, yaw: YAW.bibi, runAt: 100, face: [[0, "happy"], [3.4, "normal"], [6.4, "smug"], [10.4, "happy"], [14.5, "confused"], [15.7, "happy"]], acts: [[4.3, 5.25, A.jump(52, 0.5)], [9.8, 13.3, A.press(9)], [13.5, 14.3, A.cheer()]] },
+    { who: "bibi", x: X.bibi, yaw: YAW.bibi, runAt: 100, face: [[0, "happy"], [3.4, "normal"], [6.4, "smug"], [10.4, "happy"], [14.5, "confused"], [15.7, "happy"]], acts: [[4.3, 5.25, A.jump(52, 0.5)], [9.8, 13.3, A.press(PRESSES)], [13.5, 14.3, A.cheer()]] },
     { who: "pipo", x: X.pipo, yaw: YAW.pipo, air: AIR, face: [[0, "normal"], [9.0, "happy"]] },
     { who: "zipp", x: X.zipp, yaw: YAW.zipp, face: [[0, "happy"], [15.55, "surprised"], [16.5, "happy"]], acts: [[15.55, 16.4, A.surprise()], [16.5, 17.5, A.extend(150)]] },
   ],

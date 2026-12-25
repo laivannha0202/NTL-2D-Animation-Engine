@@ -4,12 +4,12 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { ROOT, tools, lowPriority } from "./env.mjs";
+import { ROOT, config, tools, lowPriority, track } from "./env.mjs";
 
-const TIMEOUT = 60000;
+const TIMEOUT = config.timeouts.browser * 1000;
 
 export async function openRenderer() {
-  const profile = mkdtempSync(join(tmpdir(), "anim-chrome-"));
+  const profile = mkdtempSync(join(tmpdir(), "anim-chrome-")), forget = track(profile);
   const child = lowPriority(spawn(tools().chrome, [
     "--headless=new", "--remote-debugging-pipe", `--user-data-dir=${profile}`,
     "--allow-file-access-from-files", // ES modules over file://
@@ -53,7 +53,7 @@ export async function openRenderer() {
       // A hung browser is as dead as a crashed one: fail everything and kill it.
       const timer = setTimeout(() => {
         die(new Error(`Chrome timed out on ${method}`));
-        child.kill();
+        child.kill("SIGKILL");
       }, TIMEOUT);
       pending.set(++id, {
         ok: (value) => { clearTimeout(timer); ok(value); },
@@ -63,15 +63,17 @@ export async function openRenderer() {
     });
 
   const close = async () => {
-    if (!dead) {
+    if (child.pid !== undefined && child.exitCode === null && child.signalCode === null) {
       const exited = new Promise((ok) => child.once("exit", ok));
-      send("Browser.close").catch(() => {});
-      const timer = setTimeout(() => child.kill(), 3000);
+      if (dead) child.kill("SIGKILL");
+      else send("Browser.close").catch(() => {});
+      const timer = setTimeout(() => child.kill("SIGKILL"), config.timeouts.close * 1000);
       await exited;
       clearTimeout(timer);
     }
     // Chrome can hold profile files briefly after exit.
     rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    forget();
   };
 
   try {
@@ -93,8 +95,9 @@ export async function openRenderer() {
     return {
       get dead() { return Boolean(dead); },
       evaluate,
-      load: (file, width, height, fps) =>
-        evaluate(`window.loadScene(${JSON.stringify(pathToFileURL(file).href)}, ${width}, ${height}, ${fps})`),
+      // `extra`: { previous: path of the scene a dissolve comes from, tuning: camera corrections }.
+      load: (file, width, height, fps, { previous, tuning } = {}) =>
+        evaluate(`window.loadScene(${JSON.stringify(pathToFileURL(file).href)}, ${width}, ${height}, ${fps}, ${JSON.stringify({ previous: previous && pathToFileURL(previous).href, tuning })})`),
       frame: async (i, type = "png") => Buffer.from(await evaluate(`window.frame(${i}, "${type}")`), "base64"),
       close,
     };

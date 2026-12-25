@@ -2,7 +2,7 @@
 import { mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import os from "node:os";
-import { ROOT, config, tools, run, encoderArgs, encoderWorks } from "./env.mjs";
+import { ENCODERS, ROOT, config, tools, run, encoderArgs, encoderStatus } from "./env.mjs";
 import { loadEpisode } from "./episode.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { renderSlot, renderSegment } from "./render.mjs";
@@ -29,8 +29,9 @@ async function encoderBench(dir, frames, fps) {
   await run(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-framerate", String(fps), "-i", join(dir, "f%05d.png"),
     "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "ffv1", ref]);
   const results = [];
-  for (const encoder of ["h264_qsv", "libx264"]) {
-    if (!encoderWorks(encoder)) { results.push({ encoder, ok: false }); continue; }
+  for (const encoder of ENCODERS) {
+    const { ok, reason } = encoderStatus(encoder);
+    if (!ok) { results.push({ encoder, ok, reason }); continue; }
     const out = join(dir, `${encoder}.mp4`);
     const m = await measure(() => run(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-framerate", String(fps), "-i", join(dir, "f%05d.png"), ...encoderArgs(encoder, fps), out]));
     const q = (await run(tools().ffmpeg, ["-hide_banner", "-nostats", "-i", out, "-i", ref, "-lavfi",
@@ -63,7 +64,7 @@ export async function bench(id, { counts = [1, 2, 3, 4, 6, 8], frames = 600, log
   }
   const encoders = await encoderBench(dir, sample, fps);
   for (const r of encoders) log(JSON.stringify(r));
-  const encoder = encoders[0].ok ? "h264_qsv" : "libx264";
+  const { encoder } = encoders.find((e) => e.ok);
 
   // The same frames through the real segment renderer with n workers (Chrome start included).
   const job = { path: scene.path, frames: Math.min(frames, scene.frames), file: join(dir, "workers.mp4") };

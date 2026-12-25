@@ -2,6 +2,7 @@
 // its own for each, so the act still reads as a black silhouette.
 import { clamp, ease } from "../engine/math.js";
 import { window01 } from "../engine/anim.js";
+import { LEGS } from "./locomotion.js";
 
 const unitHeight = (ch) => ch.height;
 const within = (ch, key, v) => clamp(v, ...ch.limits[key]);
@@ -176,4 +177,58 @@ export const think = (ch, t) => ({
 export const puff = (ch) => ({
   puff: true, contacts: both(() => touch("cheek", [7, 7, 4])), elbow: elbows(1.6, 0.1, 0.7), nod: nod(ch, 0.04),
   ...feathers(ch, 0.2, 45),
+});
+
+// `p` 0..1: breath in, long breath out, rest.
+export const relief = (ch, p) => {
+  const full = Math.sin(Math.PI * clamp(p / 0.4)) * 0.5, out = clamp((p - 0.3) / 0.5), down = out * out * (3 - 2 * out);
+  return {
+    ...squash(ch, 1 + 0.12 * full - 0.07 * down), tilt: tilt(ch, 0.1 * down - 0.08 * full), nod: nod(ch, 0.07 * down - 0.05 * full), lean: lean(ch, 0.05 * down),
+    blink: p > 0.25 && p < 0.8 ? 1 : 0.35 * down, mouth: p < 0.25 ? "O" : "smile",
+    ...feathers(ch, 0.25, 12), ...loose(ch, { bibi: { ears: 0.4 * down, tail: 0.3 * down }, mimi: { ears: 0.5 * down } }), ...(ch.id === "zipp" && { antenna: 0.5 * down }),
+  };
+};
+
+export const shy = (ch, d) => {
+  const draw = Math.sin(d * 5);
+  return {
+    contacts: both(() => touch("belly", [2, 6, 10])), elbow: elbows(0.9, 0.5), headYaw: -0.4, look: [-0.8, 0.5], nod: nod(ch, 0.1), tilt: tilt(ch, 0.2),
+    ...squash(ch, 0.95), roll: 0.03 * draw, mouth: "wavy", blink: Math.max(0, Math.sin(d * 2.3) - 0.75) * 3,
+    feet: rest(ch).map(([x, y, z], i) => (i ? [x * 0.9 + 0.09 * unitHeight(ch) * draw, y, z + 0.12 * unitHeight(ch)] : [x * 0.8, y, z])),
+    ...feathers(ch, 0.15, 40), ...loose(ch, { bibi: { ears: 0.6, tail: 0.5, tailCurl: 0.7 }, mimi: { ears: 0.7 } }),
+  };
+};
+
+export const droop = (ch, depth) => ({
+  ...squash(ch, 1 - 0.1 * depth), nod: nod(ch, 0.16 * depth, -0.05 * depth), tilt: tilt(ch, 0.12 * depth), lean: lean(ch, 0.12 * depth), mouth: "frown", look: [0, 0.8 * depth],
+  hands: ch.pose.hands.map(([x, y, z]) => [x * (1 - 0.25 * depth), y + 0.12 * unitHeight(ch) * depth, z + 14 * depth]),
+  ...feathers(ch, 0.35, 8), ...loose(ch, { bibi: { ears: 0.9 * depth, tail: 0.6 * depth, tailCurl: 0.9 * depth }, mimi: { ears: 0.95 * depth } }),
+  ...(ch.id === "koko" && { hairs: -0.6 * depth }), ...(ch.id === "pipo" && { crest: -0.6 * depth }), ...(ch.id === "zipp" && { antenna: 0.9 * depth }),
+});
+
+// `calm` 0..1: breaths get slower and smaller.
+export const pant = (ch, t, calm) => {
+  const breath = Math.sin(t * 11 - calm * 4), size = 1 - 0.65 * calm;
+  return {
+    ...squash(ch, 0.93 + 0.05 * breath * size), lean: lean(ch, 0.2 * size + 0.04), nod: nod(ch, 0.1 * size + 0.03 * breath * size), mouth: breath > 0 ? "O" : "wobble",
+    contacts: both(() => touch("hip", [0, 6, 14])), elbow: elbows(1.4, 0.2), crouch: 0.6 * size, tilt: tilt(ch, 0.05 * breath * size),
+    ...feathers(ch, 0.2, 40), ...loose(ch, { bibi: { ears: 0.5, tail: 0.3 }, mimi: { ears: 0.5 } }),
+  };
+};
+
+export const push = (ch, d, side, pull, rate, yaw) => {
+  // Gather, then heave: slow to load, quick to spend.
+  const p = (d * rate) % 1, heave = p < 0.55 ? -0.35 * ease.inOutSine(p / 0.55) : -0.35 + 1.35 * ease.outQuad((p - 0.55) / 0.45), into = side * (pull ? -1 : 1);
+  const facing = Math.sin(yaw) * side;
+  return {
+    contacts: both(() => ({ dir: [side * Math.cos(yaw), 0.05, side * Math.sin(yaw)], extent: pull ? 0.98 : 0.8 + 0.18 * clamp(heave), under: true })), elbow: elbows(0.6, 0.6),
+    lean: lean(ch, Math.sign(facing || 1) * (pull ? -1 : 1) * (0.14 + 0.08 * heave)), roll: Math.abs(facing) < 0.25 ? into * 0.1 : 0, crouch: 0.8, ...squash(ch, 0.92 + 0.05 * heave), nod: nod(ch, 0.06),
+    puff: heave > 0.2, mouth: "grit", tilt: tilt(ch, 0.05 * Math.sin(d * 23) * clamp(heave)),
+    ...feathers(ch, 0.4, 20), ...loose(ch, { bibi: { ears: 0.3, tail: 0.2 }, mimi: { ears: 0.4 } }),
+  };
+};
+
+export const sit = (ch, t) => ({
+  feet: rest(ch).map(([x, , z]) => [x * 1.1, -0.2 * unitHeight(ch), z + 0.8 * unitHeight(ch)]), lift: -(LEGS[ch.id] ? Math.abs(LEGS[ch.id].hip[1]) * 0.78 : 0.1 * unitHeight(ch)), lean: lean(ch, -0.08),
+  sy: 1 + 0.015 * Math.sin(t * 2.2), ...feathers(ch, 0.3, 14),
 });

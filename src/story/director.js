@@ -8,15 +8,18 @@ import { cakeOnCar, car } from "../assets/props/story.js";
 import { actorState2, soundEvents } from "./motion2.js";
 import { FX, drawFx, smear, smearWeight, timeWarp } from "./comedy.js";
 import { stepsAt } from "./locomotion.js";
-import { blob, oval } from "../engine/rig.js";
+import { blob, drawRig, oval } from "../engine/rig.js";
 import { INK } from "../assets/characters/toon.js";
 import bibi from "../assets/characters/bibi.js";
 import { remote } from "../assets/props/story.js";
+import { lookOf } from "../assets/environments/looks.js";
+import { buildProps, reachFor } from "./props.js";
 
 export const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
 const FLOOR = 880;
 
 const track = (t, value, fallback) => (value === undefined ? fallback : Array.isArray(value) ? kf(t, value) : value);
+const value = (v, t) => (typeof v === "function" ? v(t) : v);
 const keysOf = (value) => (Array.isArray(value) ? value : [[0, value]]);
 
 // World position of hand `i` (0 is screen-left in front view).
@@ -27,6 +30,12 @@ export function drawPressing(c, s, down) {
   const [x, y] = s.hand(0), side = Math.sin(s.yaw) >= 0 ? 1 : -1;
   remote(c, x + side * 16, y - 4, { press: down ? 1 : 0, scale: 0.72, lit: down });
   blob(c, oval(...s.hand(1), 10, 11), bibi.palette[0][0], { ink: INK, line: 4.5, size: 11 });
+}
+
+/** Redraw the arm (or wing) of hand `i` over what it holds. */
+export function armOver(c, s, i, t) {
+  const side = i ? "L" : "R";
+  for (const part of s.ch.parts) if ([`arm${side}`, `hand${side}`, `wing${side}`].includes(part.name)) drawRig(c, s.ch, { ...s, expression: undefined, t, only: part.name });
 }
 
 // The remote-controlled car following x (and optionally y) keyframes.
@@ -74,15 +83,29 @@ const SET_SOUND = {
 export function scene(spec) {
   // `spec.watch` is what everyone without a focus of their own keeps an eye on.
   // `spec.motion: 3` turns on planted feet, knees and the gaze chain for the whole cast.
-  const cast = (spec.cast ?? []).map((a) => ({ ...a, ...(spec.motion && { motion: spec.motion }), ...(!a.watch && spec.watch && { watch: spec.watch }) }));
+  const plain = (spec.cast ?? []).map((a) => ({ ...a, ...(spec.motion && { motion: spec.motion }), ...(!a.watch && spec.watch && { watch: spec.watch }) }));
+  // Props are placed by the hands their holder's own acting gives; then the hands are put
+  // exactly on the props. Reading the first from the actor without its holds keeps the two
+  // from depending on each other.
+  const byId = new Map(plain.map((c) => [c.id ?? c.who, c]));
+  const props = buildProps(spec.props, { free: (id, t, portrait) => actorState2(bare.get(id), t, roughly, portrait) });
+  const cast = plain.map((a) => { const holds = reachFor(props, a.id ?? a.who); return holds.length ? { ...a, holds } : a; });
+  for (const a of cast) byId.set(a.id ?? a.who, a);
+  const bare = new Map(plain.map((c) => [c.id ?? c.who, c]));
   const setAt = (t) => (typeof spec.set === "function" ? spec.set(t) : spec.set);
-  const byId = new Map(cast.map((c) => [c.id ?? c.who, c]));
+  const look = lookOf(spec.look);
   // Where an actor's eyes should go when it watches someone or something.
-  const watch = (name, t) => {
+  const homeOf = (id, t) => { const a = bare.get(id); return [kf(t, keysOf(a.x)), (a.y === undefined ? FLOOR : track(t, a.y)) - 200 - (a.air ? kf(t, a.air) : 0)]; };
+  // A held prop follows its holder, so the holder's own first pose looks only about there.
+  const roughly = (name, t) => (!byId.has(name) && !spec.things?.[name] && props.has(name) ? props.get(name).rough(t, homeOf) : watch(name, t));
+  function watch(name, t) {
     const actor = byId.get(name);
     if (actor) return [kf(t, keysOf(actor.x)), (actor.y === undefined ? FLOOR : track(t, actor.y)) - 200 - (actor.air ? kf(t, actor.air) : 0)];
-    return spec.things[name](t, {});
-  };
+    const own = spec.things?.[name];
+    if (own) return own(t, {});
+    if (props.has(name)) return props.get(name).centre(t);
+    throw new Error(`${spec.id}: nobody can watch "${name}"`);
+  }
   // Impact holds: `t` below is always picture time; poses are read at choreography time.
   const time = timeWarp(spec.holds);
   const poseOf = (actor, t, portrait = false) => actorState2(actor, time.warp(t), watch, portrait);
@@ -96,7 +119,7 @@ export function scene(spec) {
       const h = s.ch.height * 3.6 * s.scale;
       return { x: s.x, y: s.y - (s.pose.lift ?? 0) * s.scale - h / 2, w: h * 0.55, h };
     }
-    const thing = spec.things?.[name];
+    const thing = spec.things?.[name] ?? (props.has(name) && ((at) => props.get(name).box(at, portrait)));
     if (!thing) throw new Error(`${spec.id}: unknown subject "${name}"`);
     const [x, y, w = 160, h = 180] = thing(t, { actor: (id) => stateOf(id, t, portrait), portrait });
     return { x, y, w, h };
@@ -126,6 +149,8 @@ export function scene(spec) {
     if (shot.at) return shot.at(t, portrait);
     const p = smooth(clamp((t - shot.t) / Math.max((shot.hold ?? endOf(shot) - shot.t), 0.001)));
     const v = portrait ? (shot.v ?? {}) : shot;
+    // Portrait: the height at the middle of the frame, when the shot chooses one.
+    const vy = portrait && v.y !== undefined && { y: lerp(v.y, v.to?.y ?? v.y, p) };
     const follow = portrait ? (v.follow ?? shot.follow) : shot.follow;
     const to = v.to ?? {};
     if (follow) {
@@ -135,14 +160,14 @@ export function scene(spec) {
         const w = clamp(need, v.min ?? 520, v.max ?? 820);
         // Too wide for a phone: stay with the lead subject.
         const x = clamp((left + right) / 2, lead - w * 0.27, lead + w * 0.27);
-        return { x, w, anchor: v.anchor ?? 0.66 };
+        return { x, w, anchor: v.anchor ?? 0.66, ...vy };
       }
       const zoom = clamp(1920 / need, v.min ?? 1.15, v.zoom ?? 1.9);
       return { x: (left + right) / 2, y: v.y ?? FLOOR - 300 / zoom, zoom };
     }
     if (portrait) {
       const x = v.x ?? shot.x, w = v.w ?? (1920 / shot.zoom) * 0.6;
-      return { x: lerp(x, to.x ?? (v.x === undefined ? (shot.to?.x ?? x) : x), p), w: lerp(w, to.w ?? w, p), anchor: v.anchor ?? 0.66 };
+      return { x: lerp(x, to.x ?? (v.x === undefined ? (shot.to?.x ?? x) : x), p), w: lerp(w, to.w ?? w, p), anchor: v.anchor ?? 0.66, ...vy };
     }
     const end = { ...shot, ...shot.to };
     return { x: lerp(shot.x, end.x, p), y: lerp(shot.y, end.y, p), zoom: lerp(shot.zoom, end.zoom, p) };
@@ -171,6 +196,8 @@ export function scene(spec) {
   const placed = [
     ...soundEvents(cast, spec.duration),
     ...effects.flatMap(({ at, kind, x }) => FX[kind].sounds.map(([sound, gain]) => [at, sound, { x, gain }])),
+    // What a prop touches is heard on the moment it touches.
+    ...[...props.values()].flatMap((p) => p.contacts.filter((c) => c.sound).map((c) => [c.t, c.sound, { x: p.at(c.t).x, ...c.opts }])),
   ];
   const body = placed.flatMap(([at, sound, { x, ...opts }]) => {
     const t = time.unwarp(at), cam = view(t, false), half = 960 / cam.zoom, off = (x - cam.x) / half;
@@ -187,6 +214,12 @@ export function scene(spec) {
     ...(spec.transitionOut && { transitionOut: spec.transitionOut }),
     ...(spec.irisAt && { irisAt: spec.irisAt }),
     ...(spec.shake && { shake: spec.shake }),
+    ...(look && { light: { glow: look.glow, shade: look.shade } }),
+    // Tracked props for the continuity checks: state(t) of each and what it touches when.
+    props: [...props.values()].map((p) => ({ id: p.id, at: (t, portrait) => p.at(time.warp(t), portrait), contacts: p.contacts.map((c) => ({ ...c, t: time.unwarp(c.t) })), holds: p.holds, material: p.material, allow: p.allow, surface: p.surface, hull: p.hull, size: p.size, point: (name, t) => p.point(name, time.warp(t)) })),
+    ...(spec.lapse && { lapse: spec.lapse }),
+    // [[from, to, why]]: sudden changes that are the joke, not a glitch (motion and prop checks).
+    ...(spec.intended && { intended: spec.intended }),
     music: spec.music,
     ambience: spec.ambience,
     // What the soundtrack needs at scene time t: the ground underfoot and the space heard.
@@ -218,30 +251,37 @@ export function scene(spec) {
       // Props and custom layers follow the choreography, so they hold on impact too.
       const t = time.warp(picture);
       const portrait = Boolean(g.portrait);
-      const api = { c, t, portrait, actor: (id) => stateOf(id, picture, portrait), hand: (id, i) => handOf(stateOf(id, picture, portrait), i), shot: shotAt(picture) };
+      const api = { c, t, portrait, prop: (id) => props.get(id).at(t, portrait), actor: (id) => stateOf(id, picture, portrait), hand: (id, i) => handOf(stateOf(id, picture, portrait), i), shot: shotAt(picture) };
       const set = setAt(t);
-      set.back(g, t + (spec.clock ?? 0), spec.state?.(t) ?? {});
+      const state = { ...(look && { look }), ...spec.state?.(t) }, blur = spec.focus?.(t) ?? {};
+      g.soft(blur.back ?? 0, (p) => set.back(p, t + (spec.clock ?? 0), state));
       spec.under?.(api);
-      const present = cast
-        .filter((a) => t >= (a.from ?? 0) && t < (a.to ?? Infinity))
-        .map((a) => ({ a, s: poseOf(a, picture, portrait) }))
-        .sort((p, q) => (p.a.z ?? p.s.y) - (q.a.z ?? q.s.y));
+      const present = [
+        ...cast.filter((a) => t >= (a.from ?? 0) && t < (a.to ?? Infinity)).map((a) => { const s = poseOf(a, picture, portrait); return { a, s, z: a.z ?? s.y }; }),
+        ...[...props.values()].filter((p) => p.draw).map((prop) => { const s = prop.at(t, portrait); return { prop, s, z: value(prop.z, t) ?? s.y }; }),
+      ].sort((p, q) => p.z - q.z);
       let between = false;
-      for (const { a, s } of present) {
+      for (const { a, s, prop, z } of present) {
         // Props at depth `spec.split` sit between actors behind and in front of them.
-        if (!between && spec.split !== undefined && (a.z ?? s.y) > spec.split) { spec.middle?.(api); between = true; }
+        if (!between && spec.split !== undefined && z > spec.split) { spec.middle?.(api); between = true; }
+        if (prop) {
+          prop.draw(c, s, api);
+          // The hands that hold it lie over it.
+          if (prop.arms) for (const h of prop.holds) if (t >= h.on && t <= h.off + h.fade * 0.5) armOver(c, poseOf(byId.get(h.by), picture, portrait), h.hand, t);
+          continue;
+        }
         let drawn = s;
         for (const [who, t0, t1] of spec.smears ?? []) {
           const weight = who === (a.id ?? a.who) ? smearWeight(t, t0, t1) : 0;
           if (weight > 0) drawn = smear(c, drawn, weight, Math.sign(s.speed) || 1);
         }
-        perform(c, drawn.ch, { ...drawn, t });
+        perform(c, drawn.ch, { ...drawn, t, sun: look?.shadow });
       }
       if (!between) spec.middle?.(api);
       spec.over?.(api);
       // Dust ages in picture time: it keeps drifting through an impact hold.
       for (const e of effects) drawFx(c, e.kind, e.x, e.y, picture - time.unwarp(e.at), e.direction);
-      set.front(g, t + (spec.clock ?? 0), spec.state?.(t) ?? {});
+      g.soft(blur.front ?? 0, (p) => set.front(p, t + (spec.clock ?? 0), state));
       spec.hud?.(api);
     },
   };

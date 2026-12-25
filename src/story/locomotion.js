@@ -46,7 +46,7 @@ export function planSteps({ who, at, yaw, scale, feet, style, runAbove, run: for
   const landings = [];
   // Heavier bodies take slower steps.
   const heft = clamp(1.15 - 0.14 * style.weight, 0.85, 1.1);
-  let turn = 0, offset = 0, moving = false;
+  let turn = 0, offset = 0, moving = false, stood = 0;
 
   // Keep a landing spot reachable while the foot has to stay there, however fast the body is
   // setting off: centred on where the body is at landing and at the first allowed lift.
@@ -79,7 +79,13 @@ export function planSteps({ who, at, yaw, scale, feet, style, runAbove, run: for
     const duty = Math.min(run ? 0.42 : 0.62, (1.6 * legs.range * cadence) / Math.max(s, 1));
     const now = s > STILL;
     // Set off with the first foot lifting at once.
-    if (now && !moving) offset = duty + 1e-4 - frac(turn);
+    if (now && !moving) {
+      offset = duty + 1e-4 - frac(turn);
+      // The arms blend into the walk a moment before the feet go: they start in its phase, so
+      // the change of phase falls where the body still stands.
+      for (let m = n - 1; m >= Math.max(n - Math.round(0.3 / DT), (n + stood) >> 1); m--) phase[m] = turn + offset;
+    }
+    if (!now && moving) stood = n;
     moving = now;
     if (now && n) turn += cadence * DT;
     phase[n] = turn + offset;
@@ -186,7 +192,7 @@ export function toWorld({ ch, x, y, scale, yaw, pose }, u, v) {
   return [x + px * scale, y + (py - ch.center - (pose.lift ?? 0)) * scale];
 }
 
-function toRig({ ch, x, y, scale, yaw, pose }, wx, wy) {
+export function toRig({ ch, x, y, scale, yaw, pose }, wx, wy) {
   let [px, py] = [(wx - x) / scale, (wy - y) / scale + (pose.lift ?? 0) + ch.center];
   [px, py] = spin(px, py, -(pose.roll ?? 0));
   [px, py] = spin(px, py - ch.center, -(pose.lean ?? 0) * Math.sin(yaw));

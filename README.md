@@ -1,7 +1,7 @@
 # Xưởng phim hoạt hình 2D (OMP-first)
 
 Phim dựng bằng code: Canvas 2D → Chrome đã cài → FFmpeg. Render lại **không gọi AI** và không cần mạng.
-Không có dependency npm, nên không cần `npm install`.
+Không có dependency npm, nên không cần `npm install`. Windows, Linux và macOS đều tự tìm Chrome và FFmpeg; GPU không bắt buộc.
 
 Phim mẫu: *Quả táo cuối cùng*, 23 s, 1080p30, nhân vật "Bự" và "Tí Nị".
 
@@ -21,6 +21,9 @@ npm run render -- comedy-after                       # demo hài 24 s
 npm run render -- acting-after                       # demo diễn xuất 36 s (motion: 3)
 node pipeline/compare.mjs acting-before acting-after acting-compare   # so sánh trái/phải
 npm run motion -- acting-after                       # sai số chân trượt, giật tay
+npm run check -- tap-01                              # chuyển động, đạo cụ, liên tục, máy quay, tiếng; không cần render
+npm run improve -- tap-01 --final                    # kiểm, sửa an toàn, render hai khổ, QA, ghi quality/
+npm run regress                                      # hình của mọi tập có đổi ngoài ý muốn không
 ```
 
 ## Tài liệu
@@ -32,6 +35,8 @@ npm run motion -- acting-after                       # sai số chân trượt, 
 | `ANIMATION_LIBRARY.md`, `AUDIO_LIBRARY.md` | Catalog sinh từ code (`npm run catalog`) |
 | `ENGINE_UPGRADE_REPORT.md`, `CARTOON_COMEDY_REPORT.md`, `TOKEN_OPTIMIZATION_REPORT.md` | Đợt nâng cấp 2026-12-24 |
 | `ARCHITECTURE.md` | Engine và pipeline |
+| `PRODUCTION_GUIDE.md` | Đạo cụ, chất lỏng, bảng màu, máy quay, chuyển cảnh, âm thanh, tự cải tiến, rollback |
+| `FULL_AUDIT_REPORT.md` | Đợt nâng cấp 2026-12-25: lỗi, số đo trước/sau, việc còn lại |
 | `RENDER_BENCHMARK.md` | Số đo encoder, worker |
 | `SECURITY_REPORT.md` | Việc đã làm và **việc bạn cần làm** |
 | `TEST_REPORT.md` | Đã kiểm thử gì, chưa gì |
@@ -39,4 +44,4 @@ npm run motion -- acting-after                       # sai số chân trượt, 
 
 ## Bản quyền
 
-Nhân vật, bối cảnh, âm thanh và nhạc đều được viết hoặc tổng hợp trong repo này, không dùng mẫu ngoài.
+Nhân vật, bối cảnh, nhạc, giọng và phần lớn hiệu ứng được viết hoặc tổng hợp trong repo. Tiếng động và tiếng nền của `tap-01`, `tap-02` (280 file FLAC trong `src/assets/audio/recordings/`) là **bản thu thật** từ BigSoundBank.com, giấy phép CC0 1.0; nguồn từng file ở `src/assets/audio/licenses.json`, kiểm kê bằng `npm run sounds`. Xem `LICENSE_MANIFEST.md`.

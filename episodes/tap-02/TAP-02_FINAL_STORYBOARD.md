@@ -1,6 +1,6 @@
 # TAP-02 – Tập 2 – Cái Nắp Bướng Bỉnh — Storyboard bản dựng
 
-21 shot, 60 giây. Sinh từ các scene đã dựng bằng `npm run storyboard -- tap-02`; không sửa tay.
+23 shot, 62.2 giây. Sinh từ các scene đã dựng bằng `npm run storyboard -- tap-02`; không sửa tay.
 
 ![board-landscape-1.png](storyboard-final/board-landscape-1.png)
 ![board-portrait-1.png](storyboard-final/board-portrait-1.png)
@@ -24,7 +24,9 @@
 | s04-01 | 39–41.4 | Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu. | toro, bruno, pipo, jug | n_sparkle, pipo_tweet |
 | s04-02 | 41.4–44.4 | Pipo vỗ cánh xoay tròn trên nắp; nắp xoay theo… bốp! Nắp bật ra. | pipo, jug | pipo_sing, bruno_gasp, n_pop |
 | s04-03 | 44.4–46.8 | Toro và Bruno tròn mắt nhìn lại lần hai, vội chạy tới. | toro, bruno, jug | toro_hum, bruno_yum, n_pop |
-| s04-04 | 46.8–49.4 | Toro rót nước ép ra hai cốc và một giọt lên đĩa cho Pipo. | toro, jug | n_clap |
-| s04-05 | 49.4–52 | Cả ba reo mừng, cụng cốc. | toro, bruno, pipo | bruno_cheer, n_chime, pipo_tweet |
-| s05-01 | 52–56.4 | Bruno hài lòng, tốt bụng 'bảo quản giúp': vặn nắp lại RẮC… RẮC… RẮC! | toro, bruno, jug | bruno_yum, bruno_hmm, bruno_cheer, n_pop |
-| s05-02 | 56.4–60 | Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn. | toro, jug | blink, toro_hum, pipo_tweet, n_clap |
+| s04-04 | 46.8–49.4 | Bruno nâng bình rót đầy hai cốc và một giọt lên đĩa cho Pipo; Toro nhấp nhổm rồi vỗ tay mừng. | toro, jug | n_clap |
+| s04-05 | 49.4–51.1 | Bruno nhấc cả hai cốc, đưa cho Toro một cốc. | toro, bruno, cupA | — |
+| s04-06 | 51.1–52 | Cận chèn: hai cốc lấy đà rồi chạm miệng nhau, keng! | cupA, cupB, clink | bruno_cheer, n_chime |
+| s04-07 | 52–54.2 | Cả hai ngửa cổ uống gần cạn rồi đặt cốc xuống; Pipo mổ giọt nước ép trên đĩa. | toro, bruno, pipo | pipo_tweet, bruno_yum |
+| s05-01 | 54.2–58.6 | Bruno hài lòng, tốt bụng 'bảo quản giúp': nhặt nắp, đậy lại rồi vặn nắp lại RẮC… RẮC… RẮC! | toro, bruno, jug | bruno_yum, bruno_hmm, bruno_cheer, n_pop |
+| s05-02 | 58.6–62.2 | Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn. | toro, jug | blink, toro_hum, pipo_tweet, n_clap |

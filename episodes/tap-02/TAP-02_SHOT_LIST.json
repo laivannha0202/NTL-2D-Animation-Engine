@@ -577,7 +577,7 @@
       "to": null
     },
     "characterPositions": "TORO x=845; BRUNO x=1090; PIPO x=1085",
-    "characterActions": "Toro rót nước ép ra hai cốc và một giọt lên đĩa cho Pipo.",
+    "characterActions": "Bruno nâng bình rót đầy hai cốc và một giọt lên đĩa cho Pipo; Toro nhấp nhổm rồi vỗ tay mừng.",
     "facialExpressions": "TORO: happy; BRUNO: happy; PIPO: normal",
     "background": "kitchen",
     "props": [],
@@ -587,7 +587,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Toro rót nước ép ra hai cốc và một giọt lên đĩa cho Pipo.",
+    "purpose": "Bruno nâng bình rót đầy hai cốc và một giọt lên đĩa cho Pipo; Toro nhấp nhổm rồi vỗ tay mừng.",
     "gaze": "Nhìn nắp bình",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -596,31 +596,96 @@
     "shotId": "s04-05",
     "sceneId": "s04",
     "start": 49.4,
-    "end": 52,
-    "duration": 2.6,
+    "end": 51.1,
+    "duration": 1.7,
     "cameraAngle": "Trung cảnh",
     "cameraMovement": "Giữ, đẩy rất nhẹ",
     "camera": {
       "from": [
-        975,
-        690,
-        1.6
+        965,
+        700,
+        1.7
       ],
       "to": null
     },
-    "characterPositions": "TORO x=845; BRUNO x=1090; PIPO x=1085",
-    "characterActions": "Cả ba reo mừng, cụng cốc.",
+    "characterPositions": "TORO x=800; BRUNO x=1015; PIPO x=1085",
+    "characterActions": "Bruno nhấc cả hai cốc, đưa cho Toro một cốc.",
     "facialExpressions": "TORO: happy; BRUNO: happy; PIPO: normal",
     "background": "kitchen",
     "props": [],
     "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
     "soundCues": [
-      "n_clink",
-      "bruno_cheer"
+      "cup"
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Cả ba reo mừng, cụng cốc.",
+    "purpose": "Bruno nhấc cả hai cốc, đưa cho Toro một cốc.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-06",
+    "sceneId": "s04",
+    "start": 51.1,
+    "end": 52,
+    "duration": 0.9,
+    "cameraAngle": "Cận chèn",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        890,
+        730,
+        2.7
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=800; BRUNO x=1015; PIPO x=1085",
+    "characterActions": "Hai cốc lấy đà rồi chạm miệng nhau: keng!",
+    "facialExpressions": "TORO: happy; BRUNO: happy; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "clink",
+      "n_chime"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Hai cốc lấy đà rồi chạm miệng nhau: keng!",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "Cụng cốc"
+  },
+  {
+    "shotId": "s04-07",
+    "sceneId": "s04",
+    "start": 52,
+    "end": 54.2,
+    "duration": 2.2,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        955,
+        695,
+        1.75
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=800; BRUNO x=1015; PIPO x=1085",
+    "characterActions": "Cả hai ngửa cổ uống gần cạn rồi đặt cốc xuống; Pipo mổ giọt nước ép trên đĩa.",
+    "facialExpressions": "TORO: happy; BRUNO: happy; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "bruno_cheer",
+      "cup"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Cả hai ngửa cổ uống gần cạn rồi đặt cốc xuống; Pipo mổ giọt nước ép trên đĩa.",
     "gaze": "Nhìn nắp bình",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -628,8 +693,8 @@
   {
     "shotId": "s05-01",
     "sceneId": "s05",
-    "start": 52,
-    "end": 56.4,
+    "start": 54.2,
+    "end": 58.6,
     "duration": 4.4,
     "cameraAngle": "Trung cảnh",
     "cameraMovement": "Giữ, đẩy rất nhẹ",
@@ -661,19 +726,19 @@
   {
     "shotId": "s05-02",
     "sceneId": "s05",
-    "start": 56.4,
-    "end": 60,
+    "start": 58.6,
+    "end": 62.2,
     "duration": 3.6,
     "cameraAngle": "Cận trung",
     "cameraMovement": "Đẩy/lia chậm",
     "camera": {
       "from": [
-        905,
+        880,
         745,
         1.8
       ],
       "to": [
-        870,
+        850,
         770,
         2.2
       ]

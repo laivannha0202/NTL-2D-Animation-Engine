@@ -4,6 +4,7 @@ import { box, disc, line, shape, EDGE, WOOD_DARK } from "../../src/assets/enviro
 import { broom, bucket, flowerPot } from "../../src/assets/props/outdoor.js";
 import { wings } from "../../src/assets/characters/koko.js";
 import { drawRig } from "../../src/engine/rig.js";
+import { recorder } from "../../src/story/recorded.js";
 import { SCENES, timeline } from "./storyboard.js";
 
 export { broom, clamp, kf, lerp, wings };
@@ -128,13 +129,29 @@ export function openDoor(c, amount) {
   box(c, 920 + 170 * (1 - 0.3 * amount), 550, 170 - 170 * (1 - 0.3 * amount) + 6, 265, "#c99260", { r: 20 });
 }
 
-// A broom through KOKO's wing tips with the bristles on the ground, `reach` px ahead of them.
-export function heldBroom(c, api, reach = 80) {
-  const [ax, ay] = api.hand("koko", 0), [bx, by] = api.hand("koko", 1);
-  const hx = (ax + bx) / 2, hy = (ay + by) / 2, x = hx + reach;
-  broom(c, x, FLOOR, Math.atan2(hx - x, FLOOR - hy));
-  return x;
-}
+// --- Props with a life of their own (src/story/props.js) --------------------------------
+// The pail turns about its middle, `PAIL_MID` above its base; `full` (0..1) at time t.
+export const PAIL_MID = 44 * PAIL_SCALE;
+export const pailProp = (path, full = () => 0) => ({
+  draw: (c, s) => { c.save(); c.translate(s.x, s.y); c.rotate(s.rot); pail(c, 0, PAIL_MID, { full: full(s.t) }); c.restore(); },
+  z: 950, grips: [[-36, 0], [36, 0]], box: [140, 123], weight: 0.6, material: "metal", surface: FLOOR,
+  hull: [[-50, PAIL_MID], [50, PAIL_MID], [-70, -PAIL_MID], [70, -PAIL_MID]], path,
+});
+// Standing on the ground, `turned` upside down (Math.PI) or not.
+export const stood = (x, turned = 0) => [x, FLOOR - PAIL_MID, turned];
+export const broomProp = (path) => ({
+  draw: (c, s) => broom(c, s.x, s.y, s.rot),
+  z: 951, grips: [[0, -212], [0, -164]], box: [92, 300], weight: 0.35, material: "wood",
+  // It may lie anywhere on the strip of grass the picture shows as ground.
+  surface: FLOOR + 42, hull: [[-46, 0], [46, 0]], path,
+});
+// The broom between KOKO's wing tips, bristles `reach` px ahead of them and `up` off the ground.
+export const inWings = (reach, up = () => 0) => (s, t) => {
+  const [ax, ay] = s.hand(0), [bx, by] = s.hand(1), hx = (ax + bx) / 2, hy = (ay + by) / 2, x = hx + reach, y = FLOOR - up(t);
+  return [x, y, Math.atan2(hx - x, y - hy)];
+};
+// Both wings in front, as when walking with something long.
+export const inFront = (ch) => ({ ...(ch.id === "koko" && { spread: [0.2, 0.2], bend: [26, 26] }), hands: [[-26, -196, 84], [34, -168, 84]], lean: 0.03 });
 
 // Acts. A constant or time-driven pose fragment; the director eases it in and out.
 export const pose = (make) => (ch, t) => make(t);
@@ -150,22 +167,6 @@ export const holdOut = pose(() => ({ hands: [[-44, -170, 118], [44, -170, 118]],
 export const embrace = pose((t) => ({ hands: [[-20, -150, 130], [52, -168, 122]], spread: [0.25, 0.25], bend: [30, 30], lean: 0.16, tilt: 0.04 * Math.sin(t * 6) }));
 
 // --- Recorded sound -------------------------------------------------------------------
-// Real recordings (CC0, see src/assets/audio/licenses.json) used by this episode only. They
-// play as file cues, so the shared synthesised sounds of the other episodes stay untouched.
-const TAKES = { broom: 6, step: 6, leaves: 3, brush: 4, cloth: 2, pail: 4, door: 2, pot: 1, soil: 3, pop: 1, wings: 1, swish: 3, whirl: 1, drop: 2, thud: 1, gust: 1, quack: 2, gasp: 2, cross: 1, mutter: 1 };
-// Level trims that sit every recording at its place in the mix, from measured loudness.
-const TRIM = { brush: 2.2, wings: 2.6, door: 1.8, pot: 1.9, drop: 1.7, soil: 1.6, thud: 1.4, leaves: 1.4, cloth: 1.4, gust: 0.7 };
-// Synthesised sound → recording and its level.
-const REAL = {
-  n_step: ["step", 0.9], n_step_soft: ["step", 0.8], n_thud: ["thud", 0.9], n_cloth: ["cloth", 0.35], n_whoosh: ["swish", 0.7], n_leaves: ["leaves", 0.45],
-  koko_quack: ["quack", 0.6], koko_gasp: ["gasp", 0.75], koko_angry: ["cross", 0.6], koko_grumble: ["mutter", 0.5],
-};
-// One continuous 60 s garden recording, cut at the scene boundaries; gains undo the file normalisation.
-const GARDEN = { s01: ["garden1", 0.313], s02: ["garden2", 0.474], s03: ["garden3", 0.556], s04: ["garden4", 0.312], s05: ["garden5", 0.366] };
-
-// Length of every clip in seconds.
-const SECONDS = {broom1: 0.379, broom2: 0.41, broom3: 0.456, broom4: 0.537, broom5: 0.357, broom6: 0.434, brush1: 0.561, brush2: 0.575, brush3: 0.48, brush4: 0.463, cloth1: 0.558, cloth2: 0.448, cross1: 1.227, door1: 0.262, door2: 0.294, drop1: 0.526, drop2: 0.394, gasp1: 0.237, gasp2: 0.339, gust1: 3.2, leaves1: 0.587, leaves2: 0.68, leaves3: 0.487, mutter1: 0.652, pail1: 0.653, pail2: 0.353, pail3: 0.477, pail4: 0.751, pop1: 0.253, pot1: 0.191, quack1: 0.482, quack2: 0.61, soil1: 0.671, soil2: 0.784, soil3: 0.699, step1: 0.503, step2: 0.467, step3: 0.515, step4: 0.468, step5: 0.454, step6: 0.469, swish1: 0.47, swish2: 0.44, swish3: 0.44, thud1: 0.397, whirl1: 1.7, wings1: 1.553};
-
 // Times in [t0, t1) when a swing of sin(t * rate) is fastest: one stroke each way.
 export function strokes(t0, t1, rate, sound, gain, pan = 0) {
   const out = [];
@@ -173,34 +174,16 @@ export function strokes(t0, t1, rate, sound, gain, pan = 0) {
   return out;
 }
 
-// Swap the synthesised cues of a built scene for recordings and add `extra` [t, sound, gain, pan]
-// (pan picks the left, centre or right print of a clip).
-// `quiet` lists spans in which the feet are off the ground, so nobody is heard walking.
-export function recorded(built, extra, { quiet = [] } = {}) {
-  const kept = [], real = [...extra];
-  for (const cue of built.sfx) {
-    const [t, sound, { gain = 1 } = {}] = cue, swap = REAL[sound];
-    if (sound === "n_flap" || (/^n_step/.test(sound) && quiet.some(([a, b]) => t >= a && t < b))) continue;
-    if (swap) real.push([t, swap[0], gain * swap[1], cue[2]?.pan ?? 0]);
-    else kept.push(cue);
-  }
-  // The act, the effect and the scene may all name one impact: the loudest speaks.
-  real.sort((a, b) => a[0] - b[0]);
-  const single = real.filter(([t, sound, gain], i) => sound === "step" || !real.some(([u, other, g], j) => j !== i && other === sound && Math.abs(u - t) < 0.12 && (g > gain || (g === gain && j < i))));
-  const used = {}, [bed, level] = GARDEN[built.id.slice(0, 3)], end = built.duration;
-  const file = (name, t, gain, opts) => [t, `tap-01/${name}.flac`, 0, { to: end, gain, duck: false, fadeIn: 0, fadeOut: 0.01, ...opts }];
-  return {
-    ...built,
-    sfx: kept,
-    music: [
-      ...(built.music ?? []).map(([t, mood, bpm, o = {}], i, all) => [t, mood, bpm, { ...o, to: o.to ?? all[i + 1]?.[0] ?? end, gain: 0.6 }]),
-      file(bed, 0, level),
-      ...single.map(([t, sound, gain, pan = 0]) => {
-        const n = (used[sound] = (used[sound] ?? 0) + 1);
-        // File cues loop until `to`, so each one stops with its own recording.
-        const name = `${sound}${((n - 1) % TAKES[sound]) + 1}`;
-        return file(`${name}${pan < -0.08 ? "-l" : pan > 0.08 ? "-r" : ""}`, t, gain * (TRIM[sound] ?? 1), { to: Math.min(end, t + SECONDS[name]) });
-      }),
-    ],
-  };
-}
+// Real recordings (CC0, see src/assets/audio/licenses.json); `trim` sits each at its place in
+// the mix, from measured loudness. The beds are one 60 s garden recording cut at the scenes.
+export const recorded = recorder({
+  folder: "tap-01",
+  takes: { broom: 6, step: 6, leaves: 3, brush: 4, cloth: 2, pail: 4, door: 2, pot: 1, soil: 3, pop: 1, wings: 1, swish: 3, whirl: 1, drop: 2, thud: 1, gust: 1, quack: 2, gasp: 2, cross: 1, mutter: 1 },
+  trim: { brush: 2.2, wings: 2.6, door: 1.8, pot: 1.9, drop: 1.7, soil: 1.6, thud: 1.4, leaves: 1.4, cloth: 1.4, gust: 0.7 },
+  real: {
+    n_step: ["step", 0.9], n_step_soft: ["step", 0.8], n_thud: ["thud", 0.9], n_cloth: ["cloth", 0.35], n_whoosh: ["swish", 0.7], n_leaves: ["leaves", 0.45],
+    koko_quack: ["quack", 0.6], koko_gasp: ["gasp", 0.75], koko_angry: ["cross", 0.6], koko_grumble: ["mutter", 0.5],
+  },
+  beds: { s01: ["garden1", 0.313], s02: ["garden2", 0.474], s03: ["garden3", 0.556], s04: ["garden4", 0.312], s05: ["garden5", 0.366] },
+  seconds: {broom1: 0.379, broom2: 0.41, broom3: 0.456, broom4: 0.537, broom5: 0.357, broom6: 0.434, brush1: 0.561, brush2: 0.575, brush3: 0.48, brush4: 0.463, cloth1: 0.558, cloth2: 0.448, cross1: 1.227, door1: 0.262, door2: 0.294, drop1: 0.526, drop2: 0.394, gasp1: 0.237, gasp2: 0.339, gust1: 3.2, leaves1: 0.587, leaves2: 0.68, leaves3: 0.487, mutter1: 0.652, pail1: 0.653, pail2: 0.353, pail3: 0.477, pail4: 0.751, pop1: 0.253, pot1: 0.191, quack1: 0.482, quack2: 0.61, soil1: 0.671, soil2: 0.784, soil3: 0.699, step1: 0.503, step2: 0.467, step3: 0.515, step4: 0.468, step5: 0.454, step6: 0.469, swish1: 0.47, swish2: 0.44, swish3: 0.44, thud1: 0.397, whirl1: 1.7, wings1: 1.553},
+});

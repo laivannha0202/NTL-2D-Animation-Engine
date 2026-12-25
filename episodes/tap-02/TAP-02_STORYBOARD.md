@@ -1,6 +1,6 @@
 # TAP-02 – The Stubborn Lid (Cái Nắp Bướng Bỉnh) — Storyboard
 
-Chestnut Valley Pals. 21 shot, 60 giây. Sinh từ `storyboard.js` bằng `npm run storyboard -- tap-02`; không sửa tay.
+Chestnut Valley Pals. 23 shot, 62.2 giây. Sinh từ `storyboard.js` bằng `npm run storyboard -- tap-02`; không sửa tay.
 
 ## S01 – Vặn nắp
 
@@ -54,8 +54,10 @@ Chestnut Valley Pals. 21 shot, 60 giây. Sinh từ `storyboard.js` bằng `npm r
 | s04-01 | 39–41.4 | Trung cảnh rộng | Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu. | motion 3, tay góc 3/4 | n_sparkle, pipo_tweet |
 | s04-02 | 41.4–44.4 | Cận | Pipo vỗ cánh xoay tròn trên nắp; nắp xoay theo… bốp! Nắp bật ra. | motion 3, tay góc 3/4 | n_flap, n_pop |
 | s04-03 | 44.4–46.8 | Trung cảnh | Toro và Bruno tròn mắt nhìn lại lần hai, vội chạy tới. | motion 3, tay góc 3/4 | toro_hum, bruno_gasp |
-| s04-04 | 46.8–49.4 | Cận trung | Toro rót nước ép ra hai cốc và một giọt lên đĩa cho Pipo. | motion 3, tay góc 3/4 | n_splash |
-| s04-05 | 49.4–52 | Trung cảnh | Cả ba reo mừng, cụng cốc. | motion 3, tay góc 3/4 | n_clink, bruno_cheer |
+| s04-04 | 46.8–49.4 | Cận trung | Bruno nâng bình rót đầy hai cốc và một giọt lên đĩa cho Pipo; Toro nhấp nhổm rồi vỗ tay mừng. | motion 3, tay góc 3/4 | n_splash |
+| s04-05 | 49.4–51.1 | Trung cảnh | Bruno nhấc cả hai cốc, đưa cho Toro một cốc. | motion 3, tay góc 3/4 | cup |
+| s04-06 | 51.1–52 | Cận chèn | Hai cốc lấy đà rồi chạm miệng nhau: keng! | motion 3, tay góc 3/4 | clink, n_chime |
+| s04-07 | 52–54.2 | Trung cảnh | Cả hai ngửa cổ uống gần cạn rồi đặt cốc xuống; Pipo mổ giọt nước ép trên đĩa. | motion 3, tay góc 3/4 | bruno_cheer, cup |
 
 ## S05 – Vặn lại
 
@@ -65,5 +67,5 @@ Chestnut Valley Pals. 21 shot, 60 giây. Sinh từ `storyboard.js` bằng `npm r
 
 | Shot | Thời gian | Cỡ cảnh | Hành động | Ghi chú diễn hoạt | Âm thanh |
 |---|---|---|---|---|---|
-| s05-01 | 52–56.4 | Trung cảnh | Bruno hài lòng, tốt bụng 'bảo quản giúp': vặn nắp lại RẮC… RẮC… RẮC! | motion 3, tay góc 3/4 | n_tick, bruno_hmm |
-| s05-02 | 56.4–60 | Cận trung | Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn. | motion 3, tay góc 3/4 | blink, toro_hum |
+| s05-01 | 54.2–58.6 | Trung cảnh | Bruno hài lòng, tốt bụng 'bảo quản giúp': vặn nắp lại RẮC… RẮC… RẮC! | motion 3, tay góc 3/4 | n_tick, bruno_hmm |
+| s05-02 | 58.6–62.2 | Cận trung | Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn. | motion 3, tay góc 3/4 | blink, toro_hum |

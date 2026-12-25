@@ -2,15 +2,18 @@
 import { clamp, kf, lerp } from "../../src/engine/math.js";
 import { box, disc, line, shape, EDGE, WOOD } from "../../src/assets/environments/kit.js";
 import { fork, plate } from "../../src/assets/props/story.js";
-import { recorder } from "./recorded.js";
+import { liquid, pool, streamSpan } from "../../src/story/liquid.js";
+import { recorder } from "../../src/story/recorded.js";
 import { armsOver, shotsFrom } from "./stage.js";
 import { SCENES, timeline } from "./storyboard.js";
 
-export { armsOver, clamp, fork, kf, lerp };
+export { armsOver, clamp, fork, kf, lerp, liquid };
 export const TOP = 844; // table top: low enough for TORO to reach the lid
-export const JUG = 950, LID = 118; // where the jug stands; height of the lid above its base
+export const JUG = 950; // where the jug stands
 export const FRONT = 902, BACK = 868; // TORO and PIPO in front of the table, BRUNO behind it
-export const CUPS = [1026, 1078], PLATE = 1140;
+export const CUPS = [1018, 1080], PLATE = 1140;
+export const CUP_SCALE = 1.2; // large enough to read on a phone
+export const CUP_TORO = 880; // where TORO puts his cup down
 
 export const shotsOf = (id) => shotsFrom(timeline, id);
 export const durationOf = (id) => Math.round(SCENES.find((s) => s.id === id).shots.reduce((sum, s) => sum + s.dur, 0) * 1000) / 1000;
@@ -31,16 +34,18 @@ export function lid(c, x, y, { turn = 0, rot = 0 } = {}) {
   c.restore();
 }
 
+const JUICE = "#ff9d2e", JUICE_LIGHT = "#ffc56b";
+
 // Wide-mouthed plastic juice jug, standing on (x, y). `spin` turns the label round the body.
-export function jug(c, x, y, { spin = 0, tilt = 0, fill = 1, closed = true, turn = 0 } = {}) {
+export function jug(c, x, y, { spin = 0, tilt = 0, fill = 1, slosh = 0, closed = true, turn = 0 } = {}) {
   c.save(); c.translate(x, y); c.rotate(tilt);
-  box(c, -44, -96, 88, 96, "#fff3d6", { r: 22 });
-  if (fill > 0) box(c, -38, -8 - 80 * fill, 76, 80 * fill + 2, "#ffbe55", { r: 16, line: 0 });
-  box(c, -32, -104, 64, 14, "#fff3d6", { r: 5 });
+  box(c, -44, -96, 88, 96, "#fff8e6", { r: 22 });
+  if (fill > 0) pool(c, (g) => g.roundRect(-38, -90, 76, 84, 16), -8 - 80 * fill, { rot: tilt, slosh, color: JUICE, light: JUICE_LIGHT });
+  box(c, -32, -104, 64, 14, "#fff8e6", { r: 5 });
   const side = Math.cos(spin);
   if (side > 0.05) {
     c.save(); c.translate(Math.sin(spin) * 34, -46); c.scale(side, 1);
-    disc(c, 0, 0, 20, 20, "#e58a6d"); line(c, [[0, -20], [6, -30]], "#5f8f4e", 6);
+    disc(c, 0, 0, 20, 20, "#f7e3b0"); disc(c, 0, 1, 14, 14, "#e5675c", { line: 3 }); line(c, [[0, -14], [6, -25]], "#5f8f4e", 6);
     c.restore();
   }
   line(c, [[-34, -78], [-34, -30]], "rgba(255,255,255,0.75)", 7);
@@ -48,27 +53,53 @@ export function jug(c, x, y, { spin = 0, tilt = 0, fill = 1, closed = true, turn
   c.restore();
 }
 
-export function cup(c, x, y, fill = 0, tilt = 0) {
-  c.save(); c.translate(x, y); c.rotate(tilt);
-  shape(c, (g) => { g.moveTo(-24, -50); g.lineTo(24, -50); g.lineTo(19, 0); g.lineTo(-19, 0); g.closePath(); }, "#e3f1f4", { size: 40 });
-  if (fill > 0) shape(c, (g) => { const w = 18 + 4 * fill; g.moveTo(-w, -4 - 38 * fill); g.lineTo(w, -4 - 38 * fill); g.lineTo(17, -4); g.lineTo(-17, -4); g.closePath(); }, "#ffbe55", { line: 0, shade: false });
+// A clear cup: the juice in it stays level while the cup tilts.
+const CUP = (g) => { g.moveTo(-24, -50); g.lineTo(24, -50); g.lineTo(19, 0); g.lineTo(-19, 0); g.closePath(); };
+export function cup(c, x, y, fill = 0, tilt = 0, slosh = 0) {
+  c.save(); c.translate(x, y); c.rotate(tilt); c.scale(CUP_SCALE, CUP_SCALE);
+  shape(c, CUP, "#d6f0fb", { size: 40, line: 0 });
+  if (fill > 0) pool(c, CUP, -4 - 38 * fill, { rot: tilt, slosh, color: JUICE, light: JUICE_LIGHT });
+  line(c, [[-15, -42], [-13, -12]], "rgba(255,255,255,0.8)", 5);
+  c.beginPath(); CUP(c); c.lineWidth = 4.5; c.strokeStyle = "#4a5f86"; c.lineJoin = "round"; c.stroke();
   c.restore();
 }
 
-// Everything on the table except the jug. `hop` makes it rattle, `fill` is juice in each cup.
-export function ware(c, { t = 0, hop = 0, fill = [0, 0], drop = 0, cups = [true, true], tool = true } = {}) {
-  const up = (i) => -Math.abs(Math.sin(t * 21 + i * 1.3)) * 26 * hop;
-  plate(c, PLATE, TOP - 4 + up(2), 62);
-  if (drop > 0) disc(c, PLATE, TOP - 8 + up(2), 20 * drop, 6 * drop, "#ffbe55", { line: 2.5 });
-  if (tool) fork(c, PLATE + 40, TOP - 6 + up(3), { rot: Math.PI / 2, scale: 0.55 });
-  CUPS.forEach((x, i) => cups[i] && cup(c, x, TOP + up(i), fill[i], 0.12 * hop * Math.sin(t * 27 + i)));
+// The plate and the drop of juice on it. `hop` makes the table rattle.
+const up = (t, i, hop) => -Math.abs(Math.sin(t * 21 + i * 1.3)) * 26 * hop;
+export function ware(c, { t = 0, hop = 0, drop = 0 } = {}) {
+  plate(c, PLATE, TOP - 4 + up(t, 2, hop), 62);
+  if (drop > 0) disc(c, PLATE, TOP - 8 + up(t, 2, hop), 20 * drop, 6 * drop, JUICE, { line: 2.5 });
 }
 
-// Stream of juice from (x, y) down to `bottom`.
-export function stream(c, x, y, bottom, t) {
-  line(c, [[x, y], [x + 2 * Math.sin(t * 30), (y + bottom) / 2], [x, bottom]], EDGE, 15);
-  line(c, [[x, y], [x + 2 * Math.sin(t * 30), (y + bottom) / 2], [x, bottom]], "#ffbe55", 9);
+// Juice from the lip (x, y) down to `bottom`: it falls, runs, and its tail falls after it.
+export function stream(c, x, y, bottom, t, t0, t1) {
+  const run = streamSpan(t, t0, t1);
+  if (!run || run.bottom <= run.top) return;
+  const a = lerp(y, bottom, run.top), b = lerp(y, bottom, run.bottom), sway = 2 * Math.sin(t * 30);
+  line(c, [[x, a], [x + sway, (a + b) / 2], [x, b]], EDGE, 15);
+  line(c, [[x, a], [x + sway, (a + b) / 2], [x, b]], JUICE, 9);
 }
+
+// --- Props with a life of their own (src/story/props.js) -------------------------------
+export const FORK = [1180, TOP - 6, Math.PI / 2]; // lying beside the plate
+export const LID = 94; // from the jug's base to the underside of its lid
+/** The jug. `arms(t)`: actors whose arms lie over it; other options as `jug()`, functions of t. */
+export const jugProp = (path, { arms = () => [], z = 887, level = () => 1, slosh = () => 0, closed = () => true, turn = () => 0, spin = () => 0, ...more } = {}) => ({
+  draw(c, s, api) {
+    jug(c, s.x, s.y, { tilt: s.rot, spin: spin(s.t, api), fill: s.level, slosh: slosh(s.t), closed: closed(s.t), turn: turn(s.t) });
+    for (const who of arms(s.t, api)) armsOver(c, api.actor(who), ["armL", "handL", "armR", "handR"], s.t);
+  },
+  z, grips: [[-38, -34], [44, -40]], box: [92, 120], weight: 1, material: "plastic", surface: TOP, hull: [[-40, 0], [40, 0]], level, points: { lip: [26, -100] }, path, ...more,
+});
+/** A cup; `juice` is a liquid(). */
+export const cupProp = (path, juice = liquid(0), more = {}) => ({
+  draw: (c, s) => cup(c, s.x, s.y, s.level, s.rot, juice.slosh(s.t)),
+  // The paw holds it from behind, so the juice stays in view.
+  z: 886, arms: false, grips: [[0, -26], [0, -26]], box: [60, 62], weight: 0.25, material: "glass", surface: TOP, hull: [[-19, 0], [19, 0]], level: juice.at, juice: juice.changes, points: { rim: [24 * CUP_SCALE, -50 * CUP_SCALE], otherRim: [-24 * CUP_SCALE, -50 * CUP_SCALE] }, path, ...more,
+});
+export const forkProp = (path) => ({ draw: (c, s) => fork(c, s.x, s.y, { rot: s.rot, scale: 0.62 }), z: 907, grips: [[2, 6], [2, 6]], box: [24, 70], weight: 0.15, material: "metal", surface: TOP + 6, path });
+// Two empty cups that rattle with the table.
+export const cups = (hop = () => 0) => Object.fromEntries(CUPS.map((x, i) => [i ? "cupB" : "cupA", cupProp([{ t: 0, at: (t) => [x, TOP + up(t, i, hop(t)), 0.12 * hop(t) * Math.sin(t * 27 + i)] }])]));
 
 // Small star glints that wink on the lid.
 export function glint(c, x, y, t, k) {
@@ -78,6 +109,15 @@ export function glint(c, x, y, t, k) {
     if (r < 1) continue;
     shape(c, (g) => { g.moveTo(px, py - r); g.quadraticCurveTo(px, py, px + r, py); g.quadraticCurveTo(px, py, px, py + r); g.quadraticCurveTo(px, py, px - r, py); g.quadraticCurveTo(px, py, px, py - r); g.closePath(); }, "#fffbe0", { line: 2.5, shade: false });
   }
+}
+
+// Short lines flying off a clink, `age` seconds after it.
+export function spark(c, x, y, age) {
+  const p = age / 0.3;
+  if (p < 0 || p >= 1) return;
+  c.save(); c.globalAlpha = 1 - p * p;
+  for (let i = 0; i < 7; i++) { const a = -Math.PI * (0.08 + 0.14 * i), from = 14 + 30 * p, to = from + 20 * (1 - p); line(c, [[x + Math.cos(a) * from, y + Math.sin(a) * from], [x + Math.cos(a) * to, y + Math.sin(a) * to]], "#ffffff", 9 * (1 - p) + 3); line(c, [[x + Math.cos(a) * from, y + Math.sin(a) * from], [x + Math.cos(a) * to, y + Math.sin(a) * to]], "#f3a72e", 5 * (1 - p) + 1); }
+  c.restore();
 }
 
 // Where BRUNO's jug is while he hugs it: in front of the belly, whichever way he faces.
@@ -90,18 +130,16 @@ const strain = (t, rate = 31) => Math.sin(t * rate);
 // TORO: both hands on the lid, with the wrench, and holding the jug by its sides.
 export const gripLid = pose((t) => ({ hands: [[-14 + 5 * strain(t, 9), -150, 88], [34 + 5 * strain(t, 9), -146, 84]], lean: 0.04, tilt: 0.03 * strain(t) }));
 export const wrenchLid = (pull) => pose((t) => ({ hold: "wrench", hands: [[-10, -118, 84], [22, -132 + 12 * pull(t), 82]], lean: 0.04 - 0.09 * pull(t), tilt: 0.03 * strain(t) * pull(t) }));
-export const holdJug = pose(() => ({ hands: [[-6, -92, 88], [40, -128, 84]], lean: 0.1 }));
+// Paws together, up and down on the toes, while somebody else pours.
+export const eager = pose((t) => ({ hands: [[-10, -92, 74], [12, -92, 74]], lean: 0.05, sy: 1 + 0.025 * Math.sin(t * 9), tilt: 0.05 * Math.sin(t * 4.5) }));
 export const shell = (depth = 0.95) => pose(() => ({ retract: depth, hands: [[-56, -58, 10], [56, -58, 10]] }));
 // BRUNO: arms round the jug, straining; and sitting on the floor, legs out.
 export const bearHug = (power = () => 1) => pose((t) => ({ hands: [[-46, -118, 112], [46, -158 + 4 * strain(t) * power(t), 112]], puff: power(t) > 0.4, lean: 0.12 - 0.12 * power(t), tilt: 0.03 * strain(t) * power(t), sy: 1 - 0.04 * power(t) }));
 export const inspect = pose((t) => ({ hands: [[-62, -138, 132], [6, -138, 140]], tilt: 0.05 * Math.sin(t * 3) }));
-// BRUNO at yaw -0.75, standing at `x`: both paws under a jug that is at `at(t)` = [x, y].
-export const carry = (x, at) => pose((t) => { const [jx, jy] = at(t), lat = (px) => (px - x + 68) / 0.73; return { hands: [[lat(jx - 6), jy - 34 - BACK, 100], [lat(jx + 44), jy - 48 - BACK, 100]] }; });
 export const sit = pose((t) => ({ feet: [[-52, -20, 90], [52, -20, 90]], lift: -58, lean: -0.1, hands: [[-104, -64, 40], [104, -64, 40]], sy: 1 + 0.015 * Math.sin(t * 2.2) }));
 // TORO thrown back on his heels, inside his small range.
 export const recoil = pose(() => ({ lean: -0.03, tilt: -0.06, hands: [[-84, -92, 40], [84, -92, 40]] }));
 export const slump = pose((t) => ({ tilt: 0.12, sy: 0.96 + 0.015 * Math.sin(t * 2.4) }));
-export const raise = pose(() => ({ hands: [[-70, -80, 30], [92, -158, 50]], lean: 0.02 }));
 
 // Three pulls and the last, longest one: 0..1 effort at t.
 export const pulls = (times, length = 0.6) => (t) => times.reduce((most, at) => Math.max(most, Math.sin(Math.PI * clamp((t - at) / length))), 0);

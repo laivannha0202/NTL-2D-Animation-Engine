@@ -4,17 +4,26 @@
 <script type="module">
   import { renderFrame } from "./engine/stage.js";
   const canvas = document.getElementById("stage");
-  let ctx, scene, fps;
-  window.loadScene = async (url, width, height, rate) => {
+  let ctx, scene, fps, before;
+  window.loadScene = async (url, width, height, rate, { previous, tuning } = {}) => {
     canvas.width = width; canvas.height = height; fps = rate;
     // CPU canvas: readback for encoding is the hot path, not rasterisation.
     ctx ??= canvas.getContext("2d", { alpha: false, willReadFrequently: true });
     scene = (await import(url)).default;
+    if (tuning) scene = { ...scene, tuning };
+    before = undefined;
+    if (previous) {
+      // A dissolve starts from the last picture of the scene before.
+      const last = (await import(previous)).default;
+      before = new OffscreenCanvas(width, height);
+      const c = before.getContext("2d", { willReadFrequently: true });
+      renderFrame(c, last, (Math.round(last.duration * fps) - 1) / fps, width, height, { step: 1 / fps });
+    }
     return true;
   };
   // JPEG for the encoder feed (much cheaper to compress), PNG for stills and QA references.
   window.frame = (i, type) => {
-    renderFrame(ctx, scene, i / fps, canvas.width, canvas.height);
+    renderFrame(ctx, scene, i / fps, canvas.width, canvas.height, { step: 1 / fps, before });
     const url = canvas.toDataURL(`image/${type}`, 0.97);
     return url.slice(url.indexOf(",") + 1);
   };

@@ -1,0 +1,110 @@
+[
+  {
+    "at": "2026-12-25T14:08:11.602Z",
+    "commit": "d144588",
+    "episode": "tap-01",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 5,
+      "INFO": 1
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 5,
+      "INFO": 1
+    },
+    "corrections": [],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 25,
+        "of": 25,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 25,
+        "of": 25,
+        "failed": []
+      }
+    ],
+    "kept": false
+  },
+  {
+    "at": "2026-12-25T14:20:59.975Z",
+    "commit": "d144588",
+    "episode": "tap-01",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 5,
+      "INFO": 1
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 5,
+      "INFO": 1
+    },
+    "corrections": [],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 25,
+        "of": 25,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 25,
+        "of": 25,
+        "failed": []
+      }
+    ],
+    "kept": false
+  },
+  {
+    "at": "2026-12-25T14:25:40.731Z",
+    "commit": "d144588",
+    "episode": "tap-02",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 6,
+      "INFO": 0
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 6,
+      "INFO": 0
+    },
+    "corrections": [],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 25,
+        "of": 25,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 25,
+        "of": 25,
+        "failed": []
+      }
+    ],
+    "kept": false
+  }
+]

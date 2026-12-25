@@ -7,7 +7,23 @@ import * as o from "../props/outdoor.js";
 
 const { box, disc, line, shape, CREAM, EDGE, WOOD, WOOD_DARK, TEAL, CORAL, LEAF_DARK } = k;
 
-function outdoors(g, t, { dawn = 1, evening = 0 } = {}) {
+function outdoors(g, t, { dawn = 1, evening = 0, look } = {}) {
+  if (look) {
+    g.layer(0.1, (c) => {
+      k.sky(c, ...look.sky);
+      if (look.sun) {
+        const { x, y, r, color } = look.sun, halo = c.createRadialGradient(x, y, r * 0.6, x, y, r * 4.5);
+        halo.addColorStop(0, "rgba(255,250,215,0.75)"); halo.addColorStop(1, "rgba(255,250,215,0)");
+        c.fillStyle = halo; c.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
+        disc(c, x, y, r, r, color, { line: 0, shade: false });
+      }
+      for (const [x, y, s] of [[260 + t * 6, 160, 1.3], [1180 + t * 4, 90, 0.9], [700 - t * 5, -170, 1.1], [1650 - t * 3, -300, 0.8], [150 + t * 4, -360, 0.9], [1500 + t * 5, 250, 0.7]]) k.cloud(c, x, y, s);
+    });
+    g.layer(0.35, (c) => k.hills(c, 700, look.hills[0], 5, 190));
+    g.layer(0.5, (c) => k.treeLine(c, 742, look.trees));
+    g.layer(0.6, (c) => k.hills(c, 790, look.hills[1], 19, 110));
+    return;
+  }
   g.layer(0.1, (c) => {
     k.sky(c, dawn < 0.5 ? "#f7b7a3" : evening > 0.5 ? "#bcd3f0" : "#a9dcf2", evening > 0.5 ? "#ffd9b0" : "#fdf0d4");
     disc(c, 1560, 560 - 380 * dawn + 160 * evening, 76, 76, "#ffd873", { line: 0 });
@@ -24,9 +40,9 @@ export const house = {
     outdoors(g, t, state);
     g.layer(0.85, (c) => { k.chestnutTree(c, 1610, 810, 1.15, t); o.fence(c, -700, 420, 810, 110); });
     g.layer(1, (c) => {
-      k.grass(c, 800);
+      state.look ? k.lawn(c, 800, state.look.grass) : k.grass(c, 800);
       // One storey, round teal roof, round window.
-      box(c, 560, 430, 700, 390, CREAM, { r: 30, size: 240 });
+      box(c, 560, 430, 700, 390, state.look?.facade ?? CREAM, { r: 30, size: 240 });
       shape(c, (p) => { p.moveTo(500, 450); p.quadraticCurveTo(600, 190, 910, 180); p.quadraticCurveTo(1230, 190, 1320, 450); p.quadraticCurveTo(910, 392, 500, 450); p.closePath(); }, TEAL, { size: 200, line: 5 });
       for (let i = 0; i < 9; i++) line(c, [[600 + i * 78, 402 - Math.sin((i / 8) * Math.PI) * 24], [650 + i * 62, 250 + Math.abs(i - 4) * 16]], "#4b9286", 4);
       box(c, 1080, 214, 74, 120, CORAL, { r: 10 });
@@ -35,9 +51,11 @@ export const house = {
       disc(c, 1060, 690, 11, 11, "#f3c969");
       o.stonePath(c, 1000, 830);
       for (let i = 0; i < 9; i++) k.flower(c, 560 + i * 36 + (i > 4 ? 420 : 0), 836, ["#f59ab0", "#fff0a8", "#c9a8ec"][i % 3], 0.9, t);
+      if (state.look) k.dapple(c, 1290, 850, 900, 150, state.look.leaves, t);
     });
   },
-  front(g, t) {
+  front(g, t, { look } = {}) {
+    if (look) g.layer(1, (c) => { k.sunbeams(c, look.shafts, t); k.motes(c, t, { alpha: look.shafts }); });
     g.layer(1.18, (c) => {
       for (let i = 0; i < 10; i++) k.flower(c, -120 + i * 58, 1090 + rand(i) * 40, ["#f59ab0", "#fff0a8"][i % 2], 2, t);
       o.bush(c, 1960, 1130, 1.6);
@@ -47,9 +65,15 @@ export const house = {
 
 export const kitchen = {
   id: "kitchen", name: "Nhà bếp",
-  back(g, t, { ovenOpen = 0, ovenGlow = 0, fridgeOpen = 0 } = {}) {
+  back(g, t, { ovenOpen = 0, ovenGlow = 0, fridgeOpen = 0, look } = {}) {
     g.layer(0.9, (c) => {
-      k.wall(c, "#f6d9b8");
+      k.wall(c, look?.wall ?? "#f6d9b8", look?.trim);
+      if (look) {
+        // The wall falls off toward the floor and away from the window.
+        const depth = c.createLinearGradient(0, -100, 0, k.HORIZON);
+        depth.addColorStop(0, "rgba(255,255,255,0.28)"); depth.addColorStop(1, "rgba(70,120,120,0.12)");
+        k.fill(c, -1400, -900, 4800, k.HORIZON + 874, depth);
+      }
       k.garland(c, 30, t);
       box(c, -520, -130, 420, 22, WOOD, { r: 8 });
       for (let i = 0; i < 3; i++) box(c, -490 + i * 130, -200, 80, 70, ["#9fd3c7", "#f3c969", "#e58a6d"][i], { r: 16 });
@@ -79,9 +103,11 @@ export const kitchen = {
       f.potPlant(c, 1580, 690, 0.55, t);
       disc(c, 1000, 930, 560, 70, "#e7a98c", { shade: false });
       disc(c, 1000, 930, 450, 52, "#f0c3a6", { shade: false, line: 0 });
+      if (look) k.windowLight(c, 560, 862, look.shafts);
     });
   },
-  front(g, t) {
+  front(g, t, { look } = {}) {
+    if (look) g.layer(1, (c) => { k.sunbeams(c, look.shafts * 0.55, t, 300, -300, 1300); k.motes(c, t, { x: 500, w: 900, y: 200, h: 600, count: 16, alpha: look.shafts }); });
     g.layer(1.12, (c) => f.hangingLamp(c, 1420, 270, t));
     g.layer(1.22, (c) => f.potPlant(c, -1100, 1190, 1.7, t));
   },
@@ -126,7 +152,7 @@ export const yard = {
     outdoors(g, t, state);
     g.layer(0.82, (c) => { o.fence(c, -900, 2900, 800, 150); k.chestnutTree(c, 250, 810, 1.05, t); k.chestnutTree(c, 2250, 820, 0.9, t + 2); k.garland(c, 150, t, 520, 2200); });
     g.layer(1, (c) => {
-      k.grass(c, 800);
+      state.look ? k.lawn(c, 800, state.look.grass) : k.grass(c, 800);
       shape(c, (p) => { p.moveTo(-900, 900); p.bezierCurveTo(300, 850, 900, 1010, 2900, 905); p.lineTo(2900, 990); p.bezierCurveTo(900, 1110, 300, 950, -900, 1000); p.closePath(); }, "#e6d5b0", { shade: false });
       for (const [x0, n] of [[620, 7], [1500, 6]]) {
         box(c, x0 - 30, 806, n * 48 + 40, 34, WOOD_DARK, { r: 14 });

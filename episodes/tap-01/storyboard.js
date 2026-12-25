@@ -17,24 +17,24 @@ export const SCENES = [
   day("s01", "Quét một chiếc lá", [
     shot(6.2, "Trung cảnh", [960, 690, 1.45], { follow: ["koko"], min: 760, max: 760 }, ["koko", "leaf", "bucket"], "Koko tỉ mỉ quét đúng một chiếc lá vào xô.", { koko: 1200, kf: "happy", sfx: ["n_cloth", "n_leaves"], vsee: ["koko"], to: [900, 690, 1.55] }),
     shot(3.0, "Trung cảnh", [760, 690, 1.5], { x: 760, w: 720 }, ["koko", "bibi"], "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn.", { koko: 540, bibi: 900, kf: "happy", bf: "happy", sfx: ["n_door", "bibi_chirp"], vsee: ["koko"] }),
-    shot(2.2, "Trung cảnh rộng", [800, 640, 1.35], { x: 770, w: 760 }, ["koko", "bibi", "leaf"], "Bibi tự tin vung đuôi phẩy giúp: gió thổi lá bay ngược ra lối đá.", { koko: 540, bibi: 860, bf: "smug", sfx: ["n_whoosh", "n_leaves"], vsee: ["bibi"] }),
+    shot(2.2, "Trung cảnh rộng", [800, 640, 1.35], { x: 800, w: 880 }, ["koko", "bibi", "leaf"], "Bibi tự tin vung đuôi phẩy giúp: gió thổi lá bay ngược ra lối đá.", { koko: 540, bibi: 860, bf: "smug", sfx: ["n_whoosh", "n_leaves"], vsee: ["bibi"] }),
     shot(2.6, "Cận trung", [760, 670, 1.75], { x: 740, w: 720 }, ["koko"], "Koko giật mình quay một vòng; lá nằm giữa lối đá.", { koko: 540, bibi: 860, kf: "surprised", bf: "confused", sfx: ["koko_gasp"], vsee: ["koko"] }),
   ]),
   day("s02", "Úp xô bắt lá", [
     shot(2.0, "Cận", [620, 660, 1.9], { x: 660, w: 720 }, ["koko"], "Koko bực, giậm chân, quyết úp xô bắt lá.", { koko: 540, kf: "angry", sfx: ["koko_grumble"] }),
-    shot(4.0, "Trung cảnh", [920, 690, 1.4], { x: 1000, w: 800 }, ["koko", "bibi"], "Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.", { koko: 800, bibi: 1100, kf: "angry", bf: "happy", props: [["pot", 1270, 900, {}]], sfx: ["n_whoosh", "n_skid", "n_thud"], vsee: ["bibi"] }),
-    shot(3.5, "Trung cảnh", [920, 690, 1.45], { x: 900, w: 800 }, ["koko", "bibi"], "Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai.", { koko: 780, bibi: 1180, kf: "surprised", bf: "confused", sfx: ["koko_gasp"], vsee: ["koko"] }),
+    shot(4.0, "Trung cảnh", [920, 690, 1.4], { follow: ["koko", "bibi"], min: 840, max: 960 }, ["koko", "bibi"], "Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.", { koko: 800, bibi: 1100, kf: "angry", bf: "happy", props: [["pot", 1270, 900, {}]], sfx: ["n_whoosh", "n_skid", "n_thud"], vsee: ["koko", "bibi"] }),
+    shot(3.5, "Cận trung", [930, 675, 1.75], { x: 900, w: 800 }, ["koko", "bibi"], "Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai.", { koko: 780, bibi: 1180, kf: "surprised", bf: "confused", sfx: ["koko_gasp"], vsee: ["koko"] }),
     shot(2.5, "Trung cảnh", [960, 690, 1.5], { x: 980, w: 800 }, ["koko", "bibi"], "Bibi cười trừ nhún vai; Koko nổi đóa.", { koko: 780, bibi: 1180, kf: "angry", bf: "smug", sfx: ["bibi_giggle", "koko_grumble"], vsee: ["koko"] }),
   ], "sneaky"),
   day("s03", "Vòng xoáy", [
-    shot(2.0, "Cận trung", [780, 660, 1.8], { x: 780, w: 640 }, ["koko"], "Koko giậm chân, chộp chổi.", { koko: 760, kf: "angry", sfx: ["koko_angry"] }),
-    shot(4.2, "Trung cảnh", [950, 660, 1.35], { x: 980, w: 820 }, ["koko", "bibi"], "Koko quét điên cuồng tạo vòng xoáy; Bibi thấy hay, vung đuôi phụ.", { koko: 800, bibi: 1180, kf: "angry", bf: "happy", props: [["broom", 920, 900, {}]], sfx: ["n_whoosh", "n_leaves"], vsee: ["koko"] }),
+    shot(2.0, "Cận trung", [780, 660, 1.8], { follow: ["koko"], min: 700, max: 760 }, ["koko"], "Koko giậm chân, chạy lại chộp chổi.", { koko: 760, kf: "angry", sfx: ["koko_angry"] }),
+    shot(4.2, "Trung cảnh", [950, 660, 1.35], { follow: ["koko"], min: 820, max: 880 }, ["koko", "bibi"], "Koko quét điên cuồng tạo vòng xoáy; Bibi thấy hay, vung đuôi phụ.", { koko: 800, bibi: 1180, kf: "angry", bf: "happy", props: [["broom", 920, 900, {}]], sfx: ["n_whoosh", "n_leaves"], vsee: ["koko"] }),
     shot(2.0, "Toàn cảnh", [920, 580, 1.12], { x: 900, w: 820 }, ["koko"], "Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn.", { koko: 760, bibi: 1180, kf: "panic", bf: "surprised", sfx: ["n_whoosh", "n_fall"] }),
     shot(3.8, "Trung cảnh", [850, 690, 1.55], { x: 760, w: 720 }, ["koko"], "Koko ngã mềm ngồi phịch, mắc mông vào xô.", { koko: 720, bibi: 1180, kf: "confused", bf: "scared", sfx: ["n_thud", "stars"] }),
   ], "chase"),
   day("s04", "Cái đuôi biết lỗi", [
-    shot(3.6, "Trung cảnh", [900, 690, 1.45], { x: 860, w: 900 }, ["koko", "bibi"], "Koko bật khỏi xô cái 'póc', thở dài; Bibi cụp đuôi áy náy.", { koko: 640, bibi: 1180, kf: "sad", bf: "sad", sfx: ["n_pop", "koko_grumble"], vsee: ["koko"] }),
-    shot(5.4, "Trung cảnh", [980, 690, 1.35], { x: 1130, w: 860, to: { x: 860 } }, ["koko", "bibi"], "Bibi dựng chậu hoa, rồi lùi từng bước, đuôi đẩy lá và đất thành đống, hất gọn vào xô.", { koko: 500, bibi: 1000, kf: "surprised", bf: "normal", sfx: ["n_cloth", "n_leaves", "n_sparkle"], vsee: ["bibi"] }),
+    shot(3.6, "Cận trung", [900, 680, 1.6], { x: 860, w: 900 }, ["koko", "bibi"], "Koko bật khỏi xô cái 'póc', thở dài; Bibi cụp đuôi áy náy.", { koko: 640, bibi: 1180, kf: "sad", bf: "sad", sfx: ["n_pop", "koko_grumble"], vsee: ["koko"] }),
+    shot(5.4, "Trung cảnh", [980, 690, 1.35], { x: 1002, w: 1070, to: { x: 860, w: 860 } }, ["koko", "bibi"], "Bibi dựng chậu hoa, rồi lùi từng bước, đuôi đẩy lá và đất thành đống, hất gọn vào xô.", { koko: 500, bibi: 1000, kf: "surprised", bf: "normal", sfx: ["n_cloth", "n_leaves", "n_sparkle"], vsee: ["koko", "bibi"] }),
     shot(4.0, "Cận trung", [820, 690, 1.75], { x: 800, w: 780 }, ["koko", "bibi"], "Koko vỗ cánh reo mừng rồi ôm Bibi.", { koko: 760, bibi: 890, kf: "happy", bf: "happy", sfx: ["n_clap", "n_chime"] }),
   ]),
   day("s05", "Chiếc lá thứ hai", [

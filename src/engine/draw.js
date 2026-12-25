@@ -118,20 +118,64 @@ export function hearts(c, x, y, t, t0) {
   }
 }
 
-// Screen-space transition; p = 0 fully covered, 1 fully visible.
-export function transition(c, type, p, W, H, center = [0.5, 0.5]) {
+export const TRANSITIONS = ["iris", "wipe", "fade", "leaves", "whip", "dissolve"];
+
+// A drift of leaves in front of the lens. Everything on the covered side of `edge` (0..1 of
+// the width) is hidden; leaves stick out past it.
+const DRIFT = ["#6b9c58", "#8dbb6c", "#e8913a", "#f3c969", "#a9cf7d"];
+function drift(c, from, to, W, H) {
+  if (to <= from) return;
+  const size = Math.max(W, H) / 13;
+  c.fillStyle = DRIFT[1];
+  c.fillRect(from + size * 0.4, 0, Math.max(0, to - from - size * 0.8), H);
+  for (let x = Math.floor(from / size), n = 0; x * size <= to; x++) for (let y = -1; y * size < H + size; y++, n++) {
+    const k = (x + 60) * 41 + y * 7, px = Math.min(Math.max((x + rand(k)) * size, from), to), py = (y + rand(k + 1)) * size;
+    c.save(); c.translate(px, py); c.rotate(rand(k + 2) * TAU); c.scale(size / 46, size / 46);
+    c.beginPath(); c.moveTo(44, 0); c.quadraticCurveTo(4, -40, -30, -22); c.quadraticCurveTo(-48, 0, -30, 22); c.quadraticCurveTo(4, 40, 44, 0); c.closePath();
+    c.fillStyle = DRIFT[Math.floor(rand(k + 3) * DRIFT.length)]; c.fill(); c.lineWidth = 3; c.strokeStyle = "#7a5560"; c.stroke();
+    c.beginPath(); c.moveTo(-34, 0); c.lineTo(28, 0); c.stroke();
+    c.restore();
+  }
+}
+
+/**
+ * Screen-space transition; p = 0 fully covered, 1 fully visible. `leaving` marks the end of a
+ * scene. Options: `color` (iris, wipe, fade), `direction` 1 | -1 (wipe, leaves, whip),
+ * `before`: the last picture of the previous scene (dissolve).
+ */
+export function transition(c, type, p, W, H, center = [0.5, 0.5], { color = "#14182e", direction = 1, leaving = false, before } = {}) {
   if (p >= 1) return;
+  const k = ease.inOutSine(clamp(p));
   c.save();
-  c.fillStyle = "#14182e";
+  c.fillStyle = color;
   if (type === "iris") {
     const x = W * center[0], y = H * center[1];
     c.beginPath(); c.rect(0, 0, W, H);
-    c.arc(x, y, ease.inOutSine(clamp(p)) * Math.hypot(W, H), 0, TAU, true);
+    c.arc(x, y, k * Math.hypot(W, H), 0, TAU, true);
     c.fill("evenodd");
   } else if (type === "wipe") {
-    c.fillRect(W * ease.inOutSine(clamp(p)), 0, W, H);
-  } else {
+    if (direction > 0) c.fillRect(W * k, 0, W, H);
+    else c.fillRect(0, 0, W * (1 - k), H);
+  } else if (type === "leaves") {
+    // One gust: it covers the end of a scene and carries on across the start of the next.
+    const wide = W * 0.12;
+    if (direction < 0) { c.translate(W, 0); c.scale(-1, 1); }
+    if (leaving) drift(c, -wide, (1 - k) * (W + 2 * wide) - wide, W, H);
+    else drift(c, k * (W + 2 * wide) - wide, W + wide, W, H);
+  } else if (type === "whip") {
+    // The picture runs off sideways, smeared; the next one runs in the same way.
+    const speed = ease.inQuad(1 - clamp(p)), shift = (leaving ? -1 : 1) * direction * speed * W, blur = speed * W * 0.22;
+    const still = new OffscreenCanvas(W, H);
+    still.getContext("2d", { willReadFrequently: true }).drawImage(c.canvas, 0, 0);
+    for (let i = 0; i < 12; i++) {
+      const x = shift + (i / 11 - 0.5) * blur;
+      c.globalAlpha = 1 / (i + 1);
+      for (const tile of [-1, 0, 1]) c.drawImage(still, Math.round(x + tile * W), 0);
+    }
+  } else if (type === "dissolve") {
+    if (before) { c.globalAlpha = 1 - k; c.drawImage(before, 0, 0); }
+  } else if (type === "fade") {
     c.globalAlpha = 1 - clamp(p); c.fillRect(0, 0, W, H);
-  }
+  } else throw new Error(`unknown transition "${type}" (${TRANSITIONS.join(", ")})`);
   c.restore();
 }

@@ -5,6 +5,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { RATE, STEMS, SFX, cueSheet, mix, soundLibrary, writeWav } from "../pipeline/audio.mjs";
+import { MOODS, moodMusic } from "../pipeline/sounds.mjs";
+import { master } from "../pipeline/master.mjs";
+import { quietWithoutMusic } from "../pipeline/qa.mjs";
+import { loadEpisode } from "../pipeline/episode.mjs";
+import { FEELINGS, score } from "../src/story/score.js";
 import { ENVIRONMENTS, reflections } from "../pipeline/space.mjs";
 import { SURFACES } from "../pipeline/foley.mjs";
 import { scene } from "../src/story/director.js";
@@ -109,4 +114,76 @@ test("a licensed file replaces a synthesised voice; an unlicensed one is refused
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+const clip = (dir, name, make) => { const side = Float32Array.from({ length: RATE / 2 }, make); writeWav(join(dir, "recordings", name), [side, side]); };
+
+test("recordings sit on their own stems, on the cue sheet, and survive a muted music stem", () => {
+  const dir = mkdtempSync(join(tmpdir(), "sounds-"));
+  try {
+    mkdirSync(join(dir, "recordings"));
+    clip(dir, "tap.wav", (_, i) => Math.sin(i / 9) * 0.5);
+    clip(dir, "room.wav", (_, i) => Math.sin(i / 40) * 0.1);
+    writeFileSync(join(dir, "licenses.json"), JSON.stringify(Object.fromEntries(["tap", "room"].map((n) => [`recordings/${n}.wav`, { source: "test", license: "own" }]))));
+    const recordings = [[0, "room.wav", { sound: "room", stem: "ambience", gain: 0.3, bed: true }], [1, "tap.wav", { sound: "tap", stem: "foley", gain: 1, dur: 0.2 }]];
+    const episode = film({ recordings, music: [[0, "morning", 100]] }), library = soundLibrary(dir);
+    const { stems } = mix(episode, 30, { library });
+    assert.equal(peak(stems.foley, 0, 0.99), 0);
+    assert.ok(peak(stems.foley, 1, 1.2) > 0.3);
+    assert.equal(peak(stems.foley, 1.21, 3), 0, "as long as asked for");
+    assert.ok(peak(stems.ambience, 0.1, 0.4) > 0.05 && peak(stems.ambience, 2.5, 2.8) > 0.05, "a short room loops through the scene");
+    assert.deepEqual(cueSheet(episode, 30).map((c) => [c.sound, c.stem]), [["room", "ambience"], ["tap", "foley"]]);
+    const muted = mix({ ...episode, stems: { music: { mute: true } } }, 30, { library });
+    assert.ok(peak(muted, 1, 1.2) > 0.3);
+    assert.throws(() => cueSheet(film({ recordings: [[0, "tap.wav", { stem: "music", dur: 1 }]] }), 30), /other than music/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("TAP-01 and TAP-02: no sound effect is on the music stem and nothing goes silent without it", async () => {
+  for (const id of ["tap-01", "tap-02"]) {
+    const episode = await loadEpisode(id, 30, { endcard: false });
+    for (const { scene } of episode.scenes) for (const [, mood] of scene.music) assert.ok(MOODS.includes(mood), mood);
+    const sheet = cueSheet(episode, 30), stems = new Set(sheet.map((c) => c.stem));
+    assert.ok(sheet.filter((c) => c.file).length > 100 && !stems.has("music"));
+    for (const name of ["vocal", "foley", "sfx", "ambience"]) assert.ok(stems.has(name), `${id} ${name}`);
+    assert.ok(quietWithoutMusic(mix(episode, 30).stems).seconds < 0.5, id);
+  }
+});
+
+test("TAP-02: the juice is heard exactly while it runs, and one pour ends before the next", async () => {
+  const episode = await loadEpisode("tap-02", 30, { endcard: false }), [a, b] = cueSheet(episode, 30).filter((c) => c.sound === "pour");
+  const { scene, start } = episode.scenes[3], runs = scene.props.find((p) => p.id === "jug");
+  const pouring = (t) => ["cupA", "cupB"].some((id) => { const p = scene.props.find((q) => q.id === id); return p.at(t + 1 / 30).level > p.at(t).level + 0.002; });
+  for (const cue of [a, b]) {
+    const t = cue.time - start / 30;
+    assert.ok(pouring(t + 0.2) && pouring(t + cue.dur - 0.15), "juice rises while it sounds");
+    assert.ok(!pouring(t - 0.1) && !pouring(t + cue.dur + 0.12));
+  }
+  assert.ok(a.time + a.dur < b.time);
+  assert.ok(runs);
+});
+
+test("mastering lowers the ceiling until the coded file is under the limit, then stops or gives up", async () => {
+  // A stand-in coder whose peaks come out 2.6 dB over the ceiling.
+  const settings = [];
+  const encode = async (filter) => settings.push(-Math.log10(1 / Number(filter.match(/limit=([\d.]+)/)[1])) * 20);
+  const measure = async (file) => (file === "in.wav" ? { I: -22, TP: -4, LRA: 6 } : { I: -16.1, TP: Math.round((settings.at(-1) + 2.6) * 10) / 10, LRA: 6 });
+  const done = await master("in.wav", "out.m4a", undefined, { encode, measure });
+  assert.ok(done.TP <= -1 && done.attempts.length === 2, JSON.stringify(done.attempts));
+  assert.ok(done.attempts[1].ceiling < done.attempts[0].ceiling);
+  const hopeless = async (file) => ({ I: file === "in.wav" ? -22 : -16, TP: 0.5, LRA: 6 });
+  await assert.rejects(master("in.wav", "out.m4a", undefined, { encode, measure: hopeless }), /mastering failed after 5 attempts/);
+});
+
+test("feelings choose music that changes on the beat and can fall silent", () => {
+  const cues = score([[0, "calm"], [4.2, "curious"], [9, null], [10, "success"]], { end: 14 });
+  assert.deepEqual(cues.map((c) => c[1]), ["morning", "sneaky", "party"]);
+  const beat = 60 / 88;
+  assert.ok(Math.abs(cues[1][0] / beat - Math.round(cues[1][0] / beat)) < 0.01);
+  assert.ok(cues[1][3].to < 9.4 && cues[2][3].to === 14);
+  assert.equal(score([[0, "calm"], [4.2, "oops", { sync: true }]])[1][0], 4.2);
+  for (const [mood, bpm] of Object.values(FEELINGS)) assert.ok(moodMusic(mood, bpm, RATE * 2).some((v) => Math.abs(v) > 0.05), mood);
+  assert.throws(() => score([[0, "bored"]]), /unknown feeling/);
 });

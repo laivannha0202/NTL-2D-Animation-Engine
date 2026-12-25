@@ -5,8 +5,10 @@
   "encoder": "auto",
   "workers": "auto",
   "maxWorkers": 6,
-  "quality": { "h264_qsv": 20, "libx264": 19 },
-  "loudness": { "I": -16, "TP": -1.5, "LRA": 11 },
+  "quality": { "h264_qsv": 20, "h264_nvenc": 21, "libx264": 19 },
+  "loudness": { "I": -16, "TP": -3, "maxTP": -1 },
+  "timeouts": { "browser": 60, "encoder": 60, "close": 5 },
+  "minFreeGB": 2,
   "profiles": {
     "full": { "width": 1920, "height": 1080 },
     "hd": { "width": 1280, "height": 720 },

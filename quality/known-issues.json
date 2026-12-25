@@ -1,0 +1,146 @@
+[
+ {
+  "id": "L01",
+  "problem": "Chổi nhảy từ sân vào cánh rồi về sân",
+  "cause": "vị trí chọn bằng điều kiện thời gian, không có đường đi giữa hai trạng thái",
+  "fix": "props: pha by/at trên một đường liền",
+  "guard": "prop-teleport, seam-position",
+  "status": "fixed"
+ },
+ {
+  "id": "L02",
+  "problem": "Xô nhảy chỗ và đổi hướng trong một frame",
+  "cause": "như L01",
+  "fix": "props với grips steady và rot theo thời gian",
+  "guard": "prop-teleport, prop-rotation",
+  "status": "fixed"
+ },
+ {
+  "id": "L03",
+  "problem": "Cốc tự lên tay",
+  "cause": "như L01",
+  "fix": "pha by, IK tay",
+  "guard": "prop-teleport, grip",
+  "status": "fixed"
+ },
+ {
+  "id": "L04",
+  "problem": "Cụng cốc lệch 45 đơn vị",
+  "cause": "mỗi cốc bám một tay riêng",
+  "fix": "hai đường đi cùng đích, touch theo điểm miệng cốc",
+  "guard": "contact-gap, contact-sound",
+  "status": "fixed"
+ },
+ {
+  "id": "L05",
+  "problem": "Mực nước 90% thành 12% qua một lần cắt",
+  "cause": "mức khai riêng ở mỗi cảnh",
+  "fix": "liquid() có uống và đặt cốc",
+  "guard": "liquid-level, seam-level",
+  "status": "fixed"
+ },
+ {
+  "id": "L06",
+  "problem": "Storyboard ghi Toro rót, hình là Bruno",
+  "cause": "diễn đổi, tài liệu không đổi",
+  "fix": "cập nhật storyboard, shot list, diễn",
+  "guard": "xem tay",
+  "status": "fixed"
+ },
+ {
+  "id": "L07",
+  "problem": "Tiếng động nằm trong stem music",
+  "cause": "bản thu chỉ có đường vào là music",
+  "fix": "scene.recordings, stem bắt buộc khác music",
+  "guard": "alive without music, stem",
+  "status": "fixed"
+ },
+ {
+  "id": "L08",
+  "problem": "Tiếng rót dài và lệch",
+  "cause": "phát cả file 1,4 s",
+  "fix": "phát đoạn chảy bằng from/dur",
+  "guard": "test soundtrack",
+  "status": "fixed"
+ },
+ {
+  "id": "L09",
+  "problem": "Đỉnh thật vượt -1 dBTP sau AAC",
+  "cause": "chỉ giới hạn trước mã hoá",
+  "fix": "master.mjs đo AAC, lặp có giới hạn",
+  "guard": "no clipping",
+  "status": "fixed"
+ },
+ {
+  "id": "L10",
+  "problem": "Render treo khi cảnh lỗi",
+  "cause": "FFmpeg chờ stdin còn mở",
+  "fix": "đóng stdin rồi SIGKILL, hạn giờ, theo dõi tiến trình con",
+  "guard": "tests/pipeline",
+  "status": "fixed"
+ },
+ {
+  "id": "L11",
+  "problem": "Test phụ thuộc QSV",
+  "cause": "ép cả hai encoder",
+  "fix": "mỗi encoder một test, bỏ qua có lý do",
+  "guard": "tests/pipeline",
+  "status": "fixed"
+ },
+ {
+  "id": "L12",
+  "problem": "motion-test-old không nạp",
+  "cause": "A.press nhận số",
+  "fix": "sửa lời gọi, A.press báo lỗi rõ",
+  "guard": "tests/props: every demo loads",
+  "status": "fixed"
+ },
+ {
+  "id": "L13",
+  "problem": "Đo chuyển động cố định 30 FPS",
+  "cause": "hằng số",
+  "fix": "đo theo FPS của tập, phân biệt pop và fast",
+  "guard": "tests/props, tests/locomotion",
+  "status": "fixed"
+ },
+ {
+  "id": "L14",
+  "problem": "Hết cú hài cảnh kết",
+  "cause": "mỗi cú dùng một lần duy nhất",
+  "fix": "chữ ký gag/guest/variant, khoảng cách lặp",
+  "guard": "tests/endcard",
+  "status": "fixed"
+ },
+ {
+  "id": "N01",
+  "problem": "Nĩa của Pipo xuất hiện trên cánh rồi về bàn",
+  "cause": "như L01",
+  "fix": "props",
+  "guard": "prop-teleport",
+  "status": "fixed"
+ },
+ {
+  "id": "N02",
+  "problem": "Bình nhảy vào tay Bruno lúc trượt chân; nắp tự bay về bình",
+  "cause": "như L01",
+  "fix": "props",
+  "guard": "prop-teleport",
+  "status": "fixed"
+ },
+ {
+  "id": "N03",
+  "problem": "Tay giật khi nhân vật bắt đầu bước",
+  "cause": "pha bước đổi đúng lúc tay đã hoà vào dáng đi",
+  "fix": "đổi pha khi thân còn đứng yên",
+  "guard": "tests/locomotion: arms join",
+  "status": "fixed"
+ },
+ {
+  "id": "N04",
+  "problem": "Khung cuối ở 60 FPS chưa phủ kín",
+  "cause": "bước thời gian cố định 1/30",
+  "fix": "dùng bước thật",
+  "guard": "tests/improve: last frame",
+  "status": "fixed"
+ }
+]

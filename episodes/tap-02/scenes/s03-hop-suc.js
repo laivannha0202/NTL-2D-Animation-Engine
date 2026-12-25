@@ -10,11 +10,20 @@ const pull = (t) => (t >= AT.burst ? 0 : Math.max(K.pulls([4.6, 5.5])(t), K.clam
 // The jug slows down on the table like a coin: angle and a small wandering circle.
 const whirl = (t) => { const p = K.clamp((t - AT.burst) / (AT.still - AT.burst)); return { spin: 26 * (1 - (1 - p) ** 2.4), wander: (1 - p) * Math.min(1, p * 12), p }; };
 
+const rattle = (t) => (t > AT.burst ? 0.5 * Math.exp(-3 * (t - AT.burst)) : 0);
+const onTable = (t) => {
+  if (t < AT.burst) return [K.JUG + 3 * pull(t) * Math.sin(t * 47), K.TOP, 0.02 * pull(t) * Math.sin(t * 39)];
+  const w = whirl(t);
+  return [K.JUG + 16 * w.wander * Math.sin(w.spin * 0.9), K.TOP + 3 * w.wander * Math.cos(w.spin * 0.9), 0.08 * w.wander * Math.sin(w.spin)];
+};
+
 export default K.recorded(scene({
   id: "s03-hop-suc",
   duration: K.durationOf("s03"),
   set: kitchen,
+  look: "indoorDaylight",
   motion: 3,
+  lapse: "Bruno từ tủ lạnh đi trở lại bàn",
   music: [[0, "sneaky", 104, { to: 3.8 }], [AT.form, "chase", 146, { to: AT.burst, fadeOut: 0.03 }]],
   split: 885,
   cast: [
@@ -45,23 +54,21 @@ export default K.recorded(scene({
       acts: [[4.2, AT.burst, K.pose((t) => ({ lean: -0.12, lift: 12 * pull(t) + 3 * Math.sin(t * 40) * pull(t), feet: [[-12, 8, 0], [12, 8, 0]] }))], [10.8, 11.6, A.pose({ tilt: 0.35 })]],
     },
   ],
+  props: {
+    ...K.cups(rattle),
+    jug: K.jugProp([
+      { t: 0, by: "bruno", hold: (s) => { const j = K.hugged(s); return [j.x, j.y, 0]; } },
+      { t: AT.place - 0.35, at: onTable, over: 0.35, sound: "jug", opts: { gain: 0.6 } },
+    ], { spin: (t) => (t < AT.burst ? 0 : whirl(t).spin * (8 * Math.PI) / 26), arms: (t) => (t < AT.place + 0.1 || (t > AT.form + 0.1 && t < AT.burst) ? ["bruno"] : []) }),
+    fork: K.forkProp([{ t: 0, at: K.FORK }]),
+  },
   things: {
     jug: () => [K.JUG, 785, 100, 120],
   },
   fx: [[AT.burst, "skid", "toro"], [AT.burst + 0.55, "bump", "bruno"]],
-  middle: (api) => {
-    const { c, t } = api, s = api.actor("bruno");
+  middle: ({ c, t }) => {
     K.table(c);
-    K.ware(c, { t, hop: t > AT.burst ? 0.5 * Math.exp(-3 * (t - AT.burst)) : 0 });
-    if (t < AT.place) {
-      const j = K.hugged(s), k = K.clamp((t - AT.place + 0.35) / 0.35);
-      K.jug(c, K.lerp(j.x, K.JUG, k), K.lerp(j.y, K.TOP, k));
-    } else if (t < AT.burst) K.jug(c, K.JUG + 3 * pull(t) * Math.sin(t * 47), K.TOP, { tilt: 0.02 * pull(t) * Math.sin(t * 39) });
-    else {
-      const w = whirl(t);
-      K.jug(c, K.JUG + 16 * w.wander * Math.sin(w.spin * 0.9), K.TOP + 3 * w.wander * Math.cos(w.spin * 0.9), { spin: w.spin * (8 * Math.PI) / 26, tilt: 0.08 * w.wander * Math.sin(w.spin) });
-    }
-    if (t < AT.place + 0.1 || (t > AT.form + 0.1 && t < AT.burst)) K.armsOver(c, s, ["armL", "handL", "armR", "handR"], t);
+    K.ware(c, { t, hop: rattle(t) });
   },
   over: (api) => {
     const { c, t } = api;
@@ -69,4 +76,4 @@ export default K.recorded(scene({
   },
   sfx: [[AT.think + 0.2, "toro_hum", { gain: 0.6 }], [AT.idea, "n_chime", { gain: 0.6 }], [3.1, "bruno_yum", { gain: 0.7 }], [4.2, "pipo_tweet", { gain: 0.6 }], [6.6, "bruno_grr"], [11.7, "bruno_oh", { gain: 0.8, rate: 0.85 }], [12.3, "toro_hum", { gain: 0.5, rate: 0.85 }]],
   shots: K.shotsOf("s03"),
-}), [[AT.place, "jug", 0.6], [3.5, "wings", 0.35, 0.1], [AT.form + 0.15, "click", 0.5], [4.6, "strain", 0.6], [5.5, "strain", 0.7], [6.4, "strain", 0.7], [6.9, "strain", 0.8], [7.4, "strain", 0.9], [7.8, "strain", 1], [AT.burst, "pop", 0.9], [AT.burst + 0.02, "snap", 0.6], [AT.burst + 0.1, "whirl", 0.55], [AT.burst + 0.55, "fall", 0.9, 0.2], [AT.burst + 0.1, "rattle", 0.4], [8.9, "wings", 0.35, 0.1], ...[8.9, 9.3, 9.65, 9.95, 10.2, 10.4, 10.55].map((at, i) => [at, "jug", 0.35 - i * 0.03])]);
+}), [[3.5, "wings", 0.35, 0.1], [AT.form + 0.15, "click", 0.5], [4.6, "strain", 0.6], [5.5, "strain", 0.7], [6.4, "strain", 0.7], [6.9, "strain", 0.8], [7.4, "strain", 0.9], [7.8, "strain", 1], [AT.burst, "pop", 0.9], [AT.burst + 0.02, "snap", 0.6], [AT.burst + 0.1, "whirl", 0.55], [AT.burst + 0.55, "fall", 0.9, 0.2], [AT.burst + 0.1, "rattle", 0.4], [8.9, "wings", 0.35, 0.1], ...[8.9, 9.3, 9.65, 9.95, 10.2, 10.4, 10.55].map((at, i) => [at, "jug", 0.35 - i * 0.03])]);

@@ -40,7 +40,7 @@ export const A = {
   fear: () => (ch, t, t0, t1, state) => (acting(state) ? G.fear(ch, t) : fear(ch, t)),
   fall: () => made((ch, t, t0) => fall(ch, t, t0), { timing: SHARP }),
   slide: () => (ch, t, t0, t1) => slide(ch, t, t0, t1 - 0.3),
-  jump: (height = 120, air = 0.55) => made((ch, t, t0) => jump(t, t0 + 0.2, air, height), { timing: SHARP }),
+  jump: (height = 120, air = 0.55) => made((ch, t, t0, t1, state) => jump(t, t0 + 0.2, air, height, acting(state)), { timing: SHARP }),
   // Fixed pose eased in and out.
   pose: (fragment) => () => fragment,
   hands: (goal) => (ch, t, t0, t1) => hands(ch, goal, env(t, t0, t1)),
@@ -63,10 +63,13 @@ export const A = {
   // Both paws to a screen point dx in front of the feet at height y.
   grab: (dx, y, spread = 30) => (ch, t, t0, t1, { yaw }) => hands(ch, [reach(yaw, dx - spread, y, 50), reach(yaw, dx + spread, y, 20)], env(t, t0, t1)),
   // One paw holds the remote, the other strikes it once per entry of `times`.
-  press: (times) => made((ch, t, t0, t1, { yaw }) => {
+  press: (times) => {
+    if (!Array.isArray(times)) throw new TypeError(`A.press takes a list of press times, got ${times}; presses(from, to) makes one`);
+    return made((ch, t, t0, t1, { yaw }) => {
     const side = Math.sin(yaw) >= 0 ? 1 : -1, dip = kf(t, pressKeys(times));
     return { hands: [reach(yaw, side * 30, -98, 44), reach(yaw, side * 46, -122 + dip, 56)], look: [0.6 * side, 0.6], sy: 1 - 0.0025 * Math.max(0, dip), tilt: 0.004 * dip };
-  }, { timing: { rise: 0.35, fall: 0.3, overshoot: 0 }, events: () => times.map((p) => [p, "n_click", { gain: 0.7 }]) }),
+    }, { timing: { rise: 0.35, fall: 0.3, overshoot: 0 }, events: () => times.map((p) => [p, "n_click", { gain: 0.7 }]) });
+  },
   rub: () => made((ch, t, t0, t1, state) => (acting(state) ? G.rub(ch, t) : { hands: [[-30 + Math.sin(t * 11) * 9, -262, 90], [30 - Math.sin(t * 11) * 9, -262, 90]], blink: 1, sy: 0.92, tilt: 0.06 * Math.sin(t * 6) }), { events: (t0) => [[t0 + 0.2, "n_cloth", { gain: 0.45 }]] }),
   blinks: (...times) => (ch, t) => ({ blink: times.reduce((b, at) => Math.max(b, window01(t, at, at + 0.04, 0.05, 0.08)), 0) }),
   look: (x, y = 0, tilt = 0) => (ch, t, t0, t1) => ({ look: [x, y], tilt: tilt * env(t, t0, t1) }),
@@ -122,5 +125,17 @@ export const A = {
   wheel: (rate = 30) => (ch, t) => ({ spin: t * rate, antenna: 0.3 * Math.sin(t * 25) }),
   nibble: () => (ch, t, t0, t1, state) => (acting(state) ? G.nibble(ch, t) : { hands: [[-26, -138, 96], [26, -136, 96]], tilt: 0.08 * Math.sin(t * 8), sy: 1 + 0.03 * Math.sin(t * 16) }),
   hug: () => (ch, t, t0, t1, state) => (acting(state) ? G.hug(ch, t) : { hands: [[30, -130, 112], [-30, -112, 114]], lean: -0.05, tilt: -0.1 + 0.03 * Math.sin(t * 20), puff: false }),
+  // The weight comes off: a long breath out, shoulders down, a small smile.
+  relief: () => made((ch, t, t0, t1) => G.relief(ch, clamp((t - t0) / Math.min(1.1, t1 - t0))), { events: (t0) => [[t0 + 0.35, "n_cloth", { gain: 0.25 }]] }),
+  // Caught out: looks away, one toe draws on the ground.
+  shy: () => (ch, t, t0) => G.shy(ch, t - t0),
+  // Everything hangs. `depth` 0..1: a small letdown or the end of the world.
+  droop: (depth = 1) => (ch) => G.droop(ch, depth),
+  // Out of breath, hands on the knees; calms down over the act.
+  pant: () => (ch, t, t0, t1) => G.pant(ch, t, progress(t, t0, t1)),
+  // Lean into something `side` 1 screen-right, -1 left and shove, or with `pull` heave it back.
+  push: (side = 1, { pull = false, rate = 1.1 } = {}) => made((ch, t, t0, t1, state) => G.push(ch, t - t0, side, pull, rate, state.yaw), { events: (t0, t1) => Array.from({ length: Math.floor((t1 - t0) * rate) }, (_, i) => [t0 + (i + 0.5) / rate, "n_step_soft", { gain: 0.25 }]) }),
+  // Down on the ground, legs out in front.
+  sit: () => made((ch, t) => G.sit(ch, t), { timing: { rise: 0.38, fall: 0.42, overshoot: 0.3 }, events: (t0) => [[t0 + 0.3, "n_thud", { gain: 0.3 }]] }),
   tail: (swing, curl = 0) => (ch, t, t0, t1) => ({ tail: swing * env(t, t0, t1), tailCurl: curl * env(t, t0, t1) }),
 };

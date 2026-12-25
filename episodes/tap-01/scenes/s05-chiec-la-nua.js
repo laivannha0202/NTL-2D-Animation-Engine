@@ -13,7 +13,11 @@ export default K.recorded(scene({
   id: "s05-chiec-la-nua",
   duration: K.durationOf("s05"),
   set: house,
+  look: "summerMorning",
   motion: 3,
+  // Some time later: a gust of leaves carries the picture over to the tidied path.
+  transitionIn: { type: "leaves", duration: 0.45, direction: -1 },
+  lapse: "đã dọn xong, chổi và xô về chỗ",
   transitionOut: "iris",
   irisAt: [0.48, 0.5],
   music: [[0, "morning", 104, { to: AT.fall, fadeOut: 0.3 }], [6.3, "party", 118, { fadeIn: 0.2, to: 8.7, fadeOut: 0.5 }]],
@@ -35,6 +39,10 @@ export default K.recorded(scene({
       acts: [[AT.pop, AT.pop + 0.8, C.eyePop()], [AT.windup, AT.windup + 0.45, A.windup()], [AT.windup + 0.3, AT.grab, K.fan(0.75, 15)], [AT.grab, AT.laugh, K.pose((t) => ({ tail: 0.05 * Math.sin(t * 34) }))], [AT.laugh, 9, A.laugh()], [AT.laugh, 9.5, K.pose(() => ({ tail: 0 }))]],
     },
   ],
+  props: {
+    broom: K.broomProp([{ t: 0, at: [440, K.FLOOR, -0.14] }]),
+    pail: K.pailProp([{ t: 0, at: K.stood(400) }], () => 1),
+  },
   things: {
     leaf: (t) => { const p = at(t); return [p.x, p.y, 60, 40]; },
     path: () => [K.SPOT, 920, 200, 60],
@@ -44,8 +52,6 @@ export default K.recorded(scene({
   over: ({ c, t, actor }) => {
     // BIBI's tail stands in front of KOKO's body; the wings close over it.
     if (t >= AT.grab - 0.1) K.armsOver(c, actor("koko"), ["wingR", "wingL"], t);
-    K.broom(c, 440, K.FLOOR, -0.14);
-    K.pail(c, 400, K.FLOOR, { full: 1 });
     if (t >= AT.fall) { const p = at(t); K.leaf(c, p.x, p.y, p.rot, 0.65); }
   },
   sfx: [[AT.fall + 0.2, "whistle_down", { gain: 0.45 }], [AT.pop + 0.3, "bibi_chirp"], [AT.gasp, "koko_gasp"], [AT.lunge, "n_whoosh"], [AT.grab, "koko_quack"], [AT.laugh + 0.1, "bibi_giggle"], [8.1, "n_chime", { gain: 0.8 }]],

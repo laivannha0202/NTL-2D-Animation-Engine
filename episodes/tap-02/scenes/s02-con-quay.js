@@ -8,12 +8,14 @@ import * as K from "../common.js";
 const AT = { arrive: 2.1, hungry: 2.2, aside: 3.2, grip: 4.3, slip: 6.9, bump: 9.2, rattle: 9.9, dizzy: 9.5, look: 11.3 };
 const TURNS = 3 * 2 * Math.PI;
 const rattle = (t) => (t < AT.rattle ? 0 : Math.exp(-1.9 * (t - AT.rattle)));
+const YAW = [[0, -0.75], [AT.slip, -0.75], [AT.bump, -0.75 + TURNS, "inOutSine"]];
 const effort = (t) => K.clamp((t - AT.grip) / 1.2) * (t < AT.slip ? 1 : 0.3);
 
 export default K.recorded(scene({
   id: "s02-con-quay",
   duration: K.durationOf("s02"),
   set: kitchen,
+  look: "indoorDaylight",
   motion: 3,
   music: [[0, "sneaky", 104, { to: AT.slip, fadeOut: 0.05 }], [AT.slip, "chase", 152, { to: AT.bump, fadeOut: 0.05 }]],
   split: 885,
@@ -29,7 +31,7 @@ export default K.recorded(scene({
     {
       who: "bruno", y: K.BACK, z: 868,
       x: [[0, 1640], [AT.arrive, 1060], [AT.slip, 1060], [AT.bump, 1655, "inOutSine"]],
-      yaw: [[0, -0.75], [AT.slip, -0.75], [AT.bump, -0.75 + TURNS, "inOutSine"]],
+      yaw: YAW,
       watch: [[0, "jug"], [AT.aside, "toro"], [AT.grip, "jug"], [AT.slip, "ahead"], [AT.look, "held"]],
       face: [[0, "happy"], [AT.aside, "smug"], [AT.grip + 0.2, "angry"], [AT.slip, "panic"], [AT.dizzy, "confused"], [AT.look + 0.6, "surprised"]],
       acts: [[AT.hungry, 3.2, A.rumble()], [AT.aside, 4.1, K.pose(() => ({ hands: [[-70, -128, 120], [96, -96, 20]], lean: 0.1 }))], [AT.grip, 13.4, K.bearHug(effort)], [AT.look - 0.3, 13.6, K.inspect],
@@ -43,6 +45,21 @@ export default K.recorded(scene({
       acts: [[AT.rattle, AT.rattle + 0.9, A.jump(60, 0.36)]],
     },
   ],
+  props: {
+    ...K.cups(rattle),
+    jug: K.jugProp([
+      { t: 0, at: (t) => [K.JUG + 2.4 * effort(t) * Math.sin(t * 45) * (t > AT.grip ? 1 : 0), K.TOP, 0] },
+      // BRUNO goes round with it in his arms.
+      { t: AT.slip, by: "bruno", hands: [], over: 0.3, hold: (s, t) => { const j = K.hugged(s, K.clamp((t - AT.look + 0.3) / 0.4)); return [j.x, j.y, 0]; } },
+    ], {
+      z: (t) => (Math.cos(K.kf(t, YAW)) > -0.15 ? 887 : 860), spin: (t) => K.kf(t, YAW) + 0.75,
+      arms: (t) => (t > AT.grip + 0.1 && Math.cos(K.kf(t, YAW)) > -0.15 ? ["bruno"] : []),
+    }),
+    fork: K.forkProp([
+      { t: 0, by: "pipo", hands: [0], hold: (s) => { const [x, y] = s.hand(0); return [x - 2, y - 6, 0.5]; } },
+      { t: 1.45, at: K.FORK, over: 0.3, sound: "tap", opts: { gain: 0.25 } },
+    ]),
+  },
   things: {
     jug: () => [K.JUG, 785, 100, 120],
     ahead: () => [1800, 700, 60, 60],
@@ -50,22 +67,9 @@ export default K.recorded(scene({
   },
   fx: [[AT.slip, "takeoff", "bruno"], [AT.bump, "bump", "bruno"]],
   smears: [["bruno", 7.9, 8.2]],
-  under: (api) => {
-    if (api.t < AT.slip) return;
-    const s = api.actor("bruno"), j = K.hugged(s);
-    if (!j.front) K.jug(api.c, j.x, j.y, { spin: s.yaw + 0.75 });
-  },
-  middle: (api) => {
-    const { c, t } = api;
+  middle: ({ c, t }) => {
     K.table(c);
     K.ware(c, { t, hop: rattle(t) });
-    const s = api.actor("bruno");
-    if (t < AT.slip) K.jug(c, K.JUG + 2.4 * effort(t) * Math.sin(t * 45) * (t > AT.grip ? 1 : 0), K.TOP);
-    else {
-      const j = K.hugged(s, K.clamp((t - AT.look + 0.3) / 0.4));
-      if (j.front) K.jug(c, j.x, j.y, { spin: s.yaw + 0.75 });
-    }
-    if (t > AT.grip + 0.1 && Math.cos(s.yaw) > -0.15) K.armsOver(c, s, ["armL", "handL", "armR", "handR"], t);
   },
   sfx: [[0.5, "bruno_yum"], [2.4, "stomach", { gain: 0.6 }], [AT.grip + 0.4, "bruno_grr"], [5.8, "bruno_grr", { rate: 1.15 }], [AT.slip + 0.1, "bruno_gasp"], [AT.dizzy + 0.3, "stars", { gain: 0.5 }], [AT.look + 0.7, "bruno_oh"], [AT.rattle + 0.1, "pipo_tweet", { gain: 0.6 }]],
   shots: K.shotsOf("s02"),

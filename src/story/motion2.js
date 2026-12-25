@@ -11,7 +11,8 @@ import { STYLE, locomote } from "../assets/characters/act.js";
 import { EXPRESSIONS, shoulderAt } from "../assets/characters/toon.js";
 import { LIMITS, shape } from "./comedy.js";
 import { applyContacts } from "./contact.js";
-import { LEGS, planSteps, stepsAt, lockFeet, lastFootfall, locomotionState, bodyAccent } from "./locomotion.js";
+import { LEGS, planSteps, stepsAt, lockFeet, lastFootfall, locomotionState, bodyAccent, toRig, toWorld } from "./locomotion.js";
+import { gripWeight } from "./props.js";
 
 const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
 const FLOOR = 880;
@@ -68,6 +69,75 @@ function arc(shoulder, from, to, w) {
   const lm = Math.hypot(...mixed) || 1, radius = lerp(la, lb, clamp(w, -0.2, 1.15));
   return mixed.map((v, i) => shoulder[i] + (v / lm) * radius);
 }
+
+// --- Hands on props ------------------------------------------------------------
+
+// Where the shoulder of hand `i` is on screen.
+const shoulderWorld = (state, i) => {
+  const { shoulder: [lat, sy] } = ARMS[state.who], [u, y, f] = shoulderAt(state.pose, i, [(i ? 1 : -1) * lat, sy, 0]);
+  return toWorld(state, u * Math.cos(state.yaw) + f * Math.sin(state.yaw), y);
+};
+
+/**
+ * Bend toward what the hands are about to touch: lean over, and go down for what is low. The
+ * least that brings every grip within arm's length, or whatever comes nearest. Feet are planted
+ * afterwards, so the knees take it up.
+ */
+function stoop(state, grips) {
+  const { who, pose, scale, ch, yaw } = state, reach = ARMS[who].length * 0.985 * scale;
+  const sin = Math.sin(yaw), base = { lift: pose.lift ?? 0, lean: pose.lean ?? 0 };
+  const low = Math.max(...grips.map((g) => g.at[1] - shoulderWorld(state, g.i)[1])) / reach;
+  const down = ch.height * 0.62 * smooth(clamp(low)), way = clamp(grips.reduce((sum, g) => sum + g.at[0] - state.x, 0) / (40 * scale), -1, 1);
+  const bend = (k) => {
+    pose.lift = base.lift - down * k;
+    pose.lean = Math.abs(sin) > 0.25 ? clamp(base.lean + (0.24 * k * way) / sin, Math.min(base.lean, ch.limits.lean[0]), Math.max(base.lean, ch.limits.lean[1])) : base.lean;
+  };
+  // Each hand asks for its own share, by how much it is already holding on.
+  let most = 0;
+  for (const { i, w, at } of grips) {
+    const short = (k) => { bend(k); const [x, y] = shoulderWorld(state, i); return Math.hypot(at[0] - x, at[1] - y) - reach; };
+    let k = 0, miss = short(0);
+    for (let n = 1; n <= 16 && miss > 0; n++) {
+      const next = short(n / 16);
+      if (next >= miss) break;
+      // Between two tries the shortfall is all but straight.
+      k = next <= 0 ? (n - 1 + miss / (miss - next)) / 16 : n / 16;
+      miss = next;
+    }
+    most = Math.max(most, k * w);
+  }
+  bend(most);
+  return most;
+}
+
+// Put each hand on its grip: exactly where the arm is long enough, as near as it can otherwise.
+function grasp(state, grips) {
+  const { who, pose, yaw, scale } = state, { shoulder: [lat, sy], length } = ARMS[who], cos = Math.cos(yaw), sin = Math.sin(yaw);
+  pose.hands = pose.hands.map((h) => [...h]);
+  for (const { i, w, at } of grips) {
+    const root = shoulderAt(pose, i, [(i ? 1 : -1) * lat, sy, 0]), [u, v] = toRig(state, ...at);
+    const ru = root[0] * cos + root[2] * sin, rd = root[2] * cos - root[0] * sin, flat = Math.hypot(u - ru, v - root[1]);
+    // The view fixes two coordinates of the hand; depth is free, so keep the arm in front.
+    const most = length * 0.995, least = ARMS[who].wing ? 0 : length * 0.36;
+    const far = Math.sqrt(Math.max(0, most ** 2 - flat ** 2)), close = Math.sqrt(Math.max(0, least ** 2 - flat ** 2));
+    const wanted = pose.hands[i][2] * cos - pose.hands[i][0] * sin - rd;
+    const depth = rd + clamp(Math.max(wanted, close), -far * 0.5, far);
+    pose.hands[i] = arc(root, pose.hands[i], [u * cos - depth * sin, v, u * sin + depth * cos], w);
+  }
+  state.grips = grips.map(({ i, w, at, prop }) => { const [x, y] = handWorld(state, i); return { prop, hand: i, w, miss: Math.hypot(x - at[0], y - at[1]) / scale }; });
+}
+
+// Seconds a face takes to change its mind, how quickly the arms get going (1 = average) and
+// how the body rings after a stop [swings a second, damping]. `motion: 3` only.
+export const MANNER = {
+  bruno: { face: 0.32, tempo: 1.18, ring: [1.9, 3.8] },
+  bibi: { face: 0.17, tempo: 0.8, ring: [3.3, 5.5] },
+  koko: { face: 0.2, tempo: 0.88, ring: [3, 8] },
+  mimi: { face: 0.28, tempo: 1, ring: [2.4, 4.5] },
+  toro: { face: 0.44, tempo: 1.35, ring: [1.6, 6] },
+  pipo: { face: 0.13, tempo: 0.75, ring: [4, 6] },
+  zipp: { face: 0.1, tempo: 0.8, ring: [4.5, 9] },
+};
 
 const DEFAULTS = { sx: 1, sy: 1 };
 const lerpAny = (a, b, w) => (Array.isArray(b) ? b.map((v, i) => lerpAny(a?.[i] ?? 0, v, w)) : lerp(a ?? 0, b, w));
@@ -170,11 +240,11 @@ function flight(pose, actor, t) {
 
 // --- One actor at time t -----------------------------------------------------
 
-function expression(keys, t) {
+function expression(keys, t, seconds = 0.26) {
   const list = typeof keys === "string" || keys === undefined ? [[0, keys ?? "normal"]] : keys;
   let i = 0;
   while (i + 1 < list.length && list[i + 1][0] <= t) i++;
-  const next = EXPRESSIONS[list[i][1]], p = i ? progress(t, list[i][0], list[i][0] + 0.26) : 1;
+  const next = EXPRESSIONS[list[i][1]], p = i ? progress(t, list[i][0], list[i][0] + seconds) : 1;
   if (p >= 1) return { face: next, blink: 0 };
   const prev = EXPRESSIONS[list[i - 1][1]], w = ease.inOutSine(p);
   const face = { ...(p < 0.5 ? prev : next) };
@@ -349,6 +419,7 @@ export function actorState2(actor, t, target, portrait = false) {
   const x = kf(t, keys) + (over.dx ?? 0), y = track(t, spec.y, FLOOR);
   const yaw = facing(spec, keys, t);
   const context = { yaw, x, y, scale, motion: spec.motion };
+  const manner = spec.motion >= 3 ? MANNER[spec.who] : undefined;
   let pose = idle(ch, t + (spec.phase ?? 0));
 
   const plan = planFor(actor, spec, keys, portrait);
@@ -374,7 +445,7 @@ export function actorState2(actor, t, target, portrait = false) {
   }
   const lag = Math.abs(speedAt(keys, t - 0.16));
   let settle = 0;
-  for (const at of stops(keys)) settle += ring(t, at, 2.4, 5);
+  for (const at of stops(keys)) settle += ring(t, at, ...(manner?.ring ?? [2.4, 5]));
   pose.sy *= 1 - 0.09 * settle;
   pose.sx *= 1 + 0.06 * settle;
   if (spec.who === "bruno") pose.flap = (pose.flap ?? 0) + Math.min(lag / 18, 50) + 26 * settle;
@@ -397,7 +468,7 @@ export function actorState2(actor, t, target, portrait = false) {
 
   // Scene acts: [from, to, act] held for that window and eased in and out.
   for (const [t0, t1, act] of spec.acts ?? []) {
-    const timing = { rise: Math.min(0.28, (t1 - t0) / 3), fall: 0.3, anticipate: 0, overshoot: 0.6, ...act.timing };
+    const timing = { rise: Math.min(0.28 * (manner?.tempo ?? 1), (t1 - t0) / 3), fall: 0.3, anticipate: 0, overshoot: 0.6, ...act.timing };
     const k = envelope(t, t0, t1, timing);
     if (k !== 0) pose = blend(spec.who, pose, tidy(act(ch, clamp(t, t0, t1 - 0.001), t0, t1, context)), k);
   }
@@ -414,7 +485,7 @@ export function actorState2(actor, t, target, portrait = false) {
   pose.look = [clamp(pose.look[0] + look[0], -1, 1), clamp(pose.look[1] + look[1], -1, 1)];
   pose.tilt += 0.05 * look[0];
   if (spec.motion >= 3 && spec.who !== "pipo") attend(spec, ch, pose, t, target, x, y, yaw, w);
-  let { face, blink } = expression(spec.face, t);
+  let { face, blink } = expression(spec.face, t, manner?.face);
   pose.blink = clamp(Math.max(pose.blink ?? 0, blink));
   // Eye pop widens the current expression for a moment; the locked design is untouched.
   if (pose.eyePop > 0) {
@@ -442,18 +513,21 @@ export function actorState2(actor, t, target, portrait = false) {
   } else pose.armLength = arms.length;
 
   const state = { who: spec.who, ch, x, y, scale, yaw, pose, face, speed, air };
+  const grips = (spec.holds ?? []).flatMap((h) => { const w = gripWeight(h, t); return w > 0 ? [{ i: h.hand, w, prop: h.prop, at: h.at(Math.min(t, h.off), portrait) }] : []; });
+  if (grips.length && plan) state.stoop = stoop(state, grips);
   if (plan) {
     const release = smooth(clamp(Math.max((air - 8) / 18, Math.abs(pose.roll ?? 0) / 0.3)));
     const crouched = clamp(pose.crouch ?? 0);
     const own = pose.feet.map((f, i) => f.map((v, j) => v - carried.feet[i][j]));
     lockFeet(state, steps, { own, release });
-    pose.knee = clamp(Math.max(w, accent.windup, accent.brake, crouched));
+    pose.knee = clamp(Math.max(w, accent.windup, accent.brake, crouched, (state.stoop ?? 0) * 3));
     // A foot lifted by an act (a stomp, a recoil) is not on the ground.
     state.contacts = steps.feet.map((foot, i) => ({ ...foot, planted: foot.planted && release === 0 && own[i][1] > -2 }));
     const turning = (facing(spec, keys, t + 0.05) - facing(spec, keys, Math.max(0, t - 0.05))) / 0.1;
     state.locomotion = locomotionState(plan, t, turning);
     state.plan = plan;
   }
+  if (grips.length) grasp(state, grips);
   state.hand = (i) => handWorld(state, i);
   return state;
 }
@@ -483,7 +557,7 @@ export function soundEvents(cast, duration) {
   const events = [];
   for (const actor of cast) {
     const from = actor.from ?? 0, to = Math.min(duration, actor.to ?? duration);
-    const bare = { ...actor, watch: undefined };
+    const bare = { ...actor, watch: undefined, holds: undefined };
     const keys = keysOf(actor.x), style = STYLE[actor.who];
     const add = (t, sound, opts = {}, round = snap) => {
       const at = round(t);

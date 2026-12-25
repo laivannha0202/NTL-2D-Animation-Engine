@@ -122,3 +122,81 @@ export function windowFrame(c, x, y, w, h, t, round = false) {
   line(c, [[x + w / 2, y], [x + w / 2, y + h]], CREAM, 9);
   line(c, [[x, y + h / 2], [x + w, y + h / 2]], CREAM, 9);
 }
+
+// --- Light and depth for scenes with a `look` (looks.js) -------------------------------
+
+// A far wood between the hills and the lawn, paler than anything near.
+export function treeLine(c, baseY, color, seed = 3) {
+  c.fillStyle = color;
+  c.beginPath();
+  for (let x = -1400, i = 0; x < 3400; x += 74, i++) {
+    const r = 46 + rand(seed + i) * 34;
+    c.moveTo(x + r, baseY - r * 0.4); c.arc(x, baseY - r * 0.4, r, 0, TAU);
+  }
+  c.rect(-1400, baseY - 20, 4800, 60);
+  c.fill();
+}
+
+// Lawn in three tones: lit strips and shaded hollows, larger toward the viewer.
+export function lawn(c, floorY, [base, lit, shaded]) {
+  fill(c, -1400, floorY, 4800, 1100, base);
+  for (let i = 0; i < 26; i++) {
+    const near = (i % 9) / 9, y = floorY + 24 + near * near * 420, x = -1200 + rand(i + 71) * 4400, w = 150 + rand(i + 5) * 260 + near * 160;
+    c.fillStyle = i % 2 ? lit : shaded; c.globalAlpha = i % 2 ? 0.55 : 0.4;
+    c.beginPath(); c.ellipse(x, y, w, 9 + near * 26, 0, 0, TAU); c.fill();
+  }
+  c.globalAlpha = 1;
+  line(c, [[-1400, floorY], [3400, floorY]], shaded, 5);
+  for (let i = 0; i < 90; i++) {
+    const x = -900 + rand(i + 3) * 3700, y = floorY + 26 + rand(i + 41) * 420, s = 0.8 + (y - floorY) / 420;
+    line(c, [[x - 9 * s, y - 12 * s], [x, y], [x + 4 * s, y - 18 * s], [x + 5 * s, y - 2]], i % 3 ? shaded : lit, 3.5 * s);
+  }
+}
+
+// Shade of foliage overhead, moving a little with the wind.
+export function dapple(c, x, y, w, h, strength, t) {
+  if (!strength) return;
+  c.save(); c.fillStyle = `rgba(38,84,72,${strength})`; c.beginPath();
+  for (let i = 0; i < 16; i++) {
+    const px = x + rand(i + 91) * w + 9 * Math.sin(t * 0.9 + i), py = y + rand(i + 17) * h, r = 34 + rand(i + 29) * 60;
+    c.moveTo(px + r, py); c.ellipse(px, py, r, r * 0.26, 0, 0, TAU);
+  }
+  c.fill(); c.restore();
+}
+
+// Broad soft sunbeams from the upper left, breathing slowly.
+export function sunbeams(c, strength, t, x = -200, y = -500, reach = 1700) {
+  if (!strength) return;
+  c.save();
+  for (let i = 0; i < 4; i++) {
+    const left = x + i * 330 + 14 * Math.sin(t * 0.35 + i * 1.7), wide = 90 + rand(i + 2) * 110;
+    const beam = c.createLinearGradient(left, y, left + reach * 0.4, y + reach);
+    beam.addColorStop(0, `rgba(255,246,205,${0.34 * strength * (0.8 + 0.2 * Math.sin(t * 0.5 + i))})`); beam.addColorStop(1, "rgba(255,246,205,0)");
+    c.fillStyle = beam;
+    c.beginPath(); c.moveTo(left, y); c.lineTo(left + wide, y); c.lineTo(left + reach * 0.42 + wide * 2, y + reach); c.lineTo(left + reach * 0.42, y + reach); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+
+// Sunlight through a window, lying across the floor: panes with the shadow of the bars.
+export function windowLight(c, x, y, strength) {
+  if (!strength) return;
+  c.save(); c.fillStyle = `rgba(255,243,190,${0.42 * strength})`;
+  for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+    const at = (u, v) => [x + u * 250 + v * 190, y + v * 150];
+    const u = i * 0.52, v = j * 0.52, corners = [at(u, v), at(u + 0.46, v), at(u + 0.46, v + 0.46), at(u, v + 0.46)];
+    c.beginPath(); corners.forEach((p, n) => (n ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+
+// Specks drifting in the light: pollen outdoors, dust in a sunbeam indoors.
+export function motes(c, t, { x = -100, y = 80, w = 2100, h = 760, count = 26, alpha = 0.7 } = {}) {
+  c.save(); c.fillStyle = "#fffbe2";
+  for (let i = 0; i < count; i++) {
+    const px = x + ((rand(i + 3) * w + t * (9 + rand(i) * 16)) % w), py = y + rand(i + 51) * h + 16 * Math.sin(t * 0.7 + i * 2.3);
+    c.globalAlpha = alpha * (0.35 + 0.65 * Math.abs(Math.sin(t * 0.8 + i)));
+    c.beginPath(); c.arc(px, py, 2 + rand(i + 8) * 3, 0, TAU); c.fill();
+  }
+  c.restore();
+}

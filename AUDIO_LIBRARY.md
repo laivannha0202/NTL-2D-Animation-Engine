@@ -1,6 +1,6 @@
 # Audio library
 
-Âm thanh tổng hợp bằng code (`pipeline/sounds.mjs`, `foley.mjs`, `space.mjs`, `audio.mjs`); file tự thu hoặc có giấy phép thay được từng tiếng. 48 kHz stereo, mặc định −16 LUFS khi ghép.
+Âm thanh tổng hợp bằng code (`pipeline/sounds.mjs`, `foley.mjs`, `space.mjs`, `audio.mjs`); file tự thu hoặc có giấy phép thay được từng tiếng. 48 kHz stereo, mặc định −16 LUFS, đỉnh thật ≤ −1 dBTP đo trên AAC (`config/render.json`: `I`, `TP` trần trước mã hoá, `maxTP`).
 
 ## Cách dùng
 
@@ -9,10 +9,12 @@
 - **Mặt đất:** `surface: "wood"` hoặc `[[giây, "tile"], …]` trong `scene()`: `grass soil wood tile concrete carpet metal water snow`. Bỏ trống thì theo `set`. Cân nặng nhân vật tự đổi tiếng bước.
 - **Không gian:** `ambience: "kitchen"` = tiếng nền + vang của chỗ đó (`kitchen living bedroom indoor workshop garden forest street outdoor`). Không khai báo thì không có tiếng nền, vang theo `set`.
 - **Nhạc:** chỉ phát khi khai báo. `music: [[giây, mood, bpm, { to, gain, fadeIn, fadeOut, duck }]]`; `to` dừng sớm để chừa khoảng lặng; `mood` có thể là file trong `src/assets/audio/music/`. Trong `episodes/<id>/episode.json`: `"music": false` tắt hết.
+- **Bản thu theo tập:** `recorder()` của `src/story/recorded.js` đổi tiếng tổng hợp sang file trong `src/assets/audio/recordings/<tập>/`. Mỗi tiếng vào đúng stem (`RECORDED_STEMS`, còn lại là foley; `beds` là ambience) và có mặt trong bảng cue. Tiếng chảy, tiếng dài: `[t, "pour", gain, pan, { from, dur, fadeIn, fadeOut }]` để khớp đúng lúc hình chạy.
+- **Nhạc theo cảm xúc:** `score([[0, "calm"], [4.2, "curious"], [9, null]])` (`src/story/score.js`), đổi đoạn đúng phách, `null` là khoảng lặng. J-cut: `lead: giây` cho một cue.
 - **Stem:** `vocal foley sfx ambience music`. `episode.json`: `"stems": { "music": { "gain": 0.6 hoặc [[giây, gain], …], "pan": 0, "mute": false, "solo": false } }`. `npm run audio -- <id> --stems` xuất từng stem. Đổi stem chỉ ghép lại tiếng, không dựng lại hình.
 - **File thay thế:** `src/assets/audio/voices/<id>.wav` (thêm bản: `<id>.2.wav`) hoặc `sfx/<id>.wav`; bắt buộc ghi `{ "source", "license" }` cho từng file trong `src/assets/audio/licenses.json`.
 - Tập dùng `"mix": "natural"`: chọn bộ `n_*`; tiếng ghi "(cũ)" thuộc bộ trộn mặc định.
-- Mood: `morning sneaky chase party suspense`.
+- Mood: `morning sneaky chase party suspense warm oops`.
 
 Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Series Bible chưa quy định.
 
@@ -114,4 +116,4 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 | `whoosh` | Whoosh | 0.45 | 1.06 | — | vút (cũ) |  |
 <!-- catalog:end -->
 
-**Giới hạn:** giọng nhân vật là giọng tổng hợp đơn giản, chưa được người nghe đánh giá (mỗi lần phát đổi nhẹ cao độ). Nhạc tổng hợp nằm giữa (mono); chưa có EQ hay compressor.
+**Giới hạn:** giọng nhân vật là giọng tổng hợp đơn giản, chưa được người nghe đánh giá (mỗi lần phát đổi nhẹ cao độ). Nhạc tổng hợp nằm giữa (mono); chưa có EQ hay compressor; khi ghép có limiter đỉnh thật.

@@ -11,7 +11,7 @@ Chạy lại: `npm run bench -- ep001-qua-tao` (ghi `cache/bench.json`, `render`
 | libx264 medium, crf 19 | 54,1 | 2,78 | 90 | 901 | 2,09 | 0,9964 | 98,84 |
 
 Chọn **QSV**: chất lượng gần bằng, nhanh hơn, CPU còn một nửa. libx264 là fallback tự động.
-FPS gồm cả giải mã PNG. NVENC không dùng (driver không đủ API cho FFmpeg 9.1).
+FPS gồm cả giải mã PNG. NVENC có trong danh sách dự phòng nhưng chưa chạy được trên máy này: FFmpeg 9.1 cần driver NVIDIA ≥ 610, máy đang ở 572.76 (`npm run doctor` in lý do).
 
 ## Số worker (300 frame chia đều, gồm khởi động Chrome)
 
@@ -74,3 +74,23 @@ Cả cảnh 1080 frame: 1 worker 82,2 s, 3 worker 59,6 s (gồm mix âm thanh). 
 ## Ước tính phim 5 phút
 
 9000 frame ở khoảng 28 fps ≈ **5–6 phút** render [ngoại suy, chưa chạy]. RAM không là giới hạn vì frame được stream.
+
+## Trước và sau đợt nâng cấp 2026-12-25
+
+Cùng 300 frame 1920×1080, 4 worker, QSV; hai lượt đo, tính cả khởi động Chrome. "Trước" là commit `d144588`.
+
+| Cảnh | Trước (FPS) | Sau (FPS) |
+|---|---|---|
+| `acting-after` (hình giống hệt) | 20,8 và 24,7 | 25,1 và 24,6 |
+| `tap-01/s01-quet` (thêm bảng màu, ánh sáng, IK đạo cụ) | 25,2 và 25,2 | 21,1 và 21,3 |
+
+Engine không chậm đi; cảnh dùng `look` và `props` tốn thêm khoảng 15% vì vẽ nhiều hơn.
+
+| Worker (600 frame `acting-after`) | FPS | CPU % | RAM (MB) |
+|---|---|---|---|
+| 1 | 14,1 | 18 | 419 |
+| 2 | 20,1 | 31 | 752 |
+| 3 | 25,6 | 46 | 1146 |
+| 4 (đang dùng) | 28,4 | 56 | 1379 |
+| 6 | 31,0 | 75 | 2021 |
+| 8 | 26,4 | 93 | 2912 |

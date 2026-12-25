@@ -8,9 +8,12 @@ flowchart LR
   C --> F[FFmpeg QSV hoac x264]
   F --> S
   E --> A[Tong hop am thanh WAV]
-  S --> M[Concat + loudnorm + AAC]
+  S --> M[Concat + mastering + AAC, đo lại]
   A --> M
   M --> Q[QA]
+  E --> K[check: không cần render]
+  K --> I[improve: sửa an toàn, thử, giữ hoặc trả lại]
+  Q --> I
 ```
 
 ## Thư mục
@@ -32,6 +35,22 @@ flowchart LR
 
 Catalog (`pipeline/catalog.mjs`) và `pipeline/motion-check.mjs` đọc cùng mã đang chạy.
 
+`props.js` (đạo cụ có vòng đời: nhặt, mang, trao, đặt, rơi), `liquid.js`, `camera.js` (cỡ cảnh và chuyển động máy), `score.js` (nhạc theo cảm xúc), `beats.js` (đồng hồ của một gag), `recorded.js` (bản thu thay tiếng tổng hợp). `src/assets/environments/looks.js`: bảng màu và ánh sáng theo tên.
+
+**Tay và đạo cụ không phụ thuộc vòng:** đạo cụ lấy vị trí từ dáng của người cầm *khi chưa ràng buộc*; sau đó tay mới được giải IK đúng vào điểm nắm. Khom người trước khoá chân, nên chân vẫn đứng yên và gối gập.
+
+## Pipeline kiểm và sửa
+
+| File | Việc |
+|---|---|
+| `env.mjs` | Tìm công cụ, thử encoder thật, theo dõi mọi tiến trình con: thoát kiểu nào cũng không để sót FFmpeg hay Chrome |
+| `render.mjs` | Encoder có hạn giờ, dự phòng `h264_qsv → h264_nvenc → libx264`; segment có `.sha256`, hỏng hoặc thiếu dấu thì dựng lại |
+| `master.mjs` | Âm lượng, limiter đỉnh thật (4×), mã hoá AAC rồi **đo chính file AAC**; tối đa 5 lần, không đạt thì báo lỗi |
+| `check.mjs`, `issues.mjs` | Lỗi có cấu trúc (id, cảnh, frame, mức, kỳ vọng, nguyên nhân, cách sửa) |
+| `improve.mjs` | Thử từng cách sửa, giữ nếu tốt hơn và không sinh lỗi mới; giới hạn 3 vòng, 30 phút; chỉ ghi `tuning.json` và `quality/` |
+| `regress.mjs` | Băm vài frame mỗi cảnh của mọi tập, so với `quality/baseline.json` |
+| `audio-audit.mjs` | Kiểm kê file âm thanh |
+
 ## Bất biến
 
 - **Frame là hàm thuần của `t`.** Không `Math.random`, không đồng hồ. Nhiễu dùng `rand(n)`. `renderFrame` bọc `save/restore` để state canvas không rò sang frame sau.
@@ -45,13 +64,14 @@ Catalog (`pipeline/catalog.mjs`) và `pipeline/motion-check.mjs` đọc cùng m�
 ```js
 export default {
   id, duration,                       // giây
-  transitionIn, transitionOut,        // "iris" | "wipe" | "fade"
+  transitionIn, transitionOut,        // "iris" "wipe" "fade" "leaves" "whip" "dissolve", hoặc { type, duration, direction, color }
   irisAt, shake: [[t, cường độ]],
   camera: (t) => ({ x, y, zoom, rot }),
   vertical: (t) => ({ x, w }),
   sfx: [[t, "boing", { gain, rate, pan, dur }]],
   cuts: [t],                          // cắt máy có chủ ý, QA cho phép
   music: [[t, mood, bpm]], ambience,  // nhạc và âm nền theo cảnh
+  recordings: [[t, file, { stem, gain, dur, from, fadeIn, fadeOut, bed }]], // bản thu, luôn ngoài stem music
   light: false,                       // tắt lớp ánh sáng (bảng thiết kế)
   draw(g, t) {},                      // g.c = context, g.layer(depth, fn) = parallax
 };
@@ -60,7 +80,7 @@ export default {
 ## Cache
 
 Khoá = SHA-256 của scene, mọi file nó `import` (đệ quy), `stage.js`, `player.html`, kích thước, fps, encoder, chất lượng và số frame.
-Segment ghi vào `*.partial.mp4` rồi mới đổi tên, nên render bị ngắt sẽ chạy tiếp được.
+Segment ghi vào `*.<pid>.partial.mp4` rồi mới đổi tên và đóng dấu SHA-256, nên render bị ngắt chạy tiếp được và file hỏng không bao giờ được dùng lại.
 Chuyển cảnh nằm trong từng scene, nên các scene độc lập với nhau.
 
 ## Quyết định

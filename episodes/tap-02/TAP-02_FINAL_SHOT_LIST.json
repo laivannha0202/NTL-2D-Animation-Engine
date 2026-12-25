@@ -139,13 +139,13 @@
     },
     "verticalCamera": {
       "from": {
-        "x": 900,
-        "w": 720,
+        "x": 935,
+        "w": 800,
         "anchor": 0.66
       },
       "to": {
-        "x": 900,
-        "w": 720,
+        "x": 935,
+        "w": 800,
         "anchor": 0.66
       }
     },
@@ -687,7 +687,7 @@
     "start": 46.8,
     "end": 49.4,
     "duration": 2.6,
-    "action": "Toro rót nước ép ra hai cốc và một giọt lên đĩa cho Pipo.",
+    "action": "Bruno nâng bình rót đầy hai cốc và một giọt lên đĩa cho Pipo; Toro nhấp nhổm rồi vỗ tay mừng.",
     "camera": {
       "from": {
         "x": 975,
@@ -703,13 +703,15 @@
     "verticalCamera": {
       "from": {
         "x": 985,
-        "w": 620,
-        "anchor": 0.66
+        "w": 560,
+        "anchor": 0.66,
+        "y": 790
       },
       "to": {
         "x": 985,
-        "w": 620,
-        "anchor": 0.66
+        "w": 560,
+        "anchor": 0.66,
+        "y": 790
       }
     },
     "onScreen": [
@@ -724,31 +726,116 @@
     "shotId": "s04-05",
     "sceneId": "s04-pipo-mo",
     "start": 49.4,
-    "end": 52,
-    "duration": 2.6,
-    "action": "Cả ba reo mừng, cụng cốc.",
+    "end": 51.1,
+    "duration": 1.7,
+    "action": "Bruno nhấc cả hai cốc, đưa cho Toro một cốc.",
     "camera": {
       "from": {
-        "x": 975,
-        "y": 690,
-        "zoom": 1.6
+        "x": 965,
+        "y": 700,
+        "zoom": 1.7
       },
       "to": {
-        "x": 975,
-        "y": 690,
-        "zoom": 1.6
+        "x": 965,
+        "y": 700,
+        "zoom": 1.7
       }
     },
     "verticalCamera": {
       "from": {
-        "x": 975,
-        "w": 740,
-        "anchor": 0.66
+        "x": 935,
+        "w": 600,
+        "anchor": 0.66,
+        "y": 760
       },
       "to": {
-        "x": 975,
-        "w": 740,
-        "anchor": 0.66
+        "x": 935,
+        "w": 600,
+        "anchor": 0.66,
+        "y": 760
+      }
+    },
+    "onScreen": [
+      "toro",
+      "bruno",
+      "cupA"
+    ],
+    "soundCues": []
+  },
+  {
+    "shotId": "s04-06",
+    "sceneId": "s04-pipo-mo",
+    "start": 51.1,
+    "end": 52,
+    "duration": 0.9,
+    "action": "Cận chèn: hai cốc lấy đà rồi chạm miệng nhau, keng!",
+    "camera": {
+      "from": {
+        "x": 890,
+        "y": 730,
+        "zoom": 2.7
+      },
+      "to": {
+        "x": 890,
+        "y": 730,
+        "zoom": 2.7
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 885,
+        "w": 430,
+        "anchor": 0.66,
+        "y": 745
+      },
+      "to": {
+        "x": 885,
+        "w": 430,
+        "anchor": 0.66,
+        "y": 745
+      }
+    },
+    "onScreen": [
+      "cupA",
+      "cupB",
+      "clink"
+    ],
+    "soundCues": [
+      "bruno_cheer",
+      "n_chime"
+    ]
+  },
+  {
+    "shotId": "s04-07",
+    "sceneId": "s04-pipo-mo",
+    "start": 52,
+    "end": 54.2,
+    "duration": 2.2,
+    "action": "Cả hai ngửa cổ uống gần cạn rồi đặt cốc xuống; Pipo mổ giọt nước ép trên đĩa.",
+    "camera": {
+      "from": {
+        "x": 955,
+        "y": 695,
+        "zoom": 1.75
+      },
+      "to": {
+        "x": 955,
+        "y": 695,
+        "zoom": 1.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 940,
+        "w": 620,
+        "anchor": 0.66,
+        "y": 740
+      },
+      "to": {
+        "x": 940,
+        "w": 620,
+        "anchor": 0.66,
+        "y": 740
       }
     },
     "onScreen": [
@@ -757,18 +844,17 @@
       "pipo"
     ],
     "soundCues": [
-      "bruno_cheer",
-      "n_chime",
-      "pipo_tweet"
+      "pipo_tweet",
+      "bruno_yum"
     ]
   },
   {
     "shotId": "s05-01",
     "sceneId": "s05-van-lai",
-    "start": 52,
-    "end": 56.4,
+    "start": 54.2,
+    "end": 58.6,
     "duration": 4.4,
-    "action": "Bruno hài lòng, tốt bụng 'bảo quản giúp': vặn nắp lại RẮC… RẮC… RẮC!",
+    "action": "Bruno hài lòng, tốt bụng 'bảo quản giúp': nhặt nắp, đậy lại rồi vặn nắp lại RẮC… RẮC… RẮC!",
     "camera": {
       "from": {
         "x": 980,
@@ -783,12 +869,12 @@
     },
     "verticalCamera": {
       "from": {
-        "x": 980,
+        "x": 960,
         "w": 700,
         "anchor": 0.66
       },
       "to": {
-        "x": 980,
+        "x": 960,
         "w": 700,
         "anchor": 0.66
       }
@@ -808,30 +894,30 @@
   {
     "shotId": "s05-02",
     "sceneId": "s05-van-lai",
-    "start": 56.4,
-    "end": 60,
+    "start": 58.6,
+    "end": 62.2,
     "duration": 3.6,
     "action": "Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn.",
     "camera": {
       "from": {
-        "x": 905,
+        "x": 880,
         "y": 745,
         "zoom": 1.8
       },
       "to": {
-        "x": 870.02,
+        "x": 850.02,
         "y": 769.99,
         "zoom": 2.2
       }
     },
     "verticalCamera": {
       "from": {
-        "x": 900,
+        "x": 860,
         "w": 620,
         "anchor": 0.66
       },
       "to": {
-        "x": 900,
+        "x": 860,
         "w": 620,
         "anchor": 0.66
       }

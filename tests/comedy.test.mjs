@@ -78,7 +78,8 @@ test("eye pop widens the eyes within the cap, leaves the design alone and ends",
 test("a run that ends in a standstill does not snap the arms", () => {
   const s = scene({ id: "t", duration: 3, set: yard, shots: [{ t: 0, x: 960, y: 540, zoom: 1 }], cast: [{ who: "bruno", x: [[0, -380], [1, 120], [2.3, 1470, "inQuad"], [3, 1470]] }] });
   const [{ worst }] = measureScene(s);
-  assert.ok(worst.hand[0] < 60, `hand moved ${worst.hand[0]}px at ${worst.hand[1]}s`);
+  // In arm lengths: 60 px on BRUNO.
+  assert.ok(worst.hand[0] < 0.58, `hand moved ${worst.hand[0]} arm lengths at ${worst.hand[1]}s`);
 });
 
 test("demo: effects carry exactly their own sounds, on the frame they are seen", async () => {

@@ -167,7 +167,7 @@ const block = (a) => bell(1100, 0.06, a);
 const shaker = (a, seed) => lowpassNoise(0.05, decay(70, a), () => 0.7, seed);
 const kick = (a) => sweep(0.16, (t) => 50 + 90 * Math.exp(-30 * t), decay(20, a));
 
-export const MOODS = ["morning", "sneaky", "chase", "party", "suspense"];
+export const MOODS = ["morning", "sneaky", "chase", "party", "suspense", "warm", "oops"];
 
 // `length` samples of music in one mood.
 export function moodMusic(mood, bpm, length, seed = 1) {
@@ -199,6 +199,17 @@ export function moodMusic(mood, bpm, length, seed = 1) {
       for (let b = 0; b < 4; b++) { put(b, pizz(note((b % 2 ? chord[2] : chord[0]) - 12), 0.65)); put(b + 0.5, shaker(0.2, 80 + b)); for (const n of chord) put(b + 0.5, pizz(note(n), 0.1)); }
       for (const [b, n, len] of tune) { put(b, xylo(note(n + 12), 0.28)); put(b, clarinet(note(n), len * beat * 0.9, 0.14)); }
       put(0, kick(0.35)); put(2, kick(0.3));
+    } else if (mood === "warm") {
+      // Slow broken chords under the theme at half speed: home, a hug, the end of the day.
+      for (let i = 0; i < 8; i++) put(i / 2, xylo(note(chord[[0, 1, 2, 1][i % 4]] + (i > 3 ? 12 : 0)), 0.12));
+      put(0, clarinet(note(chord[0] - 12), beat * 3.9, 0.16));
+      const half = THEME[(bar >> 1) % THEME.length].filter(([b]) => (bar % 2 ? b >= 2 : b < 2));
+      for (const [b, n, len] of half) put((b % 2) * 2, clarinet(note(n), len * 2 * beat * 0.94, 0.17));
+    } else if (mood === "oops") {
+      // A tuba that has given up: two steps down, a wrong note, a wood block shrug.
+      for (const [b, n] of [[0, chord[2]], [1, chord[2] - 1], [2, chord[1] - 1]]) put(b, clarinet(note(n - 12), beat * 0.8, 0.26));
+      put(3, pizz(note(chord[0] - 17), 0.7)); put(3.5, block(0.2));
+      if (bar % 2) put(2.5, xylo(note(chord[0] + 13), 0.12));
     } else {
       // Suspense: held notes that climb, with a soft pulse.
       const rise = bar % 4;
