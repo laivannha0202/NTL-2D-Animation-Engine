@@ -121,7 +121,10 @@ test("skill: discoverable layout and no dead references", () => {
   assert.match(head, /^name: ntl-2d-production$/m);
   assert.match(head, /^description: .{40,}/m);
   for (const [, ref] of text.matchAll(/skill:\/\/ntl-2d-production\/([\w./-]+\.md)/g)) assert.ok(existsSync(join(dir, ref)), ref);
-  for (const [, path] of text.matchAll(/`((?:[\w.-]+\/)*[\w-]+\.(?:md|json|js|mjs))`/g)) assert.ok(path.includes("<") || existsSync(join(ROOT, path)), path);
+  for (const [, path] of text.matchAll(/`((?:[\w.-]+\/)*[\w-]+\.(?:md|json|js|mjs))`/g)) {
+    // Files the commands write (ignored by git) are not there in a fresh clone.
+    assert.ok(path.includes("<") || /^(cache|output|renders)\//.test(path) || existsSync(join(ROOT, path)), path);
+  }
 });
 
 const TEMPLATE = "zz-template";
