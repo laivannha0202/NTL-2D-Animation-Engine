@@ -215,7 +215,7 @@ export default {
         }
       },
     },
-    ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -364, phi: 0.45, ew: 15, eh: 18, pupil: 9.5, skin: FEATHER, brow: FRAME, line: 4.5, browGap: 16 }),
+    ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -364, phi: 0.45, ew: 15, eh: 18, pupil: 9.5, skin: FEATHER, brow: FRAME, line: 4.5, browGap: 16, skull: HEAD }),
     {
       name: "glasses", head: true, pivot: [0, -364, 60], depth: (v) => (v.cos > -0.45 ? 34 : -85),
       draw(c, { v, p }) {

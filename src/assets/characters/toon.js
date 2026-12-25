@@ -29,7 +29,17 @@ const SIDES = [-1, 1];
  * Eyes, pupils and lids/brows as three separate parts on a head of half-size rx/rz.
  * y = eye height, phi = azimuth from the nose, ew/eh = eye half-size.
  */
-export function eyeParts({ rx, rz, y, phi, ew, eh, pupil, skin, brow = INK, line = 6, lashes = false, browGap = 14, lid = 0, depth = 30 }) {
+export function eyeParts({ rx, rz, y, phi, ew, eh, pupil, skin, brow = INK, line = 6, lashes = false, browGap = 14, lid = 0, depth = 30, skull }) {
+  // For acting faces (`motion: 3`) a brow point outside the head outline is pulled back in.
+  const inside = (v, ex) => {
+    if (!ex.acting || !skull) return (point) => point;
+    const cx = v.at(0, 0, skull.fwd ?? 0)[0], margin = line * 0.6 + 4;
+    const a = v.width(skull.rx, skull.rz) - margin, b = skull.ry - margin;
+    return ([px, py]) => {
+      const k = Math.max(1, Math.hypot((px - cx) / a, (py - skull.y) / b));
+      return [cx + (px - cx) / k, skull.y + (py - skull.y) / k];
+    };
+  };
   const each = (v, ex, paint) => {
     for (const side of SIDES) {
       // Eyes sit slightly inside the skull so the far one never breaks the outline.
@@ -57,6 +67,7 @@ export function eyeParts({ rx, rz, y, phi, ew, eh, pupil, skin, brow = INK, line
     },
     {
       name: "brows", head: true, pivot: [0, y - eh, rz], depth: (v) => (v.cos > -0.45 ? depth + 2 : -88),
+      skull, color: brow,
       draw: (c, { v, p, ex }) => each(v, ex, (side, x, w, h, s) => {
         const shut = p.blink > 0.85;
         const amount = Math.max(Math.min(0.8, ex.lid + lid), p.blink ?? 0);
@@ -87,7 +98,7 @@ export function eyeParts({ rx, rz, y, phi, ew, eh, pupil, skin, brow = INK, line
           [x + side * w * 0.85, by - ex.brow[i] * 10],
           [x, by - 6],
           [x - side * w * 0.75, by + ex.brow[i] * 13],
-        ], brow, line * 1.2);
+        ].map(inside(v, ex)), brow, line * 1.2);
       }),
     },
   ];

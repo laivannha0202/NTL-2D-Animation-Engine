@@ -134,7 +134,7 @@ export default {
         }
       },
     },
-    ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -61, phi: 0.45, ew: 10.5, eh: 13, pupil: 7.8, skin: MUSTARD, brow: BROWN, line: 3.5, browGap: 4 }),
+    ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -61, phi: 0.45, ew: 10.5, eh: 13, pupil: 7.8, skin: MUSTARD, brow: BROWN, line: 3.5, browGap: 4, skull: HEAD }),
     markPart({ x: 50, y: -88, scale: 0.45 }),
   ],
   poses: [

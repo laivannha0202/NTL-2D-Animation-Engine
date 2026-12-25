@@ -141,7 +141,7 @@ export default {
         blob(c, oval(x, -150, 10, 7.5), PINK, { ink: INK, line: 3.5, size: 10, shade: false });
       },
     },
-    ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -183, phi: 0.43, ew: 18, eh: 23, pupil: 13, skin: FUR, brow: DEEP, line: 5, browGap: 10 }),
+    ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -183, phi: 0.43, ew: 18, eh: 23, pupil: 13, skin: FUR, brow: DEEP, line: 5, browGap: 10, skull: HEAD }),
     markPart({ x: 92, y: -214, scale: 0.8 }),
   ],
   poses: [

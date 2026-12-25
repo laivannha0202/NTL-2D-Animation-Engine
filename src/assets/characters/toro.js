@@ -102,7 +102,7 @@ export default {
     },
     ...[
       cheekPart({ rx: HEAD.rx, rz: HEAD.rz + 14, y: -134, phi: 0.8, w: 10, fur: SKIN }),
-      ...eyeParts({ rx: HEAD.rx - 2, rz: HEAD.rz + 14, y: -158, phi: 0.42, ew: 13, eh: 15, pupil: 8.5, skin: SKIN, brow: SHELL, line: 4.5, browGap: 8, lid: 0.3 }),
+      ...eyeParts({ rx: HEAD.rx - 2, rz: HEAD.rz + 14, y: -158, phi: 0.42, ew: 13, eh: 15, pupil: 8.5, skin: SKIN, brow: SHELL, line: 4.5, browGap: 8, lid: 0.3, skull: { ...HEAD, fwd: 14 } }),
       {
         name: "mouth", head: true, pivot: [0, -128, 62], depth: (v) => (v.cos > -0.15 ? 29 : -87),
         draw(c, { v, ex }) {

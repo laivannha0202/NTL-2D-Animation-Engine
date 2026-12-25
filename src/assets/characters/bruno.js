@@ -102,7 +102,7 @@ export default {
         soft(c, x - 6, -251, 5, 3, "rgba(255,255,255,0.65)");
       },
     },
-    ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -288, phi: 0.4, ew: 21, eh: 25, pupil: 14, skin: FUR, brow: DARK }),
+    ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -288, phi: 0.4, ew: 21, eh: 25, pupil: 14, skin: FUR, brow: DARK, skull: HEAD }),
     markPart({ x: 122, y: -320 }),
   ],
   poses: [
