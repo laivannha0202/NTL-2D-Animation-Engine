@@ -1,6 +1,6 @@
 // PIPO, small bird. 25 units = 90 px to the crown (crest excluded).
 import { blob, oval, taper } from "../../engine/rig.js";
-import { INK, eyeParts, markPart, legParts, cheekPart, feather, soft } from "./toon.js";
+import { INK, eyeParts, markPart, legParts, cheekPart, feather, soft, shoulderAt } from "./toon.js";
 
 const MUSTARD = "#d9ac43", LIGHT = "#f5db85", CLAY = "#c87942", BROWN = "#735a36";
 const COVERT = "#bf912f";
@@ -22,7 +22,7 @@ function wing(side) {
       return d > 0 ? d + 20 : d - 20;
     },
     draw(c, { v, p }) {
-      const [sx, sy] = v.at(side * SHOULDER[0], SHOULDER[1]), [tx, ty] = v.at(...p.hands[i]);
+      const [sx, sy] = v.at(...shoulderAt(p, i, [side * SHOULDER[0], SHOULDER[1], 0])), [tx, ty] = v.at(...p.hands[i]);
       const aim = Math.atan2(ty - sy, tx - sx), length = Math.max(34, Math.hypot(tx - sx, ty - sy) + 12);
       // The trailing feathers open away from the body, backwards in profile, and down.
       const trail = (turn) => Math.cos(aim + turn) * (side * v.cos - v.sin) + Math.sin(aim + turn) * 0.8;
@@ -55,6 +55,19 @@ export default {
       { label: "Bắt chước buồn", face: "sad", pose: {} },
       { label: "Bắt chước hoảng", face: "panic", pose: {} },
     ],
+  },
+  // Where a hand can touch this body: [lateral, y, forward] in rig space, taken from the
+  // shapes above. Paired marks give the screen-right one; `head` marks move with the head.
+  // PIPO's body is its head.
+  marks: {
+    eye: { at: [17, -61, 29], head: true },
+    mouth: { at: [0, -36, 52], head: true },
+    cheek: { at: [31, -44, 23], head: true },
+    temple: { at: [30, -74, 16], head: true },
+    crown: { at: [0, -90, 0], head: true },
+    chest: { at: [8, -38, 38], head: true },
+    belly: { at: [10, -24, 34], head: true },
+    hip: { at: [36, -26, 6], head: true },
   },
   parts: [
     ...[-1, 1].flatMap((side) => legParts({ side, hip: [13, -18], r: 3.5, color: CLAY, foot: [10, 5.5], toe: 9, line: 3.5 })),

@@ -76,6 +76,19 @@ export default {
   pose: { hands: [[-104, -74, 10], [104, -74, 10]], feet: [[0, 0, 0], [0, 0, 0]] },
   controls: ["icon", "scan", "spin", "antenna"],
   shades: ["#8ff7e4", "#d95e58"],
+  // Where a hand can touch this body: [lateral, y, forward] in rig space, taken from the
+  // shapes above. Paired marks give the screen-right one; `head` marks move with the head.
+  // The mouth mark sits under the screen: a paw on it never hides the face.
+  marks: {
+    eye: { at: [24, -124, 58], head: true },
+    mouth: { at: [0, -50, 62], head: true },
+    cheek: { at: [70, -100, 32], head: true },
+    temple: { at: [66, -156, 30], head: true },
+    crown: { at: [0, -180, 0], head: true },
+    chest: { at: [16, -62, 56], head: true },
+    belly: { at: [14, -44, 36] },
+    hip: { at: [40, -40, 20] },
+  },
   parts: [
     wheel(-1), wheel(1),
     ...[-1, 1].flatMap((side) => armParts({ side, shoulder: [66, -108], r0: 9, r1: 9, color: PALE, hand: [16, 16], handColor: MINT, bulge: 20 })),

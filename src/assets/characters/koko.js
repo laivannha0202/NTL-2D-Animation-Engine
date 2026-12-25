@@ -1,6 +1,6 @@
 // KOKO, duck. 115 units = 414 px to the crown (the three hairs excluded).
 import { blob, oval, taper, stroke, bezier } from "../../engine/rig.js";
-import { INK, eyeParts, markPart, legParts, feather } from "./toon.js";
+import { INK, eyeParts, markPart, legParts, feather, shoulderAt } from "./toon.js";
 
 const FEATHER = "#fff4dc", WING = "#f4e2bd", ORANGE = "#edac4d", RED = "#d95e58", FRAME = "#55483e";
 const HEAD = { y: -350, rx: 66, ry: 64, rz: 60 };
@@ -41,7 +41,7 @@ function wing(side) {
     },
     draw(c, { v, p }) {
       const spread = p.spread[i];
-      const S = v.at(side * SHOULDER[0], SHOULDER[1]), T = v.at(...p.hands[i]);
+      const S = v.at(...shoulderAt(p, i, [side * SHOULDER[0], SHOULDER[1], 0])), T = v.at(...p.hands[i]);
       const E = [(S[0] + T[0]) / 2 + side * p.bend[i] * v.cos, (S[1] + T[1]) / 2];
       const spine = [S, E, T];
       // Trailing edge faces away from the body, backwards in profile, and downwards.
@@ -93,6 +93,18 @@ export default {
       { label: "Chỉnh kính", face: "smug", pose: wings("fold", "adjust") },
       { label: "Rũ xuống", face: "tired", pose: wings("droop") },
     ],
+  },
+  // Where a hand can touch this body: [lateral, y, forward] in rig space, taken from the
+  // shapes above. Paired marks give the screen-right one; `head` marks move with the head.
+  marks: {
+    eye: { at: [27, -364, 45], head: true },
+    mouth: { at: [0, -318, 96], head: true },
+    cheek: { at: [48, -330, 42], head: true },
+    temple: { at: [52, -388, 28], head: true },
+    crown: { at: [0, -414, 0], head: true },
+    chest: { at: [20, -222, 74] },
+    belly: { at: [22, -170, 76] },
+    hip: { at: [68, -150, 14] },
   },
   parts: [
     ...[-1, 1].flatMap((side) => legParts({ side, hip: [27, -130], r: 10, color: ORANGE, foot: [30, 13], toe: 22 })),

@@ -33,7 +33,7 @@ const chord = (bone, degrees) => 2 * bone * Math.sin((degrees * Math.PI) / 360);
  * The wanted position is a request: the wrist stays inside what the joints allow.
  * `side` is -1 screen-left, +1 screen-right in front view.
  */
-export function solveArm(shoulder, target, length, side) {
+export function solveArm(shoulder, target, length, side, bias = [0, 0, 0]) {
   const bone = length / 2;
   const raw = sub(target, shoulder);
   let dir = len(raw) < 1e-6 ? [0, 1, 0] : unit(raw);
@@ -47,7 +47,8 @@ export function solveArm(shoulder, target, length, side) {
   const wrist = add(shoulder, mul(dir, reach));
   // The elbow folds mostly backwards (toward the depth axis, so the front silhouette
   // stays as designed), slightly outward and down.
-  let pole = [side * 0.5, 0.4, -0.75];
+  // `bias` turns it, e.g. to stick the elbows out where the silhouette should show them.
+  let pole = [side * 0.5 + bias[0], 0.4 + bias[1], -0.75 + bias[2]];
   pole = unit(sub(pole, mul(dir, dot(pole, dir))));
   const out = Math.sqrt(Math.max(0, bone * bone - (reach / 2) ** 2));
   const elbow = add(add(shoulder, mul(dir, reach / 2)), mul(pole, out));

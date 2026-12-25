@@ -158,6 +158,10 @@ export function markPart({ x, y, scale = 1 }) {
   };
 }
 
+// `pose.shoulder[i]` shifts an arm's root (a shrug, or shoulders drawn forward); the
+// bones keep their length.
+export const shoulderAt = (p, i, base) => (p.shoulder ? base.map((v, j) => v + p.shoulder[i][j]) : base);
+
 /**
  * Arm and hand parts for one side (-1 screen-left, +1 screen-right in front view).
  * pose.hands[i] = [lateral, y, forward].
@@ -165,8 +169,9 @@ export function markPart({ x, y, scale = 1 }) {
 export function armParts({ side, shoulder: [lat, y], r0, r1, color, hand, handColor = color, line = 6, bulge = 26 }) {
   const i = side < 0 ? 0 : 1, suffix = side < 0 ? "R" : "L";
   // With `pose.armLength` the arm is a two-bone chain; `pose.stretch` is ZIPP's telescope.
-  const solve = (p) => p.armLength && solveArm([side * lat, y, 0], p.hands[i], p.armLength + (p.stretch?.[i] ?? 0), side);
-  const ends = (v, p) => [v.at(side * lat, y), v.at(...(solve(p)?.wrist ?? p.hands[i]))];
+  const root = (p) => shoulderAt(p, i, [side * lat, y, 0]);
+  const solve = (p) => p.armLength && solveArm(root(p), p.hands[i], p.armLength + (p.stretch?.[i] ?? 0), side, p.elbow?.[i]);
+  const ends = (v, p) => [v.at(...root(p)), v.at(...(solve(p)?.wrist ?? p.hands[i]))];
   const depth = (v, p) => {
     const d = v.depth(side * lat, p.hands[i][2] + 14);
     return d > 0 ? d + 20 : d - 20;

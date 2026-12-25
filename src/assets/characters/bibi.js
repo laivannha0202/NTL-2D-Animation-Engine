@@ -48,6 +48,18 @@ export default {
     ],
   },
   pose: { hands: [[-62, -76, 16], [62, -76, 16]], feet: [[-30, -13, 0], [30, -13, 0]] },
+  // Where a hand can touch this body: [lateral, y, forward] in rig space, taken from the
+  // shapes above. Paired marks give the screen-right one; `head` marks move with the head.
+  marks: {
+    eye: { at: [29, -183, 47], head: true },
+    mouth: { at: [0, -138, 72], head: true },
+    cheek: { at: [53, -148, 42], head: true },
+    temple: { at: [58, -206, 24], head: true },
+    crown: { at: [0, -233, 0], head: true },
+    chest: { at: [13, -98, 44] },
+    belly: { at: [12, -66, 46] },
+    hip: { at: [50, -58, 6] },
+  },
   parts: [
     {
       name: "tail", pivot: [10, -46, -34], depth: (v) => (v.cos < -0.2 ? 14 : -80),

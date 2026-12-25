@@ -8,8 +8,9 @@ import { smooth, travel, ring, blinking, step, window01 } from "../engine/anim.j
 import { solveArm } from "../engine/ik.js";
 import { CAST } from "../assets/characters/cast.js";
 import { STYLE, locomote } from "../assets/characters/act.js";
-import { EXPRESSIONS } from "../assets/characters/toon.js";
+import { EXPRESSIONS, shoulderAt } from "../assets/characters/toon.js";
 import { LIMITS, shape } from "./comedy.js";
+import { applyContacts } from "./contact.js";
 import { LEGS, planSteps, stepsAt, lockFeet, lastFootfall, locomotionState, bodyAccent } from "./locomotion.js";
 
 const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
@@ -77,7 +78,8 @@ function blend(who, pose, fragment, w) {
   const out = { ...pose }, arms = ARMS[who], [lat, y] = arms.shoulder;
   for (const [key, value] of Object.entries(fragment)) {
     if (value === undefined) continue;
-    if (key === "lift") out.lift = (out.lift ?? 0) + value * w;
+    if (key === "contacts") out.contacts = [...(out.contacts ?? []), ...value.flatMap((c, i) => (c && w > 0 ? [{ ...c, i, w: clamp(w) }] : []))];
+    else if (key === "lift") out.lift = (out.lift ?? 0) + value * w;
     else if (key === "sx" || key === "sy") out[key] = (out[key] ?? 1) * lerp(1, value, w);
     else if (key === "blink") out.blink = Math.max(out.blink ?? 0, value * clamp(w));
     else if (key === "hands") out.hands = value.map((h, i) => arc([(i ? 1 : -1) * lat, y, 0], pose.hands[i], h, w));
@@ -346,7 +348,7 @@ export function actorState2(actor, t, target, portrait = false) {
   const speed = speedAt(keys, t);
   const x = kf(t, keys) + (over.dx ?? 0), y = track(t, spec.y, FLOOR);
   const yaw = facing(spec, keys, t);
-  const context = { yaw, x, y, scale };
+  const context = { yaw, x, y, scale, motion: spec.motion };
   let pose = idle(ch, t + (spec.phase ?? 0));
 
   const plan = planFor(actor, spec, keys, portrait);
@@ -425,10 +427,14 @@ export function actorState2(actor, t, target, portrait = false) {
     pose.sx = clamp(pose.sx, ...ch.limits.squash);
   }
 
+  if (pose.contacts) applyContacts(pose, ch, arms, yaw, arc);
+  // Faces of the acting layer: an act may name the mouth, and brows stay inside the head.
+  if (spec.motion >= 3) face = { ...face, acting: true, ...(pose.mouth && { mouth: pose.mouth }) };
+
   if (arms.wing) {
     const [lat, sy] = arms.shoulder;
     pose.hands = pose.hands.map((h, i) => {
-      const root = [(i ? 1 : -1) * lat, sy, 0], d = h.map((v, j) => v - root[j]), l = Math.hypot(...d);
+      const root = shoulderAt(pose, i, [(i ? 1 : -1) * lat, sy, 0]), d = h.map((v, j) => v - root[j]), l = Math.hypot(...d);
       return l > arms.length ? d.map((v, j) => root[j] + (v / l) * arms.length) : h;
     });
     if (pose.spread) pose.spread = pose.spread.map((v) => clamp(v));
@@ -438,9 +444,10 @@ export function actorState2(actor, t, target, portrait = false) {
   const state = { who: spec.who, ch, x, y, scale, yaw, pose, face, speed, air };
   if (plan) {
     const release = smooth(clamp(Math.max((air - 8) / 18, Math.abs(pose.roll ?? 0) / 0.3)));
+    const crouched = clamp(pose.crouch ?? 0);
     const own = pose.feet.map((f, i) => f.map((v, j) => v - carried.feet[i][j]));
     lockFeet(state, steps, { own, release });
-    pose.knee = clamp(Math.max(w, accent.windup, accent.brake));
+    pose.knee = clamp(Math.max(w, accent.windup, accent.brake, crouched));
     state.contacts = steps.feet.map((foot) => ({ ...foot, planted: foot.planted && release === 0 }));
     const turning = (facing(spec, keys, t + 0.05) - facing(spec, keys, Math.max(0, t - 0.05))) / 0.1;
     state.locomotion = locomotionState(plan, t, turning);
@@ -453,7 +460,8 @@ export function actorState2(actor, t, target, portrait = false) {
 // Screen position of a hand after every transform the rig applies, so held props stay in it.
 export function handWorld({ who, ch, x, y, scale, yaw, pose }, i) {
   const { shoulder: [lat, sy] } = ARMS[who], side = i ? 1 : -1;
-  const wrist = pose.armLength ? solveArm([side * lat, sy, 0], pose.hands[i], pose.armLength + (pose.stretch?.[i] ?? 0), side).wrist : pose.hands[i];
+  const root = shoulderAt(pose, i, [side * lat, sy, 0]);
+  const wrist = pose.armLength ? solveArm(root, pose.hands[i], pose.armLength + (pose.stretch?.[i] ?? 0), side, pose.elbow?.[i]).wrist : pose.hands[i];
   let px = (wrist[0] * Math.cos(yaw) + wrist[2] * Math.sin(yaw)) * pose.sx, py = wrist[1] * pose.sy;
   const turn = (angle) => { [px, py] = [px * Math.cos(angle) - py * Math.sin(angle), px * Math.sin(angle) + py * Math.cos(angle)]; };
   turn((pose.lean ?? 0) * Math.sin(yaw));

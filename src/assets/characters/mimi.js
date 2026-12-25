@@ -28,6 +28,18 @@ export default {
   pose: { hands: [[-74, -96, 14], [74, -96, 14]], feet: [[-32, -15, 0], [32, -15, 0]] },
   controls: ["ears"],
   shades: ["#5c8a68"],
+  // Where a hand can touch this body: [lateral, y, forward] in rig space, taken from the
+  // shapes above. Paired marks give the screen-right one; `head` marks move with the head.
+  marks: {
+    eye: { at: [32, -243, 54], head: true },
+    mouth: { at: [0, -198, 80], head: true },
+    cheek: { at: [58, -208, 48], head: true },
+    temple: { at: [66, -268, 28], head: true },
+    crown: { at: [0, -306, 0], head: true },
+    chest: { at: [15, -138, 50] },
+    belly: { at: [14, -96, 54] },
+    hip: { at: [58, -78, 6] },
+  },
   parts: [
     ...[-1, 1].flatMap((side) => legParts({ side, hip: [30, -60], r: 17, color: FUR, foot: [30, 18], toe: 18 })),
     ...[-1, 1].flatMap((side) => armParts({ side, shoulder: [44, -134], r0: 18, r1: 13, color: FUR, hand: [16, 16], bulge: 18 })),

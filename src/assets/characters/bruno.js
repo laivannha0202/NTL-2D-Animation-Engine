@@ -23,6 +23,18 @@ export default {
   pose: { hands: [[-116, -104, 14], [116, -104, 14]], feet: [[-52, -20, 0], [52, -20, 0]] },
   controls: ["puff", "flap"],
   shades: [],
+  // Where a hand can touch this body: [lateral, y, forward] in rig space, taken from the
+  // shapes above. Paired marks give the screen-right one; `head` marks move with the head.
+  marks: {
+    eye: { at: [38, -288, 70], head: true },
+    mouth: { at: [0, -224, 108], head: true },
+    cheek: { at: [79, -246, 59], head: true },
+    temple: { at: [86, -312, 34], head: true },
+    crown: { at: [0, -358, 0], head: true },
+    chest: { at: [24, -158, 90] },
+    belly: { at: [22, -108, 94] },
+    hip: { at: [104, -92, 8] },
+  },
   parts: [
     ...[-1, 1].flatMap((side) => legParts({ side, hip: [52, -72], r: 31, color: FUR, foot: [42, 24] })),
     ...[-1, 1].flatMap((side) => armParts({ side, shoulder: [78, -166], r0: 27, r1: 21, color: FUR, hand: [25, 24], bulge: 20 })),

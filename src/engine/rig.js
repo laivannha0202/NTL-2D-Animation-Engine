@@ -103,6 +103,8 @@ export function drawRig(c, character, { x = 0, y = 0, scale = 1, yaw = 0, pose, 
     if (only && part.name !== only) continue;
     c.save();
     if (part.head) {
+      // `pose.nod` [lateral, y, forward] carries the whole head: a bow or a pull back.
+      if (p.nod) c.translate(...body.at(...p.nod));
       const [nx, ny] = body.at(...character.neck);
       c.translate(nx, ny); c.rotate(p.tilt); c.translate(-nx, -ny);
     }
