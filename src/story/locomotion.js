@@ -16,6 +16,12 @@ export const LEGS = {
 };
 
 export const DT = 1 / 240;
+// A foot that lands stays down for two 30 fps frames: shorter than that reads as a slip, and
+// a contact that falls between two frames is neither seen nor heard.
+export const MIN_STANCE = 2 / 30 - 1e-9;
+// The fastest a character (rig px/s) can go with every contact held that long. Beyond it the
+// legs cannot span two frames of ground; contacts shorten and `npm run motion` says so.
+export const topSpeed = (who) => (2.1 * LEGS[who].range) / MIN_STANCE;
 const STILL = 14; // rig px/s under which the actor counts as standing
 const SPRINT = 650; // rig px/s
 const frac = (v) => v - Math.floor(v);
@@ -42,11 +48,24 @@ export function planSteps({ who, at, yaw, scale, feet, style, runAbove, run: for
   const heft = clamp(1.15 - 0.14 * style.weight, 0.85, 1.1);
   let turn = 0, offset = 0, moving = false;
 
-  const swing = (i, t, dur, to, lift, settle, pace) => {
+  // Keep a landing spot reachable while the foot has to stay there, however fast the body is
+  // setting off: centred on where the body is at landing and at the first allowed lift.
+  const held = (i, land, to) => {
+    const a = rest(i, land), b = rest(i, land + MIN_STANCE), half = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2;
+    if (!holds(half / (MIN_STANCE / 2))) return { to, hold: 0.02 };
+    // A running body leans, which carries the hips forward of the feet: shift the spot with them.
+    const lean = style.run.lean * clamp((half / MIN_STANCE / scale - 300) / 600);
+    const ahead = Math.sign(b[0] - a[0]) * Math.abs(feet[i][1] - legs.hip[1]) * Math.sin(lean) * scale;
+    // 0.8 of the range: the body also leans and turns.
+    return { to: within(to, [(a[0] + b[0]) / 2 + ahead, (a[1] + b[1]) / 2], Math.max(0, legs.range * scale * 0.8 - half)), hold: MIN_STANCE };
+  };
+  // Whether the leg can span the ground a body at `speed` (world px/s) covers in two frames.
+  const holds = (speed) => speed <= (topSpeed(who) * scale);
+  const swing = (i, t, dur, { to, hold }, lift, settle, pace) => {
     const list = segments[i], stance = list.at(-1), land = t + dur;
     stance.t1 = t;
     list.push({ t0: t, t1: land, from: stance.to, to, swing: true, lift });
-    list.push({ t0: land, t1: Infinity, from: to, to, swing: false });
+    list.push({ t0: land, t1: Infinity, from: to, to, swing: false, hold });
     landings.push({ t: land, foot: i, settle, speed: pace });
   };
 
@@ -76,21 +95,29 @@ export function planSteps({ who, at, yaw, scale, feet, style, runAbove, run: for
         const u = frac(phase[n] + i * 0.5);
         const home = rest(i, t);
         const over = Math.hypot(stance.to[0] - home[0], stance.to[1] - home[1]) > legs.range * scale;
-        // A foot that only just landed stays down unless the leg has run out of reach.
-        if ((u >= duty && t - stance.t0 > 0.02) || over) {
+        // A held landing waits its two frames. Otherwise (the start, or too fast to hold) the
+        // foot leaves when its turn comes or the leg runs out of reach.
+        if (stance.hold === MIN_STANCE ? t - stance.t0 >= MIN_STANCE && (u >= duty || over) : (u >= duty && t - stance.t0 > 0.02) || over) {
           const dur = clamp((u >= duty ? 1 - u : 1 - duty) / cadence, 0.09, 0.45);
-          // Land ahead, so that mid-stance is right under the body.
-          const middle = t + dur + duty / (2 * cadence);
-          swing(i, t, dur, rest(i, middle), style[run ? "run" : "walk"].lift * scale, false, s);
+          // Land ahead, so that mid-stance is right under the body, but still within reach
+          // for as long as the foot has to stay there, however fast the body speeds up.
+          const land = t + dur, middle = land + duty / (2 * cadence);
+          swing(i, t, dur, held(i, land, rest(i, middle)), style[run ? "run" : "walk"].lift * scale, false, s);
         }
-      } else if (!otherInAir && t - stance.t0 > 0.05) {
+      } else if (!otherInAir && t - stance.t0 >= (stance.hold ?? MIN_STANCE)) {
         // Standing: tidy the feet under the body after a stop or a turn on the spot.
         const home = rest(i, t + 0.16);
-        if (Math.hypot(stance.to[0] - home[0], stance.to[1] - home[1]) > 9 * scale) swing(i, t, 0.16, home, style.walk.lift * 0.45 * scale, true, s);
+        if (Math.hypot(stance.to[0] - home[0], stance.to[1] - home[1]) > 9 * scale) swing(i, t, 0.16, held(i, t + 0.16, home), style.walk.lift * 0.45 * scale, true, s);
       }
     }
   }
   return { legs, phase, speed, running, segments, landings: landings.filter((l) => l.t <= end).sort((a, b) => a.t - b.t) };
+}
+
+// `point` pulled to within `range` of `home`.
+function within(point, home, range) {
+  const d = Math.hypot(point[0] - home[0], point[1] - home[1]);
+  return d > range ? [home[0] + ((point[0] - home[0]) * range) / d, home[1] + ((point[1] - home[1]) * range) / d] : point;
 }
 
 const sample = (array, t) => {

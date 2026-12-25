@@ -3,7 +3,7 @@
 import { loadEpisode } from "./episode.mjs";
 import { solveArm } from "../src/engine/ik.js";
 import { ARMS } from "../src/story/motion2.js";
-import { LEGS, footWorld } from "../src/story/locomotion.js";
+import { LEGS, footWorld, MIN_STANCE } from "../src/story/locomotion.js";
 
 // Per 1/30 s: wrist travel in the character's own px, tail swing and body shape change.
 export const THRESHOLDS = { hand: 30, tail: 0.35, shape: 0.2, eyes: 0.25 };
@@ -43,6 +43,18 @@ export function footContact(scene, id, from, to, fps = FPS) {
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, Math.round(v * 100) / 100]));
 }
 
+// Ground contacts of the planned walk that are over before two frames have shown them.
+export function shortContacts(scene, id, from, to) {
+  const plan = scene.actor(id, from).plan;
+  if (!plan) return [];
+  return plan.landings.filter(({ t, foot }) => {
+    // A landing the body jumps or tumbles over never shows.
+    if (t < from || t >= to || (scene.actor(id, t).air ?? 0) > 8) return false;
+    const stance = plan.segments[foot].find((s) => !s.swing && Math.abs(s.t0 - t) < 1e-9);
+    return stance.t1 - stance.t0 < MIN_STANCE - 1e-9;
+  }).map(({ t }) => t);
+}
+
 export function measureScene(scene) {
   const rows = [];
   for (const { id, from, to } of scene.actors ?? []) {
@@ -75,7 +87,9 @@ export function measureScene(scene) {
     }
     const round = (v) => Math.round(v * 100) / 100;
     const flags = Object.entries(worst).filter(([key, [v]]) => v > THRESHOLDS[key]).map(([key, [v, t]]) => `${key} ${round(v)} at ${round(t)}s`);
-    rows.push({ id, feet: footContact(scene, id, from, to), worst: Object.fromEntries(Object.entries(worst).map(([k, [v, t]]) => [k, [round(v), round(t)]])), boneError: round(out.bone), limitFrames: out.limits, flags });
+    const short = shortContacts(scene, id, from, to);
+    if (short.length) flags.push(`short-contact ${short.length} at ${round(short[0])}s`);
+    rows.push({ id, short: short.length, feet: footContact(scene, id, from, to), worst: Object.fromEntries(Object.entries(worst).map(([k, [v, t]]) => [k, [round(v), round(t)]])), boneError: round(out.bone), limitFrames: out.limits, flags });
   }
   return rows;
 }

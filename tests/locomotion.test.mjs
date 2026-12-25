@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 import { scene } from "../src/story/director.js";
 import { A } from "../src/story/acts.js";
 import { C } from "../src/story/comedy.js";
-import { LEGS, footWorld } from "../src/story/locomotion.js";
+import { LEGS, footWorld, topSpeed } from "../src/story/locomotion.js";
 import { solveKnee } from "../src/engine/ik.js";
 import { yard } from "../src/assets/environments/sets.js";
 import bruno from "../src/assets/characters/bruno.js";
 import { EXPRESSIONS } from "../src/assets/characters/toon.js";
-import { footContact, measureScene } from "../pipeline/motion-check.mjs";
+import { footContact, measureScene, shortContacts } from "../pipeline/motion-check.mjs";
 import { loadEpisode } from "../pipeline/episode.mjs";
 import { framingProblems } from "../pipeline/qa.mjs";
 
@@ -78,6 +78,23 @@ test("each footstep is heard on the first frame that shows its foot down", () =>
   }
   assert.ok(seen.length >= 6);
   assert.deepEqual(heard.sort((a, b) => a - b), seen.sort((a, b) => a - b));
+});
+
+test("every ground contact lasts two frames and has exactly one step sound, also speeding up", async () => {
+  const demo = (await loadEpisode("acting-after", 30)).scenes[0].scene;
+  // From a standstill to 0.9 of the fastest each pair of legs can hold, then braking.
+  const launches = WALKERS.map((who) => {
+    const v = 0.9 * topSpeed(who);
+    // The camera follows, so no footstep is dropped for being off screen.
+    return [who, stage({ who, x: [[0, 0], [0.5, 0], [1.9, v * 0.7, "inQuad"], [2.9, v * 1.7, "linear"], [3.3, v * 1.85, "outQuad"], [4, v * 1.85]] }, { shots: [{ t: 0, follow: [who] }] }), 0, 4];
+  });
+  for (const [who, s, from, to] of [["bruno", demo, 0, 36], ...launches]) {
+    assert.deepEqual(shortContacts(s, who, from, to), [], who);
+    const plan = s.actor(who, from).plan;
+    const shown = plan.landings.filter((l) => l.t < to && s.actor(who, Math.ceil(l.t * 30 - 1e-6) / 30).contacts[l.foot].planted);
+    if (s !== demo) assert.equal(s.sfx.filter(([, name]) => name.startsWith("n_step")).length, shown.length, `${who}: one sound per landing`);
+    assert.ok(footContact(s, who, from, to).slide < 0.05, who);
+  }
 });
 
 test("after a stop and a turn on the spot the feet come back under the body", () => {
