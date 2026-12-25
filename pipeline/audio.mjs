@@ -230,7 +230,8 @@ function layMusic(stem, episode, fps, library) {
   if (episode.music === false) return unducked;
   const total = stem[0].length;
   if (episode.music) addPanned(stem, music(total, episode.music), 0, 1, 0);
-  const level = episode.mix === "natural" ? 0.07 : 0.13;
+  // Under the voices and effects by about 10 LU; ducking takes it lower while someone speaks.
+  const level = episode.mix === "natural" ? 0.17 : 0.13;
   for (const { scene, start, frames } of episode.scenes) {
     const from = Math.round((start / fps) * RATE), end = Math.min(total, from + Math.round((frames / fps) * RATE));
     const cues = scene.music ?? [];
