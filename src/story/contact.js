@@ -83,14 +83,10 @@ export function applyContacts(pose, ch, { shoulder: [lat, sy], length }, yaw, ar
           if (d <= reachMax) break;
         }
       }
-    } else if (c.over) {
-      const hand = straight(c, add(base, shift), side);
-      bow = clamp(hand[1] - markAt(ch, "crown", 1, { ...pose, nod }, yaw)[1] + 8, 0, cap);
     }
     return { c, side, shift: add(shift, [0, slide, 0]), bow };
   });
-  const most = (over) => plans.reduce((m, p) => (Boolean(p.c.over) === over ? Math.max(m, p.bow * p.c.w) : m), 0);
-  const bent = add(add(nod, BOW, most(false)), [0, most(true), 0]);
+  const bent = add(nod, BOW, plans.reduce((m, p) => Math.max(m, p.bow * p.c.w), 0));
   if (bent.some((v) => v !== 0)) pose.nod = bent;
   for (const { c, shift } of plans) pose.shoulder[c.i] = add(pose.shoulder[c.i], shift, c.w);
   pose.hands = pose.hands.map((h) => [...h]);

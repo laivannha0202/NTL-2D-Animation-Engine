@@ -118,11 +118,18 @@ export const laugh = (ch, t) => {
   };
 };
 
+// Arms thrown out in a V, clear of head and ears, waving out of step while the body bounces.
 export const cheer = (ch, t, hop, k) => ({
-  contacts: both(() => reach(0.36, -0.93, 0.02, { shrug: 0.4, over: true })),
+  contacts: both((i) => {
+    // The long-eared ones open their V lower and wider, under the ears and past the cheeks.
+    const [rise, shrug, sway] = ch.id === "koko" ? [0.95, 0.35, 0.2] : ch.id === "bibi" || ch.id === "mimi" ? [0.5, 0.2, 0.15] : [0.74, 0.35, 0.2];
+    const angle = rise + sway * Math.sin(t * (i ? 13 : 10.5) + i * 2.1);
+    return reach(Math.cos(angle), -Math.sin(angle), 0.02, { shrug });
+  }),
   elbow: elbows(0.9), mouth: "grin", lift: 34 * hop * k,
-  ...squash(ch, 1.1, 0.93), feet: rest(ch).map(([x, y, z]) => [x * 1.25, y, z]),
-  ...feathers(ch, 1, 10), ...loose(ch, { bibi: { tail: -0.3, ears: -0.2 }, mimi: { ears: -0.2 } }),
+  // Never squashed below standing height: the head stays up.
+  ...squash(ch, 1.035 + 0.075 * hop), feet: rest(ch).map(([x, y, z]) => [x * (1.15 + 0.2 * hop), y, z]),
+  ...feathers(ch, 1, 10), ...loose(ch, { bibi: { tail: -0.3 + 0.15 * Math.sin(t * 9), ears: -0.2 + 0.2 * hop }, mimi: { ears: -0.2 + 0.25 * (1 - hop) } }),
 });
 
 // The arm on the side pointed at; in full profile, the near arm.
