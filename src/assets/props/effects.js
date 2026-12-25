@@ -61,3 +61,18 @@ export function juiceBottle(c, x, y, tilt = 0) {
   disc(c, 0, -46, 16, 16, "#e58a6d");
   c.restore();
 }
+
+// A soap-film bubble blown in deep sleep, centred on (x, y).
+export function sleepBubble(c, x, y, r, t = 0) {
+  if (r < 1) return;
+  const wobble = 0.025 * Math.sin(t * 5), rx = r * (1 + wobble), ry = r * (1 - wobble);
+  c.save(); c.translate(x, y);
+  const film = c.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r * 1.05);
+  film.addColorStop(0, "rgba(255,255,255,0.12)"); film.addColorStop(0.7, "rgba(150,215,240,0.22)"); film.addColorStop(1, "rgba(200,160,235,0.6)");
+  c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, TAU); c.fillStyle = film; c.fill();
+  c.lineWidth = Math.min(6, 2 + r * 0.05); c.strokeStyle = "#5f7fa8"; c.stroke();
+  c.lineCap = "round"; c.lineWidth = Math.max(2, r * 0.09); c.strokeStyle = "rgba(255,255,255,0.95)";
+  c.beginPath(); c.ellipse(0, 0, rx * 0.74, ry * 0.74, 0, Math.PI * 1.08, Math.PI * 1.42); c.stroke();
+  c.lineWidth = Math.max(1.5, r * 0.05); c.beginPath(); c.ellipse(0, 0, rx * 0.76, ry * 0.76, 0, 0.25, 0.7); c.stroke();
+  c.restore();
+}

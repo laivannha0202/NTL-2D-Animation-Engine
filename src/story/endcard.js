@@ -112,6 +112,20 @@ export const GAGS = {
       };
     },
   },
+  // One icon after another spins like a coin; BRUNO follows them all and goes giddy himself.
+  dizzy: {
+    guests: [],
+    play({ parts, at, k, duration }) {
+      const starts = [0, 0.3, 0.6].map((d) => at + d * k), giddy = at + 1.1 * k;
+      return {
+        icon: (i, t) => ({ rot: Math.PI * 2 * kf(t, [[starts[i], 0], [starts[i] + 0.9 * k, 2, "inOutSine"]]) }),
+        things: { wheel: (t) => [kf(t, parts.icons.map(([, x], i) => [starts[i], x])), parts.icons[0][2], 160, 160] },
+        bruno: { watch: [[at, "wheel"]], face: [[at + 0.1, "surprised"], [giddy, "confused"]], acts: [[giddy, duration + 1, A.dizzy()]] },
+        bibi: { watch: [[at, "wheel"], [giddy, "bruno"]], acts: [[giddy + 0.1, duration + 1, A.laugh()]] },
+        sfx: [...starts.map((t, i) => [t, "n_whoosh", { gain: 0.6, rate: 1 + i * 0.12 }]), [giddy, "stars", { gain: 0.6 }], [giddy + 0.2, "bibi_giggle", { gain: 0.6 }]],
+      };
+    },
+  },
 };
 
 // A quiet lawn of our own, so the lettering and the icons stay the loudest thing on screen.

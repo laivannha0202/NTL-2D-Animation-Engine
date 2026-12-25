@@ -5,6 +5,7 @@ import { smooth, window01 } from "../engine/anim.js";
 import { SETS } from "../assets/environments/sets.js";
 import * as furniture from "../assets/props/furniture.js";
 import * as story from "../assets/props/story.js";
+import { sleepBubble } from "../assets/props/effects.js";
 import * as outdoor from "../assets/props/outdoor.js";
 import { box, line, disc } from "../assets/environments/kit.js";
 import { CAST } from "../assets/characters/cast.js";
@@ -28,6 +29,8 @@ function posed(ch, name, t) {
     wrench: { hold: "wrench", ...hands([-58, -74, 40], [78, -100, 44]) },
     target: { icon: "target" },
     extend: hands([-92, -90, 30], [36, -126, 210]),
+    seated: { feet: [[-52, -20, 90], [52, -20, 90]], lift: -58 },
+    asleep: { feet: ch.pose.feet.map(([lat]) => [lat * 1.2, -20, 70]), lift: -ch.height * 0.58, blink: 1, tilt: 0.16 },
     lookUp: { tilt: -0.25, look: [0, -1] },
     arms: hands([-150, -250, 40], [150, -250, 40]),
     hug: hands([30, -130, 110], [-30, -112, 112]),
@@ -92,6 +95,10 @@ function drawProp(c, [name, x, y, o], t, dur) {
     bush: () => outdoor.bush(c, px, py, 1.1, t > dur * 0.7 ? Math.sin(t * 40) * 5 : 0),
     pot: () => outdoor.flowerPot(c, px, py, 1),
     book: () => { c.save(); c.translate(px, py); c.rotate(px % 3 ? 0.4 : -0.3); box(c, -40, -20, 80, 22, "#9b83c9", { r: 5 }); c.restore(); },
+    bubble: () => sleepBubble(c, px, py, lerp(o.r, o.toR ?? o.r, k), t),
+    stack: () => {
+      for (let i = 0; i < 9; i++) box(c, px - 55 + (i % 3) * 7 + (o.sway ?? 0) * i * 14 * Math.sin(t * 4), py - 24 * (i + 1), 110, 24, ["#9b83c9", "#5aa99b", "#e58a6d", "#f3c969"][i % 4], { r: 5 });
+    },
     cloth: () => {
       const sag = 36 + 8 * Math.sin(t * 3);
       c.beginPath(); c.moveTo(px - o.w / 2, py); c.quadraticCurveTo(px, py + sag * 2.2, px + o.w / 2, py);

@@ -81,7 +81,7 @@ const AUTOMATIC = [
 
 // name: [category, how to use]
 const SOUNDS = {
-  bruno_yum: ["Character vocal", "thích món ăn"], bruno_hmm: ["Character vocal", "thắc mắc"], bruno_gasp: ["Surprise", "giật mình"], bruno_oh: ["Surprise", "ồ, tụt giọng"], bruno_grr: ["Character vocal", "bực nhẹ"], bruno_cheer: ["Laugh", "reo vui"], stomach: ["Foley", "bụng réo"],
+  bruno_yum: ["Character vocal", "thích món ăn"], bruno_hmm: ["Character vocal", "thắc mắc"], bruno_gasp: ["Surprise", "giật mình"], bruno_oh: ["Surprise", "ồ, tụt giọng"], bruno_grr: ["Character vocal", "bực nhẹ"], bruno_snore: ["Character vocal", "ngáy: hít rồi thở ra"], bruno_cheer: ["Laugh", "reo vui"], stomach: ["Foley", "bụng réo"],
   bibi_giggle: ["Laugh", "khúc khích"], bibi_laugh: ["Laugh", "cười lớn"], bibi_chirp: ["Character vocal", "chíp tinh nghịch"], bibi_gasp: ["Surprise", "giật mình"],
   koko_quack: ["Character vocal", "quạc"], koko_angry: ["Character vocal", "giận"], koko_grumble: ["Character vocal", "càu nhàu"], koko_gasp: ["Surprise", "giật mình"],
   mimi_ooh: ["Surprise", "ồ mềm"], mimi_cheer: ["Laugh", "reo"], toro_hum: ["Character vocal", "hừm chậm"], toro_yawn: ["Character vocal", "ngáp"],

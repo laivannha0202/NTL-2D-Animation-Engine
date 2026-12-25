@@ -32,20 +32,20 @@ import { C } from "../../../src/story/comedy.js";
 
 | ID | Nhóm | Ý nghĩa | Tham số | s | Mạnh | Nhân vật | Điều khiển | Tiếng tự sinh | Giới hạn | Dùng |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `A.rumble` | Comedy | bụng réo, xoa bụng |  | 1.2 | 1 | bruno mimi toro | hands roll tilt look |  |  | 4 |
+| `A.rumble` | Comedy | bụng réo, xoa bụng |  | 1.2 | 1 | bruno mimi toro | hands roll tilt look |  |  | 5 |
 | `A.spin` | Comedy | xoay tại chỗ, chậm dần | `turns = 2` | 1.3 | 3 | tất cả | headYaw roll lift | n_whoosh |  | 3 |
 | `A.peck` | Comedy | mổ liên hồi |  | 1.5 | 2 | pipo | beak tilt lean |  |  | 3 |
 | `A.chirp` | Comedy | hót, dựng mào |  | 1 | 1 | pipo | beak crest |  |  | 3 |
 | `A.mimic` | Comedy | nhại điệu bộ |  | 1.6 | 2 | pipo | beak hands tilt lift |  |  | 0 |
-| `C.squash` | Comedy | va chạm mềm: bẹp rồi nảy về | `depth = 0.24, sound = "n_thud"` | 0.7 | 3 | tất cả | sx sy | n_thud | ≥ 0,5 s để hồi phục | 5 |
+| `C.squash` | Comedy | va chạm mềm: bẹp rồi nảy về | `depth = 0.24, sound = "n_thud"` | 0.7 | 3 | tất cả | sx sy | n_thud | ≥ 0,5 s để hồi phục | 7 |
 | `C.stretch` | Comedy | kéo giãn khi bật hoặc tăng tốc | `amount = 0.16` | 0.5 | 2 | tất cả | sx sy |  |  | 0 |
-| `A.laugh` | Emotion | cười rung người |  | 1.5 | 2 | tất cả | sx sy lift tilt |  |  | 5 |
+| `A.laugh` | Emotion | cười rung người |  | 1.5 | 2 | tất cả | sx sy lift tilt |  |  | 6 |
 | `A.angry` | Emotion | giậm chân giận |  | 1.5 | 2 | tất cả | sx sy tilt lean feet puff |  |  | 4 |
 | `A.fear` | Emotion | co lại, run |  | 1.2 | 2 | tất cả | sx sy tilt hands |  | dịu, không kéo dài | 1 |
 | `A.cheer` | Emotion | giơ tay, nhảy reo |  | 1.6 | 3 | tất cả | hands lift sy sx |  |  | 5 |
 | `A.scheme` | Emotion | xoa tay, nảy ý |  | 2 | 1 | bibi | hands tilt tail |  |  | 2 |
 | `A.puff` | Emotion | phồng má thủ thế |  | 2 | 2 | bruno | puff hands |  |  | 1 |
-| `A.yawn` | Emotion | ngáp, vươn vai |  | 2 | 1 | tất cả | hands tilt sy blink |  |  | 3 |
+| `A.yawn` | Emotion | ngáp, vươn vai |  | 2 | 1 | tất cả | hands tilt sy blink |  |  | 4 |
 | `A.sleep` | Emotion | ngủ gật, thở chậm |  | 3 | 1 | tất cả | blink tilt sy sx |  |  | 0 |
 | `A.think` | Emotion | gãi đầu nghĩ |  | 1.6 | 1 | tất cả | hands tilt |  |  | 3 |
 | `A.clap` | Emotion | vỗ tay nhịp không đều |  | 2 | 2 | tất cả | hands sy | n_clap |  | 9 |
@@ -67,12 +67,12 @@ import { C } from "../../../src/story/comedy.js";
 | `A.nibble` | Interaction | gặm miếng nhỏ |  | 2 | 1 | tất cả | hands tilt sy |  | không nhét đầy miệng | 1 |
 | `A.hug` | Interaction | ôm vào ngực |  | 2 | 1 | bruno | hands lean tilt puff |  |  | 1 |
 | `A.jump` | Jump | nhún, bật, tiếp đất bẹp | `height = 120, air = 0.55` | 0.9 | 2 | tất cả | lift sx sy |  |  | 17 |
-| `A.surprise` | Reaction | giật mình, nảy lên, giơ tay |  | 1.4 | 2 | tất cả | sx sy hands |  |  | 8 |
+| `A.surprise` | Reaction | giật mình, nảy lên, giơ tay |  | 1.4 | 2 | tất cả | sx sy hands |  |  | 10 |
 | `A.rub` | Reaction | dụi mắt không tin |  | 1.2 | 1 | tất cả | hands blink sy tilt | n_cloth |  | 1 |
 | `A.blinks` | Reaction | chớp mắt ở mốc chọn (delayed reaction) | `...times` | 1.2 | 1 | tất cả | blink |  |  | 6 |
 | `A.look` | Reaction | liếc và nghiêng đầu | `x, y = 0, tilt = 0` | 2 | 1 | tất cả | look tilt |  |  | 4 |
-| `A.screen` | Reaction | hiện biểu tượng | `icon` | 1.6 | 1 | zipp | icon |  |  | 7 |
-| `C.eyePop` | Reaction | nheo rồi mở to mắt | `amount = 1` | 0.9 | 2 | tất cả | eyePop | n_pop | ≤ 1,45× cỡ mắt khóa | 6 |
+| `A.screen` | Reaction | hiện biểu tượng | `icon` | 1.6 | 1 | zipp | icon |  |  | 9 |
+| `C.eyePop` | Reaction | nheo rồi mở to mắt | `amount = 1` | 0.9 | 2 | tất cả | eyePop | n_pop | ≤ 1,45× cỡ mắt khóa | 10 |
 | `C.take` | Reaction | cartoon take: lấy đà, bật, mắt to, đáp | `height = 36` | 1.3 | 3 | tất cả | sx sy lift eyePop tilt hands | bruno_gasp bibi_gasp koko_gasp mimi_ooh toro_hum n_tweet n_alert | tối đa một cú mỗi beat | 2 |
 | `C.doubleTake` | Reaction | nhìn, quay đi, giật lại |  | 1.6 | 2 | tất cả | headYaw look eyePop tilt | bruno_gasp bibi_gasp koko_gasp mimi_ooh toro_hum n_tweet n_alert | ≥ 1,5 s | 1 |
 | `A.dizzy` | Recovery | choáng, mắt quay |  | 1.2 | 2 | tất cả | roll tilt look |  |  | 3 |

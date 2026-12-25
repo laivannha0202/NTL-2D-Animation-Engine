@@ -19,7 +19,7 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 ## Danh mục
 
 <!-- catalog:start -->
-88 âm thanh. "s" và "Đỉnh" đo từ chính hàm tổng hợp; "Chưa dùng" = không scene hay module diễn xuất nào gọi.
+89 âm thanh. "s" và "Đỉnh" đo từ chính hàm tổng hợp; "Chưa dùng" = không scene hay module diễn xuất nào gọi.
 
 | ID | Nhóm | s | Đỉnh | Nhân vật | Dùng khi | Trạng thái |
 |---|---|---|---|---|---|---|
@@ -29,6 +29,7 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 | `bibi_chirp` | Character vocal | 0.34 | 0.3 | bibi | chíp tinh nghịch |  |
 | `bruno_grr` | Character vocal | 0.83 | 0.47 | bruno | bực nhẹ |  |
 | `bruno_hmm` | Character vocal | 0.85 | 0.59 | bruno | thắc mắc |  |
+| `bruno_snore` | Character vocal | 2.1 | 0.59 | bruno | ngáy: hít rồi thở ra |  |
 | `bruno_yum` | Character vocal | 0.93 | 0.58 | bruno | thích món ăn |  |
 | `hmm` | Character vocal | 0.5 | 0.27 | — | hừm chung |  |
 | `koko_angry` | Character vocal | 1 | 0.67 | koko | giận |  |

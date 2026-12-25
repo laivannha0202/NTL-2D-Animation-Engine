@@ -71,6 +71,7 @@
         "bulb(c, x, y, t, t0)",
         "burst(c, x, y, t, t0, { color = \"#8fd3f4\", count = 16, speed = 360, gravity = 620, rx = 7, ry = 11, life = 0.9 } = {})",
         "juiceBottle(c, x, y, tilt = 0)",
+        "sleepBubble(c, x, y, r, t = 0)",
         "sparkles(c, x, y, t, spread = 120, count = 7)"
       ]
     }

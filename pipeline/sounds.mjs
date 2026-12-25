@@ -92,6 +92,8 @@ export const WORLD_SFX = {
   bruno_gasp: () => voice(0.42, bend(130, 230, 262, 0.42), glide("oh", "ah", 0.3), { amp: 0.6, breath: 0.09, attack: 0.01 }),
   bruno_oh: () => voice(0.6, bend(205, 150, 108, 0.6), glide("oh", "oo", 0.55), { amp: 0.6 }),
   bruno_grr: () => voice(0.75, bend(88, 102, 92, 0.75), glide("eh", "mm", 0.7, { scale: 0.85 }), { amp: 0.48, tremolo: 0.7 }),
+  // One whole snore: a rattling breath in, then a soft puff out.
+  bruno_snore: () => sequence(2.1, [[0, voice(0.95, bend(66, 84, 74, 0.95), glide("eh", "oh", 0.9, { scale: 0.72 }), { amp: 0.55, breath: 0.3, tremolo: 0.75, vibrato: 0, attack: 0.3 })], [1.1, voice(0.85, bend(150, 132, 104, 0.85), glide("oo", "mm", 0.8, { scale: 0.9 }), { amp: 0.26, breath: 0.35, attack: 0.25 })]]),
   bruno_cheer: () => sequence(0.9, [[0, voice(0.22, bend(150, 200, 190, 0.22), glide("eh", "ee", 0.2), { amp: 0.5 })], [0.26, voice(0.55, bend(190, 260, 215, 0.55), glide("ah", "ah", 0.5), { amp: 0.6 })]]),
   stomach: () => sequence(1.2, [[0, voice(0.52, (t) => 64 + 28 * Math.sin(t * 31), glide("oo", "oh", 0.5, { scale: 0.62 }), { amp: 0.65, tremolo: 0.6, vibrato: 0 })], [0.58, voice(0.48, (t) => 92 - 50 * t + 20 * Math.sin(t * 43), glide("oh", "oo", 0.45, { scale: 0.75 }), { amp: 0.55, tremolo: 0.5, seed: 9 })]]),
   // BIBI: small, quick, mischievous.
