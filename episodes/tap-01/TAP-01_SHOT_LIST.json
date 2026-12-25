@@ -1,0 +1,604 @@
+[
+  {
+    "shotId": "s01-01",
+    "sceneId": "s01",
+    "start": 0,
+    "end": 6.2,
+    "duration": 6.2,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        960,
+        690,
+        1.45
+      ],
+      "to": [
+        900,
+        690,
+        1.55
+      ]
+    },
+    "characterPositions": "KOKO x=1200",
+    "characterActions": "Koko tỉ mỉ quét đúng một chiếc lá vào xô.",
+    "facialExpressions": "KOKO: happy",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_cloth",
+      "n_leaves"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko tỉ mỉ quét đúng một chiếc lá vào xô.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s01-02",
+    "sceneId": "s01",
+    "start": 6.2,
+    "end": 9.2,
+    "duration": 3,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        760,
+        690,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=540; BIBI x=900",
+    "characterActions": "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn.",
+    "facialExpressions": "KOKO: happy; BIBI: happy",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_door",
+      "bibi_chirp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s01-03",
+    "sceneId": "s01",
+    "start": 9.2,
+    "end": 11.4,
+    "duration": 2.2,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        800,
+        640,
+        1.35
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=540; BIBI x=860",
+    "characterActions": "Bibi tự tin vung đuôi phẩy giúp: gió thổi lá bay ngược ra lối đá.",
+    "facialExpressions": "KOKO: normal; BIBI: smug",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_whoosh",
+      "n_leaves"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bibi tự tin vung đuôi phẩy giúp: gió thổi lá bay ngược ra lối đá.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s01-04",
+    "sceneId": "s01",
+    "start": 11.4,
+    "end": 14,
+    "duration": 2.6,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        760,
+        670,
+        1.75
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=540; BIBI x=860",
+    "characterActions": "Koko giật mình quay một vòng; lá nằm giữa lối đá.",
+    "facialExpressions": "KOKO: surprised; BIBI: confused",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "koko_gasp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko giật mình quay một vòng; lá nằm giữa lối đá.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-01",
+    "sceneId": "s02",
+    "start": 14,
+    "end": 16,
+    "duration": 2,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        620,
+        660,
+        1.9
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=540",
+    "characterActions": "Koko bực, giậm chân, quyết úp xô bắt lá.",
+    "facialExpressions": "KOKO: angry",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "koko_grumble"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko bực, giậm chân, quyết úp xô bắt lá.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-02",
+    "sceneId": "s02",
+    "start": 16,
+    "end": 20,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        920,
+        690,
+        1.4
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=800; BIBI x=1100",
+    "characterActions": "Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.",
+    "facialExpressions": "KOKO: angry; BIBI: happy",
+    "background": "house",
+    "props": [
+      "pot"
+    ],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_whoosh",
+      "n_skid",
+      "n_thud"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-03",
+    "sceneId": "s02",
+    "start": 20,
+    "end": 23.5,
+    "duration": 3.5,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        920,
+        690,
+        1.45
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=780; BIBI x=1180",
+    "characterActions": "Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai.",
+    "facialExpressions": "KOKO: surprised; BIBI: confused",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "koko_gasp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-04",
+    "sceneId": "s02",
+    "start": 23.5,
+    "end": 26,
+    "duration": 2.5,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        690,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=780; BIBI x=1180",
+    "characterActions": "Bibi cười trừ nhún vai; Koko nổi đóa.",
+    "facialExpressions": "KOKO: angry; BIBI: smug",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "bibi_giggle",
+      "koko_grumble"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bibi cười trừ nhún vai; Koko nổi đóa.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-01",
+    "sceneId": "s03",
+    "start": 26,
+    "end": 28,
+    "duration": 2,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        780,
+        660,
+        1.8
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=760",
+    "characterActions": "Koko giậm chân, chộp chổi.",
+    "facialExpressions": "KOKO: angry",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "koko_angry"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko giậm chân, chộp chổi.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-02",
+    "sceneId": "s03",
+    "start": 28,
+    "end": 32.2,
+    "duration": 4.2,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        950,
+        660,
+        1.35
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=800; BIBI x=1180",
+    "characterActions": "Koko quét điên cuồng tạo vòng xoáy; Bibi thấy hay, vung đuôi phụ.",
+    "facialExpressions": "KOKO: angry; BIBI: happy",
+    "background": "house",
+    "props": [
+      "broom"
+    ],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_whoosh",
+      "n_leaves"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko quét điên cuồng tạo vòng xoáy; Bibi thấy hay, vung đuôi phụ.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-03",
+    "sceneId": "s03",
+    "start": 32.2,
+    "end": 34.2,
+    "duration": 2,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        920,
+        580,
+        1.12
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=760; BIBI x=1180",
+    "characterActions": "Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn.",
+    "facialExpressions": "KOKO: panic; BIBI: surprised",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_whoosh",
+      "n_fall"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-04",
+    "sceneId": "s03",
+    "start": 34.2,
+    "end": 38,
+    "duration": 3.8,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        850,
+        690,
+        1.55
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=720; BIBI x=1180",
+    "characterActions": "Koko ngã mềm ngồi phịch, mắc mông vào xô.",
+    "facialExpressions": "KOKO: confused; BIBI: scared",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_thud",
+      "stars"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko ngã mềm ngồi phịch, mắc mông vào xô.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-01",
+    "sceneId": "s04",
+    "start": 38,
+    "end": 41.6,
+    "duration": 3.6,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        690,
+        1.45
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=640; BIBI x=1180",
+    "characterActions": "Koko bật khỏi xô cái 'póc', thở dài; Bibi cụp đuôi áy náy.",
+    "facialExpressions": "KOKO: sad; BIBI: sad",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_pop",
+      "koko_grumble"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko bật khỏi xô cái 'póc', thở dài; Bibi cụp đuôi áy náy.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-02",
+    "sceneId": "s04",
+    "start": 41.6,
+    "end": 47,
+    "duration": 5.4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        980,
+        690,
+        1.35
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=500; BIBI x=1000",
+    "characterActions": "Bibi dựng chậu hoa, rồi lùi từng bước, đuôi đẩy lá và đất thành đống, hất gọn vào xô.",
+    "facialExpressions": "KOKO: surprised; BIBI: normal",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_cloth",
+      "n_leaves",
+      "n_sparkle"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bibi dựng chậu hoa, rồi lùi từng bước, đuôi đẩy lá và đất thành đống, hất gọn vào xô.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-03",
+    "sceneId": "s04",
+    "start": 47,
+    "end": 51,
+    "duration": 4,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        820,
+        690,
+        1.75
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=760; BIBI x=890",
+    "characterActions": "Koko vỗ cánh reo mừng rồi ôm Bibi.",
+    "facialExpressions": "KOKO: happy; BIBI: happy",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_clap",
+      "n_chime"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko vỗ cánh reo mừng rồi ôm Bibi.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s05-01",
+    "sceneId": "s05",
+    "start": 51,
+    "end": 52.8,
+    "duration": 1.8,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        700,
+        660,
+        1.75
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=560; BIBI x=870",
+    "characterActions": "Koko tự hào chỉnh kính ngắm lối đá sạch bong.",
+    "facialExpressions": "KOKO: smug; BIBI: happy",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "n_tick"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Koko tự hào chỉnh kính ngắm lối đá sạch bong.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s05-02",
+    "sceneId": "s05",
+    "start": 52.8,
+    "end": 55.4,
+    "duration": 2.6,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        850,
+        610,
+        1.35
+      ],
+      "to": null
+    },
+    "characterPositions": "KOKO x=560; BIBI x=870",
+    "characterActions": "Một chiếc lá bé xíu rơi chậm rãi xuống giữa lối đá.",
+    "facialExpressions": "KOKO: normal; BIBI: normal",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "whistle_down"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Một chiếc lá bé xíu rơi chậm rãi xuống giữa lối đá.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s05-03",
+    "sceneId": "s05",
+    "start": 55.4,
+    "end": 60,
+    "duration": 4.6,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        810,
+        690,
+        1.65
+      ],
+      "to": [
+        780,
+        710,
+        2
+      ]
+    },
+    "characterPositions": "KOKO x=700; BIBI x=880",
+    "characterActions": "Bibi sáng mắt vung đuôi; Koko lao tới ôm ghì cái đuôi; hai bạn nhìn nhau cười, khung hình khép tròn lại.",
+    "facialExpressions": "KOKO: panic; BIBI: surprised",
+    "background": "house",
+    "props": [],
+    "lighting": "Nắng ấm ban ngày",
+    "soundCues": [
+      "koko_quack",
+      "bibi_giggle"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bibi sáng mắt vung đuôi; Koko lao tới ôm ghì cái đuôi; hai bạn nhìn nhau cười, khung hình khép tròn lại.",
+    "gaze": "Nhìn chiếc lá",
+    "secondaryAction": "—",
+    "comedyBeat": "Callback cái đuôi"
+  }
+]

@@ -1,0 +1,701 @@
+[
+  {
+    "shotId": "s01-01",
+    "sceneId": "s01-quet",
+    "start": 0,
+    "end": 6.2,
+    "duration": 6.2,
+    "action": "Koko tỉ mỉ quét đúng một chiếc lá vào xô.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 690,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 900.01,
+        "y": 690,
+        "zoom": 1.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1277.99,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 556.32,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "leaf",
+      "bucket"
+    ],
+    "soundCues": []
+  },
+  {
+    "shotId": "s01-02",
+    "sceneId": "s01-quet",
+    "start": 6.2,
+    "end": 9.2,
+    "duration": 3,
+    "action": "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn.",
+    "camera": {
+      "from": {
+        "x": 760,
+        "y": 690,
+        "zoom": 1.5
+      },
+      "to": {
+        "x": 760,
+        "y": 690,
+        "zoom": 1.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 760,
+        "w": 720,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 760,
+        "w": 720,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_chirp",
+      "n_tick"
+    ]
+  },
+  {
+    "shotId": "s01-03",
+    "sceneId": "s01-quet",
+    "start": 9.2,
+    "end": 11.4,
+    "duration": 2.2,
+    "action": "Bibi tự tin vung đuôi phẩy giúp: gió thổi lá bay ngược ra lối đá.",
+    "camera": {
+      "from": {
+        "x": 800,
+        "y": 640,
+        "zoom": 1.35
+      },
+      "to": {
+        "x": 800,
+        "y": 640,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 770,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 770,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi",
+      "leaf"
+    ],
+    "soundCues": []
+  },
+  {
+    "shotId": "s01-04",
+    "sceneId": "s01-quet",
+    "start": 11.4,
+    "end": 14,
+    "duration": 2.6,
+    "action": "Koko giật mình quay một vòng; lá nằm giữa lối đá.",
+    "camera": {
+      "from": {
+        "x": 760,
+        "y": 670,
+        "zoom": 1.75
+      },
+      "to": {
+        "x": 760,
+        "y": 670,
+        "zoom": 1.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 740,
+        "w": 720,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 740,
+        "w": 720,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": [
+      "bibi_chirp"
+    ]
+  },
+  {
+    "shotId": "s02-01",
+    "sceneId": "s02-up-xo",
+    "start": 14,
+    "end": 16,
+    "duration": 2,
+    "action": "Koko bực, giậm chân, quyết úp xô bắt lá.",
+    "camera": {
+      "from": {
+        "x": 620,
+        "y": 660,
+        "zoom": 1.9
+      },
+      "to": {
+        "x": 620,
+        "y": 660,
+        "zoom": 1.9
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 660,
+        "w": 720,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 660,
+        "w": 720,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": []
+  },
+  {
+    "shotId": "s02-02",
+    "sceneId": "s02-up-xo",
+    "start": 16,
+    "end": 20,
+    "duration": 4,
+    "action": "Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.",
+    "camera": {
+      "from": {
+        "x": 920,
+        "y": 690,
+        "zoom": 1.4
+      },
+      "to": {
+        "x": 920,
+        "y": 690,
+        "zoom": 1.4
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1000,
+        "w": 800,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1000,
+        "w": 800,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_gasp",
+      "n_skid",
+      "n_pop"
+    ]
+  },
+  {
+    "shotId": "s02-03",
+    "sceneId": "s02-up-xo",
+    "start": 20,
+    "end": 23.5,
+    "duration": 3.5,
+    "action": "Koko bẹp rồi nảy lại, nhìn lối đá đầy đất, nhìn lại lần hai.",
+    "camera": {
+      "from": {
+        "x": 920,
+        "y": 690,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 920,
+        "y": 690,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 900,
+        "w": 800,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 900,
+        "w": 800,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": []
+  },
+  {
+    "shotId": "s02-04",
+    "sceneId": "s02-up-xo",
+    "start": 23.5,
+    "end": 26,
+    "duration": 2.5,
+    "action": "Bibi cười trừ nhún vai; Koko nổi đóa.",
+    "camera": {
+      "from": {
+        "x": 960,
+        "y": 690,
+        "zoom": 1.5
+      },
+      "to": {
+        "x": 960,
+        "y": 690,
+        "zoom": 1.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 980,
+        "w": 800,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 980,
+        "w": 800,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_giggle"
+    ]
+  },
+  {
+    "shotId": "s03-01",
+    "sceneId": "s03-gio-xoay",
+    "start": 26,
+    "end": 28,
+    "duration": 2,
+    "action": "Koko giậm chân, chộp chổi.",
+    "camera": {
+      "from": {
+        "x": 780,
+        "y": 660,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 780,
+        "y": 660,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 780,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 780,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": []
+  },
+  {
+    "shotId": "s03-02",
+    "sceneId": "s03-gio-xoay",
+    "start": 28,
+    "end": 32.2,
+    "duration": 4.2,
+    "action": "Koko quét điên cuồng tạo vòng xoáy; Bibi thấy hay, vung đuôi phụ.",
+    "camera": {
+      "from": {
+        "x": 950,
+        "y": 660,
+        "zoom": 1.35
+      },
+      "to": {
+        "x": 950,
+        "y": 660,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 980,
+        "w": 820,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 980,
+        "w": 820,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": [
+      "n_clap"
+    ]
+  },
+  {
+    "shotId": "s03-03",
+    "sceneId": "s03-gio-xoay",
+    "start": 32.2,
+    "end": 34.2,
+    "duration": 2,
+    "action": "Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn.",
+    "camera": {
+      "from": {
+        "x": 920,
+        "y": 580,
+        "zoom": 1.12
+      },
+      "to": {
+        "x": 920,
+        "y": 580,
+        "zoom": 1.12
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 900,
+        "w": 820,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 900,
+        "w": 820,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": [
+      "n_fall",
+      "bibi_gasp"
+    ]
+  },
+  {
+    "shotId": "s03-04",
+    "sceneId": "s03-gio-xoay",
+    "start": 34.2,
+    "end": 38,
+    "duration": 3.8,
+    "action": "Koko ngã mềm ngồi phịch, mắc mông vào xô.",
+    "camera": {
+      "from": {
+        "x": 850,
+        "y": 690,
+        "zoom": 1.55
+      },
+      "to": {
+        "x": 850,
+        "y": 690,
+        "zoom": 1.55
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 760,
+        "w": 720,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 760,
+        "w": 720,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": [
+      "stars"
+    ]
+  },
+  {
+    "shotId": "s04-01",
+    "sceneId": "s04-duoi-mem",
+    "start": 38,
+    "end": 41.6,
+    "duration": 3.6,
+    "action": "Koko bật khỏi xô cái 'póc', thở dài; Bibi cụp đuôi áy náy.",
+    "camera": {
+      "from": {
+        "x": 900,
+        "y": 690,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 900,
+        "y": 690,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 860,
+        "w": 900,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 860,
+        "w": 900,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_chirp"
+    ]
+  },
+  {
+    "shotId": "s04-02",
+    "sceneId": "s04-duoi-mem",
+    "start": 41.6,
+    "end": 47,
+    "duration": 5.4,
+    "action": "Bibi dựng chậu hoa, rồi lùi từng bước, đuôi đẩy lá và đất thành đống, hất gọn vào xô.",
+    "camera": {
+      "from": {
+        "x": 980,
+        "y": 690,
+        "zoom": 1.35
+      },
+      "to": {
+        "x": 980,
+        "y": 690,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1130,
+        "w": 860,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 860.07,
+        "w": 860,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": []
+  },
+  {
+    "shotId": "s04-03",
+    "sceneId": "s04-duoi-mem",
+    "start": 47,
+    "end": 51,
+    "duration": 4,
+    "action": "Koko vỗ cánh reo mừng rồi ôm Bibi.",
+    "camera": {
+      "from": {
+        "x": 820,
+        "y": 690,
+        "zoom": 1.75
+      },
+      "to": {
+        "x": 820,
+        "y": 690,
+        "zoom": 1.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 800,
+        "w": 780,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 800,
+        "w": 780,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": [
+      "n_sparkle",
+      "n_chime",
+      "bibi_giggle",
+      "n_pop",
+      "n_clap"
+    ]
+  },
+  {
+    "shotId": "s05-01",
+    "sceneId": "s05-chiec-la-nua",
+    "start": 51,
+    "end": 52.8,
+    "duration": 1.8,
+    "action": "Koko tự hào chỉnh kính ngắm lối đá sạch bong.",
+    "camera": {
+      "from": {
+        "x": 700,
+        "y": 660,
+        "zoom": 1.75
+      },
+      "to": {
+        "x": 700,
+        "y": 660,
+        "zoom": 1.75
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 700,
+        "w": 720,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 700,
+        "w": 720,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko"
+    ],
+    "soundCues": [
+      "n_tick"
+    ]
+  },
+  {
+    "shotId": "s05-02",
+    "sceneId": "s05-chiec-la-nua",
+    "start": 52.8,
+    "end": 55.4,
+    "duration": 2.6,
+    "action": "Một chiếc lá bé xíu rơi chậm rãi xuống giữa lối đá.",
+    "camera": {
+      "from": {
+        "x": 850,
+        "y": 610,
+        "zoom": 1.35
+      },
+      "to": {
+        "x": 850,
+        "y": 610,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 860,
+        "w": 800,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 860,
+        "w": 800,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi",
+      "leaf"
+    ],
+    "soundCues": [
+      "whistle_down"
+    ]
+  },
+  {
+    "shotId": "s05-03",
+    "sceneId": "s05-chiec-la-nua",
+    "start": 55.4,
+    "end": 60,
+    "duration": 4.6,
+    "action": "Bibi sáng mắt vung đuôi; Koko lao tới ôm ghì cái đuôi; hai bạn nhìn nhau cười, khung hình khép tròn lại.",
+    "camera": {
+      "from": {
+        "x": 810,
+        "y": 690,
+        "zoom": 1.65
+      },
+      "to": {
+        "x": 780.01,
+        "y": 709.99,
+        "zoom": 2
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 800,
+        "w": 740,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 800,
+        "w": 740,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "koko",
+      "bibi"
+    ],
+    "soundCues": [
+      "bibi_chirp",
+      "bibi_giggle",
+      "n_chime",
+      "n_pop",
+      "n_skid"
+    ]
+  }
+]

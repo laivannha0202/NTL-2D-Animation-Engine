@@ -1,0 +1,586 @@
+{
+  "music/tap-01/broom1.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom2.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom3.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom4.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom5.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom6.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step1.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step2.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step3.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step4.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step5.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step6.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves1.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves2.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves3.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush1.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush2.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush3.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush4.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cloth1.flac": {
+    "source": "https://bigsoundbank.com/synthetic-coat-rubbed-s1104.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cloth2.flac": {
+    "source": "https://bigsoundbank.com/synthetic-coat-rubbed-s1104.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail1.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail2.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail3.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail4.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/door1.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/door2.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pot1.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil1.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil2.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil3.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pop1.flac": {
+    "source": "https://bigsoundbank.com/firing-cap-and-cap-s0273.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/wings1.flac": {
+    "source": "https://bigsoundbank.com/flight-of-a-pigeon-s0476.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish1.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish2.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish3.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/whirl1.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/drop1.flac": {
+    "source": "https://bigsoundbank.com/wooden-chair-falling-on-carpet-s0516.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/drop2.flac": {
+    "source": "https://bigsoundbank.com/wooden-chair-falling-on-carpet-s0516.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/thud1.flac": {
+    "source": "https://bigsoundbank.com/jumping-on-grass-1-s1839.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gust1.flac": {
+    "source": "https://bigsoundbank.com/wind-s0595.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/garden1.flac": {
+    "source": "https://bigsoundbank.com/forest-s0100.html; https://bigsoundbank.com/wind-in-a-tree-s0659.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/garden2.flac": {
+    "source": "https://bigsoundbank.com/forest-s0100.html; https://bigsoundbank.com/wind-in-a-tree-s0659.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/garden3.flac": {
+    "source": "https://bigsoundbank.com/forest-s0100.html; https://bigsoundbank.com/wind-in-a-tree-s0659.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/garden4.flac": {
+    "source": "https://bigsoundbank.com/forest-s0100.html; https://bigsoundbank.com/wind-in-a-tree-s0659.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/garden5.flac": {
+    "source": "https://bigsoundbank.com/forest-s0100.html; https://bigsoundbank.com/wind-in-a-tree-s0659.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/quack1.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/quack2.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gasp1.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gasp2.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cross1.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/mutter1.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom1-l.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom1-r.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom2-l.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom2-r.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom3-l.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom3-r.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom4-l.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom4-r.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom5-l.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom5-r.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom6-l.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/broom6-r.flac": {
+    "source": "https://bigsoundbank.com/straw-broom-s0163.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush1-l.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush1-r.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush2-l.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush2-r.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush3-l.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush3-r.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush4-l.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/brush4-r.flac": {
+    "source": "https://bigsoundbank.com/horsehair-brush-s1856.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cloth1-l.flac": {
+    "source": "https://bigsoundbank.com/synthetic-coat-rubbed-s1104.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cloth1-r.flac": {
+    "source": "https://bigsoundbank.com/synthetic-coat-rubbed-s1104.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cloth2-l.flac": {
+    "source": "https://bigsoundbank.com/synthetic-coat-rubbed-s1104.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cloth2-r.flac": {
+    "source": "https://bigsoundbank.com/synthetic-coat-rubbed-s1104.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cross1-l.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/cross1-r.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/door1-l.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/door1-r.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/door2-l.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/door2-r.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/drop1-l.flac": {
+    "source": "https://bigsoundbank.com/wooden-chair-falling-on-carpet-s0516.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/drop1-r.flac": {
+    "source": "https://bigsoundbank.com/wooden-chair-falling-on-carpet-s0516.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/drop2-l.flac": {
+    "source": "https://bigsoundbank.com/wooden-chair-falling-on-carpet-s0516.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/drop2-r.flac": {
+    "source": "https://bigsoundbank.com/wooden-chair-falling-on-carpet-s0516.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gasp1-l.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gasp1-r.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gasp2-l.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gasp2-r.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gust1-l.flac": {
+    "source": "https://bigsoundbank.com/wind-s0595.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/gust1-r.flac": {
+    "source": "https://bigsoundbank.com/wind-s0595.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves1-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves1-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves2-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves2-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves3-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/leaves3-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/mutter1-l.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/mutter1-r.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail1-l.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail1-r.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail2-l.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail2-r.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail3-l.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail3-r.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail4-l.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pail4-r.flac": {
+    "source": "https://bigsoundbank.com/metal-bucket-s0543.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pop1-l.flac": {
+    "source": "https://bigsoundbank.com/firing-cap-and-cap-s0273.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pop1-r.flac": {
+    "source": "https://bigsoundbank.com/firing-cap-and-cap-s0273.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pot1-l.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/pot1-r.flac": {
+    "source": "https://bigsoundbank.com/closet-door-s0787.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/quack1-l.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/quack1-r.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/quack2-l.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/quack2-r.flac": {
+    "source": "https://bigsoundbank.com/ducks-s0276.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil1-l.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil1-r.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil2-l.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil2-r.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil3-l.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/soil3-r.flac": {
+    "source": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step1-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step1-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step2-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step2-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step3-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step3-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step4-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step4-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step5-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step5-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step6-l.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/step6-r.flac": {
+    "source": "https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish1-l.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish1-r.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish2-l.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish2-r.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish3-l.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/swish3-r.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/thud1-l.flac": {
+    "source": "https://bigsoundbank.com/jumping-on-grass-1-s1839.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/thud1-r.flac": {
+    "source": "https://bigsoundbank.com/jumping-on-grass-1-s1839.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/whirl1-l.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/whirl1-r.flac": {
+    "source": "https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/wings1-l.flac": {
+    "source": "https://bigsoundbank.com/flight-of-a-pigeon-s0476.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  },
+  "music/tap-01/wings1-r.flac": {
+    "source": "https://bigsoundbank.com/flight-of-a-pigeon-s0476.html (Joseph SARDIN, BigSoundBank.com), cut and filtered",
+    "license": "CC0 1.0"
+  }
+}

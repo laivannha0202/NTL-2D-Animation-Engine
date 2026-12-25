@@ -1,0 +1,53 @@
+// Ending gag: a second tiny leaf, BIBI raises the tail again, KOKO dives to hold it; they laugh and the picture closes on them.
+import { scene } from "../../../src/story/director.js";
+import { A } from "../../../src/story/acts.js";
+import { C } from "../../../src/story/comedy.js";
+import { house } from "../../../src/assets/environments/sets.js";
+import * as K from "../common.js";
+
+const AT = { adjust: 0.2, fall: 1.8, land: 4.2, pop: 4.4, windup: 4.8, gasp: 4.9, lunge: 5.2, grab: 5.95, relief: 6.8, laugh: 7.2 };
+const LEAF = [[0, 990, 260, 0], [AT.fall, 990, 260, 0], [2.4, 1060, 420, 0.9], [3.0, 950, 570, -0.8], [3.6, 1050, 730, 0.9], [AT.land, K.SPOT, 908, 0.1, "outQuad"]];
+const at = (t) => K.leafAt(t, LEAF);
+
+export default K.recorded(scene({
+  id: "s05-chiec-la-nua",
+  duration: K.durationOf("s05"),
+  set: house,
+  motion: 3,
+  transitionOut: "iris",
+  irisAt: [0.48, 0.5],
+  music: [[0, "morning", 104, { to: AT.fall, fadeOut: 0.3 }], [6.3, "party", 118, { fadeIn: 0.2, to: 8.7, fadeOut: 0.5 }]],
+  cast: [
+    {
+      who: "koko", y: K.FLOOR, z: 899,
+      x: [[0, 560], [AT.lunge, 560], [AT.grab, 655, "inOutSine"]],
+      yaw: 0.75,
+      watch: [[0, "path"], [2.4, "leaf"], [AT.pop, "bibi"]],
+      face: [[0, "smug"], [2.6, "surprised"], [3.4, "normal"], [AT.gasp, "panic"], [AT.relief, "tired"], [AT.laugh, "happy"]],
+      acts: [[AT.adjust, 1.7, A.adjustGlasses()], [AT.gasp, AT.lunge, K.pose(() => ({ sy: 0.9, sx: 1.04, tilt: -0.1 }))], [AT.grab - 0.25, 9.5, K.clutch], [AT.laugh, 9, A.pose({ tilt: 0.05 })]],
+    },
+    {
+      who: "bibi", y: K.FLOOR, z: 900,
+      x: [[0, 885]],
+      yaw: 0.75,
+      watch: [[0, "koko"], [2.2, "leaf"], [6.0, "koko"]],
+      face: [[0, "happy"], [AT.pop, "smug"], [AT.grab, "surprised"], [AT.laugh, "happy"]],
+      acts: [[AT.pop, AT.pop + 0.8, C.eyePop()], [AT.windup, AT.windup + 0.45, A.windup()], [AT.windup + 0.3, AT.grab, K.fan(0.75, 15)], [AT.grab, AT.laugh, K.pose((t) => ({ tail: 0.05 * Math.sin(t * 34) }))], [AT.laugh, 9, A.laugh()], [AT.laugh, 9.5, K.pose(() => ({ tail: 0 }))]],
+    },
+  ],
+  things: {
+    leaf: (t) => { const p = at(t); return [p.x, p.y, 60, 40]; },
+    path: () => [K.SPOT, 920, 200, 60],
+  },
+  fx: [[AT.lunge, "takeoff", "koko"], [AT.grab - 0.1, "skid", "koko"]],
+  under: ({ c, t }) => K.pot(c, 0, t),
+  over: ({ c, t, actor }) => {
+    // BIBI's tail stands in front of KOKO's body; the wings close over it.
+    if (t >= AT.grab - 0.1) K.armsOver(c, actor("koko"), ["wingR", "wingL"], t);
+    K.broom(c, 440, K.FLOOR, -0.14);
+    K.pail(c, 400, K.FLOOR, { full: 1 });
+    if (t >= AT.fall) { const p = at(t); K.leaf(c, p.x, p.y, p.rot, 0.65); }
+  },
+  sfx: [[AT.fall + 0.2, "whistle_down", { gain: 0.45 }], [AT.pop + 0.3, "bibi_chirp"], [AT.gasp, "koko_gasp"], [AT.lunge, "n_whoosh"], [AT.grab, "koko_quack"], [AT.laugh + 0.1, "bibi_giggle"], [8.1, "n_chime", { gain: 0.8 }]],
+  shots: K.shotsOf("s05"),
+}), [[AT.land, "leaves", 0.2], ...K.strokes(AT.windup + 0.3, AT.grab, 15, "swish", 0.5), [AT.grab, "brush", 0.6], [AT.grab + 0.35, "cloth", 0.4], [AT.laugh + 0.5, "quack", 0.35, -0.2], [8.8, "pop", 0.5]]);

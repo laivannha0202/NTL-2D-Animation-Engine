@@ -1,0 +1,76 @@
+{
+  "episode": "TAP-01",
+  "fps": 30,
+  "duration": 60,
+  "frames": 1800,
+  "scenes": [
+    {
+      "id": "s01",
+      "name": "Quét một chiếc lá",
+      "start": 0,
+      "end": 14,
+      "music": "morning",
+      "ambience": "garden",
+      "shots": [
+        "s01-01",
+        "s01-02",
+        "s01-03",
+        "s01-04"
+      ]
+    },
+    {
+      "id": "s02",
+      "name": "Úp xô bắt lá",
+      "start": 14,
+      "end": 26,
+      "music": "sneaky",
+      "ambience": "garden",
+      "shots": [
+        "s02-01",
+        "s02-02",
+        "s02-03",
+        "s02-04"
+      ]
+    },
+    {
+      "id": "s03",
+      "name": "Vòng xoáy",
+      "start": 26,
+      "end": 38,
+      "music": "chase",
+      "ambience": "garden",
+      "shots": [
+        "s03-01",
+        "s03-02",
+        "s03-03",
+        "s03-04"
+      ]
+    },
+    {
+      "id": "s04",
+      "name": "Cái đuôi biết lỗi",
+      "start": 38,
+      "end": 51,
+      "music": "morning",
+      "ambience": "garden",
+      "shots": [
+        "s04-01",
+        "s04-02",
+        "s04-03"
+      ]
+    },
+    {
+      "id": "s05",
+      "name": "Chiếc lá thứ hai",
+      "start": 51,
+      "end": 60,
+      "music": "morning",
+      "ambience": "garden",
+      "shots": [
+        "s05-01",
+        "s05-02",
+        "s05-03"
+      ]
+    }
+  ]
+}
