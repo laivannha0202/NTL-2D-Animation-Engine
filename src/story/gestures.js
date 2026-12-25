@@ -69,18 +69,23 @@ export const clap = (ch, t, open, yaw = 0) => ({
 });
 
 export const fear = (ch, t) => {
-  const shake = Math.sin(t * 48);
+  // Shivers come in beats, and now and then the breath is held: everything stops but the eyes.
+  const held = window01(t % 2.1, 1.3, 1.62, 0.07, 0.09), beat = 0.45 + 0.55 * Math.abs(Math.sin(t * 7));
+  const shake = Math.sin(t * 48) * beat * (1 - held);
+  const glance = clamp(Math.sin(t * 4.2) * 4, -1, 1);
   return {
-    contacts: both(() => touch("mouth", [7, 7, 2])),
-    elbow: elbows(-0.2, 1.2, 0.3), nod: nod(ch, 0.05, 0.16), mouth: "wobble",
-    ...squash(ch, 0.87 + 0.012 * shake, 1.02), lean: lean(ch, -0.15), tilt: tilt(ch, -0.1 + 0.03 * shake),
+    contacts: both((i) => touch("mouth", [6 + 1.5 * shake * (i ? 1 : -1), 6 + 1.5 * shake, 2])),
+    elbow: elbows(-0.2, 1.2, 0.3), nod: nod(ch, 0.05 - 0.03 * held, 0.16), mouth: held > 0.5 ? "flat" : "wobble",
+    look: [0.9 * glance, -0.15 * held],
+    ...squash(ch, 0.87 + 0.025 * shake + 0.035 * held), lean: lean(ch, -0.15), tilt: tilt(ch, -0.1 + 0.05 * shake),
     lift: -0.09 * unitHeight(ch), crouch: 1,
     // Recoiling: the whole body tips away and one foot comes off the ground.
-    roll: -0.17 + 0.012 * shake,
-    feet: rest(ch).map(([x, y, z], i) => (i ? [x * 2.1, y - 0.34 * unitHeight(ch), z + 0.2 * unitHeight(ch)] : [x * 0.4, y, z])),
-    ...feathers(ch, 0.2, 45),
-    ...loose(ch, { bibi: { ears: 0.95, tail: -0.45, tailCurl: -1 }, mimi: { ears: 0.95 } }),
-    ...(ch.id === "toro" && { retract: 0.3 }),
+    roll: -0.17 + 0.055 * shake,
+    feet: rest(ch).map(([x, y, z], i) => (i ? [x * 2.1, y - (0.34 + 0.04 * shake) * unitHeight(ch), z + 0.2 * unitHeight(ch)] : [x * 0.4, y, z])),
+    ...feathers(ch, 0.2, 45 + 8 * shake),
+    ...loose(ch, { bibi: { ears: 0.95 + 0.08 * shake, tail: -0.45 + 0.08 * shake, tailCurl: -1 }, mimi: { ears: 0.92 + 0.08 * shake } }),
+    ...(ch.id === "toro" && { retract: 0.3 + 0.05 * held }),
+    ...(ch.id === "zipp" && { antenna: 0.5 * shake }),
   };
 };
 

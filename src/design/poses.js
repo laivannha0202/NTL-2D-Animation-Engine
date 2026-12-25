@@ -26,7 +26,7 @@ export const ROWS = [
   { name: "clap chập", act: A.clap(), at: best((s) => -spread(s)) },
   { name: "fear", act: A.fear(), at: 2 },
   { name: "yawn", act: A.yawn(), at: 2 },
-  { name: "angry", act: A.angry(), at: 39 / 30 },
+  { name: "angry", act: A.angry(), at: best((s) => -s.pose.feet[1][1]) },
   { name: "laugh gập", act: A.laugh(), at: 47 / 30 },
   { name: "laugh ngả", act: A.laugh(), at: 66 / 30 },
   { name: "cheer", act: A.cheer(), at: 58 / 30 },
@@ -38,7 +38,7 @@ export const ROWS = [
 
 /** The drawn state of one character in one row, turned by `yaw`. */
 export function posed(who, row, yaw, t) {
-  const actor = { who, x: 960, yaw, motion: 3, acts: [[0, WINDOW, row.act]], face: "normal" };
+  const actor = { who, x: 960, yaw, motion: 3, acts: row ? [[0, WINDOW, row.act]] : [], face: "normal" };
   const state = (time) => actorState2(actor, time, () => [960, 600]);
   return state(t ?? (typeof row.at === "function" ? row.at(state) : row.at));
 }
@@ -47,6 +47,28 @@ const SCALE = { bruno: 0.6, bibi: 0.78, koko: 0.54, mimi: 0.56, toro: 0.86, pipo
 const CELL = { width: 340, height: 330 }, LEFT = 150, TOP = 90;
 export const SIZE = { width: LEFT + CELL.width * CAST.length, height: TOP + CELL.height * ROWS.length };
 const INK = "#3b2b36";
+// A strip shows one row's act on every character over consecutive frames.
+export const STRIP = 8;
+export const STRIP_SIZE = { width: LEFT + CELL.width * STRIP, height: TOP + CELL.height * CAST.length };
+
+function strip(c) {
+  const { yaw, row: name, from } = globalThis.POSE_SHEET, row = ROWS.find((r) => r.name === name);
+  c.fillStyle = "#fbf6ec";
+  c.fillRect(0, 0, STRIP_SIZE.width, STRIP_SIZE.height);
+  CAST.forEach((ch, r) => {
+    const floor = TOP + CELL.height * (r + 1) - 24;
+    for (let f = 0; f < STRIP; f++) {
+      const state = posed(ch.id, row, yaw, (from + f) / 30);
+      drawRig(c, ch, { x: LEFT + CELL.width * (f + 0.5), y: floor, scale: SCALE[ch.id], yaw, pose: state.pose, expression: state.face });
+    }
+    c.fillStyle = "#d9ccb4";
+    c.fillRect(0, floor, STRIP_SIZE.width, 2);
+    c.fillStyle = INK; c.font = "700 26px 'Segoe UI', sans-serif"; c.textAlign = "left";
+    c.fillText(ch.name, 12, floor - CELL.height / 2);
+  });
+  c.font = "800 34px 'Segoe UI', sans-serif";
+  c.fillText(`${name}, khung ${from}–${from + STRIP - 1} (30 fps)`, 16, 44);
+}
 
 function figures(c) {
   const { yaw } = globalThis.POSE_SHEET;
@@ -62,10 +84,17 @@ function figures(c) {
 export default {
   duration: 1,
   light: false,
-  camera: () => ({ x: SIZE.width / 2, y: SIZE.height / 2, zoom: 1920 / SIZE.width }),
+  camera: () => {
+    const size = globalThis.POSE_SHEET.row ? STRIP_SIZE : SIZE;
+    return { x: size.width / 2, y: size.height / 2, zoom: 1920 / size.width };
+  },
   // The sheet is taller than wide, so the stage frames it as a portrait picture.
-  vertical: () => ({ x: SIZE.width / 2, w: SIZE.width, anchor: 880 / SIZE.height }),
+  vertical: () => {
+    const size = globalThis.POSE_SHEET.row ? STRIP_SIZE : SIZE;
+    return { x: size.width / 2, w: size.width, anchor: 880 / size.height };
+  },
   draw({ c }) {
+    if (globalThis.POSE_SHEET.row) return strip(c);
     const { black, title } = globalThis.POSE_SHEET;
     c.fillStyle = "#fbf6ec";
     c.fillRect(0, 0, SIZE.width, SIZE.height);

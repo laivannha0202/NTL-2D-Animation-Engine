@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ROWS, WINDOW, posed } from "../src/design/poses.js";
 import { markAt } from "../src/story/contact.js";
+import { toWorld } from "../src/story/locomotion.js";
 import { actorState2, ARMS } from "../src/story/motion2.js";
 import { solveArm } from "../src/engine/ik.js";
 import { view } from "../src/engine/rig.js";
@@ -108,11 +109,66 @@ test("brows stay inside the head at every expression and angle", () => {
   }
 });
 
+// World height of the crown: smaller is higher.
+const crownAt = (ch, state) => {
+  const [lat, y, fwd] = markAt(ch, "crown", 1, state.pose, state.yaw);
+  return toWorld(state, lat * Math.cos(state.yaw) + fwd * Math.sin(state.yaw), y)[1];
+};
+const row = (name) => ROWS.find((r) => r.name === name);
+
+test("cheer keeps the head up and throws the arms out in a V, clear of the ears", () => {
+  // Where the ears of the two long-eared characters start (rig y).
+  const EARS = { bibi: -214, mimi: -286 };
+  for (const ch of CAST) {
+    for (let f = 30; f < 90; f++) {
+      const state = posed(ch.id, row("cheer"), 0, f / 30), idle = posed(ch.id, null, 0, f / 30);
+      assert.ok(crownAt(ch, state) <= crownAt(ch, idle) + 1, `${ch.id} frame ${f}: head lower than standing`);
+      for (const i of [0, 1]) {
+        const { root, wrist, side } = arm(state, i);
+        assert.ok(wrist[1] < root[1], `${ch.id} frame ${f}: hand ${i} not raised`);
+        assert.ok(side * (wrist[0] - root[0]) > 0.3 * ARMS[ch.id].length, `${ch.id} frame ${f}: hand ${i} not out in a V`);
+        if (EARS[ch.id]) {
+          assert.ok(wrist[1] - HAND[ch.id] > EARS[ch.id] - 4, `${ch.id} frame ${f}: hand ${i} among the ears`);
+          assert.ok(Math.abs(wrist[0]) > (ch.id === "bibi" ? 72 : 80), `${ch.id} frame ${f}: hand ${i} hidden by the head`);
+        }
+      }
+    }
+  }
+});
+
+test("ZIPP points with the whole arm below its screen", () => {
+  const ch = CAST.find((c) => c.id === "zipp");
+  for (const yaw of YAWS) {
+    const state = posed("zipp", row("point"), yaw);
+    const i = state.pose.contacts[0].i, { root, wrist } = arm(state, i);
+    // The screen ends at y -66; the arm (radius 9) stays under it.
+    for (let u = 0; u <= 1; u += 0.1) assert.ok(root[1] + (wrist[1] - root[1]) * u > -62, `yaw ${yaw}, ${u.toFixed(1)} along the arm`);
+  }
+});
+
+test("cheer and fear stay alive while held, and angry really stomps", () => {
+  const frames = (who, name) => Array.from({ length: 63 }, (_, f) => posed(who, row(name), 0, (30 + f) / 30));
+  const span = (list, read) => Math.max(...list.map(read)) - Math.min(...list.map(read));
+  for (const ch of CAST) {
+    const cheering = frames(ch.id, "cheer"), afraid = frames(ch.id, "fear"), angry = frames(ch.id, "angry");
+    assert.ok(span(cheering, (s) => s.pose.lift) > 8, `${ch.id} does not bounce`);
+    const out = (s, i) => arm(s, i).wrist[1];
+    assert.ok(cheering.some((s, f) => f && (out(s, 0) - out(cheering[f - 1], 0)) * (out(s, 1) - out(cheering[f - 1], 1)) < 0), `${ch.id}: hands wave in step`);
+    assert.ok(span(afraid, (s) => s.pose.look[0]) > 1, `${ch.id}: eyes do not dart`);
+    const jitter = afraid.map((s, f) => (f ? Math.abs(s.pose.roll - afraid[f - 1].pose.roll) : 1));
+    assert.ok(jitter.some((v) => v < 1e-9), `${ch.id}: never holds its breath`);
+    assert.ok(Math.max(...jitter.slice(1)) > 0.02, `${ch.id}: does not shiver`);
+    assert.ok(span(angry, (s) => s.pose.feet[1][1]) > 0.35 * ch.height, `${ch.id}: foot barely lifts`);
+    // The raised foot swings out from under the body, where it can be seen.
+    if (ch.id !== "zipp") assert.ok(span(angry, (s) => s.pose.feet[1][0]) > 0.4 * ch.pose.feet[1][0], `${ch.id}: foot stays hidden`);
+  }
+});
+
 test("the act layer changes nothing without motion: 3", () => {
   for (const row of ROWS) {
     for (const ch of CAST) {
       const state = actorState2({ who: ch.id, x: 960, yaw: 0.5, acts: [[0, WINDOW, row.act]] }, 2, () => [960, 600]);
-      for (const key of ["contacts", "nod", "shoulder", "elbow", "mouth", "crouch"]) assert.equal(state.pose[key], undefined, `${ch.id} ${row.name} ${key}`);
+      for (const key of ["contacts", "nod", "shoulder", "elbow", "mouth", "crouch", "fist"]) assert.equal(state.pose[key], undefined, `${ch.id} ${row.name} ${key}`);
       assert.ok(!state.face.acting);
     }
   }

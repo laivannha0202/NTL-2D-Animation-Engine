@@ -9,7 +9,7 @@ import { CAST } from "../src/assets/characters/cast.js";
 // Pose sheets: every acting beat, at three angles, in colour and as silhouettes.
 export async function poses() {
   const file = join(ROOT, "src", "design", "poses.js");
-  const { SIZE } = await import(pathToFileURL(file).href);
+  const { SIZE, STRIP_SIZE } = await import(pathToFileURL(file).href);
   const dir = join(ROOT, "renders", "poses");
   mkdirSync(dir, { recursive: true });
   const renderer = await openRenderer();
@@ -24,6 +24,14 @@ export async function poses() {
         writeFileSync(out, await renderer.frame(0));
         files.push(out);
       }
+    }
+    // Eight consecutive frames of the moving gestures.
+    await renderer.load(file, STRIP_SIZE.width, STRIP_SIZE.height, config.fps);
+    for (const [row, from, yaw] of [["angry", 25, 0], ["cheer", 40, 0], ["fear", 36, 0], ["point", 40, 0]]) {
+      await renderer.evaluate(`globalThis.POSE_SHEET = ${JSON.stringify({ row, from, yaw })}`);
+      const out = join(dir, `dai-${row}.png`);
+      writeFileSync(out, await renderer.frame(0));
+      files.push(out);
     }
   } finally {
     await renderer.close();
