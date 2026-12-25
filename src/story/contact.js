@@ -45,7 +45,8 @@ export function markAt(ch, name, side, pose, yaw) {
  *   { i, w, reach: [outward, y, forward] }             arm straight out in that direction
  *   { i, w, dir: [lateral, y, forward], thrust }       the same, not mirrored per side; `thrust`
  *                                                      pushes the shoulder after it (arm lengths)
- * plus `open` (0..1, from the mark toward `reach`), `over` (bow so the crown is under the hand).
+ * plus `open` (0..1, from the mark toward `reach`), `extent` (share of the arm used, so the
+ * elbow can bend), `under` (keep below ZIPP's screen).
  */
 export function applyContacts(pose, ch, { shoulder: [lat, sy], length }, yaw, arc) {
   const reachMax = length * 0.996;
@@ -55,7 +56,7 @@ export function applyContacts(pose, ch, { shoulder: [lat, sy], length }, yaw, ar
   const nod = pose.nod ?? [0, 0, 0];
   const straight = (c, root, side) => {
     const d = c.dir ?? [c.reach[0] * side, c.reach[1], c.reach[2]];
-    return add(root, unit(d), reachMax);
+    return add(root, unit(d), reachMax * (c.extent ?? 1));
   };
   const onMark = (c, side, posed) => {
     const off = c.off ?? [0, 0, 0];

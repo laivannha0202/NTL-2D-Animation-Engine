@@ -448,7 +448,8 @@ export function actorState2(actor, t, target, portrait = false) {
     const own = pose.feet.map((f, i) => f.map((v, j) => v - carried.feet[i][j]));
     lockFeet(state, steps, { own, release });
     pose.knee = clamp(Math.max(w, accent.windup, accent.brake, crouched));
-    state.contacts = steps.feet.map((foot) => ({ ...foot, planted: foot.planted && release === 0 }));
+    // A foot lifted by an act (a stomp, a recoil) is not on the ground.
+    state.contacts = steps.feet.map((foot, i) => ({ ...foot, planted: foot.planted && release === 0 && own[i][1] > -2 }));
     const turning = (facing(spec, keys, t + 0.05) - facing(spec, keys, Math.max(0, t - 0.05))) / 0.1;
     state.locomotion = locomotionState(plan, t, turning);
     state.plan = plan;

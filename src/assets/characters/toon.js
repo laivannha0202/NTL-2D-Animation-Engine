@@ -217,6 +217,11 @@ export function armParts({ side, shoulder: [lat, y], r0, r1, color, hand, handCo
           turn = Math.atan2(b[1] - ey, b[0] - ex) - Math.PI / 2;
         }
         blob(c, oval(b[0], b[1], hand[0], arm ? hand[1] * 1.12 : hand[1], turn), handColor, { line, ink: INK, size: hand[0] });
+        // `pose.fist`: a clenched hand shows its curled fingers.
+        if (p.fist) {
+          const r = hand[0];
+          for (const k of [-0.42, 0, 0.42]) stroke(c, [[b[0] + k * r - r * 0.14, b[1] + r * 0.18], [b[0] + k * r, b[1] + r * 0.56], [b[0] + k * r + r * 0.14, b[1] + r * 0.18]], INK, line * 0.55);
+        }
       },
     },
   ];

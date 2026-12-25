@@ -1,6 +1,7 @@
 // The `motion: 3` body language of the acts in acts.js: hands on body marks and a posture of
 // its own for each, so the act still reads as a black silhouette.
-import { clamp } from "../engine/math.js";
+import { clamp, ease } from "../engine/math.js";
+import { window01 } from "../engine/anim.js";
 
 const unitHeight = (ch) => ch.height;
 const within = (ch, key, v) => clamp(v, ...ch.limits[key]);
@@ -90,16 +91,26 @@ export const yawn = (ch, t, k) => ({
   ...feathers(ch, 0.6, 20), ...loose(ch, { bibi: { ears: 0.5 }, mimi: { ears: 0.6 } }),
 });
 
-export const angry = (ch, t) => {
-  const stomp = Math.max(0, Math.sin(t * 11));
-  const feet = rest(ch).map(([x, y, z], i) => [x * 1.2, y - (i ? 0.4 * unitHeight(ch) * stomp : 0), z]);
-  // KOKO plants wings on hips; everyone else drives both fists straight down.
-  const contacts = both(() => (ch.id === "koko" ? touch("hip", [0, 0, 8]) : reach(0.52, 0.86, 0.12, { shrug: 0.18 })));
+// One stomp: the foot goes up, hangs, and comes down hard; the body rings after the hit.
+export const STOMP = { period: 0.6, hit: 0.7 };
+export const angry = (ch, d) => {
+  const p = (d / STOMP.period) % 1, up = p < STOMP.hit - 0.12 ? ease.outQuad(p / (STOMP.hit - 0.12)) : p < STOMP.hit ? 1 - ease.inQuad((p - STOMP.hit + 0.12) / 0.12) : 0;
+  // Seconds since the last hit (none before the first).
+  const since = (((p - STOMP.hit + 1) % 1) * STOMP.period), ring = d < STOMP.hit * STOMP.period ? 0 : Math.exp(-9 * since) * Math.cos(24 * since);
+  const height = unitHeight(ch);
+  // The foot kicks out sideways as it rises, or the belly would hide it.
+  const feet = rest(ch).map(([x, y, z], i) => (i ? [x * (1.25 + 1.1 * up), y - 0.55 * height * up, z + 0.12 * height * up] : [x * 1.25, y, z]));
+  // Fists held short of full reach, so the elbows stick out past the body. KOKO has wings.
+  const contacts = both(() => (ch.id === "koko" ? touch("hip", [0, 0, 8]) : reach(0.62, 0.78, 0.15, { shrug: 0.05, extent: ch.id === "pipo" ? 1 : 0.7 })));
   return {
-    contacts, elbow: ch.id === "koko" ? elbows(2, -0.3, 0.75) : elbows(0.3, 0),
-    ...squash(ch, 0.91 + 0.03 * stomp, 1.08), lean: lean(ch, 0.24), nod: nod(ch, 0.12, -0.16), tilt: tilt(ch, 0.05 * Math.sin(t * 22)),
-    feet, mouth: "grit", ...feathers(ch, 0.1, 66), ...(ch.id === "bruno" && { puff: true }),
-    ...loose(ch, { bibi: { ears: -0.25, tail: -0.35 }, mimi: { ears: -0.15 } }), ...(ch.id === "koko" && { hairs: 1 }),
+    contacts, elbow: ch.id === "koko" ? elbows(2, -0.3, 0.75) : elbows(3, -0.45, 0.75), fist: ch.id !== "koko" && ch.id !== "pipo",
+    ...squash(ch, 0.93 + 0.05 * up - 0.13 * ring), lift: Math.max(0, -ring) * 0.16 * height, roll: -0.07 * up,
+    lean: lean(ch, 0.2 + 0.08 * ring), nod: nod(ch, 0.1 + 0.06 * ring, -0.14), tilt: tilt(ch, 0.05 * Math.sin(d * 22) + 0.08 * ring),
+    feet, mouth: "grit",
+    ...feathers(ch, 0.1 + 0.25 * Math.abs(ring), 66),
+    ...(ch.id === "bruno" && { puff: true, flap: 30 * ring }),
+    ...loose(ch, { bibi: { ears: -0.25 + 0.5 * ring, tail: -0.35 + 0.3 * ring }, mimi: { ears: -0.1 + 0.5 * ring } }),
+    ...(ch.id === "koko" && { hairs: 1 - ring }), ...(ch.id === "pipo" && { crest: ring }), ...(ch.id === "zipp" && { antenna: ring }),
   };
 };
 

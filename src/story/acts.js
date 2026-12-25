@@ -16,6 +16,7 @@ const SHARP = { rise: 0.12, fall: 0.18, overshoot: 0 };
 // Finger height over a remote: lift, strike on the press time, hold, rebound.
 const pressKeys = (times) => times.flatMap((p) => [[p - 0.22, 0], [p - 0.1, -17, "outQuad"], [p, 13, "inQuad"], [p + 0.07, 12], [p + 0.15, -3, "outQuad"], [p + 0.23, 0, "inOutSine"]]);
 export const pressed = (times, t) => times.some((p) => t >= p - 0.02 && t < p + 0.1);
+const stomps = (t0, t1) => Array.from({ length: Math.ceil((t1 - t0) / G.STOMP.period) }, (_, i) => t0 + (i + G.STOMP.hit) * G.STOMP.period).filter((p) => p < t1 - 0.1);
 // Uneven press times between two moments: nobody presses on a metronome.
 export function presses(from, to, seed = 1) {
   const times = [];
@@ -32,7 +33,10 @@ const acting = (state) => state?.motion >= 3;
 export const A = {
   surprise: () => made((ch, t, t0) => surprise(ch, t, t0), { timing: { rise: 0.2, fall: 0.35, overshoot: 0 } }),
   laugh: () => (ch, t, t0, t1, state) => (acting(state) ? G.laugh(ch, t) : laugh(ch, t)),
-  angry: () => (ch, t, t0, t1, state) => (acting(state) ? G.angry(ch, t) : angry(ch, t)),
+  // With `motion: 3` each stomp is heard when the foot lands.
+  angry: () => made((ch, t, t0, t1, state) => (acting(state) ? G.angry(ch, t - t0) : angry(ch, t)), {
+    events: (t0, t1, actor) => (actor?.motion >= 3 ? stomps(t0, t1).map((p) => [p, "n_thud", { gain: 0.35 }]) : []),
+  }),
   fear: () => (ch, t, t0, t1, state) => (acting(state) ? G.fear(ch, t) : fear(ch, t)),
   fall: () => made((ch, t, t0) => fall(ch, t, t0), { timing: SHARP }),
   slide: () => (ch, t, t0, t1) => slide(ch, t, t0, t1 - 0.3),

@@ -209,7 +209,9 @@ export function lockFeet(state, steps, { own, release }) {
   const cos = Math.cos(yaw), sin = Math.sin(yaw), free = pose.feet;
   const solve = () => steps.feet.map((foot, i) => {
     const [restLat, restY] = ch.pose.feet[i], [dLat, dY, dFwd] = own[i];
-    const [u, v] = toRig(state, foot.x, foot.y + (restY - foot.up / scale) * scale);
+    let [u, v] = toRig(state, foot.x, foot.y + (restY - foot.up / scale) * scale);
+    // A foot an act has picked up is no longer held to its plant: it may swing out sideways.
+    u += clamp(-dY / 14) * (dLat * cos + dFwd * sin);
     const lat = restLat + dLat, miss = u - (lat * cos + (dFwd + legs.toe) * sin);
     return [lat + miss * cos, v + dY, dFwd + miss * sin];
   });
