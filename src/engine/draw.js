@@ -37,7 +37,9 @@ export function sprite(c, key, frames, size, paint, frame, x, y, scale = 1) {
   let sheet = spriteCache.get(key);
   if (!sheet) {
     sheet = new OffscreenCanvas(size * frames, size);
-    const s = sheet.getContext("2d");
+    // A CPU sheet like the stage: blitting a GPU one would switch how the stage is rasterised
+    // from then on, so a frame would depend on which frames were drawn before it.
+    const s = sheet.getContext("2d", { willReadFrequently: true });
     for (let i = 0; i < frames; i++) {
       s.save(); s.translate(size * i + size / 2, size / 2); paint(s, i / frames); s.restore();
     }

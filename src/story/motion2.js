@@ -495,7 +495,7 @@ export function soundEvents(cast, duration) {
       const state = actorState2(bare, Math.ceil(t * FPS - 1e-6) / FPS);
       if (!state.contacts[foot].planted) continue;
       const force = settle ? 0.45 : clamp(0.55 + speed / 900, 0.55, 1.2);
-      add(t, style.weight < 0.8 ? "n_step_soft" : "n_step", { gain: Math.round(clamp(0.45 * style.weight, 0.3, 0.7) * force * 100) / 100 }, (v) => Math.ceil(v * FPS - 1e-6) / FPS);
+      add(t, style.weight < 0.8 ? "n_step_soft" : "n_step", { gain: Math.round(clamp(0.45 * style.weight, 0.3, 0.7) * force * 100) / 100, weight: style.weight }, (v) => Math.ceil(v * FPS - 1e-6) / FPS);
     }
     let before, peak = [0, 0], air = 0, high = 0, flying = false;
     for (let f = Math.ceil(from * FPS); f < to * FPS; f++) {
@@ -523,7 +523,7 @@ export function soundEvents(cast, duration) {
         if (before && h < 0.5 && before[i] >= 0.5 && Math.abs(lift) < 40) {
           // As loud as the step was high.
           const size = clamp(peak[i] / style.walk.lift);
-          add(t, style.weight < 0.8 ? "n_step_soft" : "n_step", { gain: clamp(0.45 * style.weight, 0.3, 0.7) * (0.4 + 0.6 * size) });
+          add(t, style.weight < 0.8 ? "n_step_soft" : "n_step", { gain: clamp(0.45 * style.weight, 0.3, 0.7) * (0.4 + 0.6 * size), weight: style.weight });
           peak[i] = 0;
         }
       });

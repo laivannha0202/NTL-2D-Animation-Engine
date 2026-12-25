@@ -1,0 +1,6 @@
+{
+  "title": "Audio demo: surfaces, spaces, stems",
+  "mix": "natural",
+  "fps": 30,
+  "scenes": ["kitchen", "living", "garden"]
+}

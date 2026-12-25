@@ -1,8 +1,16 @@
-// Procedural sound effects and music. Everything is synthesised here, so there are no
-// third-party samples or licences to track.
-import { writeFileSync } from "node:fs";
-import { RATE, noiseSource, sweep, mixInto, sequence, decay, bell, lowpassNoise, WORLD_SFX, moodMusic, ambienceBed } from "./sounds.mjs";
-import { FOLEY, naturalMix, garden } from "./foley.mjs";
+// Sound effects and the film mix. Everything is synthesised here unless a licensed or
+// self-recorded file is placed in src/assets/audio (see `soundLibrary`).
+//
+// The mix is kept in stems (vocal, foley, sfx, ambience, music) until the very end. Music
+// plays only where a scene or the episode declares it, ambience only where a scene does.
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { ROOT, tools } from "./env.mjs";
+import { RATE, noiseSource, sweep, mixInto, sequence, decay, bell, lowpassNoise, WORLD_SFX, MOODS, moodMusic } from "./sounds.mjs";
+import { FOLEY } from "./foley.mjs";
+import { kf } from "../src/engine/math.js";
+import { ENVIRONMENTS, ambience, reflections } from "./space.mjs";
 
 export { RATE };
 const TAU = Math.PI * 2;
@@ -65,89 +73,241 @@ function music(total, { bpm = 112, gain = 0.16, seed = 1 }) {
   return out;
 }
 
-// Every cue with its absolute sample position, derived from the same scene timeline as the picture.
+export const STEMS = ["vocal", "foley", "sfx", "ambience", "music"];
+const VOICE = /^(bruno|bibi|koko|mimi|toro|pipo|zipp)_|^stomach$/;
+const GENERIC_VOICE = /^(hmm|giggle|laugh|whistle|n_tweet)$/;
+const CONTACT = /^(n_step|n_step_soft|step|step_small|step_soft|n_cloth|n_clap|n_clink|clink|chomp|rustle|rub|blink|n_squeak|squeak|n_door|n_click|click|n_tick)$/;
+export const stemOf = (sound) => (VOICE.test(sound) || GENERIC_VOICE.test(sound) ? "vocal" : CONTACT.test(sound) ? "foley" : "sfx");
+
+// A value that changes over a scene: a constant, or [[seconds, value], ...] switching there.
+const stepAt = (spec, t) => (Array.isArray(spec) ? spec.findLast(([at]) => at <= t)?.[1] : spec);
+
+// Every cue with its absolute sample position, derived from the same scene timeline as the
+// picture, with the stem it belongs to, the space it is heard in and what a step lands on.
 export function cueSheet(episode, fps) {
   return episode.scenes.flatMap(({ name, scene, start }) =>
-    (scene.sfx ?? []).map(([t, sound, opts = {}]) => ({
-      scene: name,
-      sound,
-      time: start / fps + t,
-      sample: Math.round((start / fps + t) * RATE),
-      gain: opts.gain ?? 1,
-      rate: opts.rate ?? 1,
-      pan: opts.pan ?? 0,
-      ...(opts.dur !== undefined && { dur: opts.dur }),
-    })),
+    (scene.sfx ?? []).map(([t, sound, opts = {}]) => {
+      const space = scene.ambience ?? scene.spaceAt?.(t);
+      const step = /step/.test(sound) && (opts.surface ?? scene.surfaceAt?.(t) ?? stepAt(scene.surface, t) ?? ENVIRONMENTS[space]?.surface ?? "grass");
+      return {
+        scene: name,
+        sound,
+        stem: stemOf(sound),
+        time: start / fps + t,
+        sample: Math.round((start / fps + t) * RATE),
+        gain: opts.gain ?? 1,
+        rate: opts.rate,
+        pan: opts.pan ?? 0,
+        ...(space && { space }),
+        ...(step && { surface: step }),
+        ...(opts.weight !== undefined && { weight: opts.weight }),
+        ...(opts.dur !== undefined && { dur: opts.dur }),
+      };
+    }),
   );
 }
 
-// Scenes may carry their own score ([[seconds, mood, bpm]]) and ambience bed.
-function scoreAndAmbience(bed, episode, fps, { level = 0.13, ambience = ambienceBed } = {}) {
-  for (const { scene, start, frames } of episode.scenes) {
-    const from = Math.round((start / fps) * RATE), end = Math.min(bed.length, from + Math.round((frames / fps) * RATE));
-    const cues = scene.music ?? [];
-    cues.forEach(([at, mood, bpm], i) => {
-      const a = from + Math.round(at * RATE), b = i + 1 < cues.length ? from + Math.round(cues[i + 1][0] * RATE) : end;
-      const segment = moodMusic(mood, bpm, b - a, i + 1);
-      const fade = RATE * 0.08;
-      for (let n = 0; n < segment.length; n++) segment[n] *= Math.min(1, n / fade, (segment.length - n) / fade);
-      mixInto(bed, segment, a, level);
-    });
-    if (scene.ambience) mixInto(bed, ambience(scene.ambience, end - from), from, 1);
-  }
+function decode(file, channels) {
+  const r = spawnSync(tools().ffmpeg, ["-v", "error", "-i", file, "-f", "f32le", "-ac", String(channels), "-ar", String(RATE), "-"], { maxBuffer: 2 ** 29, windowsHide: true });
+  if (r.status !== 0) throw new Error(`cannot decode ${file}: ${r.stderr}`);
+  const all = new Float32Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.length >> 2);
+  return Array.from({ length: channels }, (_, c) => Float32Array.from({ length: all.length / channels }, (_, i) => all[i * channels + c]));
 }
 
-// Music and ambience step back while a character is vocalising, then return.
-const VOICE = /^(bruno|bibi|koko|mimi|toro|pipo|zipp)_|^stomach$/;
-function duck(bed, cues) {
-  const level = new Float32Array(bed.length).fill(1);
-  const ramp = Math.round(RATE * 0.12), hold = Math.round(RATE * 0.55);
-  for (const { sound, sample } of cues) {
-    if (!VOICE.test(sound)) continue;
-    for (let i = Math.max(0, sample - ramp); i < Math.min(bed.length, sample + hold + ramp); i++) {
-      const edge = Math.min(1, (i - (sample - ramp)) / ramp, (sample + hold + ramp - i) / ramp);
-      level[i] = Math.min(level[i], 1 - 0.55 * edge);
+/**
+ * Recorded or licensed audio that replaces synthesis: `voices/<id>.wav` or `sfx/<id>.wav`,
+ * with extra takes as `<id>.2.wav`, `<id>.3.wav`; `music/<file>` for music cues. Every
+ * file needs an entry in `licenses.json`: { "voices/<id>.wav": { "source", "license" } }.
+ */
+export function soundLibrary(dir = join(ROOT, "src", "assets", "audio")) {
+  const manifest = join(dir, "licenses.json");
+  const licences = existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")) : {};
+  const licensed = (path) => {
+    if (!licences[path]?.source || !licences[path]?.license) throw new Error(`${path}: add its source and license to ${manifest}`);
+    return join(dir, path);
+  };
+  const takes = new Map(), cache = new Map();
+  for (const folder of ["voices", "sfx"]) {
+    if (!existsSync(join(dir, folder))) continue;
+    for (const file of readdirSync(join(dir, folder)).sort()) {
+      const id = file.match(/^(\w+?)(\.\d+)?\.(wav|flac|ogg|mp3)$/)?.[1];
+      if (id) takes.set(id, [...(takes.get(id) ?? []), `${folder}/${file}`]);
     }
   }
-  for (let i = 0; i < bed.length; i++) bed[i] *= level[i];
+  const load = (path, channels, peak) => {
+    if (!cache.has(path)) {
+      const data = decode(licensed(path), channels);
+      let max = 0;
+      for (const side of data) for (const v of side) max = Math.max(max, Math.abs(v));
+      if (max) for (const side of data) for (let i = 0; i < side.length; i++) side[i] *= peak / max;
+      cache.set(path, data);
+    }
+    return cache.get(path);
+  };
+  return {
+    // Take `n` of sound `id`, or null when it is synthesised.
+    take: (id, n) => (takes.has(id) ? load(takes.get(id)[n % takes.get(id).length], 1, 0.5)[0] : null),
+    music: (file) => load(`music/${file}`, 2, 0.5),
+  };
+}
+
+// Small pitch changes so a voice never repeats the identical take twice in a row.
+const TAKES = [1, 1.03, 0.975, 1.015, 0.96];
+
+const stereo = (length) => [new Float32Array(length), new Float32Array(length)];
+
+function addPanned(target, samples, offset, gain, pan) {
+  mixInto(target[0], samples, offset, gain * Math.min(1, 1 - pan));
+  mixInto(target[1], samples, offset, gain * Math.min(1, 1 + pan));
+}
+
+// Fade the first `a` and last `b` samples of a stereo pair in place.
+function fade([left, right], a, b) {
+  for (let i = 0; i < left.length; i++) {
+    const g = Math.min(1, a ? i / a : 1, b ? (left.length - i) / b : 1);
+    left[i] *= g;
+    right[i] *= g;
+  }
 }
 
 // Voices never shout over one another: one that starts while another is still sounding
-// steps back. The score sits low, outdoor scenes get open air and indoor ones stay quiet.
-function mixNatural(episode, fps, total) {
+// steps back.
+function playCues(stems, episode, fps, library) {
+  const natural = episode.mix === "natural";
+  const used = new Map();
   let speaking = 0;
-  const cues = cueSheet(episode, fps).sort((a, b) => a.sample - b.sample).map((cue) => {
+  for (const cue of cueSheet(episode, fps).sort((a, b) => a.sample - b.sample)) {
     if (!SFX[cue.sound]) throw new Error(`${cue.scene}: unknown sound "${cue.sound}"`);
-    const samples = resample(SFX[cue.sound](cue), cue.rate);
+    const n = used.get(cue.sound) ?? 0;
+    used.set(cue.sound, n + 1);
+    const recorded = library.take(cue.sound, n);
+    const rate = cue.rate ?? (VOICE.test(cue.sound) && !recorded ? TAKES[n % TAKES.length] : 1);
+    const samples = resample(recorded ?? SFX[cue.sound](cue), rate);
     let { gain } = cue;
-    if (VOICE.test(cue.sound)) {
+    if (natural && VOICE.test(cue.sound)) {
       gain *= cue.sample < speaking ? 0.3 : 0.55;
       speaking = Math.max(speaking, cue.sample + samples.length * 0.8);
     }
-    return { ...cue, gain, samples };
-  });
-  let bed;
-  if (episode.scenes.some(({ scene }) => scene.music)) {
-    bed = new Float32Array(total);
-    scoreAndAmbience(bed, episode, fps, { level: 0.07, ambience: (kind, length) => (kind === "garden" ? garden(length) : new Float32Array(length)) });
+    addPanned(stems[cue.stem], samples, cue.sample, gain, cue.pan);
   }
-  return naturalMix(total, cues, bed);
 }
 
-export function mix(episode, fps) {
-  const total = Math.round((episode.frames / fps) * RATE);
-  if (episode.mix === "natural") return mixNatural(episode, fps, total);
-  const bed = episode.music ? music(total, episode.music) : new Float32Array(total);
-  scoreAndAmbience(bed, episode, fps);
-  duck(bed, cueSheet(episode, fps));
-  const left = Float32Array.from(bed), right = Float32Array.from(bed);
-  for (const cue of cueSheet(episode, fps)) {
-    if (!SFX[cue.sound]) throw new Error(`${cue.scene}: unknown sound "${cue.sound}"`);
-    const s = resample(SFX[cue.sound](cue), cue.rate);
-    mixInto(left, s, cue.sample, cue.gain * Math.min(1, 1 - cue.pan));
-    mixInto(right, s, cue.sample, cue.gain * Math.min(1, 1 + cue.pan));
+// Each scene's voices, foley and effects ring in that scene's space.
+function reverberate(stems, episode, fps) {
+  for (const { scene, start, frames } of episode.scenes) {
+    const from = Math.round((start / fps) * RATE), to = Math.round(((start + frames) / fps) * RATE);
+    const at = (scene.duration ?? frames / fps) / 2;
+    const space = scene.ambience ?? scene.spaceAt?.(at);
+    if (!space) continue;
+    for (const name of ["vocal", "foley", "sfx"]) {
+      const dry = stems[name].map((side) => side.slice(from, to));
+      if (!dry.some((side) => side.some((v) => v !== 0))) continue;
+      reflections(space, dry).forEach((wet, c) => mixInto(stems[name][c], wet, from));
+    }
   }
-  return [left, right];
+}
+
+// Ambience crosses over between scenes instead of cutting.
+function layAmbience(stem, episode, fps) {
+  const overlap = Math.round(RATE * 0.4), total = stem[0].length;
+  episode.scenes.forEach(({ scene, start, frames }, index) => {
+    if (!scene.ambience) return;
+    const from = Math.max(0, Math.round((start / fps) * RATE) - overlap / 2);
+    const to = Math.min(total, Math.round(((start + frames) / fps) * RATE) + overlap / 2);
+    const bed = ambience(scene.ambience, to - from, index + 1);
+    fade(bed, from ? overlap : RATE * 0.2, to < total ? overlap : RATE * 0.8);
+    bed.forEach((side, c) => mixInto(stem[c], side, from));
+  });
+}
+
+/**
+ * Scene cues are `[seconds, mood or file, bpm, { to, gain, fadeIn, fadeOut, duck }]`; one
+ * plays until `to`, the next cue or the end of the scene, so `to` leaves a silence before
+ * a punchline. `episode.music` as an object scores the whole film; `false` mutes all music.
+ */
+function layMusic(stem, episode, fps, library) {
+  const unducked = stereo(stem[0].length);
+  if (episode.music === false) return unducked;
+  const total = stem[0].length;
+  if (episode.music) addPanned(stem, music(total, episode.music), 0, 1, 0);
+  const level = episode.mix === "natural" ? 0.07 : 0.13;
+  for (const { scene, start, frames } of episode.scenes) {
+    const from = Math.round((start / fps) * RATE), end = Math.min(total, from + Math.round((frames / fps) * RATE));
+    const cues = scene.music ?? [];
+    cues.forEach(([at, mood, bpm, opts = {}], i) => {
+      const a = from + Math.round(at * RATE);
+      const until = opts.to ?? cues[i + 1]?.[0];
+      const b = until === undefined ? end : Math.min(end, from + Math.round(until * RATE));
+      if (b <= a) return;
+      let segment, gain = opts.gain ?? 1;
+      if (MOODS.includes(mood) || !mood.includes(".")) {
+        const mono = moodMusic(mood, bpm, b - a, i + 1);
+        segment = [mono, Float32Array.from(mono)];
+        gain *= level;
+      } else segment = library.music(mood).map((side) => Float32Array.from({ length: b - a }, (_, n) => side[n % side.length]));
+      fade(segment, Math.round((opts.fadeIn ?? 0.08) * RATE), Math.round((opts.fadeOut ?? 0.08) * RATE));
+      const target = opts.duck === false ? unducked : stem;
+      segment.forEach((side, c) => mixInto(target[c], side, a, gain));
+    });
+  }
+  return unducked;
+}
+
+// `stem` steps back smoothly by up to `depth` while the `keys` are busy, then returns.
+function duck(stem, keys, depth) {
+  const attack = Math.exp(-1 / (RATE * 0.02)), release = Math.exp(-1 / (RATE * 0.35));
+  let busy = 0;
+  for (let i = 0; i < stem[0].length; i++) {
+    let now = 0;
+    for (const [left, right] of keys) now += Math.abs(left[i]) + Math.abs(right[i]);
+    busy = now > busy ? now + (busy - now) * attack : now + (busy - now) * release;
+    const gain = 1 - depth * Math.min(1, busy * 5);
+    stem[0][i] *= gain;
+    stem[1][i] *= gain;
+  }
+}
+
+// Episode-level controls per stem: `gain` (a number, or [[film seconds, gain]] automation),
+// `pan` (-1..1), `mute`, `solo`.
+function control(stems, settings = {}) {
+  const unknown = Object.keys(settings).filter((k) => !STEMS.includes(k));
+  if (unknown.length) throw new Error(`unknown stem "${unknown}" (${STEMS.join(", ")})`);
+  const solo = STEMS.some((name) => settings[name]?.solo);
+  for (const name of STEMS) {
+    const { gain = 1, pan = 0, mute = false, solo: own = false } = settings[name] ?? {};
+    const silent = mute || (solo && !own);
+    if (!silent && gain === 1 && pan === 0) continue;
+    const at = Array.isArray(gain) ? (t) => kf(t, gain) : () => gain;
+    let value = 0;
+    stems[name].forEach((side, c) => {
+      const balance = silent ? 0 : Math.min(1, c ? 1 + pan : 1 - pan);
+      for (let i = 0; i < side.length; i++) {
+        // Automation is read every 10 ms, fine enough to be smooth.
+        if (i % 480 === 0) value = at(i / RATE);
+        side[i] *= value * balance;
+      }
+    });
+  }
+}
+
+/** The stereo master `[left, right]`, with `.stems` holding the parts that add up to it. */
+export function mix(episode, fps, { library = soundLibrary() } = {}) {
+  const total = Math.round((episode.frames / fps) * RATE);
+  const stems = Object.fromEntries(STEMS.map((name) => [name, stereo(total)]));
+  playCues(stems, episode, fps, library);
+  reverberate(stems, episode, fps);
+  layAmbience(stems.ambience, episode, fps);
+  const unducked = layMusic(stems.music, episode, fps, library);
+  duck(stems.ambience, [stems.vocal], 0.3);
+  duck(stems.music, [stems.vocal], 0.45);
+  duck(stems.music, [stems.sfx, stems.foley], 0.2);
+  unducked.forEach((side, c) => mixInto(stems.music[c], side, 0));
+  if (episode.music) fade(stems.music, RATE * 0.2, RATE * 0.8);
+  control(stems, episode.stems);
+  const master = stereo(total);
+  for (const name of STEMS) stems[name].forEach((side, c) => mixInto(master[c], side, 0));
+  master.stems = stems;
+  return master;
 }
 
 export function writeWav(file, [left, right]) {

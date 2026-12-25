@@ -5,7 +5,7 @@ import os from "node:os";
 import { ROOT, config, tools, run, encoderArgs, encoderWorks } from "./env.mjs";
 import { loadEpisode } from "./episode.mjs";
 import { openRenderer } from "./chrome.mjs";
-import { startEncoder } from "./render.mjs";
+import { renderSlot, renderSegment } from "./render.mjs";
 
 const cpuTimes = () => os.cpus().reduce((a, c) => ({ idle: a.idle + c.times.idle, all: a.all + Object.values(c.times).reduce((x, y) => x + y, 0) }), { idle: 0, all: 0 });
 
@@ -44,7 +44,7 @@ async function encoderBench(dir, frames, fps) {
   return results;
 }
 
-export async function bench(id, { counts = [1, 2, 3, 4, 6], framesPerWorker = 75, log = console.log } = {}) {
+export async function bench(id, { counts = [1, 2, 3, 4, 6, 8], frames = 600, log = console.log } = {}) {
   const fps = config.fps;
   const episode = await loadEpisode(id, fps);
   const dir = join(ROOT, "cache", "bench");
@@ -65,31 +65,19 @@ export async function bench(id, { counts = [1, 2, 3, 4, 6], framesPerWorker = 75
   for (const r of encoders) log(JSON.stringify(r));
   const encoder = encoders[0].ok ? "h264_qsv" : "libx264";
 
-  // Fixed total work split over n workers, so each row is comparable.
-  const total = framesPerWorker * 4;
+  // The same frames through the real segment renderer with n workers (Chrome start included).
+  const job = { path: scene.path, frames: Math.min(frames, scene.frames), file: join(dir, "workers.mp4") };
   const workers = [];
   for (const n of counts) {
     const m = await measure(async () => {
-      const outcomes = await Promise.allSettled(Array.from({ length: n }, async (_, w) => {
-        const r = await openRenderer();
-        try {
-          await r.load(scene.path, size.width, size.height, fps);
-          const enc = startEncoder(join(dir, `w${w}.mp4`), encoder, fps);
-          const share = Math.ceil(total / n);
-          try {
-            for (let i = 0; i < share; i++) await enc.write(await r.frame((w * share + i) % scene.frames, "jpeg"));
-            await enc.end();
-          } finally {
-            enc.abort();
-          }
-        } finally {
-          await r.close();
-        }
-      }));
-      const failed = outcomes.find((o) => o.status === "rejected");
-      if (failed) throw failed.reason;
+      const slots = Array.from({ length: n }, () => renderSlot());
+      try {
+        await renderSegment(slots, job, size, fps, encoder);
+      } finally {
+        await Promise.all(slots.map((slot) => slot.close()));
+      }
     });
-    const row = { workers: n, fps: +((Math.ceil(total / n) * n) / m.seconds).toFixed(1), cpuPercent: m.cpu, ramMB: m.ramMB };
+    const row = { workers: n, seconds: +m.seconds.toFixed(1), fps: +(job.frames / m.seconds).toFixed(1), cpuPercent: m.cpu, ramMB: m.ramMB };
     workers.push(row);
     log(JSON.stringify(row));
   }

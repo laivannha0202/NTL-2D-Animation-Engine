@@ -79,7 +79,8 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 
 - Render, âm thanh, encode, QA, test là việc của máy: không gọi AI cho frame hay việc code làm chính xác được.
 - Sửa cảnh nào dựng cảnh đó (`npm run scene`, `sheet`); `render` tự dùng cache theo cảnh. Không `clean` hay dựng lại cả tập khi không cần.
-- Song song theo **cảnh**: một cảnh dài chỉ dùng 1 worker. Chia phim thành nhiều cảnh vừa phải theo nhịp kể.
+- Các worker chia frame trong từng cảnh, nên cảnh dài cũng chạy song song; độ dài cảnh chỉ theo nhịp kể. Cache vẫn theo cảnh.
+- Chỉ đổi stem (`stems`, `music` trong `episodes/<id>/episode.json`) thì không dựng lại hình; sửa file cảnh thì cảnh đó dựng lại.
 - Số worker lấy từ `npm run bench -- <id>` (ghi `cache/bench.json`); đo lại khi đổi engine, driver hoặc máy. Encoder: Quick Sync, dự phòng libx264. Không đổi driver.
 - Đọc đúng phần cần: tra catalog bằng grep, không nạp lại file chưa đổi, xem một contact sheet thay vì video.
 - Việc tra cứu, sửa dữ liệu lặp lại giao model rẻ; ý tưởng, đạo diễn, lỗi khó dùng model mạnh. Một việc một agent.
@@ -87,7 +88,7 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 
 ## Giới hạn engine (tính vào storyboard)
 
-- `"mix": "natural"`: bước chân luôn là tiếng cỏ, vang luôn là "vườn"; môi trường `kitchen`/`indoor` im lặng; không có `music` ở mọi cảnh thì vẫn tự thêm nền vườn **và nhạc đệm**. Cảnh trong nhà hoặc phim không nhạc: chưa đáp ứng, báo người dùng.
-- Giọng là tổng hợp, mỗi tiếng chỉ một bản (đổi nhẹ được bằng `rate`); chưa nạp file âm thanh; không có stem hay bus riêng.
+- Âm thanh: nhạc và tiếng nền chỉ có khi khai báo (`music`, `ambience`); mặt đất bằng `surface`; chi tiết ở `AUDIO_LIBRARY.md`.
+- Giọng là tổng hợp (mỗi lần phát đổi nhẹ cao độ); muốn tự nhiên hơn cần file tự thu hoặc có giấy phép. Chưa có EQ, compressor; nhạc tổng hợp là mono.
 - Không có ràng buộc tay–đạo cụ, va chạm vật lý, mưa, on-twos, dissolve, bóng đổ theo hướng sáng, vùng an toàn chữ/UI.
 - `motion: 3` không khoá chân cho ZIPP và PIPO đang bay.

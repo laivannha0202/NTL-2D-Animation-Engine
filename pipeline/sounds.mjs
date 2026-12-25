@@ -1,4 +1,4 @@
-// Chestnut Valley voices, foley, music moods and ambience. All synthesised from code, so
+// Chestnut Valley voices, foley and music moods. All synthesised from code, so
 // there is nothing to license. Every generator is deterministic.
 export const RATE = 48000;
 const TAU = Math.PI * 2;
@@ -204,27 +204,6 @@ export function moodMusic(mood, bpm, length, seed = 1) {
       put(0, clarinet(note(chord[1] + rise), beat * 3.9, 0.08));
       for (let b = 0; b < 4; b++) put(b, pizz(note(chord[0] - 12), 0.3 + 0.05 * rise));
       for (let i = 0; i < 4; i++) put(2 + i / 2, xylo(note(chord[i % 3] + 12 + rise), 0.08 + 0.03 * i));
-    }
-  }
-  return out;
-}
-
-// ---- ambience ------------------------------------------------------------------------
-
-export const AMBIENCE = ["kitchen", "garden", "indoor"];
-
-export function ambienceBed(kind, length, seed = 5) {
-  if (!AMBIENCE.includes(kind)) throw new Error(`unknown ambience "${kind}"`);
-  const out = lowpassNoise(length / RATE, () => (kind === "garden" ? 0.05 : 0.02), () => 0.02, seed);
-  const noise = noiseSource(seed + 11);
-  const seconds = length / RATE;
-  if (kind === "kitchen") for (let t = 0.5; t < seconds; t += 1) mixInto(out, lowpassNoise(0.02, decay(260, 0.16), () => 0.5, 70), Math.round(t * RATE));
-  if (kind !== "indoor") {
-    // Birds outside: louder in the garden, faint through the kitchen window.
-    const level = kind === "garden" ? 0.11 : 0.03;
-    for (let t = 0.8; t < seconds; t += 2.2 + (noise() + 1)) {
-      const f = 2600 + noise() * 700;
-      for (let i = 0; i < 3; i++) mixInto(out, sweep(0.08, (s) => f + 7000 * s * (i % 2 ? -1 : 1), arch(0.08, level)), Math.round((t + i * 0.11) * RATE));
     }
   }
   return out;

@@ -62,6 +62,15 @@ export function motors(keys, gain = 0.6) {
   });
 }
 
+// Where each set sounds like it is, unless the scene says otherwise.
+const SET_SOUND = {
+  house: { space: "garden", surface: "grass" },
+  yard: { space: "garden", surface: "grass" },
+  kitchen: { space: "kitchen", surface: "tile" },
+  living: { space: "living", surface: "wood" },
+  workshop: { space: "workshop", surface: "concrete" },
+};
+
 export function scene(spec) {
   // `spec.watch` is what everyone without a focus of their own keeps an eye on.
   // `spec.motion: 3` turns on planted feet, knees and the gaze chain for the whole cast.
@@ -180,6 +189,13 @@ export function scene(spec) {
     ...(spec.shake && { shake: spec.shake }),
     music: spec.music,
     ambience: spec.ambience,
+    // What the soundtrack needs at scene time t: the ground underfoot and the space heard.
+    surfaceAt: (t) => {
+      const local = time.warp(t);
+      const named = Array.isArray(spec.surface) ? spec.surface.findLast(([at]) => at <= local)?.[1] : spec.surface;
+      return named ?? SET_SOUND[setAt(local)?.id]?.surface;
+    },
+    spaceAt: (t) => SET_SOUND[setAt(time.warp(t))?.id]?.space,
     sfx: [...authored, ...body].filter(([t]) => t >= 0 && t < spec.duration),
     // Who is in the scene and the posed actor at time t, for measurements and tests.
     actors: cast.map((a) => ({ id: a.id ?? a.who, from: a.from ?? 0, to: Math.min(a.to ?? spec.duration, spec.duration) })),

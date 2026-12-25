@@ -59,6 +59,18 @@ QSV 75,6 fps (VMAF 96,6, CPU 39%) so với libx264 63,5 fps (VMAF 97,1, CPU 84%)
 
 QSV 75,2 fps (VMAF 96,7, CPU 42%) so với libx264 66,8 fps (VMAF 97,3, CPU 88%). Worker 1/2/3/4/6: 13,3 / **20,1** / 18,1 / 17,5 / 17,4 fps, RAM 0,5–2,7 GB. Lần đo này khuyến nghị **2** (`cache/bench.json`, `render` tự dùng). Số dao động giữa các lần đo; nhiệt độ không đo được. Demo 1080 frame, một worker: 81–83 s mỗi bản.
 
+## Chia frame trong một cảnh (2026-12-25, `npm run bench`, cảnh 36 s 1080p, 600 frame)
+
+Các worker vẽ chung frame của một cảnh, một encoder nhận đúng thứ tự.
+
+| Worker | 1 | 2 | 3 | 4 | 6 | 8 |
+|---|---|---|---|---|---|---|
+| FPS | 10,1 | 16,7 | 20,6 | 23,0 | 25,2 | 21,1 |
+| CPU % | 23 | 38 | 49 | 60 | 79 | 91 |
+| RAM (MB) | 568 | 982 | 1265 | 1634 | 2510 | 3288 |
+
+Cả cảnh 1080 frame: 1 worker 82,2 s, 3 worker 59,6 s (gồm mix âm thanh). Frame nguồn và video giải mã giống hệt nhau giữa 1 và 3 worker (QSV và libx264). Lần đo này khuyến nghị 4; số dao động theo lần đo.
+
 ## Ước tính phim 5 phút
 
 9000 frame ở khoảng 28 fps ≈ **5–6 phút** render [ngoại suy, chưa chạy]. RAM không là giới hạn vì frame được stream.

@@ -88,7 +88,7 @@ const SOUNDS = {
   zipp_beep: ["Mechanical", "beep"], zipp_boop: ["Mechanical", "boop"], zipp_scan: ["Mechanical", "quét"], zipp_done: ["Mechanical", "xong"], zipp_alert: ["Mechanical", "cảnh báo"],
   n_beep: ["Mechanical", "beep (foley)"], n_alert: ["Mechanical", "cảnh báo (foley)"], n_scan: ["Mechanical", "quét (foley)"], n_servo: ["Mechanical", "tay duỗi"], n_motor: ["Mechanical", "xe chạy; `dur`, `rate`"], n_click: ["Mechanical", "bấm nút"], n_tick: ["Mechanical", "tách nhỏ"], n_ding: ["Mechanical", "chuông lò"], n_door: ["Mechanical", "cửa lò"],
   click: ["Mechanical", "bấm nút (cũ)"], motor: ["Mechanical", "xe chạy (cũ)"], mechanical: ["Mechanical", "lách cách (cũ)"], oven_ding: ["Mechanical", "chuông lò (cũ)"],
-  step: ["Footstep", "bước nặng (cũ)"], step_small: ["Footstep", "bước nhỏ (cũ)"], step_soft: ["Footstep", "bước êm (cũ)"], n_step: ["Footstep", "tự sinh khi chân chạm đất"], n_step_soft: ["Footstep", "nhân vật nhẹ"],
+  step: ["Footstep", "bước nặng (cũ)"], step_small: ["Footstep", "bước nhỏ (cũ)"], step_soft: ["Footstep", "bước êm (cũ)"],   n_step: ["Footstep", "tự sinh khi chân chạm đất; theo `surface`"], n_step_soft: ["Footstep", "nhân vật nhẹ"],
   thud: ["Impact", "rơi (cũ)"], bonk: ["Impact", "cốc đầu kiểu hoạt hình"], land: ["Impact", "đáp (cũ)"], chop: ["Impact", "cắt"], n_thud: ["Impact", "đáp, va chạm mềm"], n_clap: ["Impact", "vỗ tay"],
   whoosh: ["Whoosh", "vút (cũ)"], n_whoosh: ["Whoosh", "lao, vung"], n_flap: ["Whoosh", "vỗ cánh"], n_takeoff: ["Whoosh", "cất cánh"], n_fall: ["Whoosh", "rơi"],
   pop: ["Pop", "pop (cũ)"], n_pop: ["Pop", "bật ra, mắt mở to"],

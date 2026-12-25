@@ -1,4 +1,6 @@
-// Scene segments rendered in parallel, cached by content hash, then concatenated and muxed.
+// Scene segments drawn by parallel Chrome workers, cached by content hash, then concatenated
+// and muxed. A frame depends only on its index, so the workers share the frames of one scene
+// and a single encoder takes them in order: the same bytes as one worker, with no seams.
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { once } from "node:events";
@@ -36,19 +38,88 @@ export function startEncoder(file, encoder, fps, options) {
   return {
     async write(buffer) {
       if (child.exitCode !== null) await done;
-      if (!child.stdin.write(buffer)) await Promise.race([once(child.stdin, "drain"), done]);
+      if (child.stdin.write(buffer)) return;
+      // A broken pipe means FFmpeg died: report why it did, not the pipe.
+      await Promise.race([once(child.stdin, "drain"), done]).catch(async (error) => {
+        await done;
+        throw error;
+      });
     },
     async end() { child.stdin.end(); await done; },
     abort() { child.kill(); },
   };
 }
 
-async function renderSegment(renderer, job, size, fps, encoder, fast) {
-  await renderer.load(job.path, size.width, size.height, fps);
+const RETRIES = 2;
+
+// One browser worker. It is opened on first use, and replaced when it dies or hangs.
+export function renderSlot(open = openRenderer) {
+  let renderer = null, loaded = null;
+  const close = async () => {
+    const old = renderer;
+    renderer = loaded = null;
+    await old?.close();
+  };
+  return {
+    async frame(path, i, size, fps) {
+      for (let attempt = 0; ; attempt++) {
+        try {
+          renderer ??= await open();
+          const key = `${path}|${size.width}x${size.height}@${fps}`;
+          if (loaded !== key) {
+            await renderer.load(path, size.width, size.height, fps);
+            loaded = key;
+          }
+          return await renderer.frame(i, "jpeg");
+        } catch (error) {
+          // A scene bug fails the same way again; a dead browser does not.
+          if ((renderer && !renderer.dead) || attempt >= RETRIES) throw error;
+          await close();
+        }
+      }
+    },
+    close,
+  };
+}
+
+// Draw frames 0..count-1 on every slot and hand them to `write` strictly in order. At most
+// a few frames per worker wait in memory.
+export async function drawInOrder(slots, path, count, size, fps, write) {
+  const ready = new Map(), waiting = [];
+  let next = 0, written = 0, failure, chain = Promise.resolve();
+  const wake = () => waiting.splice(0).forEach((ok) => ok());
+  const fail = (error) => { failure ??= error; wake(); };
+  const flush = () => (chain = chain.then(async () => {
+    while (!failure && ready.has(written)) {
+      await write(ready.get(written));
+      ready.delete(written++);
+      wake();
+    }
+  }).catch(fail));
+  await Promise.all(slots.map(async (slot) => {
+    try {
+      while (!failure && next < count) {
+        if (next - written >= slots.length * 4) {
+          await new Promise((ok) => waiting.push(ok));
+          continue;
+        }
+        const i = next++;
+        ready.set(i, await slot.frame(path, i, size, fps));
+        flush();
+      }
+    } catch (error) {
+      fail(error);
+    }
+  }));
+  await chain;
+  if (failure) throw failure;
+}
+
+export async function renderSegment(slots, job, size, fps, encoder, fast) {
   const partial = job.file.replace(/\.mp4$/, ".partial.mp4");
   const enc = startEncoder(partial, encoder, fps, { fast });
   try {
-    for (let i = 0; i < job.frames; i++) await enc.write(await renderer.frame(i, "jpeg"));
+    await drawInOrder(slots, job.path, job.frames, size, fps, (frame) => enc.write(frame));
     await enc.end();
   } catch (error) {
     enc.abort();
@@ -64,41 +135,36 @@ export function segmentJobs(episode, profile, encoder, fps) {
   if (!size) throw new Error(`unknown profile "${profile}" (${Object.keys(config.profiles).join(", ")})`);
   const dir = join(ROOT, "cache", "segments", episode.id, profile);
   return episode.scenes.map((s) => {
-    const key = JSON.stringify([size, fps, encoder, config.quality[encoder], s.frames]);
+    const key = JSON.stringify([size, fps, encoderArgs(encoder, fps, { fast: profile === "preview" }), s.frames]);
     const hash = sourceHash([s.path, join(ROOT, "src", "engine", "stage.js"), join(ROOT, "src", "player.html")], key);
     return { ...s, file: join(dir, `${s.name}-${hash}.mp4`), dir };
   });
 }
 
 async function renderJobs(jobs, size, fps, encoder, workers, fast, log) {
-  const queue = jobs.filter((j) => !existsSync(j.file)).sort((a, b) => b.frames - a.frames);
+  const queue = jobs.filter((j) => !existsSync(j.file));
   for (const j of jobs) if (!queue.includes(j)) log(`cached   ${j.name}`);
   if (!queue.length) return 0;
-  let failure;
-  const count = queue.length;
-  const worker = async () => {
-    const renderer = await openRenderer();
-    try {
-      for (let job; !failure && (job = queue.shift()); ) {
-        const t0 = performance.now();
-        await renderSegment(renderer, job, size, fps, encoder, fast);
-        log(`rendered ${job.name} ${job.frames}f in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
-      }
-    } catch (error) {
-      failure ??= error;
-    } finally {
-      await renderer.close();
+  const slots = Array.from({ length: workers }, () => renderSlot());
+  try {
+    for (const job of queue) {
+      const t0 = performance.now();
+      await renderSegment(slots, job, size, fps, encoder, fast);
+      log(`rendered ${job.name} ${job.frames}f in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
     }
-  };
-  await Promise.all(Array.from({ length: Math.min(workers, count) }, worker));
-  if (failure) throw failure;
-  return count;
+  } finally {
+    await Promise.all(slots.map((slot) => slot.close()));
+  }
+  return queue.length;
 }
 
-async function measureLoudness(wav) {
-  const { I, TP, LRA } = config.loudness;
+// An episode may set its own target, e.g. `"loudness": { "I": -23, "TP": -1.5 }`.
+async function measureLoudness(wav, override) {
+  const { I, TP, LRA } = { ...config.loudness, ...override };
   const { err } = await run(tools().ffmpeg, ["-hide_banner", "-i", wav, "-af", `loudnorm=I=${I}:TP=${TP}:LRA=${LRA}:print_format=json`, "-f", "null", "-"]);
   const m = JSON.parse(err.slice(err.lastIndexOf("{"), err.lastIndexOf("}") + 1));
+  // A deliberately silent film has no loudness to normalise.
+  if (!Number.isFinite(Number(m.input_i))) return "anull";
   return `loudnorm=I=${I}:TP=${TP}:LRA=${LRA}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
 }
 
@@ -112,7 +178,7 @@ export async function mux(episode, jobs, profile, fps) {
   writeFileSync(list, jobs.map((j) => `file '${j.file.slice(j.dir.length + 1)}'\n`).join(""));
   await run(tools().ffmpeg, [
     "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-i", wav,
-    "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", await measureLoudness(wav),
+    "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", await measureLoudness(wav, episode.loudness),
     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", file,
   ]);
   return file;

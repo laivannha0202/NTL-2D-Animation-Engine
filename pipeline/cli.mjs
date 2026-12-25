@@ -14,7 +14,7 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   sheet <episode> [--profile p]            contact sheet (4 frames per scene)
   preview <episode>                        fast 640x360 render
   render <episode> [--profile p] [--encoder e] [--workers n]
-  audio <episode>                          audio mix (WAV) only
+  audio <episode> [--stems]                audio mix (WAV) only, optionally one WAV per stem
   qa <episode> [--profile p]               automated checks
   motion <episode>                         per-actor continuity report (flags to review, not pass/fail)
   bench <episode>                          encoder and worker benchmark
@@ -27,7 +27,7 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
 
 const { values: opt, positionals: [command, ...args] } = parseArgs({
   allowPositionals: true,
-  options: { profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, json: { type: "boolean" } },
+  options: { profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, stems: { type: "boolean" }, json: { type: "boolean" } },
 });
 const need = (v, what) => { if (!v) throw new Error(`missing ${what}\n${USAGE}`); return v; };
 const safeName = (v) => { if (!/^[\w-]+$/.test(v)) throw new Error(`use letters, digits, - or _: ${v}`); return v; };
@@ -160,8 +160,16 @@ async function main() {
       const episode = await loadEpisode(need(args[0], "episode"), config.fps);
       mkdirSync(join(ROOT, "output"), { recursive: true });
       const file = join(ROOT, "output", `${episode.id}.wav`);
-      writeWav(file, mix(episode, episode.fps));
-      return console.log(file);
+      const master = mix(episode, episode.fps);
+      writeWav(file, master);
+      console.log(file);
+      if (!opt.stems) return;
+      for (const [name, stem] of Object.entries(master.stems)) {
+        const part = file.replace(/\.wav$/, `.stem-${name}.wav`);
+        writeWav(part, stem);
+        console.log(part);
+      }
+      return;
     }
     case "qa": {
       const { qa } = await import("./qa.mjs");

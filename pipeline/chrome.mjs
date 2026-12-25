@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, tools, lowPriority } from "./env.mjs";
 
+const TIMEOUT = 60000;
+
 export async function openRenderer() {
   const profile = mkdtempSync(join(tmpdir(), "anim-chrome-"));
   const child = lowPriority(spawn(tools().chrome, [
@@ -48,7 +50,15 @@ export async function openRenderer() {
   const send = (method, params = {}, sessionId) =>
     new Promise((ok, fail) => {
       if (dead) return fail(dead);
-      pending.set(++id, { ok, fail });
+      // A hung browser is as dead as a crashed one: fail everything and kill it.
+      const timer = setTimeout(() => {
+        die(new Error(`Chrome timed out on ${method}`));
+        child.kill();
+      }, TIMEOUT);
+      pending.set(++id, {
+        ok: (value) => { clearTimeout(timer); ok(value); },
+        fail: (error) => { clearTimeout(timer); fail(error); },
+      });
       child.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + "\0");
     });
 
@@ -81,6 +91,7 @@ export async function openRenderer() {
       await new Promise((ok) => setTimeout(ok, 50));
     }
     return {
+      get dead() { return Boolean(dead); },
       evaluate,
       load: (file, width, height, fps) =>
         evaluate(`window.loadScene(${JSON.stringify(pathToFileURL(file).href)}, ${width}, ${height}, ${fps})`),

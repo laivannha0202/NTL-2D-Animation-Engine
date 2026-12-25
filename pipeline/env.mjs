@@ -57,7 +57,11 @@ export function encoderArgs(encoder, fps, { fast = false } = {}) {
   const codec = encoder === "h264_qsv"
     ? ["-c:v", "h264_qsv", "-preset", fast ? "veryfast" : "medium", "-global_quality", String(q)]
     : ["-c:v", "libx264", "-preset", fast ? "veryfast" : "medium", "-crf", String(q)];
-  return ["-vf", `scale=out_color_matrix=bt709:out_range=tv,format=${pix}`, ...codec, "-g", String(fps * 2), ...color];
+  // The JPEG feed is tagged full-range BT.601, and frame tags override the output options:
+  // convert the matrix and range, then label the frames themselves. Canvas pixels are sRGB,
+  // which shares BT.709 primaries; they are labelled bt709 transfer, the usual web delivery.
+  const vf = `scale=out_color_matrix=bt709:out_range=tv,format=${pix},setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709`;
+  return ["-vf", vf, ...codec, "-g", String(fps * 2), ...color];
 }
 
 export function encoderWorks(encoder) {

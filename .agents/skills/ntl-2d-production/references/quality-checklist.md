@@ -1,7 +1,8 @@
 # Kiểm trước khi giao
 
 ## Máy kiểm
-- `npm run qa -- <id>` (cả `--profile vertical`): codec, frame, đen, hình đứng, nhảy cảnh, so frame nguồn, loudness, peak, đồng bộ track, chủ thể trong khung.
+- `npm run qa -- <id>` (cả `--profile vertical`): codec, metadata Rec.709, frame, đen, hình đứng, nhảy cảnh, so frame nguồn, loudness, đỉnh thật ≤ −1 dBTP, mono, đồng bộ track, chủ thể trong khung.
+- `npm run audio -- <id> --stems` khi cần nghe riêng từng lớp.
 - `npm run motion -- <id>`: xem từng cờ. `hand` lớn là cử chỉ nhanh có chủ ý hay giật; `limits` là pose ép ngoài giới hạn model sheet.
 - Sửa nhân vật (chỉ khi được duyệt): `npm run registry`, `npm run validate`, `npm run design`. Thêm act hoặc tiếng: `npm run catalog`, `npm test`.
 
@@ -13,8 +14,7 @@
 
 ## Âm thanh
 - Đối chiếu `output/*.cues.json` với sự kiện trên hình: đủ tiếng, không thừa, không chồng ở khoảnh khắc chính. Bước chân chỉ khi chạm đất.
-- Đỉnh thật ≤ −1 dBTP (QA hiện chỉ chặn trên −0,5: tự đọc số trong báo cáo).
-- QA không kiểm metadata màu: `ffprobe` phải thấy `color_primaries`, `color_transfer`, `color_space` đều `bt709`.
+- `surface` và `ambience` khớp với hình.
 
 ## Chỉ người kiểm được
 Chuyện, cảm xúc, độ mượt ở tốc độ thật, độ hài, nhịp dựng, giọng, nhạc và cân bằng: xem cả phim; thêm một lần tắt tiếng và một lần chỉ nghe (tai nghe, loa, điện thoại, mono). Đồng bộ track của QA không chứng minh tiếng khớp hành động.

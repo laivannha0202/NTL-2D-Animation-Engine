@@ -66,7 +66,7 @@ import { C } from "../../../src/story/comedy.js";
 | `A.extend` | Interaction | tay ống lồng vươn ra | `length = 250` | 2.5 | 2 | zipp | hands stretch antenna | n_servo |  | 3 |
 | `A.nibble` | Interaction | gặm miếng nhỏ |  | 2 | 1 | tất cả | hands tilt sy |  | không nhét đầy miệng | 1 |
 | `A.hug` | Interaction | ôm vào ngực |  | 2 | 1 | bruno | hands lean tilt puff |  |  | 1 |
-| `A.jump` | Jump | nhún, bật, tiếp đất bẹp | `height = 120, air = 0.55` | 0.9 | 2 | tất cả | lift sx sy |  |  | 14 |
+| `A.jump` | Jump | nhún, bật, tiếp đất bẹp | `height = 120, air = 0.55` | 0.9 | 2 | tất cả | lift sx sy |  |  | 15 |
 | `A.surprise` | Reaction | giật mình, nảy lên, giơ tay |  | 1.4 | 2 | tất cả | sx sy hands |  |  | 8 |
 | `A.rub` | Reaction | dụi mắt không tin |  | 1.2 | 1 | tất cả | hands blink sy tilt | n_cloth |  | 1 |
 | `A.blinks` | Reaction | chớp mắt ở mốc chọn (delayed reaction) | `...times` | 1.2 | 1 | tất cả | blink |  |  | 5 |

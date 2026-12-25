@@ -1,13 +1,18 @@
 # Audio library
 
-Toàn bộ âm thanh tổng hợp bằng code (`pipeline/sounds.mjs`, `foley.mjs`, `audio.mjs`): không mẫu ngoài, không phí, không vướng giấy phép. 48 kHz stereo, chuẩn hóa −16 LUFS khi ghép.
+Âm thanh tổng hợp bằng code (`pipeline/sounds.mjs`, `foley.mjs`, `space.mjs`, `audio.mjs`); file tự thu hoặc có giấy phép thay được từng tiếng. 48 kHz stereo, mặc định −16 LUFS khi ghép.
 
 ## Cách dùng
 
 - Ưu tiên tiếng tự sinh từ chuyển động: bước chân, tiếp đất, vỗ cánh, act (`A.*`, `C.*`), `fx`.
-- Tiếng còn lại: `sfx: [[giây, tên, { gain, rate, pan, dur }]]`, dùng cùng hằng số thời gian với chuyển động.
+- Tiếng còn lại: `sfx: [[giây, tên, { gain, rate, pan, dur, surface, weight }]]`, dùng cùng hằng số thời gian với chuyển động.
+- **Mặt đất:** `surface: "wood"` hoặc `[[giây, "tile"], …]` trong `scene()`: `grass soil wood tile concrete carpet metal water snow`. Bỏ trống thì theo `set`. Cân nặng nhân vật tự đổi tiếng bước.
+- **Không gian:** `ambience: "kitchen"` = tiếng nền + vang của chỗ đó (`kitchen living bedroom indoor workshop garden forest street outdoor`). Không khai báo thì không có tiếng nền, vang theo `set`.
+- **Nhạc:** chỉ phát khi khai báo. `music: [[giây, mood, bpm, { to, gain, fadeIn, fadeOut, duck }]]`; `to` dừng sớm để chừa khoảng lặng; `mood` có thể là file trong `src/assets/audio/music/`. Trong `episodes/<id>/episode.json`: `"music": false` tắt hết.
+- **Stem:** `vocal foley sfx ambience music`. `episode.json`: `"stems": { "music": { "gain": 0.6 hoặc [[giây, gain], …], "pan": 0, "mute": false, "solo": false } }`. `npm run audio -- <id> --stems` xuất từng stem. Đổi stem chỉ ghép lại tiếng, không dựng lại hình.
+- **File thay thế:** `src/assets/audio/voices/<id>.wav` (thêm bản: `<id>.2.wav`) hoặc `sfx/<id>.wav`; bắt buộc ghi `{ "source", "license" }` cho từng file trong `src/assets/audio/licenses.json`.
 - Tập dùng `"mix": "natural"`: chọn bộ `n_*`; tiếng ghi "(cũ)" thuộc bộ trộn mặc định.
-- `music: [[giây, mood, bpm]]` (`morning sneaky chase party suspense`), `ambience` (`kitchen garden indoor`). Không thêm khoá thì không có nhạc.
+- Mood: `morning sneaky chase party suspense`.
 
 Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Series Bible chưa quy định.
 
@@ -55,8 +60,8 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 | `stars` | Foley | 1.3 | 0.16 | — | sao quay |  |
 | `stomach` | Foley | 1.2 | 0.65 | bruno | bụng réo |  |
 | `success` | Foley | 1.6 | 0.5 | — | hoàn thành | chưa dùng |
-| `n_step` | Footstep | 0.18 | 0.74 | — | tự sinh khi chân chạm đất |  |
-| `n_step_soft` | Footstep | 0.18 | 0.26 | — | nhân vật nhẹ |  |
+| `n_step` | Footstep | 0.18 | 0.74 | — | tự sinh khi chân chạm đất; theo `surface` |  |
+| `n_step_soft` | Footstep | 0.18 | 0.23 | — | nhân vật nhẹ |  |
 | `step` | Footstep | 0.14 | 0.54 | — | bước nặng (cũ) |  |
 | `step_small` | Footstep | 0.07 | 0.23 | — | bước nhỏ (cũ) |  |
 | `step_soft` | Footstep | 0.12 | 0.29 | — | bước êm (cũ) | chưa dùng |
@@ -108,4 +113,4 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 | `whoosh` | Whoosh | 0.45 | 1.06 | — | vút (cũ) |  |
 <!-- catalog:end -->
 
-**Giới hạn:** giọng nhân vật là giọng tổng hợp đơn giản, chưa được người nghe đánh giá. Pipeline chưa nạp file âm thanh ngoài.
+**Giới hạn:** giọng nhân vật là giọng tổng hợp đơn giản, chưa được người nghe đánh giá (mỗi lần phát đổi nhẹ cao độ). Nhạc tổng hợp nằm giữa (mono); chưa có EQ hay compressor.

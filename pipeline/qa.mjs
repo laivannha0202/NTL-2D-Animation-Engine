@@ -70,6 +70,8 @@ export async function qa(id, { profile = "full", file } = {}) {
   const v = probe.streams.find((s) => s.codec_type === "video");
   const a = probe.streams.find((s) => s.codec_type === "audio");
   check("video codec", v?.codec_name === "h264" && v.pix_fmt === "yuv420p", `${v?.codec_name} ${v?.pix_fmt}`);
+  const colour = [v?.color_primaries, v?.color_transfer, v?.color_space, v?.color_range];
+  check("colour metadata", colour.join() === "bt709,bt709,bt709,tv", `primaries, transfer, matrix, range = ${colour.join(", ")}`);
   check("resolution", v?.width === size.width && v?.height === size.height, `${v?.width}x${v?.height}`);
   check("frame rate", v?.r_frame_rate === `${fps}/1`, v?.r_frame_rate);
   check("frame count", Number(v?.nb_read_frames) === episode.frames, `${v?.nb_read_frames}/${episode.frames}`);
@@ -134,11 +136,19 @@ export async function qa(id, { profile = "full", file } = {}) {
   const summary = vol.slice(vol.lastIndexOf("Summary:"));
   const lufs = Number(summary.match(/I:\s+(-?[\d.]+) LUFS/)?.[1]);
   const peak = Number(summary.match(/Peak:\s+(-?[\d.]+) dBFS/)?.[1]);
-  check("audio present and normalised", lufs > -20 && lufs < -13, `${lufs} LUFS`);
-  check("no clipping", peak <= -0.5, `true peak ${peak} dBFS`);
+  const target = { ...config.loudness, ...episode.loudness }.I;
+  const range = summary.match(/LRA:\s+(-?[\d.]+) LU/)?.[1];
+  check("audio present and normalised", lufs > target - 4 && lufs < target + 3, `${lufs} LUFS (target ${target}), range ${range} LU`);
+  check("no clipping", peak <= -1, `true peak ${peak} dBFS`);
 
-  // The natural mix always carries a garden bed, so silence there means a hole in the track.
-  if (episode.mix === "natural") {
+  // Downmixed to mono, identical channels read 3 LU lower and unrelated ones 6; much more
+  // than that means the two sides cancel each other.
+  const mono = (await ff(["-i", file, "-vn", "-af", "pan=mono|c0=0.5*c0+0.5*c1,ebur128", "-f", "null", "-"])).err;
+  const folded = Number(mono.slice(mono.lastIndexOf("Summary:")).match(/I:\s+(-?[\d.]+) LUFS/)?.[1]);
+  check("mono compatible", lufs - folded <= 7, `${(lufs - folded).toFixed(1)} LU drop`);
+
+  // Where every scene declares a room tone, silence means a hole in the track.
+  if (episode.scenes.every(({ scene }) => scene.ambience)) {
     const quiet = (await ff(["-i", file, "-vn", "-af", "silencedetect=n=-60dB:d=1", "-f", "null", "-"])).err;
     const holes = numbers(quiet, /silence_start: ([\d.]+)/g);
     check("no dead air", !holes.length, holes.length ? `silence at ${holes.join(", ")}s` : "none >= 1s");
