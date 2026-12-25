@@ -1,11 +1,40 @@
 ---
 name: ntl-2d-production
-description: Sản xuất tập hoặc cảnh hoạt hình 2D không lời bằng engine NTL-2D (ý tưởng, kịch bản, storyboard, shot list, cảnh, âm thanh, hài, render, QA, xuất video). Dùng khi làm hoặc sửa tập phim, cảnh, gag; không dùng cho việc sửa engine.
+description: Sản xuất phim, tập, cảnh hoạt hình 2D bằng engine NTL-2D theo NTL-2D Universal Production Standard (ý tưởng, kịch bản, storyboard, shot list, diễn xuất, âm thanh, render, QA, nghiệm thu). Dùng khi làm hoặc sửa phim, series, tập, cảnh, gag; không dùng cho việc sửa engine.
 ---
 
-# Sản xuất phim hoạt hình không lời
+# NTL-2D Universal Production Standard
 
-`AGENTS.md` và `SERIES_BIBLE.md` là luật; skill này chỉ nói làm thế nào.
+Bản nháp: chưa phim nào được người dùng nghiệm thu theo chuẩn này. Đây là tiêu chí nội bộ, không phải chứng nhận.
+`AGENTS.md` và Series Bible của dự án là luật; skill này là chuẩn chung và cách làm.
+
+## Tầng quy tắc
+
+Chuẩn chung (skill này) → hồ sơ thể loại → Series Bible → Character Bible → storyboard của tập → hồ sơ xuất bản (`config/render.json`, `episodes/<id>/episode.json`). Lời thoại, nhạc, hài, phong cách, fps, tỷ lệ khung là lựa chọn của dự án; đừng đưa tên nhân vật, cốt truyện hay số shot vào chuẩn chung. Tầng dưới được cụ thể hoá, không được bỏ an toàn, bản quyền hay cổng duyệt.
+
+| Thể loại | Trọng tâm |
+|---|---|
+| Hài | quy tắc ba, leo thang, đảo ngược, double take, khoảng lặng; `skill://ntl-2d-production/references/comedy-timing.md` |
+| Phiêu lưu | khám phá, không gian rõ, giữ hướng màn hình, đà, hồi hộp |
+| Cảm xúc | diễn tiết chế, khoảng giữ có nghĩa, máy ít động |
+| Giáo dục | thông tin đúng, phân cấp thị giác, nhịp đủ để hiểu |
+| Thiếu nhi, gia đình | hành động rõ, hài an toàn, cảm xúc dễ đọc |
+
+## Chuẩn chung
+
+- **Chuyện:** có động cơ, mục tiêu, xung đột, leo thang, bước ngoặt, cao trào, kết có dư âm (cấu trúc co theo thể loại). Mỗi shot có mục đích, mỗi hành động có nguyên nhân và hậu quả.
+- **Diễn:** thấy → nghĩ → quyết → lấy đà → làm → phản ứng → hồi phục. Mắt đi trước đầu, đầu trước thân. Đứng yên có chủ ý được phép.
+- **Hoạt:** 12 nguyên lý dùng khi phục vụ cảnh; key pose, timing, spacing trước hiệu ứng. Không dùng hiệu ứng hay compositing để che lỗi rig.
+- **Máy quay, dựng:** mỗi cắt và mỗi chuyển động máy có lý do; giữ hướng màn hình và eyeline; khung dọc được dàn lại, không crop.
+- **Hình:** nhân vật nổi trên nền, giữ màu nhận diện; đạo cụ không đổi chỗ vô lý giữa các shot; lập color script (một màu chủ và hướng sáng cho mỗi cảnh) trong storyboard.
+- **Âm thanh:** lên kế hoạch từ storyboard (giọng, foley, SFX, môi trường, nhạc nếu có). Cue lấy từ sự kiện chuyển động; lệch hành động tối đa khoảng 1 frame trừ khi cố ý. Một âm chính tại mỗi khoảnh khắc; chừa khoảng lặng.
+- **Xuất bản:** 48 kHz stereo, AAC, H.264, Rec.709. Loudness đo theo ITU-R BS.1770: video online −16 đến −14 LUFS, đỉnh thật ≤ −1 dBTP; phát sóng theo yêu cầu đài (EBU R128: −23 LUFS, −1 dBTP).
+- **Bản quyền, bảo mật:** asset tự tạo hoặc có giấy phép ghi rõ; không nhái giọng người thật hay nhân vật có chủ; không đưa khoá, token vào repo.
+
+## Cổng duyệt
+
+1. Brief và ý tưởng. 2. Storyboard. 3. Animatic (timing, âm tạm). 4. Người xem và nghe bản render ở tốc độ thật.
+Engine không tự chặn: dừng lại chờ người dùng ở mỗi cổng, trừ khi dự án cấu hình khác. Tài nguyên đã duyệt được dùng lại, không làm lại.
 
 ## Đọc gì (chỉ khi tới bước đó)
 
@@ -30,8 +59,8 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 
 ## Luồng
 
-1. Ý tưởng → nhịp → người dùng duyệt nếu là tập mới.
-2. `npm run new -- <id>`; điền `episodes/<id>/storyboard.js`; `npm run storyboard -- <id>`.
+1. Brief → ý tưởng → nhịp → **duyệt** nếu là tập mới.
+2. `npm run new -- <id>`; điền `episodes/<id>/storyboard.js`; `npm run storyboard -- <id>` → **duyệt** storyboard và animatic.
 3. Dựng từng cảnh: `npm run scene -- <id> <tên>`. Chọn act và đạo cụ có sẵn trước khi viết pose mới.
 4. `npm run sheet -- <id>` (và `--profile vertical`), `npm run motion -- <id>` (cột `foot slide` phải bằng 0 với `motion: 3`).
 5. `npm run render -- <id>`, `npm run qa -- <id>`.
@@ -39,9 +68,26 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 
 ## Bất biến
 
-- Không lời; chuyện hiểu được khi tắt tiếng.
+- Theo Series Bible về lời thoại, nhạc, an toàn. Phim không lời phải hiểu được khi tắt tiếng.
 - Không sửa nhân vật, `CHARACTER_LOCK.json`; không vẽ lại nhân vật trong tập.
 - Một hằng số thời gian cho hình và tiếng; tiếng từ act, bước, `fx` là tự sinh.
 - Không `Math.random`, `Date`, state giữa frame.
 - Chỉ thêm nhân vật khi chuyện cần. Một agent làm một cảnh.
 - Không render lại cả tập đã duyệt, không commit, không push khi chưa được yêu cầu.
+
+## Hiệu năng và token
+
+- Render, âm thanh, encode, QA, test là việc của máy: không gọi AI cho frame hay việc code làm chính xác được.
+- Sửa cảnh nào dựng cảnh đó (`npm run scene`, `sheet`); `render` tự dùng cache theo cảnh. Không `clean` hay dựng lại cả tập khi không cần.
+- Song song theo **cảnh**: một cảnh dài chỉ dùng 1 worker. Chia phim thành nhiều cảnh vừa phải theo nhịp kể.
+- Số worker lấy từ `npm run bench -- <id>` (ghi `cache/bench.json`); đo lại khi đổi engine, driver hoặc máy. Encoder: Quick Sync, dự phòng libx264. Không đổi driver.
+- Đọc đúng phần cần: tra catalog bằng grep, không nạp lại file chưa đổi, xem một contact sheet thay vì video.
+- Việc tra cứu, sửa dữ liệu lặp lại giao model rẻ; ý tưởng, đạo diễn, lỗi khó dùng model mạnh. Một việc một agent.
+- Chỉ nêu số tiết kiệm đã đo; token trước/sau chưa đo.
+
+## Giới hạn engine (tính vào storyboard)
+
+- `"mix": "natural"`: bước chân luôn là tiếng cỏ, vang luôn là "vườn"; môi trường `kitchen`/`indoor` im lặng; không có `music` ở mọi cảnh thì vẫn tự thêm nền vườn **và nhạc đệm**. Cảnh trong nhà hoặc phim không nhạc: chưa đáp ứng, báo người dùng.
+- Giọng là tổng hợp, mỗi tiếng chỉ một bản (đổi nhẹ được bằng `rate`); chưa nạp file âm thanh; không có stem hay bus riêng.
+- Không có ràng buộc tay–đạo cụ, va chạm vật lý, mưa, on-twos, dissolve, bóng đổ theo hướng sáng, vùng an toàn chữ/UI.
+- `motion: 3` không khoá chân cho ZIPP và PIPO đang bay.

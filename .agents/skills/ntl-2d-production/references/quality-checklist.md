@@ -11,5 +11,14 @@
 - Hiệu ứng không che nhân vật; khung dọc không cắt người.
 - An toàn trẻ em theo bảng trong `SERIES_BIBLE.md`.
 
+## Âm thanh
+- Đối chiếu `output/*.cues.json` với sự kiện trên hình: đủ tiếng, không thừa, không chồng ở khoảnh khắc chính. Bước chân chỉ khi chạm đất.
+- Đỉnh thật ≤ −1 dBTP (QA hiện chỉ chặn trên −0,5: tự đọc số trong báo cáo).
+- QA không kiểm metadata màu: `ffprobe` phải thấy `color_primaries`, `color_transfer`, `color_space` đều `bt709`.
+
 ## Chỉ người kiểm được
-Độ mượt ở tốc độ thật, độ hài, giọng và cân bằng âm thanh. Đồng bộ track của QA không chứng minh tiếng khớp hành động; tiếng khớp nhờ sinh từ cùng dữ liệu chuyển động.
+Chuyện, cảm xúc, độ mượt ở tốc độ thật, độ hài, nhịp dựng, giọng, nhạc và cân bằng: xem cả phim; thêm một lần tắt tiếng và một lần chỉ nghe (tai nghe, loa, điện thoại, mono). Đồng bộ track của QA không chứng minh tiếng khớp hành động.
+Agent không nghe được và không xem liên tục được thì phải nói rõ, không coi QA pass là nghiệm thu.
+
+## Chấm điểm (nội bộ, 100)
+Chuyện 15, diễn xuất 15, hoạt hình 20, mỹ thuật 10, máy quay và dựng 10, thiết kế âm thanh 15, phối và đồng bộ 10, nhất quán kỹ thuật 5. Mục tiêu 90. Chỉ chấm mục đã quan sát; lỗi nghiêm trọng (an toàn, bản quyền, hỏng hình/tiếng, không hiểu chuyện) là không đạt dù tổng cao.

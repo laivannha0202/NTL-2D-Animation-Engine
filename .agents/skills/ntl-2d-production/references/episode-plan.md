@@ -1,10 +1,10 @@
 # Kế hoạch một tập (dưới 5 phút)
 
 ## Kịch bản
-`episodes/<id>/<CODE>_SCRIPT.md`: mỗi cảnh một đoạn chỉ tả điều nhìn thấy. Cấu trúc: mở đầu yên bình → sự cố → leo thang → đảo ngược → cả nhóm hợp tác → cú hài cuối. Mỗi nhịp 3–20 s; tập 4 phút khoảng 8–12 cảnh. Mẫu đã dựng: `episodes/s01e01/S01E01_SCRIPT.md`.
+`episodes/<id>/<CODE>_SCRIPT.md`: mỗi cảnh một đoạn tả điều nhìn thấy (và lời thoại, nếu dự án có). Cấu trúc và độ dài theo Series Bible và thể loại. Mẫu đã dựng: `episodes/s01e01/S01E01_SCRIPT.md`.
 
 ## storyboard.js (nguồn duy nhất của shot list, timeline, bảng, animatic)
-Mỗi shot: `purpose` (mục đích kể chuyện), `actors` (ai, ở đâu, `face`, `act`), `action`, `gaze`, `secondary`, `cam`/`to`/`move`, `sfx`, `dur`, `beat`. Điểm đầu và cuối do `timeline()` tính.
+Mỗi shot: `purpose` (mục đích kể chuyện), `actors` (ai, ở đâu, `face`, `act`), `action`, `gaze`, `secondary`, `cam`/`to`/`move`, `sfx`, `dur`, `beat`. Điểm đầu và cuối do `timeline()` tính. Ghi thêm trong `action` khi cần: đạo cụ đang ở đâu, chuyển cảnh, màu và hướng sáng.
 
 ## Tệp của một tập
 | Tệp | Nội dung |
