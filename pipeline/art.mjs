@@ -1,11 +1,11 @@
-// Still artwork from episodes/<id>/art/: thumbnail and poster PNGs.
+// Still artwork from episodes/<id>/art/: thumbnail, poster and Shorts cover PNGs.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, config } from "./env.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { loadEpisode } from "./episode.mjs";
 
-const SIZES = { thumbnail: [1280, 720], poster: [1080, 1620] };
+const SIZES = { thumbnail: [1280, 720], poster: [1080, 1620], shorts: [2160, 3840] };
 
 export async function art(id) {
   const episode = await loadEpisode(id, config.fps);
@@ -24,6 +24,6 @@ export async function art(id) {
   } finally {
     await renderer.close();
   }
-  if (!files.length) throw new Error(`${id}: no art/thumbnail.js or art/poster.js`);
+  if (!files.length) throw new Error(`${id}: no art/thumbnail.js, art/poster.js or art/shorts.js`);
   return files;
 }

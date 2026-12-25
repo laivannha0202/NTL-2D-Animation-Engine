@@ -23,7 +23,7 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   registry                                 regenerate ASSET_REGISTRY.json
   catalog [--json]                         regenerate animation and audio catalogs
   storyboard <episode>                     shot list, timeline, boards and animatic
-  art <episode>                            thumbnail and poster PNGs from episodes/<id>/art/
+  art <episode>                            thumbnail, poster, Shorts cover PNGs from episodes/<id>/art/
   clean [--all]                            drop stale cached segments (--all: whole cache)`;
 
 const { values: opt, positionals: [command, ...args] } = parseArgs({

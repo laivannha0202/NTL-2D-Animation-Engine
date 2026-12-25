@@ -15,7 +15,7 @@
 
 Tập Chestnut Valley Pals: viết `episodes/<id>/storyboard.js`, chạy `npm run storyboard -- <id>` để sinh shot list, timeline, bảng và animatic (`<id>-animatic`). Âm thanh: `AUDIO_LIBRARY.md`; chuyển động: `ANIMATION_LIBRARY.md`.
 
-Cảnh nhiều nhân vật: dùng `scene()` của `src/story/director.js` (cast, shots, `see`); tiếng bước chân, máy bám và kiểm tra "không mất nhân vật" suy ra từ cùng dữ liệu. `episode.json` có `filename` thì video ra `<filename>-FULL.mp4` / `-VERTICAL.mp4`. Khi đã có `episode.json`, `storyboard` sinh thêm `*_FINAL_SHOT_LIST.json`, `*_FINAL_STORYBOARD.md` từ cảnh đã dựng (mô tả shot ở `shot-notes.json`). Thumbnail, poster: `art/*.js`, `npm run art -- <id>`.
+Cảnh nhiều nhân vật: dùng `scene()` của `src/story/director.js` (cast, shots, `see`); tiếng bước chân, máy bám và kiểm tra "không mất nhân vật" suy ra từ cùng dữ liệu. `episode.json` có `filename` thì video ra `<filename>-FULL.mp4` / `-VERTICAL.mp4`. Khi đã có `episode.json`, `storyboard` sinh thêm `*_FINAL_SHOT_LIST.json`, `*_FINAL_STORYBOARD.md` từ cảnh đã dựng (mô tả shot ở `shot-notes.json`). Thumbnail, poster, bìa Shorts (`shorts.js`): `art/*.js`, `npm run art -- <id>`.
 
 `npm run audio -- ep002` chỉ tạo WAV. `npm run clean` xoá segment cũ, `clean -- --all` xoá toàn bộ cache.
 Lỗi giữa chừng: chạy lại `render`; cảnh đã xong được giữ.
