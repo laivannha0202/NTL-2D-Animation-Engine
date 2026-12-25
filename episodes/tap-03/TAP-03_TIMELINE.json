@@ -1,0 +1,76 @@
+{
+  "episode": "TAP-03",
+  "fps": 30,
+  "duration": 62.9,
+  "frames": 1887,
+  "scenes": [
+    {
+      "id": "s01",
+      "name": "Bong bóng ngủ",
+      "start": 0,
+      "end": 11.5,
+      "music": "sneaky",
+      "ambience": "living",
+      "shots": [
+        "s01-01",
+        "s01-02",
+        "s01-03"
+      ]
+    },
+    {
+      "id": "s02",
+      "name": "Chồng sách",
+      "start": 11.5,
+      "end": 24.4,
+      "music": "suspense",
+      "ambience": "living",
+      "shots": [
+        "s02-01",
+        "s02-02",
+        "s02-03",
+        "s02-04"
+      ]
+    },
+    {
+      "id": "s03",
+      "name": "Gấu bay",
+      "start": 24.4,
+      "end": 36.4,
+      "music": "chase",
+      "ambience": "living",
+      "shots": [
+        "s03-01",
+        "s03-02",
+        "s03-03"
+      ]
+    },
+    {
+      "id": "s04",
+      "name": "Đừng mổ!",
+      "start": 36.4,
+      "end": 48.4,
+      "music": "suspense",
+      "ambience": "living",
+      "shots": [
+        "s04-01",
+        "s04-02",
+        "s04-03",
+        "s04-04"
+      ]
+    },
+    {
+      "id": "s05",
+      "name": "Tách!",
+      "start": 48.4,
+      "end": 62.9,
+      "music": "morning",
+      "ambience": "living",
+      "shots": [
+        "s05-01",
+        "s05-02",
+        "s05-03",
+        "s05-04"
+      ]
+    }
+  ]
+}

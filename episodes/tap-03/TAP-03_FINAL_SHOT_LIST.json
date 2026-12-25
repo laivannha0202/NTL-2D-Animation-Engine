@@ -1,0 +1,749 @@
+[
+  {
+    "shotId": "s01-01",
+    "sceneId": "s01-bong-bong",
+    "start": 0,
+    "end": 3,
+    "duration": 3,
+    "action": "Bruno ngủ say; bong bóng ở mũi phồng to rồi xẹp theo tiếng ngáy.",
+    "camera": {
+      "from": {
+        "x": 740,
+        "y": 545,
+        "zoom": 2.5
+      },
+      "to": {
+        "x": 740,
+        "y": 545,
+        "zoom": 2.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 740,
+        "w": 470,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 740,
+        "w": 470,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "bruno_snore"
+    ]
+  },
+  {
+    "shotId": "s01-02",
+    "sceneId": "s01-bong-bong",
+    "start": 3,
+    "end": 6.5,
+    "duration": 3.5,
+    "action": "Mimi rón rén đi vào, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
+    "camera": {
+      "from": {
+        "x": 900,
+        "y": 640,
+        "zoom": 1.35
+      },
+      "to": {
+        "x": 900,
+        "y": 640,
+        "zoom": 1.35
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 880,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 880,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "mimi"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "mimi_ooh"
+    ]
+  },
+  {
+    "shotId": "s01-03",
+    "sceneId": "s01-bong-bong",
+    "start": 6.5,
+    "end": 11.5,
+    "duration": 5,
+    "action": "Zipp lao vào kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
+    "camera": {
+      "from": {
+        "x": 1080,
+        "y": 640,
+        "zoom": 1.3
+      },
+      "to": {
+        "x": 1080,
+        "y": 640,
+        "zoom": 1.3
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1130,
+        "w": 780,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1130,
+        "w": 780,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "mimi",
+      "zipp"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "zipp_beep",
+      "n_motor",
+      "stretch",
+      "n_skid"
+    ]
+  },
+  {
+    "shotId": "s02-01",
+    "sceneId": "s02-chong-sach",
+    "start": 11.5,
+    "end": 15,
+    "duration": 3.5,
+    "action": "Pipo bay vào đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
+    "camera": {
+      "from": {
+        "x": 1200,
+        "y": 660,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 1200,
+        "y": 660,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1310,
+        "w": 780,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1310,
+        "w": 780,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "mimi",
+      "zipp",
+      "pipo"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "pipo_tweet",
+      "pipo_mimic",
+      "stretch",
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s02-02",
+    "sceneId": "s02-chong-sach",
+    "start": 15,
+    "end": 19.5,
+    "duration": 4.5,
+    "action": "Chồng sách nghiêng trái, nghiêng phải; Mimi ôm, Zipp vươn tay đỡ. Vừa kịp đứng yên!",
+    "camera": {
+      "from": {
+        "x": 1240,
+        "y": 670,
+        "zoom": 1.5
+      },
+      "to": {
+        "x": 1240,
+        "y": 670,
+        "zoom": 1.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1440,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1440,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "mimi",
+      "zipp"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "n_servo",
+      "n_squeak",
+      "mimi_ooh"
+    ]
+  },
+  {
+    "shotId": "s02-03",
+    "sceneId": "s02-chong-sach",
+    "start": 19.5,
+    "end": 22,
+    "duration": 2.5,
+    "action": "Zipp mừng quá kêu 'xong!': cả chồng sách đổ RẦM. Ba bạn nhắm tịt mắt.",
+    "camera": {
+      "from": {
+        "x": 1080,
+        "y": 640,
+        "zoom": 1.25
+      },
+      "to": {
+        "x": 1080,
+        "y": 640,
+        "zoom": 1.25
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1300,
+        "w": 800,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1300,
+        "w": 800,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "mimi",
+      "zipp"
+    ],
+    "soundCues": [
+      "zipp_done"
+    ]
+  },
+  {
+    "shotId": "s02-04",
+    "sceneId": "s02-chong-sach",
+    "start": 22,
+    "end": 24.4,
+    "duration": 2.4,
+    "action": "Bruno không tỉnh, còn hít một hơi thật sâu: bong bóng phình khổng lồ.",
+    "camera": {
+      "from": {
+        "x": 760,
+        "y": 510,
+        "zoom": 1.7
+      },
+      "to": {
+        "x": 760,
+        "y": 510,
+        "zoom": 1.7
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 740,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 740,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "stretch"
+    ]
+  },
+  {
+    "shotId": "s03-01",
+    "sceneId": "s03-gau-bay",
+    "start": 24.4,
+    "end": 27.4,
+    "duration": 3,
+    "action": "Bong bóng nhấc mông Bruno khỏi ghế: gấu bay lên như quả bóng!",
+    "camera": {
+      "from": {
+        "x": 740,
+        "y": 490,
+        "zoom": 1.22
+      },
+      "to": {
+        "x": 740,
+        "y": 490,
+        "zoom": 1.22
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 720,
+        "w": 800,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 720,
+        "w": 800,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "whistle",
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s03-02",
+    "sceneId": "s03-gau-bay",
+    "start": 27.4,
+    "end": 29.4,
+    "duration": 2,
+    "action": "Mimi và Zipp từ từ ngước lên, mắt tròn xoe.",
+    "camera": {
+      "from": {
+        "x": 1270,
+        "y": 640,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 1270,
+        "y": 640,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1270,
+        "w": 560,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 1270,
+        "w": 560,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "mimi",
+      "zipp"
+    ],
+    "soundCues": [
+      "mimi_ooh",
+      "zipp_beep",
+      "n_pop"
+    ]
+  },
+  {
+    "shotId": "s03-03",
+    "sceneId": "s03-gau-bay",
+    "start": 29.4,
+    "end": 36.4,
+    "duration": 7,
+    "action": "Bruno trôi ngang phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu về ghế như dắt bóng bay.",
+    "camera": {
+      "from": {
+        "x": 900,
+        "y": 510,
+        "zoom": 1.1
+      },
+      "to": {
+        "x": 900,
+        "y": 510,
+        "zoom": 1.1
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 1130,
+        "w": 860,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 830.05,
+        "w": 860,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "zipp"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "n_servo",
+      "n_squeak",
+      "stretch",
+      "n_motor",
+      "n_skid"
+    ]
+  },
+  {
+    "shotId": "s04-01",
+    "sceneId": "s04-dung-mo",
+    "start": 36.4,
+    "end": 39.4,
+    "duration": 3,
+    "action": "Pipo mê đồ lấp lánh: mắt sáng lên, bay tới sát bong bóng.",
+    "camera": {
+      "from": {
+        "x": 860,
+        "y": 470,
+        "zoom": 1.18
+      },
+      "to": {
+        "x": 860,
+        "y": 470,
+        "zoom": 1.18
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 880,
+        "w": 840,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 929.96,
+        "w": 840,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "pipo"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "n_sparkle",
+      "pipo_tweet",
+      "n_alert",
+      "n_pop"
+    ]
+  },
+  {
+    "shotId": "s04-02",
+    "sceneId": "s04-dung-mo",
+    "start": 39.4,
+    "end": 43,
+    "duration": 3.6,
+    "action": "Mỏ tiến lại thật chậm… Mimi và Zipp lắc đầu lia lịa. Pipo dừng, gật đầu, quay đi. Phù!",
+    "camera": {
+      "from": {
+        "x": 930,
+        "y": 500,
+        "zoom": 1.25
+      },
+      "to": {
+        "x": 930,
+        "y": 500,
+        "zoom": 1.25
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 900,
+        "w": 780,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 900,
+        "w": 780,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "pipo",
+      "mimi",
+      "zipp"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "mimi_ooh"
+    ]
+  },
+  {
+    "shotId": "s04-03",
+    "sceneId": "s04-dung-mo",
+    "start": 43,
+    "end": 44.8,
+    "duration": 1.8,
+    "action": "Pipo quay lưng, cái đuôi quệt nhẹ vào bong bóng… BỐP!",
+    "camera": {
+      "from": {
+        "x": 930,
+        "y": 320,
+        "zoom": 1.9
+      },
+      "to": {
+        "x": 930,
+        "y": 320,
+        "zoom": 1.9
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 975,
+        "w": 640,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 975,
+        "w": 640,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "pipo"
+    ],
+    "soundCues": [
+      "pipo_sing",
+      "n_pop",
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s04-04",
+    "sceneId": "s04-dung-mo",
+    "start": 44.8,
+    "end": 48.4,
+    "duration": 3.6,
+    "action": "Bruno rơi êm xuống ghế, nảy tưng hai cái… vẫn ngủ khò, bong bóng bé xíu lại hiện ra.",
+    "camera": {
+      "from": {
+        "x": 820,
+        "y": 600,
+        "zoom": 1.3
+      },
+      "to": {
+        "x": 820,
+        "y": 600,
+        "zoom": 1.3
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 780,
+        "w": 800,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 780,
+        "w": 800,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "mimi",
+      "zipp"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "n_fall",
+      "n_spring",
+      "n_pop"
+    ]
+  },
+  {
+    "shotId": "s05-01",
+    "sceneId": "s05-tach",
+    "start": 48.4,
+    "end": 52.4,
+    "duration": 4,
+    "action": "Ba bạn mệt lử, ngồi tựa vào nhau trước ghế rồi ngủ luôn. Yên lặng tuyệt đối.",
+    "camera": {
+      "from": {
+        "x": 900,
+        "y": 690,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 900,
+        "y": 690,
+        "zoom": 1.45
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 880,
+        "w": 800,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 880,
+        "w": 800,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "mimi",
+      "zipp",
+      "pipo"
+    ],
+    "soundCues": [
+      "bruno_snore",
+      "mimi_ooh",
+      "n_motor"
+    ]
+  },
+  {
+    "shotId": "s05-02",
+    "sceneId": "s05-tach",
+    "start": 52.4,
+    "end": 55,
+    "duration": 2.6,
+    "action": "Bong bóng tí hon của Pipo nổ 'tách' bé xíu: Bruno mở bừng mắt!",
+    "camera": {
+      "from": {
+        "x": 900,
+        "y": 650,
+        "zoom": 1.8
+      },
+      "to": {
+        "x": 900,
+        "y": 650,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 860,
+        "w": 780,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 860,
+        "w": 780,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "pipo"
+    ],
+    "soundCues": [
+      "n_tick",
+      "bruno_gasp",
+      "n_pop"
+    ]
+  },
+  {
+    "shotId": "s05-03",
+    "sceneId": "s05-tach",
+    "start": 55,
+    "end": 59,
+    "duration": 4,
+    "action": "Bruno vươn vai sảng khoái, thấy ba bạn đang ngủ, mỉm cười, đưa tay lên miệng: suỵt.",
+    "camera": {
+      "from": {
+        "x": 860,
+        "y": 660,
+        "zoom": 1.5
+      },
+      "to": {
+        "x": 860,
+        "y": 660,
+        "zoom": 1.5
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 860,
+        "w": 760,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 860,
+        "w": 760,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "mimi",
+      "zipp"
+    ],
+    "soundCues": [
+      "bruno_yum",
+      "bruno_hmm"
+    ]
+  },
+  {
+    "shotId": "s05-04",
+    "sceneId": "s05-tach",
+    "start": 59,
+    "end": 62.9,
+    "duration": 3.9,
+    "action": "Bụng Bruno réo ẦM ẦM: ba bạn bật dậy! Bruno cười trừ, xoa bụng. Khung hình khép tròn.",
+    "camera": {
+      "from": {
+        "x": 860,
+        "y": 660,
+        "zoom": 1.45
+      },
+      "to": {
+        "x": 760.05,
+        "y": 640.01,
+        "zoom": 1.8
+      }
+    },
+    "verticalCamera": {
+      "from": {
+        "x": 860,
+        "w": 780,
+        "anchor": 0.66
+      },
+      "to": {
+        "x": 860,
+        "w": 780,
+        "anchor": 0.66
+      }
+    },
+    "onScreen": [
+      "bruno",
+      "mimi",
+      "zipp"
+    ],
+    "soundCues": [
+      "stomach",
+      "zipp_alert",
+      "mimi_ooh",
+      "n_tweet",
+      "bruno_oh",
+      "n_chime"
+    ]
+  }
+]

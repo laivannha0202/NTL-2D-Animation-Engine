@@ -1,0 +1,9 @@
+{
+  "title": "Tập 3 – Suỵt! Gấu Đang Ngủ",
+  "mix": "natural",
+  "fps": 30,
+  "scenes": [
+    "s01-bong-bong", "s02-chong-sach", "s03-gau-bay", "s04-dung-mo", "s05-tach"
+  ],
+  "endcard": true
+}

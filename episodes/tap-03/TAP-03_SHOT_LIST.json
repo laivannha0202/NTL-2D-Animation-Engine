@@ -1,0 +1,623 @@
+[
+  {
+    "shotId": "s01-01",
+    "sceneId": "s01",
+    "start": 0,
+    "end": 3,
+    "duration": 3,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        740,
+        545,
+        2.5
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640",
+    "characterActions": "Bruno ngủ say; bong bóng ở mũi phồng to rồi xẹp theo tiếng ngáy.",
+    "facialExpressions": "BRUNO: normal",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "bruno_hmm"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno ngủ say; bong bóng ở mũi phồng to rồi xẹp theo tiếng ngáy.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "Mở màn bằng hình lạ"
+  },
+  {
+    "shotId": "s01-02",
+    "sceneId": "s01",
+    "start": 3,
+    "end": 6.5,
+    "duration": 3.5,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        640,
+        1.35
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; MIMI x=1450→1090",
+    "characterActions": "Mimi rón rén đi vào, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
+    "facialExpressions": "BRUNO: normal; MIMI: happy",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "mimi_ooh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Mimi rón rén đi vào, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s01-03",
+    "sceneId": "s01",
+    "start": 6.5,
+    "end": 11.5,
+    "duration": 5,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1080,
+        640,
+        1.3
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; MIMI x=1080; ZIPP x=1750→1280",
+    "characterActions": "Zipp lao vào kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
+    "facialExpressions": "BRUNO: normal; MIMI: scared; ZIPP: happy",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "zipp_beep",
+      "n_skid",
+      "zipp_beep"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Zipp lao vào kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-01",
+    "sceneId": "s02",
+    "start": 11.5,
+    "end": 15,
+    "duration": 3.5,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1200,
+        660,
+        1.45
+      ],
+      "to": null
+    },
+    "characterPositions": "MIMI x=1040; ZIPP x=1230; PIPO x=1440",
+    "characterActions": "Pipo bay vào đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
+    "facialExpressions": "MIMI: scared; ZIPP: surprised; PIPO: happy",
+    "background": "living",
+    "props": [
+      "stack"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "pipo_tweet",
+      "pipo_mimic"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Pipo bay vào đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-02",
+    "sceneId": "s02",
+    "start": 15,
+    "end": 19.5,
+    "duration": 4.5,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1240,
+        670,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "MIMI x=1330; ZIPP x=1560; PIPO x=1440",
+    "characterActions": "Chồng sách nghiêng trái, nghiêng phải; Mimi ôm, Zipp vươn tay đỡ. Vừa kịp đứng yên!",
+    "facialExpressions": "MIMI: panic; ZIPP: panic; PIPO: surprised",
+    "background": "living",
+    "props": [
+      "stack"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "n_servo",
+      "stretch"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Chồng sách nghiêng trái, nghiêng phải; Mimi ôm, Zipp vươn tay đỡ. Vừa kịp đứng yên!",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-03",
+    "sceneId": "s02",
+    "start": 19.5,
+    "end": 22,
+    "duration": 2.5,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1080,
+        640,
+        1.25
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; MIMI x=1250; ZIPP x=1620; PIPO x=1440",
+    "characterActions": "Zipp mừng quá kêu 'xong!': cả chồng sách đổ RẦM. Ba bạn nhắm tịt mắt.",
+    "facialExpressions": "BRUNO: normal; MIMI: scared; ZIPP: scared; PIPO: scared",
+    "background": "living",
+    "props": [
+      "bubble",
+      "stack"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "zipp_done",
+      "n_thud"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Zipp mừng quá kêu 'xong!': cả chồng sách đổ RẦM. Ba bạn nhắm tịt mắt.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "Quy tắc ba: tiếng thứ ba to nhất"
+  },
+  {
+    "shotId": "s02-04",
+    "sceneId": "s02",
+    "start": 22,
+    "end": 24.4,
+    "duration": 2.4,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        760,
+        510,
+        1.7
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640",
+    "characterActions": "Bruno không tỉnh, còn hít một hơi thật sâu: bong bóng phình khổng lồ.",
+    "facialExpressions": "BRUNO: normal",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "stretch"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno không tỉnh, còn hít một hơi thật sâu: bong bóng phình khổng lồ.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "Đảo ngược: ồn mà ngủ say hơn"
+  },
+  {
+    "shotId": "s03-01",
+    "sceneId": "s03",
+    "start": 24.4,
+    "end": 27.4,
+    "duration": 3,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        740,
+        490,
+        1.22
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640",
+    "characterActions": "Bong bóng nhấc mông Bruno khỏi ghế: gấu bay lên như quả bóng!",
+    "facialExpressions": "BRUNO: normal",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "whistle"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bong bóng nhấc mông Bruno khỏi ghế: gấu bay lên như quả bóng!",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "Bất ngờ lớn nhất tập"
+  },
+  {
+    "shotId": "s03-02",
+    "sceneId": "s03",
+    "start": 27.4,
+    "end": 29.4,
+    "duration": 2,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1270,
+        640,
+        1.8
+      ],
+      "to": null
+    },
+    "characterPositions": "MIMI x=1190; ZIPP x=1360",
+    "characterActions": "Mimi và Zipp từ từ ngước lên, mắt tròn xoe.",
+    "facialExpressions": "MIMI: surprised; ZIPP: surprised",
+    "background": "living",
+    "props": [],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "mimi_ooh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Mimi và Zipp từ từ ngước lên, mắt tròn xoe.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-03",
+    "sceneId": "s03",
+    "start": 29.4,
+    "end": 36.4,
+    "duration": 7,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        510,
+        1.1
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=1120→700; ZIPP x=1180→800; MIMI x=1330→960",
+    "characterActions": "Bruno trôi ngang phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu về ghế như dắt bóng bay.",
+    "facialExpressions": "BRUNO: normal; ZIPP: panic; MIMI: angry",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "n_servo",
+      "n_skid",
+      "n_motor"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno trôi ngang phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu về ghế như dắt bóng bay.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "Dắt gấu như dắt bóng bay"
+  },
+  {
+    "shotId": "s04-01",
+    "sceneId": "s04",
+    "start": 36.4,
+    "end": 39.4,
+    "duration": 3,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        860,
+        470,
+        1.18
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; PIPO x=1250→1010",
+    "characterActions": "Pipo mê đồ lấp lánh: mắt sáng lên, bay tới sát bong bóng.",
+    "facialExpressions": "BRUNO: normal; PIPO: happy",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "n_sparkle",
+      "pipo_tweet"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Pipo mê đồ lấp lánh: mắt sáng lên, bay tới sát bong bóng.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-02",
+    "sceneId": "s04",
+    "start": 39.4,
+    "end": 43,
+    "duration": 3.6,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        930,
+        500,
+        1.25
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; PIPO x=985; MIMI x=1000; ZIPP x=1160",
+    "characterActions": "Mỏ tiến lại thật chậm… Mimi và Zipp lắc đầu lia lịa. Pipo dừng, gật đầu, quay đi. Phù!",
+    "facialExpressions": "BRUNO: normal; PIPO: normal; MIMI: panic; ZIPP: panic",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "n_alert",
+      "n_flap"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Mỏ tiến lại thật chậm… Mimi và Zipp lắc đầu lia lịa. Pipo dừng, gật đầu, quay đi. Phù!",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-03",
+    "sceneId": "s04",
+    "start": 43,
+    "end": 44.8,
+    "duration": 1.8,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        930,
+        320,
+        1.9
+      ],
+      "to": null
+    },
+    "characterPositions": "PIPO x=960",
+    "characterActions": "Pipo quay lưng, cái đuôi quệt nhẹ vào bong bóng… BỐP!",
+    "facialExpressions": "PIPO: happy",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "n_pop"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Pipo quay lưng, cái đuôi quệt nhẹ vào bong bóng… BỐP!",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "Đánh lừa: tưởng thoát rồi"
+  },
+  {
+    "shotId": "s04-04",
+    "sceneId": "s04",
+    "start": 44.8,
+    "end": 48.4,
+    "duration": 3.6,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        820,
+        600,
+        1.3
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; MIMI x=1040; ZIPP x=1190; PIPO x=1330",
+    "characterActions": "Bruno rơi êm xuống ghế, nảy tưng hai cái… vẫn ngủ khò, bong bóng bé xíu lại hiện ra.",
+    "facialExpressions": "BRUNO: normal; MIMI: scared; ZIPP: scared; PIPO: scared",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "n_spring",
+      "n_thud"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno rơi êm xuống ghế, nảy tưng hai cái… vẫn ngủ khò, bong bóng bé xíu lại hiện ra.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s05-01",
+    "sceneId": "s05",
+    "start": 48.4,
+    "end": 52.4,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        690,
+        1.45
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; MIMI x=960; ZIPP x=1100; PIPO x=1100",
+    "characterActions": "Ba bạn mệt lử, ngồi tựa vào nhau trước ghế rồi ngủ luôn. Yên lặng tuyệt đối.",
+    "facialExpressions": "BRUNO: normal; MIMI: tired; ZIPP: tired; PIPO: tired",
+    "background": "living",
+    "props": [
+      "bubble"
+    ],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "mimi_ooh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Ba bạn mệt lử, ngồi tựa vào nhau trước ghế rồi ngủ luôn. Yên lặng tuyệt đối.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s05-02",
+    "sceneId": "s05",
+    "start": 52.4,
+    "end": 55,
+    "duration": 2.6,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        900,
+        650,
+        1.8
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; MIMI x=960; ZIPP x=1100; PIPO x=1100",
+    "characterActions": "Bong bóng tí hon của Pipo nổ 'tách' bé xíu: Bruno mở bừng mắt!",
+    "facialExpressions": "BRUNO: surprised; MIMI: tired; ZIPP: tired; PIPO: tired",
+    "background": "living",
+    "props": [],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "n_tick",
+      "bruno_gasp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bong bóng tí hon của Pipo nổ 'tách' bé xíu: Bruno mở bừng mắt!",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "Callback: tiếng nhỏ nhất mới đánh thức"
+  },
+  {
+    "shotId": "s05-03",
+    "sceneId": "s05",
+    "start": 55,
+    "end": 59,
+    "duration": 4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        860,
+        660,
+        1.5
+      ],
+      "to": null
+    },
+    "characterPositions": "BRUNO x=640; MIMI x=960; ZIPP x=1100; PIPO x=1100",
+    "characterActions": "Bruno vươn vai sảng khoái, thấy ba bạn đang ngủ, mỉm cười, đưa tay lên miệng: suỵt.",
+    "facialExpressions": "BRUNO: happy; MIMI: tired; ZIPP: tired; PIPO: tired",
+    "background": "living",
+    "props": [],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "bruno_yum"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno vươn vai sảng khoái, thấy ba bạn đang ngủ, mỉm cười, đưa tay lên miệng: suỵt.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s05-04",
+    "sceneId": "s05",
+    "start": 59,
+    "end": 62.9,
+    "duration": 3.9,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        860,
+        660,
+        1.45
+      ],
+      "to": [
+        760,
+        640,
+        1.8
+      ]
+    },
+    "characterPositions": "BRUNO x=640; MIMI x=960; ZIPP x=1120; PIPO x=1120",
+    "characterActions": "Bụng Bruno réo ẦM ẦM: ba bạn bật dậy! Bruno cười trừ, xoa bụng. Khung hình khép tròn.",
+    "facialExpressions": "BRUNO: smug; MIMI: surprised; ZIPP: surprised; PIPO: surprised",
+    "background": "living",
+    "props": [],
+    "lighting": "Nắng trưa dịu qua cửa sổ",
+    "soundCues": [
+      "stomach",
+      "bruno_oh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bụng Bruno réo ẦM ẦM: ba bạn bật dậy! Bruno cười trừ, xoa bụng. Khung hình khép tròn.",
+    "gaze": "Nhìn bong bóng",
+    "secondaryAction": "—",
+    "comedyBeat": "Cú hài cuối"
+  }
+]
