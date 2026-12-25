@@ -8,6 +8,18 @@ const SHOULDER = [54, -226];
 // Bill opening per mouth shape, and the lift of its corners.
 const BEAK = { smile: [0, -4], grin: [0.6, -7], frown: [0, 7], grit: [0.12, 4], O: [0.85, 0], wobble: [0.35, 5], wavy: [0.15, 3], smirk: [0.1, -8], flat: [0, 0], wail: [1, 4], yawn: [1.35, 2], chew: [0.2, -2] };
 
+// `motion: 3` bill: each mood is a shape of its own, not just a different opening.
+//  open: gap, corner: lift of the mouth corners (+ down), hook: how far the tip droops,
+//  wide: width, deep: thickness of the upper bill, lower: how far the lower bill hangs.
+const MOODS = {
+  grin: { open: 0.75, corner: -17, hook: -9, wide: 1.12, deep: 1, lower: 0 },
+  frown: { open: 0, corner: 15, hook: 22, wide: 0.86, deep: 1, lower: 0 },
+  grit: { open: 0, corner: 6, hook: 0, wide: 1.16, deep: 0.5, lower: -7 },
+  flat: { open: 0.22, corner: 7, hook: 9, wide: 0.92, deep: 0.8, lower: 17 },
+  wobble: { open: 0.5, corner: 4, hook: 0, wide: 0.8, deep: 0.85, lower: 5, shaky: true },
+  wail: { open: 1.15, corner: 9, hook: -3, wide: 1.05, deep: 1.05, lower: 4 },
+};
+
 // Named wing states for the right side of the screen: tip [lateral, y, forward],
 // feather spread 0..1 and elbow bend. All three interpolate for animation.
 export const WINGS = {
@@ -171,9 +183,11 @@ export default {
     {
       name: "beak", head: true, pivot: [0, -326, 62], depth: (v) => (v.cos > -0.15 ? 28 : 4),
       draw(c, { v, ex }) {
-        const [open, corner] = BEAK[ex.mouth];
+        const mood = ex.acting && MOODS[ex.mouth];
+        const [open, corner] = mood ? [mood.open, mood.corner] : BEAK[ex.mouth];
+        const { hook = 0, wide = 1, deep = 1, lower = 0, shaky } = mood || {};
         const [x] = v.at(0, 0, 66);
-        const w = v.width(40, 44), gap = open * 28;
+        const w = v.width(40, 44) * wide, gap = open * 28;
         if (open > 0.05) {
           blob(c, (g) => {
             g.moveTo(x - w * 0.84, -322);
@@ -183,14 +197,22 @@ export default {
         }
         blob(c, (g) => {
           g.moveTo(x - w * 0.72, -320 + gap * 0.55);
-          g.bezierCurveTo(x - w * 0.5, -302 + gap * 1.15, x + w * 0.5, -302 + gap * 1.15, x + w * 0.72, -320 + gap * 0.55);
-          g.quadraticCurveTo(x, -309 + gap * 0.9, x - w * 0.72, -320 + gap * 0.55);
+          g.bezierCurveTo(x - w * 0.5, -302 + gap * 1.15 + lower, x + w * 0.5, -302 + gap * 1.15 + lower, x + w * 0.72, -320 + gap * 0.55);
+          g.quadraticCurveTo(x, -309 + gap * 0.9 + lower, x - w * 0.72, -320 + gap * 0.55);
         }, "#e0963c", { ink: INK, line: 5, size: 20 });
         blob(c, (g) => {
           g.moveTo(x - w, -327 + corner);
-          g.bezierCurveTo(x - w * 0.62, -352, x + w * 0.62, -352, x + w, -327 + corner);
-          g.quadraticCurveTo(x, -316 - corner, x - w, -327 + corner);
+          g.bezierCurveTo(x - w * 0.62, -327 - 25 * deep, x + w * 0.62, -327 - 25 * deep, x + w, -327 + corner);
+          if (shaky) {
+            // A trembling lip.
+            for (let i = 1; i <= 6; i++) g.lineTo(x + w - (i * w) / 3, -319 + (i % 2 ? 7 : -3) + (i === 6 ? corner - 8 : 0));
+          } else g.quadraticCurveTo(x, -316 - corner + hook * 1.4, x - w, -327 + corner);
         }, ORANGE, { ink: INK, line: 5, size: 30 });
+        // Pressed shut in anger: the seam shows, and the corners are pinched.
+        if (ex.acting && ex.mouth === "grit") {
+          stroke(c, [[x - w * 0.95, -320], [x, -327], [x + w * 0.95, -320]], INK, 6);
+          for (const s of [-1, 1]) stroke(c, [[x + s * w * 1.06, -331], [x + s * w * 1.18, -316]], INK, 4.5);
+        }
       },
     },
     ...eyeParts({ rx: HEAD.rx, rz: HEAD.rz, y: -364, phi: 0.45, ew: 15, eh: 18, pupil: 9.5, skin: FEATHER, brow: FRAME, line: 4.5, browGap: 16 }),
