@@ -6,6 +6,31 @@ import { ROOT, config } from "./env.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { CAST } from "../src/assets/characters/cast.js";
 
+// Pose sheets: every acting beat, at three angles, in colour and as silhouettes.
+export async function poses() {
+  const file = join(ROOT, "src", "design", "poses.js");
+  const { SIZE } = await import(pathToFileURL(file).href);
+  const dir = join(ROOT, "renders", "poses");
+  mkdirSync(dir, { recursive: true });
+  const renderer = await openRenderer();
+  const files = [];
+  try {
+    await renderer.load(file, SIZE.width, SIZE.height, config.fps);
+    for (const [angle, yaw, label] of [["thang", 0, "Góc thẳng"], ["34", 0.75, "Góc 3/4"], ["nghieng", Math.PI / 2, "Góc nghiêng"]]) {
+      for (const black of [false, true]) {
+        const sheet = { yaw, black, title: `${label}${black ? " · tô đen" : ""}` };
+        await renderer.evaluate(`globalThis.POSE_SHEET = ${JSON.stringify(sheet)}`);
+        const out = join(dir, `${angle}-${black ? "den" : "mau"}.png`);
+        writeFileSync(out, await renderer.frame(0));
+        files.push(out);
+      }
+    }
+  } finally {
+    await renderer.close();
+  }
+  return files;
+}
+
 export async function design(only) {
   const file = join(ROOT, "src", "design", "sheets.js");
   const ids = ["lineup", ...CAST.map((c) => c.id), "checks", "sets", "props"];

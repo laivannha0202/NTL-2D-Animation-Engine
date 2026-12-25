@@ -75,6 +75,7 @@ const AUTOMATIC = [
   ["Planted feet (`motion: 3`)", "lịch bước từ `x`/`y`: chân trụ đứng yên trên đất, gối IK, bước chỉnh khi dừng và xoay tại chỗ", "trừ ZIPP và PIPO đang bay"],
   ["Gaze chain (`motion: 3`)", "mắt trước, đầu sau theo `REACTION` từng nhân vật, thân sau cùng; chớp khi đổi chú ý; không có `watch` thì thỉnh thoảng liếc", "trừ PIPO"],
   ["Anticipation / Brake / Sprint (`motion: 3`)", "nhún trước khi lao, hạ thân khi phanh, đổ người khi nước rút, nảy theo bước, bụi `step` khi chạy nhanh", "nhân vật có chân"],
+  ["Body marks & gestures (`motion: 3`)", "`A.*` chạm mốc mắt, miệng, má, đầu, ngực, bụng, hông; tay không tới thì đưa vai, cúi đầu; mỗi động tác một dáng. Xem `npm run poses`", "tất cả"],
   ["Follow-through", "ngả theo gia tốc, nảy khi dừng, bụng/đuôi/tai trễ", "mọi nhân vật"],
 ];
 

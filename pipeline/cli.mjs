@@ -19,6 +19,7 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   motion <episode>                         per-actor continuity report (flags to review, not pass/fail)
   bench <episode>                          encoder and worker benchmark
   design [lineup|character]                character approval board and model sheets
+  poses                                    acting pose sheets (colour and silhouette, 3 angles)
   registry                                 regenerate ASSET_REGISTRY.json
   catalog [--json]                         regenerate animation and audio catalogs
   storyboard <episode>                     shot list, timeline, boards and animatic
@@ -193,6 +194,10 @@ async function main() {
     case "design": {
       const { design } = await import("./design.mjs");
       return design(args[0]);
+    }
+    case "poses": {
+      const { poses } = await import("./design.mjs");
+      return console.log((await poses()).join("\n"));
     }
     case "registry": {
       const { writeRegistry } = await import("./registry.mjs");

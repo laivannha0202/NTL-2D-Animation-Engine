@@ -18,6 +18,7 @@
     "catalog": "node pipeline/cli.mjs catalog",
     "bench": "node pipeline/cli.mjs bench",
     "design": "node pipeline/cli.mjs design",
+    "poses": "node pipeline/cli.mjs poses",
     "registry": "node pipeline/cli.mjs registry",
     "storyboard": "node pipeline/cli.mjs storyboard",
     "art": "node pipeline/cli.mjs art",
