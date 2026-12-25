@@ -8,7 +8,7 @@ const LED = "#8ff7e4";
 // LED face: [eye shape, mouth shape] per expression mouth id.
 const FACES = {
   smile: ["dot", "smile"], grin: ["arc", "grin"], frown: ["droop", "frown"], grit: ["slant", "flat"], O: ["ring", "o"],
-  wobble: ["small", "zig"], wavy: ["odd", "zig"], smirk: ["half", "smirk"], flat: ["line", "flat"], wail: ["cross", "o"],
+  wobble: ["small", "zig"], wavy: ["odd", "zig"], smirk: ["half", "smirk"], flat: ["line", "flat"], wail: ["cross", "o"], yawn: ["line", "gape"], chew: ["arc", "zig"],
 };
 
 function ledFace(c, ex, look, squeeze) {
@@ -36,6 +36,7 @@ function ledFace(c, ex, look, squeeze) {
   else if (lips === "grin") { c.moveTo(-w, y - 3); c.quadraticCurveTo(0, y + 22, w, y - 3); c.closePath(); c.fill(); }
   else if (lips === "frown") { c.moveTo(-w, y + 6); c.quadraticCurveTo(0, y - 7, w, y + 6); c.stroke(); }
   else if (lips === "o") { c.ellipse(0, y + 2, 7 * squeeze, 9, 0, 0, Math.PI * 2); c.stroke(); }
+  else if (lips === "gape") { c.ellipse(0, y + 4, 12 * squeeze, 17, 0, 0, Math.PI * 2); c.fill(); }
   else if (lips === "zig") { for (let i = 0; i <= 4; i++) c.lineTo(-w + (i * w) / 2, y + (i % 2 ? -5 : 4)); c.stroke(); }
   else if (lips === "smirk") { c.moveTo(-w * 0.6, y + 3); c.quadraticCurveTo(w * 0.4, y + 8, w, y - 6); c.stroke(); }
   else { c.moveTo(-w * 0.7, y); c.lineTo(w * 0.7, y); c.stroke(); }

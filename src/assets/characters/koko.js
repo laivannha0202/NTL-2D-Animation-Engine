@@ -6,7 +6,7 @@ const FEATHER = "#fff4dc", WING = "#f4e2bd", ORANGE = "#edac4d", RED = "#d95e58"
 const HEAD = { y: -350, rx: 66, ry: 64, rz: 60 };
 const SHOULDER = [54, -226];
 // Bill opening per mouth shape, and the lift of its corners.
-const BEAK = { smile: [0, -4], grin: [0.6, -7], frown: [0, 7], grit: [0.12, 4], O: [0.85, 0], wobble: [0.35, 5], wavy: [0.15, 3], smirk: [0.1, -8], flat: [0, 0], wail: [1, 4] };
+const BEAK = { smile: [0, -4], grin: [0.6, -7], frown: [0, 7], grit: [0.12, 4], O: [0.85, 0], wobble: [0.35, 5], wavy: [0.15, 3], smirk: [0.1, -8], flat: [0, 0], wail: [1, 4], yawn: [1.35, 2], chew: [0.2, -2] };
 
 // Named wing states for the right side of the screen: tip [lateral, y, forward],
 // feather spread 0..1 and elbow bend. All three interpolate for animation.

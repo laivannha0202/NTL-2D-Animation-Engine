@@ -120,6 +120,9 @@ export function mouth(c, type, x, y, w, { line = 5.5, teeth } = {}) {
       break;
     case "wavy": curve([[x - w * 0.7, y + 8], [x - w * 0.25, y - 8], [x + w * 0.25, y + 20], [x + w * 0.7, y + 2]]); break;
     case "smirk": curve([[x - w * 0.6, y + 8], [x + w * 0.15, y + 18], [x + w * 0.75, y - 7]]); toothY = y + 12; break;
+    // A wide open yawn, and the lips rolling over a mouthful.
+    case "yawn": oval(x, y + w * 0.55, w * 0.62, w * 0.82)(c); fill(MOUTH); toothY = y - w * 0.27; break;
+    case "chew": curve([[x - w * 0.55, y + 8], [x - w * 0.1, y - 3], [x + w * 0.2, y + 16], [x + w * 0.6, y + 2]]); break;
     case "flat": curve([[x - w * 0.5, y + 6], [x + w * 0.5, y + 7]]); toothY = y + 7; break;
     case "wail":
       c.moveTo(x - w * 0.75, y + w * 0.75); c.bezierCurveTo(x - w * 0.8, y - w * 0.35, x + w * 0.8, y - w * 0.35, x + w * 0.75, y + w * 0.75);

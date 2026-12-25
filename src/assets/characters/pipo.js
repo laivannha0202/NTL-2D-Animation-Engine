@@ -8,7 +8,7 @@ const SHOULDER = [33, -39];
 const HEAD = { y: -50, rx: 41, ry: 40, rz: 38 };
 // Beak opening and tip droop per mouth shape. pose.beak (0..1) overrides the opening so
 // chirps and imitations can be keyed to sound.
-const OPEN = { smile: 0, grin: 0.65, frown: 0, grit: 0.1, O: 0.45, wobble: 0.35, wavy: 0.2, smirk: 0.2, flat: 0, wail: 1 };
+const OPEN = { smile: 0, grin: 0.65, frown: 0, grit: 0.1, O: 0.45, wobble: 0.35, wavy: 0.2, smirk: 0.2, flat: 0, wail: 1, yawn: 1, chew: 0.15 };
 const DROOP = { frown: 4, wobble: 2, grit: 2, grin: -2, smirk: -2 };
 
 // A stubby wing: three separate rounded feathers fanned from one shoulder point. Same
