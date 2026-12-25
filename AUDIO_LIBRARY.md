@@ -47,7 +47,7 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 | `splash` | Environmental | 0.8 | 1.12 | — | nước (cũ) | chưa dùng |
 | `blink` | Foley | 0.09 | 0.25 | — | chớp mắt |  |
 | `chomp` | Foley | 0.3 | 0.63 | — | nhai |  |
-| `clink` | Foley | 0.5 | 0.43 | — | sứ (cũ) | chưa dùng |
+| `clink` | Foley | 0.5 | 0.43 | — | sứ (cũ) |  |
 | `n_chime` | Foley | 0.9 | 0.23 | — | ý hay, kết vui |  |
 | `n_clink` | Foley | 0.5 | 0.37 | — | sứ chạm |  |
 | `n_cloth` | Foley | 0.42 | 0.22 | — | vải, lông cọ |  |

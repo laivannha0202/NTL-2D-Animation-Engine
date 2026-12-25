@@ -1,0 +1,698 @@
+[
+  {
+    "shotId": "s01-01",
+    "sceneId": "s01",
+    "start": 0,
+    "end": 3.8,
+    "duration": 3.8,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        900,
+        690,
+        1.35
+      ],
+      "to": [
+        920,
+        700,
+        1.5
+      ]
+    },
+    "characterPositions": "TORO x=845; PIPO x=1085",
+    "characterActions": "Toro thong thả đi tới bàn, bụng réo, muốn uống nước ép.",
+    "facialExpressions": "TORO: happy; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "stomach"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Toro thong thả đi tới bàn, bụng réo, muốn uống nước ép.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s01-02",
+    "sceneId": "s01",
+    "start": 3.8,
+    "end": 7,
+    "duration": 3.2,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        905,
+        745,
+        2
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; PIPO x=1085",
+    "characterActions": "Toro dùng tay vặn: nắp không nhúc nhích.",
+    "facialExpressions": "TORO: angry; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_squeak",
+      "toro_hum"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Toro dùng tay vặn: nắp không nhúc nhích.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s01-03",
+    "sceneId": "s01",
+    "start": 7,
+    "end": 9.9,
+    "duration": 2.9,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        870,
+        745,
+        1.85
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; PIPO x=1085",
+    "characterActions": "Toro kẹp cờ lê, cờ lê trượt cái tạch; Toro giật mình rụt vào mai, trượt lùi.",
+    "facialExpressions": "TORO: surprised; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_tick",
+      "n_skid"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Toro kẹp cờ lê, cờ lê trượt cái tạch; Toro giật mình rụt vào mai, trượt lùi.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s01-04",
+    "sceneId": "s01",
+    "start": 9.9,
+    "end": 13,
+    "duration": 3.1,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        920,
+        720,
+        1.7
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=700; PIPO x=1085",
+    "characterActions": "Pipo bay xuống, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.",
+    "facialExpressions": "TORO: normal; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_flap",
+      "n_tick",
+      "pipo_tweet"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Pipo bay xuống, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-01",
+    "sceneId": "s02",
+    "start": 13,
+    "end": 17.2,
+    "duration": 4.2,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        660,
+        1.35
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=700; BRUNO x=1060; PIPO x=1085",
+    "characterActions": "Bruno đi vào, thèm nước ép, tự tin mời Toro tránh sang bên.",
+    "facialExpressions": "TORO: normal; BRUNO: happy; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "stomach",
+      "bruno_yum"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno đi vào, thèm nước ép, tự tin mời Toro tránh sang bên.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-02",
+    "sceneId": "s02",
+    "start": 17.2,
+    "end": 19.9,
+    "duration": 2.7,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1000,
+        690,
+        1.8
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1060; PIPO x=1085",
+    "characterActions": "Bruno ôm bình, phồng má vặn hết sức.",
+    "facialExpressions": "TORO: normal; BRUNO: angry; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "bruno_grr",
+      "n_squeak"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno ôm bình, phồng má vặn hết sức.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-03",
+    "sceneId": "s02",
+    "start": 19.9,
+    "end": 22.9,
+    "duration": 3,
+    "cameraAngle": "Toàn cảnh, bám",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1200,
+        660,
+        1.3
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1400; PIPO x=1085",
+    "characterActions": "Chân trượt: Bruno ôm bình xoay tít như con quay, va mềm vào tủ lạnh.",
+    "facialExpressions": "TORO: normal; BRUNO: panic; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_whoosh",
+      "n_thud"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Chân trượt: Bruno ôm bình xoay tít như con quay, va mềm vào tủ lạnh.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "Gấu thành con quay"
+  },
+  {
+    "shotId": "s02-04",
+    "sceneId": "s02",
+    "start": 22.9,
+    "end": 24.2,
+    "duration": 1.3,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        780,
+        1.9
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=700; PIPO x=1085",
+    "characterActions": "Bàn rung: cốc và đĩa nảy tưng tưng, Toro và Pipo nảy theo.",
+    "facialExpressions": "TORO: surprised; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_clink"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bàn rung: cốc và đĩa nảy tưng tưng, Toro và Pipo nảy theo.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s02-05",
+    "sceneId": "s02",
+    "start": 24.2,
+    "end": 26,
+    "duration": 1.8,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        1620,
+        700,
+        1.75
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1650; PIPO x=1085",
+    "characterActions": "Bruno choáng, giơ bình ra xem: nắp vẫn trơ trơ.",
+    "facialExpressions": "TORO: normal; BRUNO: confused; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "stars",
+      "bruno_oh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno choáng, giơ bình ra xem: nắp vẫn trơ trơ.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-01",
+    "sceneId": "s03",
+    "start": 26,
+    "end": 29.8,
+    "duration": 3.8,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        670,
+        1.4
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1060; PIPO x=1085",
+    "characterActions": "Bruno đặt bình về bàn; Toro gãi đầu, nảy ra ý cùng làm.",
+    "facialExpressions": "TORO: confused; BRUNO: normal; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "toro_hum",
+      "n_chime"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno đặt bình về bàn; Toro gãi đầu, nảy ra ý cùng làm.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-02",
+    "sceneId": "s03",
+    "start": 29.8,
+    "end": 32.4,
+    "duration": 2.6,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        960,
+        710,
+        1.85
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1060; PIPO x=1085",
+    "characterActions": "Bruno ôm bình, Toro ghì cờ lê, Pipo cắp cờ lê kéo phụ: một, hai…",
+    "facialExpressions": "TORO: angry; BRUNO: angry; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_squeak"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno ôm bình, Toro ghì cờ lê, Pipo cắp cờ lê kéo phụ: một, hai…",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-03",
+    "sceneId": "s03",
+    "start": 32.4,
+    "end": 34.2,
+    "duration": 1.8,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        955,
+        715,
+        2.2
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1060; PIPO x=1085",
+    "characterActions": "…ba! Cả ba dồn hết sức, bình rung bần bật.",
+    "facialExpressions": "TORO: panic; BRUNO: panic; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "stretch"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "…ba! Cả ba dồn hết sức, bình rung bần bật.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s03-04",
+    "sceneId": "s03",
+    "start": 34.2,
+    "end": 36.6,
+    "duration": 2.4,
+    "cameraAngle": "Toàn cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        955,
+        660,
+        1.3
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=620; BRUNO x=1290; PIPO x=1085",
+    "characterActions": "BỤP! Cả hai bật ra hai phía ngồi phịch; bình xoay tít một mình trên bàn.",
+    "facialExpressions": "TORO: normal; BRUNO: normal; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_pop",
+      "n_thud"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "BỤP! Cả hai bật ra hai phía ngồi phịch; bình xoay tít một mình trên bàn.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "Bình thắng"
+  },
+  {
+    "shotId": "s03-05",
+    "sceneId": "s03",
+    "start": 36.6,
+    "end": 39,
+    "duration": 2.4,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        955,
+        740,
+        1.7
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=620; BRUNO x=1290; PIPO x=1085",
+    "characterActions": "Bình đứng im ngay ngắn, nắp vẫn đóng chặt. Khoảng lặng, tiếng thở dài.",
+    "facialExpressions": "TORO: tired; BRUNO: tired; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "bruno_oh"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bình đứng im ngay ngắn, nắp vẫn đóng chặt. Khoảng lặng, tiếng thở dài.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-01",
+    "sceneId": "s04",
+    "start": 39,
+    "end": 41.4,
+    "duration": 2.4,
+    "cameraAngle": "Trung cảnh rộng",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        955,
+        690,
+        1.35
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=620; BRUNO x=1290; PIPO x=1085",
+    "characterActions": "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu.",
+    "facialExpressions": "TORO: tired; BRUNO: tired; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_sparkle",
+      "pipo_tweet"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-02",
+    "sceneId": "s04",
+    "start": 41.4,
+    "end": 44.4,
+    "duration": 3,
+    "cameraAngle": "Cận",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        965,
+        720,
+        2.4
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; PIPO x=1085",
+    "characterActions": "Pipo vỗ cánh xoay tròn trên nắp; nắp xoay theo… bốp! Nắp bật ra.",
+    "facialExpressions": "TORO: normal; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_flap",
+      "n_pop"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Pipo vỗ cánh xoay tròn trên nắp; nắp xoay theo… bốp! Nắp bật ra.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "Bé nhất mở được"
+  },
+  {
+    "shotId": "s04-03",
+    "sceneId": "s04",
+    "start": 44.4,
+    "end": 46.8,
+    "duration": 2.4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        955,
+        690,
+        1.45
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=700; BRUNO x=1200; PIPO x=1085",
+    "characterActions": "Toro và Bruno tròn mắt nhìn lại lần hai, vội chạy tới.",
+    "facialExpressions": "TORO: surprised; BRUNO: surprised; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "toro_hum",
+      "bruno_gasp"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Toro và Bruno tròn mắt nhìn lại lần hai, vội chạy tới.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-04",
+    "sceneId": "s04",
+    "start": 46.8,
+    "end": 49.4,
+    "duration": 2.6,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        975,
+        735,
+        1.9
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1090; PIPO x=1085",
+    "characterActions": "Toro rót nước ép ra hai cốc và một giọt lên đĩa cho Pipo.",
+    "facialExpressions": "TORO: happy; BRUNO: happy; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_splash"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Toro rót nước ép ra hai cốc và một giọt lên đĩa cho Pipo.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s04-05",
+    "sceneId": "s04",
+    "start": 49.4,
+    "end": 52,
+    "duration": 2.6,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        975,
+        690,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1090; PIPO x=1085",
+    "characterActions": "Cả ba reo mừng, cụng cốc.",
+    "facialExpressions": "TORO: happy; BRUNO: happy; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_clink",
+      "bruno_cheer"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Cả ba reo mừng, cụng cốc.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s05-01",
+    "sceneId": "s05",
+    "start": 52,
+    "end": 56.4,
+    "duration": 4.4,
+    "cameraAngle": "Trung cảnh",
+    "cameraMovement": "Giữ, đẩy rất nhẹ",
+    "camera": {
+      "from": [
+        980,
+        690,
+        1.6
+      ],
+      "to": null
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1070; PIPO x=1085",
+    "characterActions": "Bruno hài lòng, tốt bụng 'bảo quản giúp': vặn nắp lại RẮC… RẮC… RẮC!",
+    "facialExpressions": "TORO: happy; BRUNO: happy; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "n_tick",
+      "bruno_hmm"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Bruno hài lòng, tốt bụng 'bảo quản giúp': vặn nắp lại RẮC… RẮC… RẮC!",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "—"
+  },
+  {
+    "shotId": "s05-02",
+    "sceneId": "s05",
+    "start": 56.4,
+    "end": 60,
+    "duration": 3.6,
+    "cameraAngle": "Cận trung",
+    "cameraMovement": "Đẩy/lia chậm",
+    "camera": {
+      "from": [
+        905,
+        745,
+        1.8
+      ],
+      "to": [
+        870,
+        770,
+        2.2
+      ]
+    },
+    "characterPositions": "TORO x=845; BRUNO x=1070; PIPO x=1085",
+    "characterActions": "Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn.",
+    "facialExpressions": "TORO: surprised; BRUNO: happy; PIPO: normal",
+    "background": "kitchen",
+    "props": [],
+    "lighting": "Nắng ban ngày qua cửa sổ, lò nướng tắt",
+    "soundCues": [
+      "blink",
+      "toro_hum"
+    ],
+    "transition": "cắt",
+    "animationNotes": "motion 3, tay góc 3/4",
+    "purpose": "Toro đứng hình, chớp mắt hai cái, rồi chậm rãi rụt hẳn vào mai. Khung hình khép tròn.",
+    "gaze": "Nhìn nắp bình",
+    "secondaryAction": "—",
+    "comedyBeat": "Callback cái nắp"
+  }
+]

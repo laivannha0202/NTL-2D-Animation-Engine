@@ -1,0 +1,12 @@
+{
+  "title": "Tập 2 – Cái Nắp Bướng Bỉnh",
+  "mix": "natural",
+  "fps": 30,
+  "scenes": [
+    "s01-van-nap",
+    "s02-con-quay",
+    "s03-hop-suc",
+    "s04-pipo-mo",
+    "s05-van-lai"
+  ]
+}

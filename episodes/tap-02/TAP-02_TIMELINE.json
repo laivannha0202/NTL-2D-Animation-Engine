@@ -1,0 +1,79 @@
+{
+  "episode": "TAP-02",
+  "fps": 30,
+  "duration": 60,
+  "frames": 1800,
+  "scenes": [
+    {
+      "id": "s01",
+      "name": "Vặn nắp",
+      "start": 0,
+      "end": 13,
+      "music": "morning",
+      "ambience": "kitchen",
+      "shots": [
+        "s01-01",
+        "s01-02",
+        "s01-03",
+        "s01-04"
+      ]
+    },
+    {
+      "id": "s02",
+      "name": "Con quay gấu",
+      "start": 13,
+      "end": 26,
+      "music": "sneaky",
+      "ambience": "kitchen",
+      "shots": [
+        "s02-01",
+        "s02-02",
+        "s02-03",
+        "s02-04",
+        "s02-05"
+      ]
+    },
+    {
+      "id": "s03",
+      "name": "Hợp sức",
+      "start": 26,
+      "end": 39,
+      "music": "chase",
+      "ambience": "kitchen",
+      "shots": [
+        "s03-01",
+        "s03-02",
+        "s03-03",
+        "s03-04",
+        "s03-05"
+      ]
+    },
+    {
+      "id": "s04",
+      "name": "Pipo mở nắp",
+      "start": 39,
+      "end": 52,
+      "music": "morning",
+      "ambience": "kitchen",
+      "shots": [
+        "s04-01",
+        "s04-02",
+        "s04-03",
+        "s04-04",
+        "s04-05"
+      ]
+    },
+    {
+      "id": "s05",
+      "name": "Vặn lại",
+      "start": 52,
+      "end": 60,
+      "music": "morning",
+      "ambience": "kitchen",
+      "shots": [
+        "s05-01",
+        "s05-02"
+      ]
+    }
+  ]
+}
