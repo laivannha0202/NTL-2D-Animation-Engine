@@ -1,0 +1,4 @@
+mode=2.5d/balanced encoder=h264_qsv workers=4 frames=405
+rendered s01 405f in 17.9s
+D:\Phim hoạt hình 2d\output\DEMO-25D-PHONG-25D-VERTICAL.mp4
+1 scene(s) rendered in 20.9s (h264_qsv)

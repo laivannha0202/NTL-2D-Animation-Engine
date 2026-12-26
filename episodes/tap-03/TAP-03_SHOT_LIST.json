@@ -144,13 +144,13 @@
     "start": 15,
     "end": 19.5,
     "duration": 4.5,
-    "cameraAngle": "Trung cảnh",
+    "cameraAngle": "Trung cận",
     "cameraMovement": "Giữ, đẩy rất nhẹ",
     "camera": {
       "from": [
-        1240,
-        670,
-        1.5
+        1430,
+        690,
+        1.8
       ],
       "to": null
     },
@@ -386,13 +386,13 @@
     "start": 39.4,
     "end": 43,
     "duration": 3.6,
-    "cameraAngle": "Cận trung",
+    "cameraAngle": "Trung cảnh",
     "cameraMovement": "Giữ, đẩy rất nhẹ",
     "camera": {
       "from": [
-        930,
-        500,
-        1.25
+        980,
+        545,
+        1.42
       ],
       "to": null
     },
@@ -589,13 +589,13 @@
     "start": 59,
     "end": 62.9,
     "duration": 3.9,
-    "cameraAngle": "Trung cảnh",
+    "cameraAngle": "Trung cảnh rộng",
     "cameraMovement": "Đẩy/lia chậm",
     "camera": {
       "from": [
-        860,
-        660,
-        1.45
+        885,
+        640,
+        1.28
       ],
       "to": [
         760,

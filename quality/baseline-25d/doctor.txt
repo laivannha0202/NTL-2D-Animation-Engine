@@ -1,0 +1,10 @@
+node     v26.12.0
+cpu      Intel(R) Core(TM) i9-8950HK CPU @ 2.90GHz (12 threads)
+ram      63.8 GB, free 50.8 GB
+disk     free 406 GB
+chrome   C:\Program Files\Google\Chrome\Application\chrome.exe
+ffmpeg   ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe  ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+h264_qsv   ok
+h264_nvenc unavailable: Driver does not support the required nvenc API version. Required: 13.1 Found: 13.0; The minimum required Nvidia driver for nvenc is 610.00 or newer; [enc:h264_nvenc @ 000001eb63c42300] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
+libx264    ok

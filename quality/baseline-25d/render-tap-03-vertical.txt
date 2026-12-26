@@ -1,0 +1,9 @@
+encoder=h264_qsv workers=4 frames=1977
+rendered s01-bong-bong 345f in 10.7s
+rendered s02-chong-sach 387f in 9.9s
+rendered s03-gau-bay 360f in 10.6s
+rendered s04-dung-mo 360f in 11.8s
+rendered s05-tach 435f in 14.6s
+rendered end-vertical 90f in 5.8s
+D:\Phim hoạt hình 2d\cache\goc\output\tap-03-vertical.mp4
+6 scene(s) rendered in 75.2s (h264_qsv)

@@ -65,9 +65,18 @@ export function counter(c, x, width, floorY = 880, topY = 690) {
   box(c, x - 14, topY, width + 28, 30, WOOD, { r: 13 });
 }
 
-export function sofa(c, x, floorY = 880) {
+// `sag` [x offset, px]: how far the seat gives under somebody sitting there.
+export function sofa(c, x, floorY = 880, { sag } = {}) {
   box(c, x - 290, floorY - 300, 580, 200, "#d98a55", { r: 70, size: 160 });
-  box(c, x - 270, floorY - 160, 540, 100, "#e59a66", { r: 36 });
+  if (!sag?.[1]) box(c, x - 270, floorY - 160, 540, 100, "#e59a66", { r: 36 });
+  else {
+    const [at, deep] = sag, top = floorY - 160;
+    shape(c, (g) => {
+      g.moveTo(x - 270, top + 36); g.quadraticCurveTo(x - 270, top, x - 234, top);
+      g.lineTo(x + at - 170, top); g.bezierCurveTo(x + at - 100, top, x + at - 90, top + deep, x + at, top + deep); g.bezierCurveTo(x + at + 90, top + deep, x + at + 100, top, x + at + 170, top);
+      g.lineTo(x + 234, top); g.quadraticCurveTo(x + 270, top, x + 270, top + 36); g.lineTo(x + 270, top + 64); g.quadraticCurveTo(x + 270, top + 100, x + 234, top + 100); g.lineTo(x - 234, top + 100); g.quadraticCurveTo(x - 270, top + 100, x - 270, top + 64); g.closePath();
+    }, "#e59a66", { size: 100 });
+  }
   line(c, [[x, floorY - 160], [x, floorY - 70]]);
   for (const side of [-1, 1]) {
     box(c, x + side * 290 - 56, floorY - 210, 112, 170, "#cf7e4b", { r: 44 });
@@ -106,18 +115,18 @@ export function clock(c, x, y, t) {
   disc(c, x, y, 7, 7, CORAL);
 }
 
-export function hangingLamp(c, x, y, t) {
-  c.save(); c.translate(x, y - 330); c.rotate(Math.sin(t * 1.4) * 0.025);
+export function hangingLamp(c, x, y, t, air) {
+  c.save(); c.translate(x, y - 330); c.rotate(Math.sin(t * 1.4) * 0.025 + (air ? 0.02 * air(t, x) : 0));
   line(c, [[0, -200], [0, 260]], EDGE, 6);
   shape(c, (g) => { g.moveTo(-90, 330); g.quadraticCurveTo(-80, 240, 0, 240); g.quadraticCurveTo(80, 240, 90, 330); g.closePath(); }, TEAL, { size: 90 });
   disc(c, 0, 336, 24, 18, "#fff0b8");
   c.restore();
 }
 
-export function potPlant(c, x, floorY, s = 1, t = 0) {
+export function potPlant(c, x, floorY, s = 1, t = 0, air) {
   c.save(); c.translate(x, floorY); c.scale(s, s);
   for (const [dx, dy, a] of [[-40, -150, -0.7], [44, -164, 0.6], [0, -196, 0], [-62, -108, -1.2], [66, -116, 1.1]]) {
-    const sway = Math.sin(t * 1.5 + dx) * 4;
+    const sway = air ? 11 * air(t, x + dx) + Math.sin(t * 2.6 + dx) * 1.5 : Math.sin(t * 1.5 + dx) * 4;
     line(c, [[0, -70], [dx * 0.5, -110], [dx + sway, dy]], LEAF_DARK, 7);
     c.save(); c.translate(dx + sway, dy); c.rotate(a);
     disc(c, 0, -18, 26, 46, "#8dbb6c"); line(c, [[0, 16], [0, -52]], LEAF_DARK, 3);

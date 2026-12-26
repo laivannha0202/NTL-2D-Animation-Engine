@@ -18,6 +18,10 @@ const wrist = ({ who, pose }, i) => {
   return pose.armLength ? solveArm([side * lat, y, 0], pose.hands[i], pose.armLength + (pose.stretch?.[i] ?? 0), side).wrist : pose.hands[i];
 };
 
+// Bodies that rest on their feet. One that sleeps on a sofa, hangs, is carried or falls moves its
+// feet as it likes: there is nothing for them to slide on.
+const ON_FEET = new Set(["planted", "walking"]);
+
 // Foot contact error in screen px per frame: how far a supporting foot drifts and how far it
 // floats above its resting height. `motion: 3` says when a foot is down; the earlier gait
 // means it to be down whenever the pose leaves the foot at rest height.
@@ -27,9 +31,10 @@ export function footContact(scene, id, from, to, fps = FPS) {
   for (let f = Math.ceil(from * fps); f < to * fps; f++) {
     const t = f / fps, s = scene.actor(id, t);
     if (!LEGS[s.who] || !s.pose.feet) return null;
+    if (!ON_FEET.has(s.support)) { before = undefined; continue; }
     const now = [0, 1].map((i) => {
       const down = s.contacts ? s.contacts[i].planted : Math.abs(s.pose.feet[i][1] - s.ch.pose.feet[i][1]) < 0.5 && (s.air ?? 0) < 8;
-      return { down, plant: s.contacts?.[i].plant, at: footWorld(s, i), floor: s.y + s.ch.pose.feet[i][1] * s.scale };
+      return { down, plant: s.contacts?.[i].plant, at: footWorld(s, i), floor: (s.contacts?.[i].y ?? s.y) + s.ch.pose.feet[i][1] * s.scale };
     });
     for (const [i, foot] of now.entries()) {
       if (!foot.down) continue;
@@ -77,6 +82,7 @@ export function measureScene(scene, fps = FPS) {
     const series = { hand: [], tail: [], shape: [], eyes: [] };
     const out = { bone: 0, limits: 0, grip: [0, 0], grips: [] };
     let before;
+    const heights = [];
     for (let f = Math.ceil(from * fps); f < to * fps; f++) {
       const t = f / fps, s = scene.actor(id, t), { pose } = s;
       const [low, high] = s.ch.limits.squash;
@@ -93,7 +99,8 @@ export function measureScene(scene, fps = FPS) {
         if (g.miss > out.grip[0]) out.grip = [g.miss, t];
         out.grips.push({ t, prop: g.prop, miss: g.miss });
       }
-      const now = { hands: [wrist(s, 0), wrist(s, 1)], tail: pose.tail ?? 0, sy: pose.sy, eyes: s.face.size };
+      const now = { hands: [wrist(s, 0), wrist(s, 1)], tail: pose.tail ?? 0, sy: pose.sy, eyes: s.face.size, air: s.air ?? 0 };
+      heights.push([t, now.air]);
       if (before) {
         // PIPO's flapping wings and ZIPP's telescope are meant to move fast.
         series.hand.push([t, s.who === "pipo" || pose.stretch ? 0 : Math.max(...[0, 1].map((i) => Math.hypot(...now.hands[i].map((v, j) => v - before.hands[i][j])))) / armOf(s.who)]);
@@ -103,6 +110,8 @@ export function measureScene(scene, fps = FPS) {
       }
       before = now;
     }
+    // Coming down in one frame and still in the next: the ground, a table or a stack was hit.
+    const landed = heights.filter(([, h], i) => heights[i - 1]?.[1] - h > 3 && h - (heights[i + 1]?.[1] ?? h) < 1.5).map(([t]) => t);
     const round = (v) => Math.round(v * 100) / 100, flags = [], pops = [], worst = {};
     for (const [key, list] of Object.entries(series)) {
       worst[key] = list.reduce((m, [t, step]) => (step > m[0] ? [round(step), round(t)] : m), [0, 0]);
@@ -110,7 +119,8 @@ export function measureScene(scene, fps = FPS) {
       if (!found.length) continue;
       const [first] = found;
       flags.push(`${first.pop ? "pop" : "fast"} ${key} ${round(first.value)} at ${round(first.t)}s`);
-      pops.push(...found.filter((p) => p.pop).map((p) => ({ ...p, key })));
+      // The frame a body hits the ground is where it is meant to flatten at once.
+      pops.push(...found.filter((p) => p.pop).map((p) => ({ ...p, key, ...(key === "shape" && landed.some((at) => Math.abs(at - p.t) < 1.6 / fps) && { impact: true }) })));
     }
     const short = shortContacts(scene, id, from, to);
     if (short.length) flags.push(`short-contact ${short.length} at ${round(short[0])}s`);

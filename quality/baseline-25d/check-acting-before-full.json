@@ -1,0 +1,24 @@
+[
+  {
+    "id": "6fb5b0473c",
+    "episode": "acting-before",
+    "profile": null,
+    "scene": "demo",
+    "shot": null,
+    "frame": 318,
+    "timestamp": 10.6,
+    "sceneTime": 10.6,
+    "character": "bruno",
+    "prop": null,
+    "category": "hand-pop",
+    "severity": "LOW",
+    "actual": "0.33 arm lengths in one frame",
+    "expected": "a change spread over several frames",
+    "evidence": null,
+    "rootCause": null,
+    "suggestedFix": "give the act more time, or list the moment in `intended`",
+    "autoFix": null,
+    "fixStatus": "open",
+    "regression": null
+  }
+]

@@ -1,0 +1,51 @@
+s01-morning	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s01-morning	bruno	bone 0	limits 0	foot slide 435 (mean 2.4) float 17.39 px	fast hand 0.72 at 13.62s
+s02-invention	bibi	bone 0	limits 99	foot slide 228.05 (mean 0.51) float 15.31 px	pop hand 1.01 at 7.13s; fast tail 0.86 at 10.15s; pop shape 0.39 at 18.45s
+s02-invention	bruno	bone 0	limits 0	foot slide 8.62 (mean 0.44) float 16.34 px	fast hand 1.43 at 5.97s
+s03-runaway	bibi	bone 0	limits 110	foot slide 13.91 (mean 0.21) float 15.36 px	fast hand 0.63 at 25.9s; pop shape 0.4 at 24.3s
+s03-runaway	bruno	bone 0	limits 11	foot slide 15.62 (mean 0.51) float 19.77 px	fast hand 0.84 at 10.07s; pop shape 0.39 at 1.7s
+s04-chase	bruno	bone 0	limits 0	foot slide 39.18 (mean 1.25) float 188.32 px	pop hand 0.39 at 5.9s
+s04-chase	bibi	bone 0	limits 0	foot slide 10.48 (mean 0.31) float 14.9 px	fast hand 0.62 at 15.45s; fast tail 0.36 at 15.57s
+s04-chase	koko	bone 0	limits 1	foot slide 12.77 (mean 0.98) float 13.97 px	fast hand 0.55 at 21.93s; pop shape 0.37 at 22.3s
+s05-control	bibi	bone 0	limits 0	foot slide 1349.87 (mean 2.12) float 15.19 px	fast hand 0.53 at 16.67s; pop shape 0.38 at 10.1s
+s05-control	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s05-control	bruno	bone 0	limits 0	foot slide 7.19 (mean 5.52) float 15.54 px	ok
+s05-control	koko	bone 0	limits 0	foot slide 4.7 (mean 3.15) float 12.34 px	ok
+s06-yard	mimi	bone 0	limits 1	foot slide 8.64 (mean 0.13) float 2.53 px	fast hand 0.55 at 2.42s; pop shape 0.39 at 3.2s
+s06-yard	bruno	bone 0	limits 0	foot slide 10.87 (mean 4.43) float 18.43 px	fast hand 0.43 at 6.07s
+s06-yard	koko	bone 0	limits 0	foot slide 35.7 (mean 7.07) float 13.1 px	fast hand 0.46 at 16.02s; pop shape 0.36 at 16.8s
+s06-yard	toro	bone 0	limits 0	foot slide 0.1 (mean 0.01) float 1.16 px	fast hand 0.69 at 24.7s
+s06-yard	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s06-yard	bibi	bone 0	limits 0	foot slide 19.09 (mean 0.33) float 11.83 px	fast hand 0.79 at 26.53s
+s07-robot	zipp	bone 0	limits 0	foot -	pop hand 0.52 at 13.3s
+s07-robot	bruno	bone 0	limits 0	foot slide 15.31 (mean 0.35) float 20.87 px	fast hand 0.42 at 16.07s; pop shape 0.37 at 22.65s
+s07-robot	bibi	bone 0	limits 0	foot slide 22.69 (mean 0.39) float 15.27 px	fast hand 0.63 at 16.05s; fast tail 0.35 at 16.15s; pop shape 0.38 at 22.65s
+s07-robot	koko	bone 0	limits 0	foot slide 20.41 (mean 0.58) float 14.71 px	fast hand 0.43 at 20.7s; pop shape 0.37 at 22.65s
+s08-plan	toro	bone 0	limits 0	foot slide 0.02 (mean 0.01) float 0.36 px	fast hand 0.56 at 1.28s
+s08-plan	bibi	bone 0	limits 0	foot slide 7.31 (mean 0.06) float 8.28 px	fast hand 0.49 at 1.12s; fast tail 0.42 at 9s; pop shape 0.39 at 5.15s
+s08-plan	mimi	bone 0	limits 1	foot slide 8.76 (mean 0.09) float 11.53 px	fast hand 0.41 at 8.62s; pop shape 0.38 at 6.75s
+s08-plan	bruno	bone 0	limits 0	foot slide 10.31 (mean 0.08) float 11.77 px	fast hand 0.43 at 10.77s
+s08-plan	koko	bone 0	limits 0	foot slide 11.09 (mean 0.17) float 15.13 px	fast hand 0.54 at 10.82s
+s08-plan	zipp	bone 0	limits 0	foot -	fast hand 0.34 at 12.67s
+s08-plan	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s09-landing	bruno	bone 0	limits 0	foot slide 45.3 (mean 0.56) float 185.54 px	fast hand 0.39 at 4.3s
+s09-landing	bibi	bone 0	limits 0	foot slide 14.69 (mean 0.11) float 6 px	fast hand 0.52 at 13.1s; pop shape 0.39 at 15.4s
+s09-landing	koko	bone 0	limits 0	foot slide 0.2 (mean 0.01) float 0.35 px	ok
+s09-landing	mimi	bone 0	limits 0	foot slide 0.14 (mean 0.02) float 0.74 px	fast hand 0.36 at 10.38s
+s09-landing	toro	bone 0	limits 0	foot slide 0.12 (mean 0.01) float 1.59 px	fast hand 0.35 at 12.2s
+s09-landing	zipp	bone 0	limits 0	foot -	ok
+s09-landing	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s10-share	bruno	bone 0	limits 0	foot slide 2.35 (mean 0.25) float 8.45 px	fast hand 0.51 at 9.97s
+s10-share	koko	bone 0	limits 0	foot slide 1.44 (mean 0.15) float 6.51 px	fast hand 0.34 at 3.47s
+s10-share	mimi	bone 0	limits 0	foot slide 1.48 (mean 0.15) float 6.67 px	fast hand 0.35 at 0.78s
+s10-share	bibi	bone 0	limits 0	foot slide 1.46 (mean 0.18) float 6.72 px	fast hand 0.4 at 12.07s
+s10-share	toro	bone 0	limits 0	foot slide 1.48 (mean 0.13) float 6.73 px	fast hand 0.35 at 6.4s
+s10-share	zipp	bone 0	limits 0	foot -	ok
+s10-share	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s11-end	bruno	bone 0	limits 0	foot slide 4.11 (mean 0.75) float 6.52 px	fast hand 0.41 at 1.32s
+s11-end	bibi	bone 0	limits 0	foot slide 4.07 (mean 0.69) float 6.37 px	fast hand 0.61 at 4.92s
+s11-end	koko	bone 0	limits 0	foot slide 3.97 (mean 0.57) float 6.08 px	fast hand 0.44 at 1.6s
+s11-end	mimi	bone 0	limits 0	foot slide 4.08 (mean 0.55) float 6.3 px	fast hand 0.48 at 4.92s
+s11-end	toro	bone 0	limits 0	foot slide 4.07 (mean 0.46) float 6.31 px	fast hand 0.57 at 4.92s
+s11-end	zipp	bone 0	limits 0	foot -	fast hand 0.57 at 4.92s
+s11-end	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok

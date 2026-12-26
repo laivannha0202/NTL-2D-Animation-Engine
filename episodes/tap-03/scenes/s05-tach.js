@@ -19,14 +19,14 @@ export default K.recorded(scene({
   music: [[AT.stretch, "morning", 92, { to: AT.rumble - 0.1, fadeIn: 0.5, fadeOut: 0.15 }], [AT.sorry, "morning", 112, { fadeIn: 0.2 }]],
   cast: [
     {
-      who: "bruno", gait: "none", x: K.SOFA, y: K.SEAT, z: 860,
+      who: "bruno", gait: "none", support: [[0, "sleeping"], [AT.wake, "seated"]], x: K.SOFA, y: K.SEAT, z: 860,
       yaw: 0.45,
       watch: [[0, "front"], [AT.look, "mimi"], [AT.shh + 0.2, "front"], [AT.rumble, "belly"], [AT.jump + 0.3, "mimi"]],
       face: [[0, "normal"], [AT.wake - 0.05, "surprised"], [AT.stretch, "happy"], [AT.look, "surprised"], [AT.melt, "happy"], [AT.rumble, "surprised"], [AT.sorry, "happy"]],
-      acts: [[-1, 99, K.seated], [-1, AT.wake, K.asleep], [AT.wake, AT.wake + 0.9, C.eyePop()], [AT.stretch, AT.look - 0.1, A.yawn()], [AT.shh, 10.5, K.shh()], [AT.rumble, AT.jump + 0.6, K.pose((t) => ({ sx: 1 + 0.035 * Math.sin(t * 34), roll: 0.02 * Math.sin(t * 27) }))], [AT.sorry, 14.4, A.rumble()]],
+      acts: [[AT.wake, 99, K.seated], [-1, AT.wake, K.asleep()], [AT.wake, AT.wake + 0.9, C.eyePop()], [AT.stretch, AT.look - 0.1, A.yawn()], [AT.shh, 10.5, K.shh()], [AT.rumble, AT.jump + 0.6, K.pose((t) => ({ sx: 1 + 0.035 * Math.sin(t * 34), roll: 0.02 * Math.sin(t * 27) }))], [AT.sorry, 14.4, A.rumble()]],
     },
     {
-      who: "mimi", z: 940,
+      who: "mimi", z: 940, support: [[0, "walking"], [AT.sit - 0.3, "resting"]],
       x: [[0, 985], [AT.sit, MIMI]], y: [[0, K.FLOOR], [AT.sit, BED]],
       yaw: [[0, -0.6], [0.8, -0.6], [1.4, 0.35], [AT.jump, 0.35], [AT.jump + 0.4, -0.6]],
       watch: [[0, "bruno"]],
@@ -42,7 +42,7 @@ export default K.recorded(scene({
       acts: [[AT.sleep, AT.jump, K.pose((t) => ({ blink: 1, tilt: -0.12 + 0.015 * Math.sin(t * 2), antenna: 0.9 }))], [AT.jump, 12.9, A.surprise()]],
     },
     {
-      who: "pipo", z: 948, y: BED,
+      who: "pipo", z: 948, y: BED, support: [[0, "airborne"], [AT.sit + 0.3, "resting"], [AT.jump, "airborne"]],
       x: [[0, 1330], [AT.sit + 0.3, ZIPP + 2], [AT.jump, ZIPP + 2], [AT.jump + 0.5, ZIPP + 60, "outQuad"]],
       air: [[0, 498], [AT.sit + 0.3, 186, "inOutSine"], [AT.jump, 186], [AT.jump + 0.4, 330, "outQuad"], [15, 310]],
       perch: [[AT.sit + 0.3, AT.jump]],
@@ -53,10 +53,12 @@ export default K.recorded(scene({
     },
   ],
   things: { front: () => [K.SOFA + 260, 560], belly: () => [K.SOFA + 90, 760] },
-  under: ({ c }) => K.stack(c, { fall: 9 }),
+  props: {
+    ...K.books(() => 0.5, -9),
+    ...K.bubble((t) => (t < AT.wake ? K.swell(50, t, 0.55) : 40 * K.clamp(1 - (t - AT.wake) / 0.12)), { allow: [[AT.wake - 0.05, AT.wake + 0.2, "bong bóng xẹp khi tỉnh"]] }),
+  },
+  deep: K.seat(),
   over: ({ c, t, actor }) => {
-    if (t < AT.wake) K.drawBubble(c, actor("bruno"), K.swell(50, t, 0.55), t);
-    else if (t < AT.wake + 0.12) K.drawBubble(c, actor("bruno"), 40 * (1 - (t - AT.wake) / 0.12), t);
     const s = actor("pipo"), x = s.x + 30, y = s.y - (s.pose.lift ?? 0) - 44;
     if (t > AT.tiny && t < AT.tick) { const r = 5 + 27 * K.clamp((t - AT.tiny) / 2.1) * (0.8 + 0.2 * K.breath(t * 1.4)); K.drawTiny(c, x + r, y - r * 0.3, r, t); }
     else K.popped(c, x + 30, y - 9, 30, t, AT.tick);

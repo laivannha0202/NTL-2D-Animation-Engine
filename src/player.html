@@ -4,9 +4,9 @@
 <script type="module">
   import { renderFrame } from "./engine/stage.js";
   const canvas = document.getElementById("stage");
-  let ctx, scene, fps, before;
-  window.loadScene = async (url, width, height, rate, { previous, tuning } = {}) => {
-    canvas.width = width; canvas.height = height; fps = rate;
+  let ctx, scene, fps, before, render;
+  window.loadScene = async (url, width, height, rate, { previous, tuning, previousTuning, render: settings } = {}) => {
+    canvas.width = width; canvas.height = height; fps = rate; render = settings;
     // CPU canvas: readback for encoding is the hot path, not rasterisation.
     ctx ??= canvas.getContext("2d", { alpha: false, willReadFrequently: true });
     scene = (await import(url)).default;
@@ -14,18 +14,29 @@
     before = undefined;
     if (previous) {
       // A dissolve starts from the last picture of the scene before.
-      const last = (await import(previous)).default;
+      const own = (await import(previous)).default, last = previousTuning ? { ...own, tuning: previousTuning } : own;
       before = new OffscreenCanvas(width, height);
       const c = before.getContext("2d", { willReadFrequently: true });
-      renderFrame(c, last, (Math.round(last.duration * fps) - 1) / fps, width, height, { step: 1 / fps });
+      renderFrame(c, last, (Math.round(last.duration * fps) - 1) / fps, width, height, { step: 1 / fps, render });
     }
     return true;
   };
+  const draw = (i, more) => renderFrame(ctx, scene, i / fps, canvas.width, canvas.height, { step: 1 / fps, before, render, ...more });
   // JPEG for the encoder feed (much cheaper to compress), PNG for stills and QA references.
   window.frame = (i, type) => {
-    renderFrame(ctx, scene, i / fps, canvas.width, canvas.height, { step: 1 / fps, before });
+    draw(i);
     const url = canvas.toDataURL(`image/${type}`, 0.97);
     return url.slice(url.indexOf(",") + 1);
   };
+  // Share of the picture nothing is painted on: a gap between layers or past their edge.
+  window.gaps = (i) => {
+    draw(i, { clear: "#ff00ff" });
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let bare = 0;
+    for (let p = 0; p < data.length; p += 4) if (data[p] > 190 && data[p + 1] < 60 && data[p + 2] > 190) bare++;
+    return bare / (data.length / 4);
+  };
+  // Milliseconds to draw each of the given frames, without encoding.
+  window.timeFrames = (list) => list.map((i) => { const t0 = performance.now(); draw(i); ctx.getImageData(0, 0, 1, 1); return performance.now() - t0; });
   window.ready = true;
 </script>

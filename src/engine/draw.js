@@ -118,7 +118,7 @@ export function hearts(c, x, y, t, t0) {
   }
 }
 
-export const TRANSITIONS = ["iris", "wipe", "fade", "leaves", "whip", "dissolve"];
+export const TRANSITIONS = ["iris", "wipe", "fade", "leaves", "whip", "dissolve", "pass"];
 
 // A drift of leaves in front of the lens. Everything on the covered side of `edge` (0..1 of
 // the width) is hidden; leaves stick out past it.
@@ -174,6 +174,13 @@ export function transition(c, type, p, W, H, center = [0.5, 0.5], { color = "#14
     }
   } else if (type === "dissolve") {
     if (before) { c.globalAlpha = 1 - k; c.drawImage(before, 0, 0); }
+  } else if (type === "pass") {
+    // Something large goes by right in front of the lens: a soft dark trunk that fills the
+    // picture at the cut. One movement across the end of a scene and the start of the next.
+    const wide = W * 1.5, soft = W * 0.22, cover = -0.25 * W, at = leaving ? cover - (wide + soft + cover) * k : cover + (W + soft - cover) * k, x = direction > 0 ? at : W - at - wide;
+    const g = c.createLinearGradient(x - soft, 0, x + wide + soft, 0), edge = soft / (wide + soft * 2);
+    g.addColorStop(0, "rgba(58,44,58,0)"); g.addColorStop(edge, "rgba(58,44,58,1)"); g.addColorStop(1 - edge, "rgba(58,44,58,1)"); g.addColorStop(1, "rgba(58,44,58,0)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
   } else if (type === "fade") {
     c.globalAlpha = 1 - clamp(p); c.fillRect(0, 0, W, H);
   } else throw new Error(`unknown transition "${type}" (${TRANSITIONS.join(", ")})`);

@@ -1,0 +1,9 @@
+encoder=h264_qsv workers=4 frames=2037
+rendered s01-bong-bong 345f in 15.1s
+rendered s02-chong-sach 387f in 17.5s
+rendered s03-gau-bay 360f in 15.0s
+rendered s04-dung-mo 360f in 12.8s
+rendered s05-tach 435f in 16.0s
+rendered end 150f in 5.8s
+D:\Phim hoạt hình 2d\cache\goc\output\tap-03-full.mp4
+6 scene(s) rendered in 93.8s (h264_qsv)

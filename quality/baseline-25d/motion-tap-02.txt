@@ -1,0 +1,18 @@
+s01-van-nap	toro	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.43 at 9s
+s01-van-nap	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s02-con-quay	toro	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s02-con-quay	bruno	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s02-con-quay	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	pop shape 0.36 at 10.47s
+s03-hop-suc	toro	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.45 at 0.93s
+s03-hop-suc	bruno	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.41 at 8.47s
+s03-hop-suc	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s04-pipo-mo	toro	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.54 at 9.47s
+s04-pipo-mo	bruno	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s04-pipo-mo	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s05-van-lai	toro	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+s05-van-lai	bruno	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.5 at 1.03s
+s05-van-lai	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+end	bruno	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+end	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.37 at 4.13s
+end-vertical	bruno	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+end-vertical	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.36 at 2.53s

@@ -10,6 +10,8 @@ import { ROOT, tools } from "./env.mjs";
 import { RATE, noiseSource, sweep, mixInto, sequence, decay, bell, lowpassNoise, WORLD_SFX, MOODS, moodMusic } from "./sounds.mjs";
 import { FOLEY } from "./foley.mjs";
 import { kf } from "../src/engine/math.js";
+import { cameraFor } from "../src/engine/stage.js";
+import { toScreen } from "../src/engine/projection.js";
 import { ENVIRONMENTS, ambience, reflections } from "./space.mjs";
 
 export { RATE };
@@ -85,6 +87,20 @@ const stepAt = (spec, t) => (Array.isArray(spec) ? spec.findLast(([at]) => at <=
 // Corrections of `npm run improve`: { "sound@seconds in the scene": shift in seconds }.
 const shifted = (scene, sound, t) => t + (scene.cueShift?.[`${sound}@${Math.round(t * 1000) / 1000}`] ?? 0);
 
+const FULL = { width: 1920, height: 1080 };
+/**
+ * How a sound at world x (`k`: its size on the receding floor, 1 on the stage line) is heard
+ * through the camera of `size` at scene time t: { pan, near }. `near` (0..1) falls with depth
+ * and beyond the edge of the picture; it never reaches silence, because what happens outside
+ * the frame is still part of the story.
+ */
+export function heardAt(entry, t, { x, k = 1 }, { width, height } = FULL) {
+  const { scene } = entry, tuning = entry.extra?.tuning, cam = cameraFor(tuning ? { ...scene, tuning } : scene, t, width, height);
+  // The camera's shake moves the picture, not the ears.
+  const [u] = toScreen(cam, width, height, x, cam.y), off = (u - width / 2) / (width / 2), beyond = Math.max(0, Math.abs(off) - 1.1);
+  return { pan: Math.round(Math.max(-1, Math.min(1, off)) * 45) / 100, near: Math.round(1000 * Math.min(1, k) ** 0.7 * Math.max(0.28, 1 / (1 + 1.4 * beyond))) / 1000 };
+}
+
 /**
  * Every sound of the film except the music, with its absolute sample position, derived from the
  * same scene timeline as the picture: the stem it belongs to, the space it is heard in, what a
@@ -96,7 +112,8 @@ export function cueSheet(episode, fps) {
     const { name, scene, start } = entry;
     const cue = (t, sound, opts) => {
       const time = Math.max(0, start / fps + shifted(entry, sound, t) - (opts.lead ?? 0));
-      return { scene: name, sound, stem: opts.stem ?? stemOf(sound), time, sample: Math.round(time * RATE), gain: opts.gain ?? 1, rate: opts.rate, pan: opts.pan ?? 0 };
+      const place = opts.x === undefined || opts.pan !== undefined ? { pan: opts.pan ?? 0, near: 1 } : heardAt(entry, t, opts, episode.size);
+      return { scene: name, sound, stem: opts.stem ?? stemOf(sound), time, sample: Math.round(time * RATE), gain: (opts.gain ?? 1) * place.near, rate: opts.rate, pan: place.pan, ...(opts.x !== undefined && { x: opts.x, near: place.near }) };
     };
     const synthesised = (scene.sfx ?? []).map(([t, sound, opts = {}]) => {
       const space = scene.ambience ?? scene.spaceAt?.(t);
@@ -111,7 +128,10 @@ export function cueSheet(episode, fps) {
     });
     const recorded = (scene.recordings ?? []).map(([t, file, opts]) => {
       if (!STEMS.includes(opts.stem) || opts.stem === "music") throw new Error(`${name}: recording "${file}" needs a stem other than music (${STEMS.join(", ")})`);
-      return { ...cue(t, opts.sound ?? file, opts), file, dur: opts.bed ? entry.frames / fps : opts.dur, ...(opts.bed && { bed: true }), ...(opts.from && { from: opts.from }), fadeIn: opts.fadeIn ?? 0.002, fadeOut: opts.fadeOut ?? 0.01 };
+      const heard = cue(t, opts.sound ?? file, opts);
+      // Clips are printed left, centre and right of the room they were made in.
+      const print = opts.sided ? (heard.pan < -0.08 ? "-l" : heard.pan > 0.08 ? "-r" : "") : "";
+      return { ...heard, file: print ? file.replace(/(\.\w+)$/, `${print}$1`) : file, dur: opts.bed ? entry.frames / fps : opts.dur, ...(opts.bed && { bed: true }), ...(opts.from && { from: opts.from }), ...(opts.layered && { layered: true }), fadeIn: opts.fadeIn ?? 0.002, fadeOut: opts.fadeOut ?? 0.01 };
     });
     return [...synthesised, ...recorded];
   });
@@ -200,8 +220,16 @@ function playCues(stems, episode, fps, library) {
       gain *= cue.sample < speaking ? 0.3 : 0.55;
       speaking = Math.max(speaking, cue.sample + samples.length * 0.8);
     }
-    addPanned(stems[cue.stem], samples, cue.sample, gain, cue.pan);
+    addPanned(stems[cue.stem], cue.near < 0.9 ? distant(samples, cue.near) : samples, cue.sample, gain, cue.pan);
   }
+}
+
+// Air takes the high notes first: a copy of `samples` as heard from farther away.
+function distant(samples, near) {
+  const out = new Float32Array(samples.length), k = Math.max(0.18, near ** 1.6);
+  let low = 0;
+  for (let i = 0; i < out.length; i++) out[i] = low += (samples[i] - low) * k;
+  return out;
 }
 
 // `length` samples of a clip from `from`, repeated with a crossfade when it is too short.
@@ -233,6 +261,7 @@ function layRecordings(stems, episode, fps, library) {
       const from = Math.round((cue.from ?? 0) * RATE), rate = cue.rate ?? 1;
       sides = sides.map((side) => resample(side.subarray(from), rate).slice(0, length));
     }
+    if (cue.near < 0.9) sides = sides.map((side) => distant(side, cue.near));
     fade(sides, Math.round(fades[0]), Math.round(fades[1]));
     sides.forEach((side, c) => mixInto(stems[cue.stem][c], side, sample, cue.gain));
   }
@@ -289,7 +318,7 @@ function layMusic(stem, episode, fps, library) {
       let segment, gain = opts.gain ?? 1;
       if (MOODS.includes(mood) || !mood.includes(".")) {
         const mono = moodMusic(mood, bpm, b - a, i + 1);
-        segment = [mono, Float32Array.from(mono)];
+        segment = episode.render ? widened(mono) : [mono, Float32Array.from(mono)];
         gain *= level;
       } else segment = library.music(mood).map((side) => Float32Array.from({ length: b - a }, (_, n) => side[n % side.length]));
       fade(segment, Math.round((opts.fadeIn ?? 0.08) * RATE), Math.round((opts.fadeOut ?? 0.08) * RATE));
@@ -298,6 +327,14 @@ function layMusic(stem, episode, fps, library) {
     });
   }
   return unducked;
+}
+
+// A mono tune spread over both sides: a late copy is added on the left and taken away on the
+// right, so played on one loudspeaker it is exactly the tune again.
+export function widened(mono, amount = 0.38) {
+  const late = Math.round(0.013 * RATE), left = Float32Array.from(mono), right = Float32Array.from(mono);
+  for (let i = late; i < mono.length; i++) { left[i] += amount * mono[i - late]; right[i] -= amount * mono[i - late]; }
+  return [left, right];
 }
 
 // `stem` steps back smoothly by up to `depth` while the `keys` are busy, then returns.

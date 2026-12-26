@@ -1,0 +1,22 @@
+✔ assets: cast, approved heights, unique parts and existing source files (12598.7698ms)
+✔ assets: ASSET_REGISTRY.json matches the modules (6.0305ms)
+✔ lock: design v3 data is unchanged (1.9311ms)
+✔ colour: palettes are the approved ones and nothing outside them is painted (0.366ms)
+✔ colour: every palette colour is visible from the front (0.2017ms)
+✔ silhouette: no two characters share an outline (0.1676ms)
+✔ rig: every part is drawn and pivots sit on their part (0.183ms)
+✔ rig: poses use declared controls and stay inside the limits (0.9196ms)
+✔ rig: tail, wings and beak move without moving anything else (0.2017ms)
+✔ small size: PIPO's beak states and KOKO's rear tail stay readable (0.1518ms)
+✔ expressions: all ten look different on every character (0.1182ms)
+✔ multi-angle: height, ground contact and main colour hold from every side (0.1917ms)
+✔ multi-angle: turning never pops and left mirrors right (0.1431ms)
+✔ BIBI: the tail leaves most of the body visible from behind (0.12ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12731.6036

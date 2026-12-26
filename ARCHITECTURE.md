@@ -95,3 +95,7 @@ Chuyển cảnh nằm trong từng scene, nên các scene độc lập với nha
 
 Chrome chạy với profile tạm, chặn phân giải DNS, và `--allow-file-access-from-files` để nạp ES module.
 Scene là code thực thi: **chỉ chạy scene bạn tin tưởng.**
+
+## Chế độ 2.5D
+
+`src/engine/modes.js` đọc `render` của tập; không có hoặc `2d` thì đường vẽ cũ chạy nguyên. Phép chiếu, bóng, máy bám, vật lý và âm thanh theo khổ hình: `docs/ENGINE_2_5D_ARCHITECTURE.md`.

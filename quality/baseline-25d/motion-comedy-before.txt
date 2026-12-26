@@ -1,0 +1,2 @@
+demo	bruno	bone 0	limits 0	foot slide 46.7 (mean 1.21) float 203.19 px	fast hand 0.78 at 18.93s; pop shape 0.38 at 4.65s
+demo	koko	bone 0	limits 0	foot slide 10.71 (mean 0.09) float 6.72 px	fast hand 0.55 at 11.18s; pop shape 0.37 at 11.55s

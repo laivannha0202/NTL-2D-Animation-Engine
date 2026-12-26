@@ -5,7 +5,7 @@ import { smooth, travel } from "../engine/anim.js";
 import { CAST } from "../assets/characters/cast.js";
 import { perform } from "../assets/characters/act.js";
 import { cakeOnCar, car } from "../assets/props/story.js";
-import { actorState2, soundEvents } from "./motion2.js";
+import { actorState2, placeOf, soundEvents } from "./motion2.js";
 import { FX, drawFx, smear, smearWeight, timeWarp } from "./comedy.js";
 import { stepsAt } from "./locomotion.js";
 import { blob, drawRig, oval } from "../engine/rig.js";
@@ -13,6 +13,11 @@ import { INK } from "../assets/characters/toon.js";
 import bibi from "../assets/characters/bibi.js";
 import { remote } from "../assets/props/story.js";
 import { lookOf } from "../assets/environments/looks.js";
+import { weatherOf } from "../assets/environments/weather.js";
+import { castShadow, contactShade, figure, outline, rimLight, shade } from "../engine/shadows.js";
+import { gusts } from "../engine/wind.js";
+import { byDepth } from "./depth.js";
+import { bakeFollow } from "./camera.js";
 import { buildProps, reachFor } from "./props.js";
 
 export const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
@@ -83,24 +88,28 @@ const SET_SOUND = {
 export function scene(spec) {
   // `spec.watch` is what everyone without a focus of their own keeps an eye on.
   // `spec.motion: 3` turns on planted feet, knees and the gaze chain for the whole cast.
-  const plain = (spec.cast ?? []).map((a) => ({ ...a, ...(spec.motion && { motion: spec.motion }), ...(!a.watch && spec.watch && { watch: spec.watch }) }));
+  // `spec.wind` (1 = a summer breeze) moves hair, tails and cloth with the trees; `spec.weather`
+  // brings its own. `spec.deep` holds what only the 2.5D picture uses: { look, state(t), focus,
+  // leaves (true: some come down in front of the cast) }.
+  const weather = weatherOf(spec.weather), breeze = spec.wind ?? weather?.wind;
+  const plain = (spec.cast ?? []).map((a) => ({ ...a, ...(breeze && { wind: breeze }), ...(spec.motion && { motion: spec.motion }), ...(!a.watch && spec.watch && { watch: spec.watch }) }));
   // Props are placed by the hands their holder's own acting gives; then the hands are put
   // exactly on the props. Reading the first from the actor without its holds keeps the two
   // from depending on each other.
-  const byId = new Map(plain.map((c) => [c.id ?? c.who, c]));
+  const byId = new Map(plain.map((c) => [c.id ?? c.who, c])), bare = new Map(byId);
   const props = buildProps(spec.props, { free: (id, t, portrait) => actorState2(bare.get(id), t, roughly, portrait) });
   const cast = plain.map((a) => { const holds = reachFor(props, a.id ?? a.who); return holds.length ? { ...a, holds } : a; });
   for (const a of cast) byId.set(a.id ?? a.who, a);
-  const bare = new Map(plain.map((c) => [c.id ?? c.who, c]));
   const setAt = (t) => (typeof spec.set === "function" ? spec.set(t) : spec.set);
-  const look = lookOf(spec.look);
+  const look = lookOf(spec.look ?? weather?.look), deepLook = spec.deep?.look ? lookOf(spec.deep.look) : look;
   // Where an actor's eyes should go when it watches someone or something.
-  const homeOf = (id, t) => { const a = bare.get(id); return [kf(t, keysOf(a.x)), (a.y === undefined ? FLOOR : track(t, a.y)) - 200 - (a.air ? kf(t, a.air) : 0)]; };
+  const faceOf = (a, t) => { const { x, y, k } = placeOf(a, t); return [x, y - 200 * k - (a.air ? kf(t, a.air) : 0)]; };
+  const homeOf = (id, t) => faceOf(bare.get(id), t);
   // A held prop follows its holder, so the holder's own first pose looks only about there.
   const roughly = (name, t) => (!byId.has(name) && !spec.things?.[name] && props.has(name) ? props.get(name).rough(t, homeOf) : watch(name, t));
   function watch(name, t) {
     const actor = byId.get(name);
-    if (actor) return [kf(t, keysOf(actor.x)), (actor.y === undefined ? FLOOR : track(t, actor.y)) - 200 - (actor.air ? kf(t, actor.air) : 0)];
+    if (actor) return faceOf(actor, t);
     const own = spec.things?.[name];
     if (own) return own(t, {});
     if (props.has(name)) return props.get(name).centre(t);
@@ -109,6 +118,10 @@ export function scene(spec) {
   // Impact holds: `t` below is always picture time; poses are read at choreography time.
   const time = timeWarp(spec.holds);
   const poseOf = (actor, t, portrait = false) => actorState2(actor, time.warp(t), watch, portrait);
+  // In a scene with distance, whoever does not say how far away they are is in the front row,
+  // ahead of all furniture, however high in the picture; their order among themselves stays.
+  const deepStage = plain.some((a) => a.depth) || Object.values(spec.props ?? {}).some((p) => p.path?.some((phase) => phase.ground));
+  const rowOf = (z, far) => (!deepStage || far || z >= FRONT_ROW ? z : FRONT_ROW - (FRONT_ROW - z) / 1e4);
   const stateOf = (id, t, portrait = false) => poseOf(byId.get(id), t, portrait);
 
   // Where a named actor or thing is: { x, y (centre), w, h }.
@@ -143,6 +156,14 @@ export function scene(spec) {
     return { left: left / n, right: right / n, lead: lead / n };
   }
 
+  // Shots with `rig` follow with weight: worked out once per shot and format, then read.
+  const rigs = new Map();
+  function rigged(shot, portrait, follow, v) {
+    const key = `${shots.indexOf(shot)}${portrait ? "p" : ""}`;
+    if (!rigs.has(key)) rigs.set(key, bakeFollow((t) => { const { left, right, lead } = span(follow, t, portrait, shot); return { x: (left + right) / 2, lead, width: right - left }; }, shot.t, endOf(shot), { portrait, ...shot.rig, ...v.rig }));
+    return rigs.get(key);
+  }
+
   function view(t, portrait) {
     const shot = shotAt(t);
     // A shot may compute its own camera.
@@ -153,6 +174,12 @@ export function scene(spec) {
     const vy = portrait && v.y !== undefined && { y: lerp(v.y, v.to?.y ?? v.y, p) };
     const follow = portrait ? (v.follow ?? shot.follow) : shot.follow;
     const to = v.to ?? {};
+    if (follow && (shot.rig || v.rig)) {
+      const { x, width } = rigged(shot, portrait, follow, v)(t);
+      if (portrait) return { x, w: clamp(width + (v.pad ?? 40), v.min ?? 520, v.max ?? 820), anchor: v.anchor ?? 0.66, ...vy };
+      const zoom = clamp(1920 / (width + (v.pad ?? 320)), v.min ?? 1.15, v.zoom ?? 1.9);
+      return { x, y: v.y ?? FLOOR - 300 / zoom, zoom };
+    }
     if (follow) {
       const { left, right, lead } = span(follow, t, portrait, shot);
       const need = right - left + (v.pad ?? (portrait ? 40 : 320));
@@ -170,15 +197,14 @@ export function scene(spec) {
       return { x: lerp(x, to.x ?? (v.x === undefined ? (shot.to?.x ?? x) : x), p), w: lerp(w, to.w ?? w, p), anchor: v.anchor ?? 0.66, ...vy };
     }
     const end = { ...shot, ...shot.to };
-    return { x: lerp(shot.x, end.x, p), y: lerp(shot.y, end.y, p), zoom: lerp(shot.zoom, end.zoom, p) };
+    return { x: lerp(shot.x, end.x, p), y: lerp(shot.y, end.y, p), zoom: lerp(shot.zoom, end.zoom, p), ...((shot.rot || end.rot) && { rot: lerp(shot.rot ?? 0, end.rot ?? 0, p) }) };
   }
 
   // Dust and impacts: `[t, kind, who]`, placed where that actor's feet are at `t`.
   const effects = (spec.fx ?? []).map(([at, kind, who]) => {
     if (!FX[kind]) throw new Error(`${spec.id}: unknown effect "${kind}"`);
-    const keys = keysOf(byId.get(who).x);
-    const before = kf(Math.max(0, at - 0.12), keys), after = kf(at + 0.12, keys), x = kf(at, keys);
-    return { at, kind, x, y: track(at, byId.get(who).y, FLOOR), direction: Math.sign(after - before) || 1 };
+    const actor = byId.get(who), { x, y } = placeOf(actor, at), way = placeOf(actor, at + 0.12).x - placeOf(actor, Math.max(0, at - 0.12)).x;
+    return { at, kind, x, y, direction: Math.sign(way) || 1 };
   });
 
   // Hard running kicks up a little dust from exactly where each foot comes down.
@@ -192,17 +218,17 @@ export function scene(spec) {
     }
   }
 
-  // Body sounds sit where they happen on screen; those far outside the frame are dropped.
+  // Body sounds keep the place they happen at. Which side they are heard on, and how near,
+  // depends on the camera of the format being made, so the soundtrack works that out.
   const placed = [
     ...soundEvents(cast, spec.duration),
     ...effects.flatMap(({ at, kind, x }) => FX[kind].sounds.map(([sound, gain]) => [at, sound, { x, gain }])),
     // What a prop touches is heard on the moment it touches.
-    ...[...props.values()].flatMap((p) => p.contacts.filter((c) => c.sound).map((c) => [c.t, c.sound, { x: p.at(c.t).x, ...c.opts }])),
+    ...[...props.values()].flatMap((p) => p.contacts.filter((c) => c.sound).map((c) => { const { x, k } = p.at(c.t); return [c.t, c.sound, { x, ...(k !== 1 && { k }), ...c.opts }]; })),
+    // Gusts are heard in the leaves as they pass through them.
+    ...(breeze && setAt(0)?.outdoor ? gusts(0, spec.duration - 1).map((g) => [g.t + 0.5, "n_leaves", { x: 1500, gain: Math.round(14 * g.power * Math.min(breeze, 1.6)) / 100, own: true }]) : []),
   ];
-  const body = placed.flatMap(([at, sound, { x, ...opts }]) => {
-    const t = time.unwarp(at), cam = view(t, false), half = 960 / cam.zoom, off = (x - cam.x) / half;
-    return Math.abs(off) > 1.25 ? [] : [[t, sound, { pan: Math.round(clamp(off, -1, 1) * 45) / 100, ...opts }]];
-  });
+  const body = placed.map(([at, sound, opts]) => [time.unwarp(at), sound, opts]);
   const authored = (spec.sfx ?? []).map(([at, ...rest]) => [time.unwarp(at), ...rest]);
 
   return {
@@ -215,8 +241,11 @@ export function scene(spec) {
     ...(spec.irisAt && { irisAt: spec.irisAt }),
     ...(spec.shake && { shake: spec.shake }),
     ...(look && { light: { glow: look.glow, shade: look.shade } }),
+    ...(deepLook && { lightFor: (render) => { const own = render ? deepLook : look; return own && { glow: own.glow, shade: own.shade }; } }),
+    ...(breeze && { wind: breeze }),
+    ...(look?.shadow.alpha && { sun: look.shadow }),
     // Tracked props for the continuity checks: state(t) of each and what it touches when.
-    props: [...props.values()].map((p) => ({ id: p.id, at: (t, portrait) => p.at(time.warp(t), portrait), contacts: p.contacts.map((c) => ({ ...c, t: time.unwarp(c.t) })), holds: p.holds, material: p.material, allow: p.allow, surface: p.surface, hull: p.hull, size: p.size, point: (name, t) => p.point(name, time.warp(t)) })),
+    props: [...props.values()].map((p) => ({ id: p.id, guide: p.guide === true, at: (t, portrait) => p.at(time.warp(t), portrait), contacts: p.contacts.map((c) => ({ ...c, t: time.unwarp(c.t) })), holds: p.holds, material: p.material, allow: p.allow, surface: p.surface, hull: p.hull, size: p.size, point: (name, t, portrait) => p.point(name, time.warp(t), portrait), box: (t, portrait) => p.box(time.warp(t), portrait), row: (t) => value(p.z, time.warp(t)) ?? p.at(time.warp(t)).y, capacity: p.capacity, solid: p.solid, group: p.group, important: p.important })),
     ...(spec.lapse && { lapse: spec.lapse }),
     // [[from, to, why]]: sudden changes that are the joke, not a glitch (motion and prop checks).
     ...(spec.intended && { intended: spec.intended }),
@@ -232,7 +261,10 @@ export function scene(spec) {
     sfx: [...authored, ...body].filter(([t]) => t >= 0 && t < spec.duration),
     // Who is in the scene and the posed actor at time t, for measurements and tests.
     actors: cast.map((a) => ({ id: a.id ?? a.who, from: a.from ?? 0, to: Math.min(a.to ?? spec.duration, spec.duration) })),
-    actor: (id, t) => stateOf(id, t),
+    actor: (id, t, portrait) => stateOf(id, t, portrait),
+    /** Actors on stage at t with their row, back to front. */
+    order: (t, portrait) => byDepth(cast.filter((a) => time.warp(t) >= (a.from ?? 0) && time.warp(t) < (a.to ?? Infinity)).map((a) => { const s = poseOf(a, t, portrait); return { id: a.id ?? a.who, z: rowOf(a.z ?? s.y, a.depth), s }; })),
+    outdoor: Boolean(setAt(0)?.outdoor), bounds: setAt(0)?.bounds, surfaces: setAt(0)?.surfaces,
     camera: (t) => {
       const cam = view(t, false), punch = time.punch(t);
       return punch === 1 ? cam : { ...cam, zoom: (cam.zoom ?? 1) * punch };
@@ -250,22 +282,38 @@ export function scene(spec) {
       const picture = Math.min(now, spec.freezeAt ?? Infinity);
       // Props and custom layers follow the choreography, so they hold on impact too.
       const t = time.warp(picture);
-      const portrait = Boolean(g.portrait);
-      const api = { c, t, portrait, prop: (id) => props.get(id).at(t, portrait), actor: (id) => stateOf(id, picture, portrait), hand: (id, i) => handOf(stateOf(id, picture, portrait), i), shot: shotAt(picture) };
+      const portrait = Boolean(g.portrait), { deep } = g;
+      const api = { c, t, portrait, deep, sway: (id) => (deep ? props.get(id).sway(t, portrait) : 0), prop: (id) => props.get(id).at(t, portrait), actor: (id) => stateOf(id, picture, portrait), hand: (id, i) => handOf(stateOf(id, picture, portrait), i), shot: shotAt(picture) };
       const set = setAt(t);
-      const state = { ...(look && { look }), ...spec.state?.(t) }, blur = spec.focus?.(t) ?? {};
+      const sun = deep ? deepLook : look;
+      const state = { ...(sun && { look: sun }), ...spec.state?.(t), ...(deep && { leaves: spec.deep?.leaves, ...spec.deep?.state?.(t) }) }, blur = (deep && spec.deep?.focus?.(t)) ?? spec.focus?.(t) ?? {};
+      if (deep) g.pieces = [];
       g.soft(blur.back ?? 0, (p) => set.back(p, t + (spec.clock ?? 0), state));
+      weather?.back?.(c, t, g.air, sun);
+      const actors = cast.filter((a) => t >= (a.from ?? 0) && t < (a.to ?? Infinity)).map((a) => { const s = poseOf(a, picture, portrait); return { a, s, far: Boolean(a.depth), z: rowOf(a.z ?? s.y, a.depth) }; });
+      const things = [...props.values()].filter((p) => p.draw).map((prop) => { const s = prop.at(t, portrait); const far = s.k < 1; return { prop, s, far, z: rowOf(value(prop.z, t) ?? s.y, far) }; });
+      let pieces = [];
+      if (deep) {
+        pieces = g.pieces; g.pieces = null;
+        // Furniture nobody is behind goes down first, under what the scene lays on the floor.
+        // Only what stands in the distance can be behind it: somebody sitting or flying is higher
+        // in the picture, not farther away.
+        const last = Math.min(Infinity, ...[...actors, ...things].filter((p) => p.far).map((p) => p.z));
+        if (deep.occlusion) for (const { foot } of pieces) if (foot) shade(c, foot[0], foot[1] - 3, foot[2], Math.max(12, foot[2] * 0.09), 0.42);
+        for (const piece of pieces) if (piece.z <= last) piece.paint(c);
+        pieces = pieces.filter((piece) => piece.z > last);
+        floorShadows(c, { actors, things, sun, deep, api, scale: g.cam.scale });
+      }
       spec.under?.(api);
-      const present = [
-        ...cast.filter((a) => t >= (a.from ?? 0) && t < (a.to ?? Infinity)).map((a) => { const s = poseOf(a, picture, portrait); return { a, s, z: a.z ?? s.y }; }),
-        ...[...props.values()].filter((p) => p.draw).map((prop) => { const s = prop.at(t, portrait); return { prop, s, z: value(prop.z, t) ?? s.y }; }),
-      ].sort((p, q) => p.z - q.z);
+      const present = byDepth([...actors, ...things, ...pieces]);
       let between = false;
-      for (const { a, s, prop, z } of present) {
+      for (const { a, s, prop, z, paint, mask, blit } of present) {
         // Props at depth `spec.split` sit between actors behind and in front of them.
         if (!between && spec.split !== undefined && z > spec.split) { spec.middle?.(api); between = true; }
+        if (paint) { paint(c); continue; }
         if (prop) {
-          prop.draw(c, s, api);
+          if (deep?.contact) restShade(c, prop, s);
+          drawProp(c, prop, s, api);
           // The hands that hold it lie over it.
           if (prop.arms) for (const h of prop.holds) if (t >= h.on && t <= h.off + h.fade * 0.5) armOver(c, poseOf(byId.get(h.by), picture, portrait), h.hand, t);
           continue;
@@ -275,14 +323,83 @@ export function scene(spec) {
           const weight = who === (a.id ?? a.who) ? smearWeight(t, t0, t1) : 0;
           if (weight > 0) drawn = smear(c, drawn, weight, Math.sign(s.speed) || 1);
         }
-        perform(c, drawn.ch, { ...drawn, t, sun: look?.shadow });
+        if (!deep) { perform(c, drawn.ch, { ...drawn, t, sun: look?.shadow }); continue; }
+        if (deep.contact) seatShade(c, s);
+        if (blit && drawn === s) blit(c); else drawRig(c, drawn.ch, { ...drawn, expression: drawn.face, t });
+        if (mask && sun?.shadow.alpha) rimLight(c, mask, sun.shadow.dx, sun.glow.color, deep.rim);
+        if (deep.debug === "depth") mark(c, s, z);
       }
       if (!between) spec.middle?.(api);
       spec.over?.(api);
       // Dust ages in picture time: it keeps drifting through an impact hold.
       for (const e of effects) drawFx(c, e.kind, e.x, e.y, picture - time.unwarp(e.at), e.direction);
       g.soft(blur.front ?? 0, (p) => set.front(p, t + (spec.clock ?? 0), state));
+      weather?.front?.(c, t, g.air, sun);
       spec.hud?.(api);
     },
   };
+}
+
+// --- Light and shade of the 2.5D picture ----------------------------------------------------
+
+// Things are drawn at their own size; one farther back is the same drawing, smaller.
+function drawProp(c, prop, s, api) {
+  if (s.k === 1) return prop.draw(c, s, api);
+  c.save(); c.translate(s.x, s.y); c.scale(s.k, s.k); c.translate(-s.x, -s.y);
+  prop.draw(c, s, api);
+  c.restore();
+}
+
+const FRONT_ROW = 860; // in front of all furniture
+const FLOOR_FROM = 780; // surfaces above this line are seats and tables, not floor
+const feetAt = (s) => s.y - (s.pose.lift ?? 0) * s.scale;
+const WIDE = { bruno: 92, bibi: 58, mimi: 62, toro: 74, koko: 56, pipo: 30, zipp: 66 };
+// How far to each side a standing body reaches with its arms, ears and tail (rig px).
+const REACH = { bruno: 235, bibi: 265, mimi: 205, toro: 195, koko: 255, pipo: 112, zipp: 195 };
+
+// Everything that lies on the floor, under all of the cast: shadows away from the light, a
+// soft pool under each body and a darker one under each foot that carries it.
+function floorShadows(c, { actors, things, sun, deep, api, scale }) {
+  const size = scale * deep.mask;
+  actors.forEach((item, i) => {
+    const { s } = item, tall = s.ch.top * s.scale, reach = (Math.abs(s.pose.roll ?? 0) > 0.12 ? tall * 0.9 : REACH[s.who] * s.scale) + Math.max(...(s.pose.stretch ?? [0])) * s.scale, feet = feetAt(s);
+    if (deep.shadows || deep.rim) Object.assign(item, figure(i, c, [s.x - reach, feet - tall * 1.3, reach * 2, tall * 1.3 + 50 * s.scale], size, (m) => drawRig(m, s.ch, { ...s, expression: s.face, t: api.t })));
+    if (s.ground < FLOOR_FROM) return;
+    // Coming off a seat, the shadow fades in on the floor instead of sliding down the furniture.
+    const share = s.k === 1 ? clamp((s.ground - FLOOR_FROM) / 90) : 1, floor = s.k === 1 ? Math.max(s.ground, 868) : s.ground, lift = Math.max(0, floor - feet);
+    if (deep.shadows && sun) castShadow(c, item.mask, share < 1 ? { ...sun.shadow, alpha: sun.shadow.alpha * share } : sun.shadow, floor, lift);
+    if (!deep.contact) return;
+    const { k, alpha } = contactShade(lift), wide = WIDE[s.who] * s.scale;
+    shade(c, s.x, floor + 3 * s.scale, wide * 1.3 * k, wide * 0.27 * k, 0.4 * alpha * share);
+    for (const foot of s.contacts ?? []) { const own = contactShade((foot.up + lift) * 2.2); shade(c, foot.x, foot.y + 3 * s.scale, 34 * s.scale * own.k, 9 * s.scale * own.k, 0.5 * own.alpha); }
+  });
+  things.forEach(({ prop, s }, i) => {
+    if (!(prop.floor >= FLOOR_FROM + 60) || !deep.shadows || !sun) return;
+    const reach = prop.size * 1.25 * s.k, [x, y] = prop.centre(api.t, api.portrait), low = lowest(prop, s);
+    castShadow(c, outline(actors.length + i, [x - reach, y - reach, reach * 2, reach * 2], size, (m) => drawProp(m, prop, s, { ...api, c: m })), sun.shadow, Math.max(prop.floor, s.state === "IDLE" ? low : 0), Math.max(0, prop.floor - low));
+  });
+}
+const lowest = (prop, s) => s.y + s.k * Math.max(...(prop.hull ?? [[0, 0]]).map(([x, y]) => x * Math.sin(s.rot) + y * Math.cos(s.rot)));
+
+// Shade under a prop, on whatever it stands on or has just left.
+function restShade(c, prop, s) {
+  if (prop.floor === undefined) return;
+  const low = lowest(prop, s), resting = s.state === "IDLE" || s.state === "IMPACT" || s.state === "RELEASE", { k, alpha } = contactShade(resting ? 0 : prop.floor - low);
+  if (prop.floor - low < -60) return;
+  const xs = (prop.hull ?? [[-20, 0], [20, 0]]).map(([x, y]) => x * Math.cos(s.rot) - y * Math.sin(s.rot)), wide = ((Math.max(...xs) - Math.min(...xs)) / 2) * s.k;
+  shade(c, s.x + ((Math.max(...xs) + Math.min(...xs)) / 2) * s.k, (resting ? low : prop.floor) + 1, (wide + 9) * k, (wide * 0.16 + 5) * k, 0.46 * alpha);
+}
+// Shade under somebody sitting, sleeping or perched above the floor.
+function seatShade(c, s) {
+  const wide = WIDE[s.who] * s.scale;
+  if (s.perched > 0) return shade(c, s.x, feetAt(s) + 2, wide * 1.1, wide * 0.3, 0.4 * s.perched);
+  if (s.ground >= FLOOR_FROM) return;
+  const { k, alpha } = contactShade(s.ground - s.y);
+  shade(c, s.x, s.ground + 16 * s.scale, wide * 1.55 * k, wide * 0.36 * k, 0.45 * alpha);
+}
+// Debug view: the row an actor is sorted by.
+function mark(c, s, z) {
+  c.save(); c.font = "bold 30px monospace"; c.textAlign = "center"; c.lineWidth = 6; c.strokeStyle = "#fff"; c.fillStyle = "#301040";
+  const text = `${s.who} z${Math.round(z)} k${s.k.toFixed(2)}`;
+  c.strokeText(text, s.x, s.y + 34); c.fillText(text, s.x, s.y + 34); c.restore();
 }

@@ -1,0 +1,29 @@
+PASS  video codec: h264 yuv420p
+PASS  colour metadata: primaries, transfer, matrix, range = bt709, bt709, bt709, tv
+PASS  resolution: 1920x1080
+PASS  frame rate: 30/1
+PASS  frame count: 405/405
+PASS  audio codec: aac 48000Hz
+PASS  duration: 13.500000s / 13.5s
+PASS  A/V length: v=13.500000 a=13.500000
+PASS  decode integrity: no errors
+PASS  no unintended black frames: 2 inside transitions
+PASS  no frozen picture: none >= 0.7s
+PASS  no unexpected jump cuts: only scene boundaries and declared cuts
+PASS  no flashes: 405 frames, mean luma 36-175
+PASS  frames match source (colour/timeline): min PSNR 37.1 dB at frame 202 (3 samples)
+PASS  no gaps between layers: every pixel painted at the start, middle and end of each shot
+PASS  audio present and normalised: -16.1 LUFS (target -16), range 4.3 LU
+PASS  no clipping: true peak -2.9 dBTP after AAC (limit -1)
+PASS  mono compatible: 3.2 LU drop
+PASS  no dead air: none >= 1s
+PASS  audio/timeline sync: 3 windows and 13 contacts, worst offset 0.00 ms
+PASS  no dropouts: level follows the mix
+PASS  alive without music: longest silence 0.00 s
+PASS  every sound is on the cue sheet: 81 declared, 81 cues: vocal 8, foley 28, sfx 45
+PASS  stereo balance: left -0.1 dB louder than right
+PASS  subjects stay in frame: 726 samples, every frame
+PASS  actor motion: nothing found
+PASS  props: info 1
+PASS  contacts: nothing found
+PASS  camera: nothing found

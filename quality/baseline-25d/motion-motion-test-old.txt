@@ -1,0 +1,5 @@
+clip	koko	bone 0	limits 0	foot slide 9.33 (mean 0.05) float 5.25 px	fast hand 0.52 at 10.6s; pop shape 0.32 at 10.97s
+clip	bruno	bone 0	limits 0	foot slide 9.85 (mean 0.25) float 8.44 px	fast hand 0.36 at 10.67s; pop shape 0.35 at 11s
+clip	bibi	bone 0	limits 0	foot slide 7.98 (mean 0.28) float 12.81 px	fast hand 0.6 at 14.23s; pop shape 0.39 at 5s
+clip	pipo	bone 0	limits 0	foot slide 2.65 (mean 0.05) float 5.67 px	ok
+clip	zipp	bone 0	limits 7	foot -	fast hand 0.41 at 15.67s; pop shape 0.36 at 16s

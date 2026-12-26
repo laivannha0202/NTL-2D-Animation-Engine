@@ -5,9 +5,10 @@ import { ROOT, config, tools, run } from "./env.mjs";
 import { endCards, loadEpisode, outputName } from "./episode.mjs";
 import { repeats } from "../src/story/endcard.js";
 import { cameraFor, transitionOf } from "../src/engine/stage.js";
+import { toScreen } from "../src/engine/projection.js";
 import { openRenderer } from "./chrome.mjs";
 import { STEMS, cueSheet, mix, writeWav, RATE } from "./audio.mjs";
-import { inspect } from "./check.mjs";
+import { cueLedger, inspect } from "./check.mjs";
 import { BLOCKING, count, line } from "./issues.mjs";
 import { loudness } from "./master.mjs";
 const ff = (args) => run(tools().ffmpeg, ["-hide_banner", "-nostats", ...args]);
@@ -89,7 +90,7 @@ export function framingProblems(episode, size, fps) {
       const cam = cameraFor(view, t, size.width, size.height);
       for (const s of scene.subjects(t, portrait)) {
         samples++;
-        const x = (s.x - cam.x) * cam.scale + size.width / 2, y = (s.y - cam.y) * cam.scale + size.height / 2;
+        const [x, y] = toScreen(cam, size.width, size.height, s.x, s.y);
         const half = (s.w * cam.scale) / 4;
         if (x - half < 0 || x + half > size.width || y < 0 || y > size.height) lost.push(`${name} ${(start / fps + t).toFixed(2)}s ${s.name}`);
       }
@@ -98,13 +99,32 @@ export function framingProblems(episode, size, fps) {
   return { lost, samples };
 }
 
-export async function qa(id, { profile = "full", file } = {}) {
-  const episode = await loadEpisode(id, config.fps, { profile });
+/** Cues whose moment is silent on the stem they belong to: [text]. */
+export function unheardCues(stems, cues, floor = 0.00004) {
+  const total = stems.foley[0].length;
+  return cues.filter((c) => {
+    const from = c.sample, to = Math.min(total, from + Math.round(Math.min(c.dur ?? 0.25, 0.4) * RATE));
+    return from < total - 64 && Math.max(...stems[c.stem].map((side) => rms(side, from, to))) < floor;
+  }).map((c) => `${c.scene} ${c.sound} at ${c.time.toFixed(2)}s`);
+}
+
+// The rules of check.mjs by what they are about. A group says for itself whether an episode has
+// anything it could judge, so a film without tracked props is still held to the others.
+const GROUPS = {
+  "actor motion": { of: /^(foot-slide|short-contact|bone-stretch|joint-limit|\w+-pop|depth-jump|shadow-surface|depth-flicker)$/, applies: (s) => s.actors?.length },
+  props: { of: /^(grip|prop-\w+|penetration|liquid-\w+)$/, applies: (s) => s.props?.length },
+  contacts: { of: /^contact-\w+$/, applies: (s) => s.props?.some((p) => p.contacts.length) },
+  camera: { of: /^(camera-\w+|zoom-speed|jump-cut|background-gap|face-\w+|transition)$/, applies: (s) => s.shots?.length },
+  continuity: { of: /^(seam-\w+|object-permanence|light-direction)$/, applies: (s, i) => i > 0 && s.actors?.length },
+};
+
+export async function qa(id, { profile = "full", file, mode, quality } = {}) {
+  const episode = await loadEpisode(id, config.fps, { profile, mode, quality });
   const { fps } = episode;
   const size = config.profiles[profile];
   file ??= join(ROOT, "output", `${outputName(episode, profile)}.mp4`);
   if (!existsSync(file)) throw new Error(`nothing to check: ${file} (run render first)`);
-  const work = join(ROOT, "cache", "qa", `${id}-${profile}`);
+  const work = join(ROOT, "cache", "qa", `${id}-${profile}-${episode.mode}`);
   rmSync(work, { recursive: true, force: true });
   mkdirSync(work, { recursive: true });
   const checks = [];
@@ -162,7 +182,7 @@ export async function qa(id, { profile = "full", file } = {}) {
   // Re-render reference frames and compare with the decoded file: catches colour shifts,
   // wrong segment order, off-by-N timeline errors and encoder damage.
   const renderer = await openRenderer();
-  const psnrs = [];
+  const psnrs = [], bare = [];
   try {
     for (const s of episode.scenes) {
       await renderer.load(s.path, size.width, size.height, fps, s.extra);
@@ -176,12 +196,20 @@ export async function qa(id, { profile = "full", file } = {}) {
         const value = r.err.match(/average:([\d.]+|inf)/)?.[1];
         psnrs.push({ frame: index, psnr: value === "inf" ? 99 : Number(value) });
       }
+      // Gaps show where the camera has moved to: the start, the end and the middle of each shot.
+      const shots = s.scene.shots ?? [{ t: 0 }], ends = shots.map((x, i) => (shots[i + 1]?.t ?? s.scene.duration) - 1.5 / fps);
+      for (const t of shots.flatMap((x, i) => [x.t + 0.5 / fps, (x.t + ends[i]) / 2, ends[i]])) {
+        const i = Math.min(s.frames - 1, Math.max(0, Math.round(t * fps))), share = await renderer.gaps(i);
+        if (share > 0.0002) bare.push(`${s.name} ${((s.start + i) / fps).toFixed(2)}s (${(share * 100).toFixed(2)}%)`);
+      }
     }
   } finally {
     await renderer.close();
   }
   const worst = psnrs.reduce((m, p) => (p.psnr < m.psnr ? p : m));
   check("frames match source (colour/timeline)", psnrs.every((p) => p.psnr >= 30), `min PSNR ${worst.psnr.toFixed(1)} dB at frame ${worst.frame} (${psnrs.length} samples)`);
+
+  check("no gaps between layers", !bare.length, bare.length ? bare.slice(0, 8).join("; ") : "every pixel painted at the start, middle and end of each shot");
 
   // Measured on the encoded film, not on the mix it was made from.
   const target = { ...config.loudness, ...episode.loudness }, heard = await loudness(file), lufs = heard.I;
@@ -226,7 +254,8 @@ export async function qa(id, { profile = "full", file } = {}) {
     check("alive without music", quiet.seconds < 1, `longest silence ${quiet.seconds.toFixed(2)} s${quiet.seconds ? ` at ${quiet.at.toFixed(1)}s` : ""}`);
   }
   const sheet = cueSheet(episode, fps), kinds = Object.fromEntries(STEMS.map((name) => [name, sheet.filter((c) => c.stem === name).length]));
-  check("every sound is on the cue sheet", sheet.length > 0 || peakOf(master.stems) === 0, `${sheet.length} cues: ${Object.entries(kinds).filter(([, n]) => n).map(([name, n]) => `${name} ${n}`).join(", ")}`);
+  const { declared, problems } = cueLedger(episode, fps, sheet), unheard = unheardCues(master.stems, sheet);
+  check("every sound is on the cue sheet", (sheet.length > 0 || peakOf(master.stems) === 0) && !problems.length && !unheard.length, problems.length || unheard.length ? [...problems, ...unheard.map((x) => `not heard: ${x}`)].slice(0, 6).join("; ") : `${declared} declared, ${sheet.length} cues: ${Object.entries(kinds).filter(([, n]) => n).map(([name, n]) => `${name} ${n}`).join(", ")}`);
   const [left, right] = master.map((side) => dB(rms(side, 0, side.length)));
   check("stereo balance", Math.abs(left - right) < 4, `left ${(left - right).toFixed(1)} dB louder than right`);
 
@@ -234,9 +263,11 @@ export async function qa(id, { profile = "full", file } = {}) {
   if (framing) check("subjects stay in frame", !framing.lost.length, framing.lost.length ? framing.lost.slice(0, 12).join("; ") : `${framing.samples} samples, every frame`);
 
   const issues = await inspect(id, { profile, episode }), blocking = issues.filter((i) => BLOCKING.has(i.severity) && i.category !== "framing");
-  // Scenes on the first motion system were approved before these checks existed.
-  const directed = episode.scenes.some(({ scene }) => scene.props?.length);
-  if (directed) check("movement, props and continuity", !blocking.length, blocking.length ? blocking.slice(0, 6).map(line).join("; ") : Object.entries(count(issues)).filter(([, n]) => n).map(([k, n]) => `${k.toLowerCase()} ${n}`).join(", ") || "nothing found");
+  for (const [name, { of, applies }] of Object.entries(GROUPS)) {
+    if (!episode.scenes.some(({ scene }, i) => applies(scene, i))) continue;
+    const own = issues.filter((i) => of.test(i.category)), bad = own.filter((i) => blocking.includes(i));
+    check(name, !bad.length, bad.length ? bad.slice(0, 6).map(line).join("; ") : Object.entries(count(own)).filter(([, n]) => n).map(([k, n]) => `${k.toLowerCase()} ${n}`).join(", ") || "nothing found");
+  }
 
   const { endcard } = episode.scenes.at(-1).scene;
   if (endcard) {
@@ -244,7 +275,7 @@ export async function qa(id, { profile = "full", file } = {}) {
     check("end card is this episode's own", !clash, clash ?? endcard.signature);
   }
 
-  const report = { file, episode: id, profile, passed: checks.every((c) => c.pass), checks, issues };
+  const report = { file, episode: id, profile, mode: episode.mode, quality: episode.render?.quality ?? null, passed: checks.every((c) => c.pass), checks, issues };
   writeFileSync(join(ROOT, "output", `${outputName(episode, profile)}.qa.json`), JSON.stringify(report, null, 2));
   rmSync(work, { recursive: true, force: true });
   return report;

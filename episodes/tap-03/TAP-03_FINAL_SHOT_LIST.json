@@ -173,25 +173,25 @@
     "action": "Chồng sách nghiêng trái, nghiêng phải; Mimi ôm, Zipp vươn tay đỡ. Vừa kịp đứng yên!",
     "camera": {
       "from": {
-        "x": 1240,
-        "y": 670,
-        "zoom": 1.5
+        "x": 1430,
+        "y": 690,
+        "zoom": 1.8
       },
       "to": {
-        "x": 1240,
-        "y": 670,
-        "zoom": 1.5
+        "x": 1430,
+        "y": 690,
+        "zoom": 1.8
       }
     },
     "verticalCamera": {
       "from": {
-        "x": 1440,
-        "w": 640,
+        "x": 1395,
+        "w": 710,
         "anchor": 0.66
       },
       "to": {
-        "x": 1440,
-        "w": 640,
+        "x": 1395,
+        "w": 710,
         "anchor": 0.66
       }
     },
@@ -461,25 +461,25 @@
     "action": "Mỏ tiến lại thật chậm… Mimi và Zipp lắc đầu lia lịa. Pipo dừng, gật đầu, quay đi. Phù!",
     "camera": {
       "from": {
-        "x": 930,
-        "y": 500,
-        "zoom": 1.25
+        "x": 980,
+        "y": 545,
+        "zoom": 1.42
       },
       "to": {
-        "x": 930,
-        "y": 500,
-        "zoom": 1.25
+        "x": 980,
+        "y": 545,
+        "zoom": 1.42
       }
     },
     "verticalCamera": {
       "from": {
-        "x": 900,
-        "w": 780,
+        "x": 950,
+        "w": 700,
         "anchor": 0.66
       },
       "to": {
-        "x": 900,
-        "w": 780,
+        "x": 950,
+        "w": 700,
         "anchor": 0.66
       }
     },
@@ -640,13 +640,13 @@
     },
     "verticalCamera": {
       "from": {
-        "x": 860,
-        "w": 780,
+        "x": 868,
+        "w": 670,
         "anchor": 0.66
       },
       "to": {
-        "x": 860,
-        "w": 780,
+        "x": 868,
+        "w": 670,
         "anchor": 0.66
       }
     },
@@ -710,25 +710,25 @@
     "action": "Bụng Bruno réo ẦM ẦM: ba bạn bật dậy! Bruno cười trừ, xoa bụng. Khung hình khép tròn.",
     "camera": {
       "from": {
-        "x": 860,
-        "y": 660,
-        "zoom": 1.45
+        "x": 885,
+        "y": 640,
+        "zoom": 1.28
       },
       "to": {
-        "x": 760.05,
-        "y": 640.01,
+        "x": 760.06,
+        "y": 640,
         "zoom": 1.8
       }
     },
     "verticalCamera": {
       "from": {
-        "x": 860,
-        "w": 780,
+        "x": 880,
+        "w": 880,
         "anchor": 0.66
       },
       "to": {
-        "x": 860,
-        "w": 780,
+        "x": 880,
+        "w": 880,
         "anchor": 0.66
       }
     },

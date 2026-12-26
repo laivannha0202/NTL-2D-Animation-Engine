@@ -2,6 +2,7 @@
   "title": "Tập 1 – Một Chiếc Lá Thôi Mà!",
   "mix": "natural",
   "fps": 30,
+  "render": { "mode": "2.5d", "quality": "balanced" },
   "scenes": ["s01-quet", "s02-up-xo", "s03-gio-xoay", "s04-duoi-mem", "s05-chiec-la-nua"],
   "endcard": true
 }

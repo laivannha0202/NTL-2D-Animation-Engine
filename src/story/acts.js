@@ -137,5 +137,27 @@ export const A = {
   push: (side = 1, { pull = false, rate = 1.1 } = {}) => made((ch, t, t0, t1, state) => G.push(ch, t - t0, side, pull, rate, state.yaw), { events: (t0, t1) => Array.from({ length: Math.floor((t1 - t0) * rate) }, (_, i) => [t0 + (i + 0.5) / rate, "n_step_soft", { gain: 0.25 }]) }),
   // Down on the ground, legs out in front.
   sit: () => made((ch, t) => G.sit(ch, t), { timing: { rise: 0.38, fall: 0.42, overshoot: 0.3 }, events: (t0) => [[t0 + 0.3, "n_thud", { gain: 0.3 }]] }),
+  // On the tips of the toes: low, wide-armed, bobbing with care. Lay it over a slow walk.
+  sneak: () => (ch, t, t0, t1) => {
+    const bob = Math.abs(Math.sin((t - t0) * 5.2)), [a, b] = ch.pose.hands, up = ch.height * 0.5;
+    return { hands: [[a[0] * 0.8, a[1] - up - 10 * bob, 46], [b[0] * 0.8, b[1] - up - 10 * (1 - bob), 46]], sy: 0.93 + 0.05 * bob, sx: 1.03 - 0.02 * bob, lean: 0.1, tilt: 0.05 * Math.sin((t - t0) * 2.6) };
+  },
+  // Down low, weight on both feet, ready for anything.
+  crouch: (depth = 1) => () => ({ sy: 1 - 0.16 * depth, sx: 1 + 0.08 * depth, lean: 0.1 * depth, crouch: depth }),
+  // Swing back, throw: the hands pass the shoulder `at` (0..1 of the act), where a prop lets go.
+  toss: (side = 1, at = 0.45) => made((ch, t, t0, t1) => {
+    const p = progress(t, t0, t1), back = kf(p, [[0, 0], [at * 0.7, 1, "outQuad"], [at, -0.6, "inQuad"], [Math.min(1, at + 0.2), -1, "outQuad"], [1, 0]]), [, y] = ch.pose.hands[0], reach = ch.height * 0.9;
+    return { hands: [-1, 1].map((i) => [i * 26 - side * reach * 0.7 * back, y - ch.height * (0.55 + 0.35 * Math.max(0, back)), 70 - 30 * Math.max(0, back)]), lean: -0.12 * back, sy: 1 - 0.07 * Math.max(0, back), headYaw: 0 };
+  }, { timing: { rise: 0.12, fall: 0.25, overshoot: 0 }, events: (t0, t1) => [[t0 + (t1 - t0) * at, "n_whoosh", { gain: 0.45 }]] }),
+  // Both hands up to meet something, then the weight of it sinks the body at `at` (0..1).
+  catch: (at = 0.5) => made((ch, t, t0, t1) => {
+    const since = t - (t0 + (t1 - t0) * at), give = since > 0 ? Math.exp(-5 * since) * Math.cos(since * 13) : 0, y = ch.pose.hands[0][1] - ch.height * (since > 0 ? 0.35 : 0.8);
+    return { hands: [[-34, y + 26 * give, 84], [34, y + 26 * give, 84]], sy: 1 - 0.13 * give, sx: 1 + 0.07 * give, look: [0, since > 0 ? 0.4 : -0.6] };
+  }, { timing: { rise: 0.2, fall: 0.3, overshoot: 0 }, events: (t0, t1) => [[t0 + (t1 - t0) * at, "n_cloth", { gain: 0.45 }]] }),
+  // The feet go, the arms wheel, and it holds: a slip that ends well.
+  slip: () => made((ch, t, t0, t1) => {
+    const p = progress(t, t0, t1), k = Math.sin(Math.PI * Math.min(1, p * 1.15)) * (1 - 0.3 * p), a = (t - t0) * 15, [x, y] = [ch.pose.hands[1][0], ch.pose.hands[1][1] - ch.height * 0.6];
+    return { roll: -0.2 * k * Math.cos(a * 0.45), lean: -0.1 * k, hands: [[-x - 14, y + 34 * Math.sin(a), 24], [x + 14, y - 34 * Math.sin(a), 24]], sy: 1 - 0.05 * k, tilt: 0.12 * k * Math.sin(a * 0.5) };
+  }, { timing: { rise: 0.12, fall: 0.3, overshoot: 0 }, events: (t0) => [[t0, "n_skid", { gain: 0.35 }]] }),
   tail: (swing, curl = 0) => (ch, t, t0, t1) => ({ tail: swing * env(t, t0, t1), tailCurl: curl * env(t, t0, t1) }),
 };

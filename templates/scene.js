@@ -12,6 +12,8 @@ export default scene({
   duration: 6,
   set: yard, // house kitchen living yard workshop
   motion: 3, // planted feet, knees, eyes → head → body, anticipation and brake
+  look: "summerMorning", // indoors: indoorDaylight. Shadows, haze and rim light follow it in 2.5D
+  wind: 1, // hair, tails and cloth move with the trees; leave out indoors
   cast: [
     {
       who: "bruno", x: [[0, 560], [AT.run, 560], [AT.stop, 960, "outQuad"]],
@@ -28,6 +30,6 @@ export default scene({
     // Notice and react.
     { t: 0, x: 700, y: 680, zoom: 1.6, to: { zoom: 1.75 }, see: ["bruno"], v: { x: 560, w: 640 } },
     // Commit: run over and brake.
-    { t: AT.run, x: 960, y: 680, zoom: 1.4, see: ["bruno", "thing"], v: { follow: ["bruno"], max: 760 } },
+    { t: AT.run, x: 960, y: 680, zoom: 1.4, see: ["bruno", "thing"], v: { x: 920, w: 1040 } },
   ],
 });

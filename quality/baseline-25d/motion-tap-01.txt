@@ -1,0 +1,16 @@
+s01-quet	koko	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.41 at 6.9s
+s01-quet	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 9.38 px	fast hand 0.44 at 7s; fast tail 0.37 at 10.17s
+s02-up-xo	koko	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	pop eyes 0.25 at 7.37s
+s02-up-xo	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.52 at 3.67s; pop shape 0.33 at 3.67s
+s03-gio-xoay	koko	bone 0	limits 0	foot slide 0 (mean 0) float 19.31 px	pop hand 0.68 at 6.6s
+s03-gio-xoay	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	pop hand 0.33 at 8.03s; fast tail 0.42 at 6.3s
+s04-duoi-mem	koko	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.51 at 11.33s
+s04-duoi-mem	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.52 at 4.8s
+s05-chiec-la-nua	koko	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.48 at 5.83s
+s05-chiec-la-nua	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.37 at 7.33s; fast tail 0.37 at 5.47s
+end	bruno	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.36 at 3.27s
+end	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.37 at 4.1s
+end	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok
+end-vertical	bruno	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.36 at 2.07s
+end-vertical	bibi	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	fast hand 0.35 at 2.5s
+end-vertical	pipo	bone 0	limits 0	foot slide 0 (mean 0) float 0 px	ok

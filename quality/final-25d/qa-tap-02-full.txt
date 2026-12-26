@@ -1,0 +1,30 @@
+PASS  video codec: h264 yuv420p
+PASS  colour metadata: primaries, transfer, matrix, range = bt709, bt709, bt709, tv
+PASS  resolution: 1920x1080
+PASS  frame rate: 30/1
+PASS  frame count: 2016/2016
+PASS  audio codec: aac 48000Hz
+PASS  duration: 67.200000s / 67.2s
+PASS  A/V length: v=67.200000 a=67.200000
+PASS  decode integrity: no errors
+PASS  no unintended black frames: 2 inside transitions
+PASS  no frozen picture: none >= 0.7s
+PASS  no unexpected jump cuts: only scene boundaries and declared cuts
+PASS  no flashes: 2016 frames, mean luma 36-188
+PASS  frames match source (colour/timeline): min PSNR 37.0 dB at frame 2014 (18 samples)
+PASS  no gaps between layers: every pixel painted at the start, middle and end of each shot
+PASS  audio present and normalised: -16.5 LUFS (target -16), range 4.9 LU
+PASS  no clipping: true peak -2.8 dBTP after AAC (limit -1)
+PASS  mono compatible: 3.2 LU drop
+PASS  audio/timeline sync: 14 windows and 11 contacts, worst offset 0.00 ms
+PASS  no dropouts: level follows the mix
+PASS  alive without music: longest silence 0.00 s
+PASS  every sound is on the cue sheet: 236 declared, 236 cues: vocal 32, foley 176, sfx 23, ambience 5
+PASS  stereo balance: left 0.0 dB louder than right
+PASS  subjects stay in frame: 4815 samples, every frame
+PASS  actor motion: info 1
+PASS  props: nothing found
+PASS  contacts: nothing found
+PASS  camera: nothing found
+PASS  continuity: nothing found
+PASS  end card is this episode's own: belly/-/0

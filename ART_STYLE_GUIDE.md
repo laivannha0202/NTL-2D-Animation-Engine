@@ -43,6 +43,10 @@ Mỗi nhân vật có 4 màu chủ đạo và danh sách màu phụ (`shades`) k
 
 `scene({ look: "summerMorning" })` chọn màu bầu trời, cỏ, tường, ánh sáng và hướng bóng trong `src/assets/environments/looks.js`: `summerMorning summerNoon summerAfternoon goldenHour cloudyDay indoorDaylight indoorWarm evening night`. Màu nhân vật không bao giờ đổi theo `look`. Không khai báo thì bối cảnh vẽ như bản đã duyệt. Tập 1 dùng `summerMorning` (mặt nhà cam đào để Koko kem nổi lên), tập 2 dùng `indoorDaylight` (tường xanh bạc hà để Bruno và nước cam nổi lên).
 
+### Chế độ 2.5D
+
+Bóng, rim light và khói xa lấy hướng và màu từ `look`; không đổi màu nhân vật. Viền nhân vật `#4a3040`, viền bối cảnh `#7a5560` giữ nguyên. So sánh màu tường: `quality/color-ab/`.
+
 ## Biểu cảm
 
 Mười biểu cảm dùng chung, định nghĩa một lần ở `src/assets/characters/toon.js`: `normal happy sad angry surprised scared confused smug tired panic`.

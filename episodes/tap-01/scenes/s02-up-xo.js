@@ -17,6 +17,7 @@ export default K.recorded(scene({
   set: house,
   look: "summerMorning",
   motion: 3,
+  intended: [[AT.take, AT.take + 1.1, "Koko nhìn lại lần hai (double take)"]],
   music: [[0, "sneaky", 100, { to: 4.0 }], [7.6, "sneaky", 100, { fadeIn: 0.4 }]],
   cast: [
     {

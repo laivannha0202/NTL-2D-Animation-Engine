@@ -1,5 +1,21 @@
 # Tiến độ nâng cấp
 
+## Đợt 2.5D (nhánh `feature/premium-2-5d-engine`, gốc `fe76c42`, đã gộp vào `main`)
+
+| Phần | Trạng thái |
+|---|---|
+| Baseline, nghiên cứu | ĐẠT |
+| Engine: chiều sâu, bóng, máy quay, đạo cụ, âm thanh theo khổ | ĐẠT |
+| Ba tập, ba demo ở 2.5D | ĐẠT QA tự động cả hai khổ |
+| Test, hồi quy 2D | ĐẠT; NVENC SKIPPED |
+| Xem ở tốc độ thật, nghe, điện thoại thật | CẦN NGƯỜI DÙNG DUYỆT |
+| Màu tường A/B | CẦN NGƯỜI DÙNG DUYỆT |
+| Linux, macOS, máy 4 GB VRAM | CHƯA THỂ KIỂM CHỨNG |
+
+Kết quả: `FULL_2_5D_UPGRADE_REPORT.md`. Khi tiếp tục: chạy `npm run regress` và `npm test` trước khi sửa.
+
+## Đợt trước
+
 Nhánh `nang-cap-engine`, gốc `d144588`. Kết quả và việc còn lại: `FULL_AUDIT_REPORT.md`.
 
 | Phase | Trạng thái |

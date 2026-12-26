@@ -24,6 +24,8 @@ npm run motion -- acting-after                       # sai số chân trượt, 
 npm run check -- tap-01                              # chuyển động, đạo cụ, liên tục, máy quay, tiếng; không cần render
 npm run improve -- tap-01 --final                    # kiểm, sửa an toàn, render hai khổ, QA, ghi quality/
 npm run regress                                      # hình của mọi tập có đổi ngoài ý muốn không
+npm run produce -- <tập>                             # cả tập: kiểm, sửa an toàn, hai khổ, QA, báo cáo
+npm run render -- tap-01 --mode 2d                   # bản 2D của một tập 2.5D
 ```
 
 ## Tài liệu
@@ -32,7 +34,11 @@ npm run regress                                      # hình của mọi tập c
 |---|---|
 | `PRODUCTION_WORKFLOW.md` | Làm tập mới |
 | `.agents/skills/ntl-2d-production/` | Skill OMP cho sản xuất |
-| `ANIMATION_LIBRARY.md`, `AUDIO_LIBRARY.md` | Catalog sinh từ code (`npm run catalog`) |
+| `ANIMATION_LIBRARY.md`, `AUDIO_LIBRARY.md`, `STAGE_LIBRARY.md` | Catalog sinh từ code (`npm run catalog`) |
+| `docs/PRODUCTION_2_5D.md` | Làm phim 2.5D |
+| `docs/ENGINE_2_5D_ARCHITECTURE.md`, `docs/TECHNICAL_RESEARCH_2_5D.md` | Kiến trúc 2.5D, đối chiếu với dự án khác |
+| `docs/ROLLBACK_GUIDE.md` | Quay lại 2D |
+| `FULL_2_5D_UPGRADE_REPORT.md`, `docs/PERFORMANCE_REPORT.md` | Kết quả đợt 2.5D: lỗi, kiểm thử, tốc độ, việc cần duyệt |
 | `ENGINE_UPGRADE_REPORT.md`, `CARTOON_COMEDY_REPORT.md`, `TOKEN_OPTIMIZATION_REPORT.md` | Đợt nâng cấp 2026-12-24 |
 | `ARCHITECTURE.md` | Engine và pipeline |
 | `PRODUCTION_GUIDE.md` | Đạo cụ, chất lỏng, bảng màu, máy quay, chuyển cảnh, âm thanh, tự cải tiến, rollback |

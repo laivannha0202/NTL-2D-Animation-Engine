@@ -183,9 +183,11 @@ export function segmentJobs(episode, profile, encoder, fps) {
   if (!size) throw new Error(`unknown profile "${profile}" (${Object.keys(config.profiles).join(", ")})`);
   const dir = join(ROOT, "cache", "segments", episode.id, profile);
   return episode.scenes.map((s) => {
-    const key = JSON.stringify([size, fps, encoderArgs(encoder, fps, { fast: profile === "preview" }), s.frames, s.extra?.tuning]);
+    // Everything the page is told besides the code it runs.
+    const { previous, ...told } = s.extra ?? {};
+    const key = JSON.stringify([size, fps, encoderArgs(encoder, fps, { fast: profile === "preview" }), s.frames, told]);
     // A dissolve draws the scene before it too.
-    const hash = sourceHash([s.path, ...(s.extra?.previous ? [s.extra.previous] : []), join(ROOT, "src", "engine", "stage.js"), join(ROOT, "src", "player.html")], key);
+    const hash = sourceHash([s.path, ...(previous ? [previous] : []), join(ROOT, "src", "engine", "stage.js"), join(ROOT, "src", "player.html")], key);
     return { ...s, file: join(dir, `${s.name}-${hash}.mp4`), dir };
   });
 }
@@ -238,9 +240,9 @@ function checkResources() {
   tools(); // names the missing program before any work starts
 }
 
-export async function render(id, { profile = "full", encoder, workers, log = console.log } = {}) {
+export async function render(id, { profile = "full", encoder, workers, mode, quality, debug, log = console.log } = {}) {
   checkResources();
-  const episode = await loadEpisode(id, config.fps, { profile });
+  const episode = await loadEpisode(id, config.fps, { profile, mode, quality, debug });
   const { fps } = episode;
   const fast = profile === "preview";
   let chosen = pickEncoder(encoder ?? config.encoder);
@@ -250,7 +252,7 @@ export async function render(id, { profile = "full", encoder, workers, log = con
     const jobs = segmentJobs(episode, profile, chosen, fps);
     mkdirSync(jobs[0].dir, { recursive: true });
     sweepPartials(jobs[0].dir);
-    log(`encoder=${chosen} workers=${n} frames=${episode.frames}`);
+    log(`mode=${episode.mode}${episode.render ? `/${episode.render.quality}` : ""} encoder=${chosen} workers=${n} frames=${episode.frames}`);
     const rendered = await renderJobs(jobs, config.profiles[profile], fps, chosen, n, fast, log);
     return { jobs, rendered };
   };

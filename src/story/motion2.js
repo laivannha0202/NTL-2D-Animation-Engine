@@ -13,6 +13,8 @@ import { LIMITS, shape } from "./comedy.js";
 import { applyContacts } from "./contact.js";
 import { LEGS, planSteps, stepsAt, lockFeet, lastFootfall, locomotionState, bodyAccent, toRig, toWorld } from "./locomotion.js";
 import { gripWeight } from "./props.js";
+import { project } from "../engine/projection.js";
+import { wind } from "../engine/wind.js";
 
 const CHARACTERS = Object.fromEntries(CAST.map((c) => [c.id, c]));
 const FLOOR = 880;
@@ -112,10 +114,11 @@ function stoop(state, grips) {
 
 // Put each hand on its grip: exactly where the arm is long enough, as near as it can otherwise.
 function grasp(state, grips) {
-  const { who, pose, yaw, scale } = state, { shoulder: [lat, sy], length } = ARMS[who], cos = Math.cos(yaw), sin = Math.sin(yaw);
+  const { who, pose, yaw, scale } = state, { shoulder: [lat, sy], length: bones } = ARMS[who], cos = Math.cos(yaw), sin = Math.sin(yaw);
   pose.hands = pose.hands.map((h) => [...h]);
   for (const { i, w, at } of grips) {
-    const root = shoulderAt(pose, i, [(i ? 1 : -1) * lat, sy, 0]), [u, v] = toRig(state, ...at);
+    // ZIPP's arms telescope as far as the act lets them.
+    const length = bones + (pose.stretch?.[i] ?? 0), root = shoulderAt(pose, i, [(i ? 1 : -1) * lat, sy, 0]), [u, v] = toRig(state, ...at);
     const ru = root[0] * cos + root[2] * sin, rd = root[2] * cos - root[0] * sin, flat = Math.hypot(u - ru, v - root[1]);
     // The view fixes two coordinates of the hand; depth is free, so keep the arm in front.
     const most = length * 0.995, least = ARMS[who].wing ? 0 : length * 0.36;
@@ -206,8 +209,13 @@ function relax(who, pose) {
 
 const speedAt = (keys, t) => travel(t, keys).speed;
 // How much of the walk pose applies: eases in and out instead of switching.
-function walking(keys, t) {
+function walking(keys, t, gently) {
   let sum = 0;
+  if (gently) {
+    // A move that starts at full speed still takes the arms seven frames to join.
+    for (let i = -3; i <= 3; i++) sum += clamp(Math.abs(speedAt(keys, t + i * 0.035)) / 150);
+    return smooth(sum / 7);
+  }
   for (let i = -3; i <= 3; i++) sum += Math.abs(speedAt(keys, t + i * 0.035));
   return smooth(clamp(sum / 7 / 150));
 }
@@ -272,8 +280,20 @@ function gaze(actor, ch, t, target, x, y) {
 const keysOf = (value) => (Array.isArray(value) ? value : [[0, value]]);
 const track = (t, value, fallback) => (value === undefined ? fallback : Array.isArray(value) ? kf(t, value) : value);
 
+/**
+ * Where an actor stands: { x, y, k } in the world. `depth` keys (px behind the stage line, + is
+ * farther) put it on the receding floor, where it also gets smaller; without them `y` is the
+ * height of its feet and k is 1.
+ */
+export function placeOf(actor, t) {
+  const x = kf(t, keysOf(actor.x));
+  if (actor.depth === undefined) return { x, y: track(t, actor.y, FLOOR), k: 1 };
+  return project(x, track(t, actor.depth), 0, track(t, actor.y, FLOOR));
+}
+
 function facing(spec, keys, t) {
   if (spec.yaw !== undefined) return track(t, spec.yaw);
+  if (spec.depth !== undefined) return heading(spec, keys, t);
   // Automatic: face the way you walk, turn through the front, rest half turned.
   let sum = 0;
   for (let i = -5; i <= 5; i++) {
@@ -288,6 +308,20 @@ function facing(spec, keys, t) {
     }
   }
   return sum / 11;
+}
+
+// On the receding floor a body faces the way it goes: toward the viewer, away, or across.
+function heading(spec, keys, t) {
+  const far = keysOf(spec.depth), way = (at) => [speedAt(keys, at), speedAt(far, at)];
+  let u = 0, v = 0;
+  for (let i = -5; i <= 5; i++) {
+    const at = Math.max(0, t + i * 0.06), [dx, dz] = way(at), speed = Math.hypot(dx, dz);
+    if (speed > 25) { u += (dx / speed) * 0.95; v += -dz / speed + 0.3; continue; }
+    // At rest: half turned toward where it was going, never with its back to the viewer.
+    const ends = [...keys, ...far].map(([k]) => k).filter((k) => k <= at + 0.01).sort((a, b) => b - a), last = ends.map((k) => way(Math.max(0, k - 0.12))[0]).find((dx) => Math.abs(dx) > 10);
+    u += Math.sin(spec.look ?? (Math.sign(last ?? 1) * 0.5)); v += Math.cos(spec.look ?? 0.5);
+  }
+  return Math.atan2(u, v);
 }
 
 // Walk or run is decided per keyframe segment, and the gait phase accumulates across
@@ -338,10 +372,11 @@ function planFor(actor, spec, keys, portrait) {
   if (!formats) plans.set(actor, (formats = []));
   const key = Number(portrait && Boolean(actor.portrait));
   const dx = (portrait && actor.portrait?.dx) || 0;
-  const tracks = [keys, spec.y, spec.yaw].filter(Array.isArray);
-  return (formats[key] ??= planSteps({
+  const tracks = [keys, spec.y, spec.yaw, spec.depth].filter(Array.isArray), deep = spec.depth !== undefined;
+  const plan = (formats[key] ??= planSteps({
     who: spec.who,
-    at: (t) => [kf(t, keys) + dx, track(t, spec.y, FLOOR)],
+    // Steps are as long as the ground covered, across the picture or into it.
+    at: (t) => [kf(t, keys) + dx, deep ? track(t, spec.depth) : track(t, spec.y, FLOOR)],
     yaw: (t) => facing(spec, keys, t),
     scale: spec.scale ?? 1,
     feet: CHARACTERS[spec.who].pose.feet,
@@ -350,6 +385,8 @@ function planFor(actor, spec, keys, portrait) {
     run: spec.run,
     end: Math.max(...tracks.map((list) => list.at(-1)[0]), 0) + 2,
   }));
+  if (deep) plan.project ??= (X, Z) => project(X, Z, 0, typeof spec.y === "number" ? spec.y : FLOOR);
+  return plan;
 }
 
 // Average of a sampled plan value around t, so walk and run never switch in one frame.
@@ -413,10 +450,10 @@ export function actorState2(actor, t, target, portrait = false) {
   const ch = CHARACTERS[actor.who], arms = ARMS[actor.who];
   const over = (portrait && actor.portrait) || {};
   const spec = { ...actor, ...over };
-  const scale = spec.scale ?? 1;
+  const at = placeOf(spec, t), size = spec.scale ?? 1, scale = size * at.k;
   const keys = keysOf(spec.x);
   const speed = speedAt(keys, t);
-  const x = kf(t, keys) + (over.dx ?? 0), y = track(t, spec.y, FLOOR);
+  const x = at.x + (over.dx ?? 0), y = at.y;
   const yaw = facing(spec, keys, t);
   const context = { yaw, x, y, scale, motion: spec.motion };
   const manner = spec.motion >= 3 ? MANNER[spec.who] : undefined;
@@ -424,7 +461,7 @@ export function actorState2(actor, t, target, portrait = false) {
 
   const plan = planFor(actor, spec, keys, portrait);
   const steps = plan && stepsAt(plan, t);
-  const w = plan ? smooth(clamp((around((at) => stepsAt(plan, at).speed, t) * scale) / 150)) : spec.air || spec.gait === "none" ? 0 : walking(keys, t);
+  const w = plan ? smooth(clamp((around((at) => stepsAt(plan, at).speed, t) * size) / 150)) : spec.air || spec.gait === "none" ? 0 : walking(keys, t, spec.motion >= 3);
   if (w > 0) {
     const legacy = !plan && stride(spec, keys, t);
     const run = plan ? steps.run : legacy.run;
@@ -445,7 +482,7 @@ export function actorState2(actor, t, target, portrait = false) {
   }
   const lag = Math.abs(speedAt(keys, t - 0.16));
   let settle = 0;
-  for (const at of stops(keys)) settle += ring(t, at, ...(manner?.ring ?? [2.4, 5]));
+  for (const at of [...stops(keys), ...(Array.isArray(spec.depth) ? stops(spec.depth) : [])]) settle += ring(t, at, ...(manner?.ring ?? [2.4, 5]));
   pose.sy *= 1 - 0.09 * settle;
   pose.sx *= 1 + 0.06 * settle;
   if (spec.who === "bruno") pose.flap = (pose.flap ?? 0) + Math.min(lag / 18, 50) + 26 * settle;
@@ -457,6 +494,16 @@ export function actorState2(actor, t, target, portrait = false) {
   }
   if (spec.who === "mimi") pose.ears += clamp(lag / 900, 0, 0.4) + 0.4 * settle;
   if (spec.who === "zipp") Object.assign(pose, { antenna: pose.antenna - clamp(lag / 800, 0, 0.8) * (Math.sign(speed) || 1) + 0.8 * settle, spin: stride(spec, keys, t).distance / 23 });
+  if (spec.wind) {
+    // The same gusts that move the trees reach whatever hangs loose on a body.
+    const push = wind(t, x, spec.wind), flutter = push * Math.sin(t * 13 + x);
+    if (spec.who === "bruno") pose.flap = (pose.flap ?? 0) + 13 * push + 5 * flutter;
+    if (spec.who === "bibi") { pose.tail += 0.08 * push; pose.tailCurl += 0.05 * flutter; pose.ears += 0.1 * push; }
+    if (spec.who === "mimi") pose.ears += 0.12 * push + 0.03 * flutter;
+    if (spec.who === "koko") pose.hairs += 0.35 * push + 0.12 * flutter;
+    if (spec.who === "pipo") pose.crest += 0.25 * push;
+    if (spec.who === "zipp") pose.antenna += 0.14 * push;
+  }
   if (spec.motion >= 3) {
     if (spec.who === "koko") pose.glasses = (pose.glasses ?? 0) + 6 * Math.abs(settle);
     if (spec.who === "toro") pose.retract = (pose.retract ?? 0) + 0.14 * Math.max(0, settle);
@@ -498,6 +545,9 @@ export function actorState2(actor, t, target, portrait = false) {
     pose.sx = clamp(pose.sx, ...ch.limits.squash);
   }
 
+  // No act may press or stretch a body further than its design allows.
+  if (spec.motion >= 3) for (const key of ["sx", "sy"]) pose[key] = clamp(pose[key], ...ch.limits.squash);
+
   if (pose.contacts) applyContacts(pose, ch, arms, yaw, arc);
   // Faces of the acting layer: an act may name the mouth, and brows stay inside the head.
   if (spec.motion >= 3) face = { ...face, acting: true, ...(pose.mouth && { mouth: pose.mouth }) };
@@ -512,7 +562,11 @@ export function actorState2(actor, t, target, portrait = false) {
     pose.wingRoot = spec.who === "koko";
   } else pose.armLength = arms.length;
 
-  const state = { who: spec.who, ch, x, y, scale, yaw, pose, face, speed, air };
+  const state = { who: spec.who, ch, x, y, k: at.k, scale, yaw, pose, face, speed, air, support: supportOf(spec, t, air) };
+  // The surface below, for shadows: the floor it was lifted from, or wherever its feet are.
+  state.ground = spec.ground === undefined ? y : track(t, spec.ground);
+  state.grounded = spec.ground !== undefined || spec.depth !== undefined;
+  if (spec.perch) state.perched = perched(spec, t);
   const grips = (spec.holds ?? []).flatMap((h) => { const w = gripWeight(h, t); return w > 0 ? [{ i: h.hand, w, prop: h.prop, at: h.at(Math.min(t, h.off), portrait) }] : []; });
   if (grips.length && plan) state.stoop = stoop(state, grips);
   if (plan) {
@@ -530,6 +584,36 @@ export function actorState2(actor, t, target, portrait = false) {
   if (grips.length) grasp(state, grips);
   state.hand = (i) => handWorld(state, i);
   return state;
+}
+
+/** What carries a body. Only the first two rest on their feet. */
+export const SUPPORTS = ["planted", "walking", "airborne", "seated", "sleeping", "dangling", "carried", "falling", "resting"];
+/**
+ * `support: "sleeping"` or [[t, "sleeping"], [t, "falling"], ...] on an actor says what holds it
+ * when its feet do not. Undeclared: standing or walking, airborne while an act lifts it, and
+ * "carried" for `gait: "none"`, a body somebody else moves.
+ */
+export function supportOf(spec, t, air = 0) {
+  const said = Array.isArray(spec.support) ? spec.support.findLast(([at]) => at <= t)?.[1] : spec.support;
+  if (said && !SUPPORTS.includes(said)) throw new Error(`${spec.who}: unknown support "${said}" (${SUPPORTS.join(", ")})`);
+  if (said) return said;
+  if (spec.gait === "none") return "carried";
+  if (spec.air ? perched(spec, t) < 0.5 && airAt(spec, t) > 4 : air > 8) return "airborne";
+  return Math.abs(speedAt(keysOf(spec.x), t)) > 25 ? "walking" : "planted";
+}
+
+/** The head as an ellipse in the world, after the neck, a bow and everything the body does. */
+export function headOf(state) {
+  const { ch, pose, yaw, scale } = state, [nl, ny, nf] = ch.neck, at = (lat, fwd) => lat * Math.cos(yaw) + fwd * Math.sin(yaw), nod = pose.nod ?? [0, 0, 0];
+  const nx = at(nl, nf), dy = ch.head.y - ny, tilt = pose.tilt ?? 0;
+  const [x, y] = toWorld(state, nx - dy * Math.sin(tilt) + at(nod[0], nod[2]), ny + dy * Math.cos(tilt) + nod[1]);
+  // `head.r` allows for ears and hair; a face is about four fifths of it.
+  return { x, y, rx: ch.head.r * 0.8 * scale, ry: ch.head.r * 0.8 * scale };
+}
+/** The trunk of a body as an ellipse in the world. */
+export function trunkOf(state) {
+  const { ch, scale } = state, low = -ch.pose.feet[0][1], top = -ch.neck[1], [x, y] = toWorld(state, 0, -(low + top) / 2);
+  return { x, y, rx: Math.max(26, ARMS[state.who].shoulder[0] * 1.15) * scale, ry: ((top - low) / 2 + 12) * scale };
 }
 
 // Screen position of a hand after every transform the rig applies, so held props stay in it.
@@ -561,7 +645,9 @@ export function soundEvents(cast, duration) {
     const keys = keysOf(actor.x), style = STYLE[actor.who];
     const add = (t, sound, opts = {}, round = snap) => {
       const at = round(t);
-      if (at >= from && at < to) events.push([at, sound, { x: kf(at, keys), ...opts }]);
+      if (at < from || at >= to) return;
+      const { x, k } = placeOf(actor, at);
+      events.push([at, sound, { x, ...(k !== 1 && { k }), ...opts }]);
     };
     for (const [t0, t1, act] of actor.acts ?? []) for (const [t, sound, opts] of act.events?.(t0, t1, actor) ?? []) add(t, sound, opts);
     for (const move of actor.moves ?? []) for (const [t, sound, opts] of move.events ?? []) add(t, sound, opts);

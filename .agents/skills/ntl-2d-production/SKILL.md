@@ -42,6 +42,7 @@ Engine không tự chặn: dừng lại chờ người dùng ở mỗi cổng, t
 |---|---|
 | Kịch bản, storyboard, shot list, khung tập | `skill://ntl-2d-production/references/episode-plan.md` |
 | Gag, nhịp hài, ví dụ cảnh | `skill://ntl-2d-production/references/comedy-timing.md` |
+| Chiều sâu, ánh sáng, máy quay 2.5D | `docs/PRODUCTION_2_5D.md`, `STAGE_LIBRARY.md` |
 | Trước khi giao | `skill://ntl-2d-production/references/quality-checklist.md` |
 | Tên act, tham số, tiếng tự sinh | `ANIMATION_LIBRARY.md` (grep theo ID hoặc nhóm) |
 | Tên âm thanh | `AUDIO_LIBRARY.md` |

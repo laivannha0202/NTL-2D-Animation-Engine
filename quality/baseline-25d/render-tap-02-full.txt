@@ -1,0 +1,9 @@
+encoder=h264_qsv workers=4 frames=2016
+rendered s01-van-nap 390f in 12.6s
+rendered s02-con-quay 390f in 12.6s
+rendered s03-hop-suc 390f in 12.6s
+rendered s04-pipo-mo 456f in 14.5s
+rendered s05-van-lai 240f in 8.7s
+rendered end 150f in 6.5s
+D:\Phim hoạt hình 2d\cache\goc\output\tap-02-full.mp4
+6 scene(s) rendered in 80.8s (h264_qsv)

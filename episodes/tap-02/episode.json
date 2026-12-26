@@ -2,6 +2,7 @@
   "title": "Tập 2 – Cái Nắp Bướng Bỉnh",
   "mix": "natural",
   "fps": 30,
+  "render": { "mode": "2.5d", "quality": "balanced" },
   "scenes": [
     "s01-van-nap",
     "s02-con-quay",

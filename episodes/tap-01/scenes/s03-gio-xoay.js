@@ -17,7 +17,7 @@ export default K.recorded(scene({
   set: house,
   look: "summerMorning",
   motion: 3,
-  intended: [[AT.fly - 0.05, AT.fly + 0.15, "gió giật Koko khỏi mặt đất"]],
+  intended: [[AT.fly - 0.05, AT.fly + 0.15, "gió giật Koko khỏi mặt đất"], [8.0, 8.2, "Bibi giật mình (take)"]],
   music: [[AT.grab, "chase", 152, { to: 7.6, fadeOut: 0.15 }]],
   cast: [
     {
@@ -46,7 +46,7 @@ export default K.recorded(scene({
       { t: 0, at: [440, K.FLOOR, -0.14] },
       { t: AT.grab, by: "koko", hold: K.inWings(60, () => 30), over: 0.4, sound: "cloth", opts: { gain: 0.35 } },
       { t: AT.sweep, by: "koko", hold: K.inWings(90), over: 0.3 },
-      { t: AT.gust, fall: [1560, K.FLOOR - 6, Math.PI * 4 + 1.5], arc: 480, over: 1.4, sound: "drop", opts: { gain: 0.5 } },
+      { t: AT.gust, fall: [1560, K.FLOOR - 6, Math.PI * 4 + 1.5], arc: 480, over: 1.4, sound: "drop", opts: { gain: 0.5 }, away: "gió cuốn chổi ra khỏi khung dọc" },
     ]),
   },
   things: { leaf: (t) => { const p = at(t); return [p.x, p.y, 80, 50]; } },

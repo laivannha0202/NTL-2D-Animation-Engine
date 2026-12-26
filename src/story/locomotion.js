@@ -140,9 +140,12 @@ export function stepsAt(plan, t) {
       if (list[mid].t0 <= t) low = mid; else high = mid - 1;
     }
     const seg = list[low];
-    if (!seg.swing) return { x: seg.to[0], y: seg.to[1], up: 0, planted: true, plant: low };
+    // A path planned on the ground (`plan.project`) is seen from the front: a foot stays where
+    // it was put on the floor, whatever size the body above it has grown to.
+    const seen = (at, up, more) => { const s = plan.project?.(...at); return { x: s?.x ?? at[0], y: s?.y ?? at[1], up: up * (s?.k ?? 1), ...more, plant: low }; };
+    if (!seg.swing) return seen(seg.to, 0, { planted: true });
     const p = clamp((t - seg.t0) / (seg.t1 - seg.t0)), k = smooth(p);
-    return { x: lerp(seg.from[0], seg.to[0], k), y: lerp(seg.from[1], seg.to[1], k), up: seg.lift * Math.sin(Math.PI * p), planted: false, plant: low };
+    return seen([lerp(seg.from[0], seg.to[0], k), lerp(seg.from[1], seg.to[1], k)], seg.lift * Math.sin(Math.PI * p), { planted: false });
   });
   return { phase: sample(plan.phase, t), speed: sample(plan.speed, t), run: plan.running[Math.round(clamp(t / DT, 0, plan.running.length - 1))] === 1, feet };
 }

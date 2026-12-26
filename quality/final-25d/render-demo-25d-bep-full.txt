@@ -1,0 +1,4 @@
+mode=2.5d/balanced encoder=h264_qsv workers=4 frames=390
+rendered s01 390f in 20.6s
+D:\Phim hoạt hình 2d\output\DEMO-25D-BEP-25D-FULL.mp4
+1 scene(s) rendered in 22.8s (h264_qsv)

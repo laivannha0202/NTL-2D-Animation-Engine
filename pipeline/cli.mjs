@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import os from "node:os";
 import { ENCODERS, ROOT, config, tools, run, encoderStatus } from "./env.mjs";
 import { endCards, loadEpisode } from "./episode.mjs";
+import { RENDER_VERSION } from "../src/engine/modes.js";
 
 const USAGE = `usage: node pipeline/cli.mjs <command>
   doctor                                   check tools and encoders
@@ -19,7 +20,10 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   check <episode> [--profile p] [--json]   motion, props, continuity, camera and sound events, without rendering
   improve <episode> [--final]              check, correct what has a safe rule, render, check again, keep or put back
   approve <episode>                        mark as accepted: improve never changes it
-  regress [episode...] [--update]          compare sampled frames of every film with the accepted ones
+  produce <episode>                        validate, check, preview, improve, render both formats, QA, artwork, report
+  compare <episode> [--profile p]          2D | 2.5D of the same moments: stills and a side-by-side video
+  depth [episode...]                       drawing time of 2D and each 2.5D quality (quality/depth-bench.json)
+  regress [episode...] [--mode m] [--update]  compare sampled frames of every film with the accepted ones
   motion <episode>                         per-actor continuity report (flags to review, not pass/fail)
   bench <episode>                          encoder and worker benchmark
   sounds                                   inventory of every audio file (quality/audio-inventory.json)
@@ -29,12 +33,18 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   catalog [--json]                         regenerate animation and audio catalogs
   storyboard <episode>                     shot list, timeline, boards and animatic
   art <episode>                            thumbnail, poster, Shorts cover PNGs from episodes/<id>/art/
-  clean [--all]                            drop stale cached segments (--all: whole cache)`;
+  clean [--all]                            drop stale cached segments (--all: whole cache)
+
+  --mode 2d|2.5d, --quality preview|balanced|high   how the picture is made, for render, preview, frame,
+                                                    sheet, qa, check, improve, produce (default: episode.json "render")
+  --debug layers|depth                              overlay on frame, sheet and render`;
 
 const { values: opt, positionals: [command, ...args] } = parseArgs({
   allowPositionals: true,
-  options: { profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, stems: { type: "boolean" }, json: { type: "boolean" }, final: { type: "boolean" }, update: { type: "boolean" } },
+  options: { mode: { type: "string" }, quality: { type: "string" }, debug: { type: "string" }, profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, stems: { type: "boolean" }, json: { type: "boolean" }, final: { type: "boolean" }, update: { type: "boolean" } },
 });
+// How the picture is made, for every command that makes or measures one.
+const view = () => ({ mode: opt.mode, quality: opt.quality, debug: opt.debug });
 const need = (v, what) => { if (!v) throw new Error(`missing ${what}\n${USAGE}`); return v; };
 const safeName = (v) => { if (!/^[\w-]+$/.test(v)) throw new Error(`use letters, digits, - or _: ${v}`); return v; };
 
@@ -61,7 +71,7 @@ async function createEpisode(id) {
   const { nextCard } = await import("../src/story/endcard.js");
   const card = Object.entries(nextCard(await endCards())).map(([key, value]) => `${key}: ${JSON.stringify(value)}`).join(", ");
   mkdirSync(join(dir, "scenes"), { recursive: true });
-  writeFileSync(join(dir, "episode.json"), JSON.stringify({ title: id, mix: "natural", fps: 60, scenes: [], endcard: true }, null, 2) + "\n");
+  writeFileSync(join(dir, "episode.json"), JSON.stringify({ title: id, mix: "natural", fps: 30, render: { version: RENDER_VERSION, mode: "2.5d", quality: "balanced" }, scenes: [], endcard: true }, null, 2) + "\n");
   for (const name of ["end", "end-vertical"]) writeFileSync(join(dir, "scenes", `${name}.js`), readFileSync(join(ROOT, "templates", `${name}.js`), "utf8").replace("__CARD__", card));
   writeFileSync(join(dir, "storyboard.js"), readFileSync(join(ROOT, "templates", "storyboard.js"), "utf8").replaceAll("__CODE__", id.toUpperCase()));
   addScene(id, "s01");
@@ -80,11 +90,11 @@ function addScene(id, name) {
 
 async function stills(id, profile, times) {
   const { openRenderer } = await import("./chrome.mjs");
-  const episode = await loadEpisode(id, config.fps, { profile });
+  const episode = await loadEpisode(id, config.fps, { profile, ...view() });
   const { fps } = episode;
   const size = config.profiles[profile];
   if (!size) throw new Error(`unknown profile ${profile}`);
-  const dir = join(ROOT, "renders", `${id}-${profile}`);
+  const tag = `${id}-${profile}${episode.render ? "-25d" : ""}`, dir = join(ROOT, "renders", tag);
   mkdirSync(dir, { recursive: true });
   const renderer = await openRenderer();
   const files = [];
@@ -100,15 +110,15 @@ async function stills(id, profile, times) {
   } finally {
     await renderer.close();
   }
-  return { dir, files, size };
+  return { dir, files, size, tag };
 }
 
 async function sheet(id, profile) {
   const fractions = [0.12, 0.38, 0.64, 0.9];
-  const { dir, files, size } = await stills(id, profile, (ep) => ep.scenes.flatMap((s) => fractions.map((f) => s.start + Math.floor(s.frames * f))));
+  const { dir, files, size, tag } = await stills(id, profile, (ep) => ep.scenes.flatMap((s) => fractions.map((f) => s.start + Math.floor(s.frames * f))));
   files.forEach((f, i) => copyFileSync(f, join(dir, `sheet-${String(i).padStart(3, "0")}.png`)));
   const rows = files.length / fractions.length;
-  const out = join(ROOT, "renders", `${id}-${profile}-sheet.png`);
+  const out = join(ROOT, "renders", `${tag}-sheet.png`);
   const width = size.height > size.width ? 270 : 480;
   await run(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", join(dir, "sheet-%03d.png"),
     "-vf", `scale=${width}:-1,tile=${fractions.length}x${rows}:padding=4`, "-frames:v", "1", out]);
@@ -129,10 +139,8 @@ async function clean(all) {
   for (const id of readdirSync(base)) {
     const known = existsSync(join(ROOT, "episodes", id));
     for (const profile of readdirSync(join(base, id))) {
-      const episode = known && await loadEpisode(id, config.fps, { profile });
-      const keep = new Set(episode && config.profiles[profile]
-        ? ENCODERS.flatMap((e) => segmentJobs(episode, profile, e, episode.fps).flatMap((j) => [j.file, `${j.file}.sha256`]))
-        : []);
+      const kept = known && config.profiles[profile] ? await Promise.all(["2d", "2.5d"].map((mode) => loadEpisode(id, config.fps, { profile, mode }))) : [];
+      const keep = new Set(kept.flatMap((episode) => ENCODERS.flatMap((e) => segmentJobs(episode, profile, e, episode.fps).flatMap((j) => [j.file, `${j.file}.sha256`]))));
       for (const f of readdirSync(join(base, id, profile))) {
         const full = join(base, id, profile, f);
         if (/\.mp4(\.sha256)?$/.test(f) && !keep.has(full)) { rmSync(full, { force: true }); removed++; }
@@ -165,12 +173,12 @@ async function main() {
       const { render } = await import("./render.mjs");
       const workers = opt.workers === undefined ? undefined : Number(opt.workers);
       if (workers !== undefined && !(Number.isInteger(workers) && workers > 0)) throw new Error("--workers must be a positive integer");
-      const r = await render(need(args[0], "episode"), { profile: command === "preview" ? "preview" : profile, encoder: opt.encoder, workers });
+      const r = await render(need(args[0], "episode"), { profile: command === "preview" ? "preview" : profile, encoder: opt.encoder, workers, ...view() });
       return console.log(`${r.file}\n${r.rendered} scene(s) rendered in ${r.seconds.toFixed(1)}s (${r.encoder})`);
     }
     case "audio": {
       const { mix, writeWav } = await import("./audio.mjs");
-      const episode = await loadEpisode(need(args[0], "episode"), config.fps, { profile });
+      const episode = await loadEpisode(need(args[0], "episode"), config.fps, { profile, ...view() });
       mkdirSync(join(ROOT, "output"), { recursive: true });
       const file = join(ROOT, "output", `${episode.id}.wav`);
       const master = mix(episode, episode.fps);
@@ -186,7 +194,7 @@ async function main() {
     }
     case "qa": {
       const { qa } = await import("./qa.mjs");
-      const r = await qa(need(args[0], "episode"), { profile });
+      const r = await qa(need(args[0], "episode"), { profile, ...view() });
       for (const c of r.checks) console.log(`${c.pass ? "PASS" : "FAIL"}  ${c.name}: ${c.detail}`);
       if (!r.passed) process.exitCode = 1;
       return;
@@ -194,7 +202,7 @@ async function main() {
     case "check": {
       const { inspect } = await import("./check.mjs");
       const { BLOCKING, count, line } = await import("./issues.mjs");
-      const issues = await inspect(need(args[0], "episode"), { profile });
+      const issues = await inspect(need(args[0], "episode"), { profile, ...view() });
       console.log(opt.json ? JSON.stringify(issues, null, 2) : [...issues.map(line), JSON.stringify(count(issues))].join("\n"));
       if (issues.some((i) => BLOCKING.has(i.severity))) process.exitCode = 1;
       return;
@@ -209,11 +217,26 @@ async function main() {
     case "improve": {
       const { improve } = await import("./improve.mjs");
       const { line } = await import("./issues.mjs");
-      const r = await improve(need(args[0], "episode"), { final: opt.final });
-      console.log(`before ${JSON.stringify(r.before)}\nafter  ${JSON.stringify(r.after)}\nstopped: ${r.stopped}; report: quality/episodes/${args[0]}.json`);
+      const r = await improve(need(args[0], "episode"), { final: opt.final, mode: opt.mode, quality: opt.quality });
+      console.log(`${r.status}\nbefore ${JSON.stringify(r.before)}\nafter  ${JSON.stringify(r.after)}\nstopped: ${r.stopped}; report: quality/episodes/${args[0]}.json`);
       for (const i of r.open.slice(0, 12)) console.log(line(i));
-      if (r.qa.some((q) => q.failed.length)) process.exitCode = 1;
+      if (!["COMPLETE", "NEEDS_REVIEW"].includes(r.status) && !(r.status === "INCOMPLETE" && !opt.final)) process.exitCode = 1;
       return;
+    }
+    case "produce": {
+      const { produce } = await import("./produce.mjs");
+      const r = await produce(safeName(need(args[0], "episode")), { mode: opt.mode, quality: opt.quality });
+      console.log(`${r.status}: ${r.report}`);
+      if (!["COMPLETE", "NEEDS_REVIEW"].includes(r.status)) process.exitCode = 1;
+      return;
+    }
+    case "depth": {
+      const { depthBench } = await import("./bench.mjs");
+      return void (await depthBench(args.length ? args : ["tap-01", "tap-02", "tap-03"]));
+    }
+    case "compare": {
+      const { compareModes } = await import("./compare.mjs");
+      return console.log((await compareModes(need(args[0], "episode"), { profile })).join("\n"));
     }
     case "approve": {
       const { approve } = await import("./improve.mjs");
@@ -223,7 +246,7 @@ async function main() {
     }
     case "regress": {
       const { regress } = await import("./regress.mjs");
-      const report = await regress(args, { update: opt.update });
+      const report = await regress(args, { update: opt.update, mode: opt.mode });
       for (const r of report) console.log(`${r.status.padEnd(8)}${r.id}: ${r.changed.length}/${r.frames} frames differ${r.changed.length ? ` (${r.changed.slice(0, 4).join(", ")})` : ""}`);
       if (!opt.update && report.some((r) => r.status === "changed")) process.exitCode = 1;
       return;
@@ -258,7 +281,7 @@ async function main() {
     }
     case "art": {
       const { art } = await import("./art.mjs");
-      return console.log((await art(safeName(need(args[0], "episode")))).join("\n"));
+      return console.log((await art(safeName(need(args[0], "episode")), view())).join("\n"));
     }
     case "storyboard": {
       const { storyboard } = await import("./storyboard.mjs");

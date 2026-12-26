@@ -178,6 +178,16 @@ export const FOLEY = {
     const spray = level(shaped(filtered(0.55, noise, (t) => 3600 - 2600 * t, { q: 0.6 }), hit(0.02, 0.14)), 0.3);
     return parts(0.6, [[0, spray], ...[0.07, 0.13, 0.22, 0.3, 0.41].map((at) => [at, ping((900 + 500 * noise()) * vary(0.2), 0.012), 0.12])]);
   },
+  // Drink running into a cup: bubbles that rise in pitch as it fills, for `dur` seconds.
+  n_pour: (cue) => {
+    const { noise, vary } = take(cue), dur = cue?.dur ?? 0.8, run = level(filtered(dur, (t) => noise() * Math.min(1, t / 0.05, (dur - t) / 0.12), () => 1500, { q: 0.8 }), 0.12), count = Math.round(dur * 26);
+    return parts(dur + 0.1, [[0, run], ...Array.from({ length: count }, (_, i) => [((i + 0.5 * Math.abs(noise())) / count) * dur, ping((420 + 520 * (i / count)) * vary(0.18), 0.02), 0.13])]);
+  },
+  // A small drink through the lips.
+  n_sip: (cue) => {
+    const { noise } = take(cue);
+    return level(shaped(filtered(0.3, noise, (t) => 1500 + 4200 * t, { q: 2.2 }), (t) => Math.sin((Math.PI * t) / 0.3) ** 1.5), 0.2);
+  },
   n_leaves: (cue) => {
     const { noise } = take(cue);
     let grain = 0;

@@ -21,13 +21,13 @@ export function sky(c, top = "#a9dcf2", bottom = "#fdf0d4") {
 }
 
 // Bunting strung between posts: fills the tall upper area of portrait framing.
-export function garland(c, y, t, from = -900, to = 2900) {
+export function garland(c, y, t, from = -900, to = 2900, air) {
   const colors = ["#e5675c", "#f3c969", "#5aa99b", "#c9a8ec", "#f59ab0"];
   for (let x = from, i = 0; x < to; x += 420) {
     line(c, [[x, y], [x + 210, y + 46], [x + 420, y]], EDGE, 3);
     for (let k = 1; k < 6; k++, i++) {
       const u = k / 6, px = x + 420 * u, py = y + 92 * u * (1 - u);
-      const sway = Math.sin(t * 1.6 + i) * 4;
+      const sway = air ? 16 * air(t, px) + 2 * Math.sin(t * 4 + i) : Math.sin(t * 1.6 + i) * 4;
       c.beginPath(); c.moveTo(px - 22, py); c.lineTo(px + 22, py); c.lineTo(px + sway, py + 46); c.closePath();
       c.fillStyle = colors[i % colors.length]; c.fill(); c.lineWidth = 3; c.strokeStyle = EDGE; c.stroke();
     }
@@ -52,13 +52,13 @@ export function hills(c, baseY, color, seed, height = 120) {
 }
 
 // Chestnut tree: the valley's landmark. Spiky husks among round leaf clumps.
-export function chestnutTree(c, x, floorY, s, t = 0) {
+export function chestnutTree(c, x, floorY, s, t = 0, air) {
   c.save();
   c.translate(x, floorY);
   c.scale(s, s);
   shape(c, (g) => { g.moveTo(-60, 0); g.quadraticCurveTo(-26, -140, -34, -330); g.lineTo(36, -330); g.quadraticCurveTo(28, -140, 66, 0); g.closePath(); }, WOOD_DARK, { line: 5, size: 90 });
   line(c, [[0, -250], [70, -330], [120, -350]], WOOD_DARK, 26);
-  const sway = Math.sin(t * 1.1) * 5;
+  const sway = air ? 13 * air(t, x) + 1.5 * Math.sin(t * 2.7 + x) : Math.sin(t * 1.1) * 5;
   for (const [dx, dy, r] of [[-170, -390, 120], [170, -400, 125], [-70, -500, 140], [90, -510, 130], [5, -390, 140]]) {
     disc(c, dx + sway * (dy / -500), dy, r, r * 0.88, LEAF_DARK, { line: 5 });
     disc(c, dx - 18 + sway, dy - 20, r * 0.66, r * 0.55, LEAF, { line: 0 });
@@ -82,8 +82,8 @@ export function grass(c, floorY, color = "#a9cf7d") {
   }
 }
 
-export function flower(c, x, y, color, s = 1, t = 0) {
-  const lean = Math.sin(t * 2 + x) * 3 * s;
+export function flower(c, x, y, color, s = 1, t = 0, air) {
+  const lean = air ? (9 * air(t, x) + 1.5 * Math.sin(t * 3.7 + x)) * s : Math.sin(t * 2 + x) * 3 * s;
   line(c, [[x, y], [x + lean, y - 34 * s]], LEAF_DARK, 5 * s);
   for (let i = 0; i < 5; i++) disc(c, x + lean + Math.cos((i / 5) * TAU) * 10 * s, y - 40 * s + Math.sin((i / 5) * TAU) * 10 * s, 8 * s, 8 * s, color, { line: 2.5, shade: false });
   disc(c, x + lean, y - 40 * s, 6 * s, 6 * s, "#f6d36b", { line: 2, shade: false });
@@ -100,7 +100,9 @@ export function planks(c, color = "#d9a873", dark = "#bd8a58") {
   }
 }
 
-export function wall(c, color, trim = CREAM) {
+// `under`: what shows if the wall, a farther layer, slides up from the edge of the floor.
+export function wall(c, color, trim = CREAM, under) {
+  if (under) fill(c, -1400, HORIZON, 4800, 80, under);
   fill(c, -1400, -900, 4800, HORIZON + 900, color);
   fill(c, -1400, HORIZON - 26, 4800, 26, trim);
   line(c, [[-1400, HORIZON - 26], [3400, HORIZON - 26]]);
@@ -154,11 +156,11 @@ export function lawn(c, floorY, [base, lit, shaded]) {
 }
 
 // Shade of foliage overhead, moving a little with the wind.
-export function dapple(c, x, y, w, h, strength, t) {
+export function dapple(c, x, y, w, h, strength, t, air) {
   if (!strength) return;
   c.save(); c.fillStyle = `rgba(38,84,72,${strength})`; c.beginPath();
   for (let i = 0; i < 16; i++) {
-    const px = x + rand(i + 91) * w + 9 * Math.sin(t * 0.9 + i), py = y + rand(i + 17) * h, r = 34 + rand(i + 29) * 60;
+    const px = x + rand(i + 91) * w + (air ? 26 * air(t, x) + 4 * Math.sin(t * 2.1 + i) : 9 * Math.sin(t * 0.9 + i)), py = y + rand(i + 17) * h, r = 34 + rand(i + 29) * 60;
     c.moveTo(px + r, py); c.ellipse(px, py, r, r * 0.26, 0, 0, TAU);
   }
   c.fill(); c.restore();
@@ -188,6 +190,60 @@ export function windowLight(c, x, y, strength) {
     c.beginPath(); corners.forEach((p, n) => (n ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); c.fill();
   }
   c.restore();
+}
+
+// Air between here and the hills: everything behind it pales toward the horizon.
+export function haze(c, color, strength, top = 420, bottom = 830) {
+  const g = c.createLinearGradient(0, top, 0, bottom);
+  g.addColorStop(0, `rgba(${color},0)`); g.addColorStop(0.75, `rgba(${color},${strength})`); g.addColorStop(1, `rgba(${color},${strength * 0.8})`);
+  fill(c, -1800, top, 5600, bottom - top + 40, g); // the lawn covers the rest
+}
+
+// A curtain on each side of a window at (x, y), its hem moved by the air coming in.
+export function curtains(c, x, y, w, h, t, air, color = "#f7e7c6", stripe = "#e9cfa0") {
+  line(c, [[x - 46, y - 22], [x + w + 46, y - 22]], WOOD_DARK, 12);
+  for (const side of [-1, 1]) {
+    const edge = side < 0 ? x - 34 : x + w + 34, wide = w * 0.27, puff = side * -10 * (air ? air(t, edge) : 0.2) - 4 * Math.sin(t * 1.4 + side), hem = y + h + 44;
+    shape(c, (g) => { g.moveTo(edge, y - 20); g.lineTo(edge - side * wide, y - 20); g.quadraticCurveTo(edge - side * wide * 0.7, y + h * 0.5, edge - side * wide * 0.62 + puff, hem); g.quadraticCurveTo(edge - side * wide * 0.3 + puff, hem + 12, edge + puff * 0.4, hem); g.closePath(); }, color, { size: 60 });
+    for (const u of [0.3, 0.6]) line(c, [[edge - side * wide * u, y - 14], [edge - side * wide * u * 0.85, y + h * 0.5], [edge - side * wide * u * 0.66 + puff * 0.8, hem - 6]], stripe, 5);
+  }
+}
+
+// Blades of grass right in front of the lens, bending with the wind.
+export function tufts(c, y, t, air, { from = -1100, to = 3000, step = 92, colors = ["#7fbf62", "#68a852", "#96cf74"] } = {}) {
+  for (let x = from, i = 0; x < to; x += step, i++) {
+    const at = x + rand(i + 13) * step, tall = 70 + rand(i + 29) * 80, lean = air ? 34 * air(t, at) : 8;
+    c.fillStyle = colors[i % colors.length]; c.beginPath();
+    for (let b = -2; b <= 2; b++) {
+      const bx = at + b * 13, tip = bx + b * 12 + lean * (0.7 + rand(i * 5 + b + 9) * 0.5), up = tall * (1 - Math.abs(b) * 0.16);
+      c.moveTo(bx - 9, y); c.quadraticCurveTo(bx, y - up * 0.6, tip, y - up); c.quadraticCurveTo(bx + 11, y - up * 0.5, bx + 9, y); c.closePath();
+    }
+    c.fill();
+  }
+}
+
+// Leaves coming off the trees and carried by the wind; each falls again and again on a path of
+// its own, so any moment can be drawn alone.
+export function driftingLeaves(c, t, air, { count = 7, x = -300, w = 2500, top = 120, floor = 905, colors = ["#8dbb6c", "#c7b158", "#e2a14a"] } = {}) {
+  for (let i = 0; i < count; i++) {
+    const life = 5 + rand(i + 3) * 3, turn = t / life + rand(i + 17), n = Math.floor(turn), p = turn - n, seed = i * 31 + n * 7;
+    const sway = Math.sin(p * 11 + i), px = x + rand(seed) * w + p * 340 * (air ? 0.6 + air(t, 960) * 0.5 : 0.6) + 46 * sway, py = top + (floor - top + rand(seed + 5) * 60) * Math.min(1, p * 1.12), landed = p * 1.12 >= 1;
+    c.save(); c.globalAlpha = clamp01((1 - p) * 9) * clamp01(p * 9); c.translate(px, py); c.rotate(landed ? 0.2 : sway * 0.9 + i); c.scale(1, landed ? 0.45 : 0.55 + 0.45 * Math.abs(Math.cos(p * 9 + i)));
+    shape(c, (g) => { g.moveTo(15, 0); g.quadraticCurveTo(2, -11, -10, -7); g.quadraticCurveTo(-16, 0, -10, 7); g.quadraticCurveTo(2, 11, 15, 0); g.closePath(); }, colors[i % colors.length], { line: 2.5, shade: false });
+    c.restore();
+  }
+}
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+// Two small butterflies on their rounds over the flowers.
+export function butterflies(c, t, spots, colors = ["#f7c948", "#f4a6c0"]) {
+  spots.forEach(([x, y, r], i) => {
+    const a = t * 0.55 + i * 2.4, px = x + Math.cos(a) * r + 14 * Math.sin(t * 2.3 + i), py = y + Math.sin(a * 2) * r * 0.3 + 9 * Math.sin(t * 3.1 + i), beat = 0.25 + 0.75 * Math.abs(Math.sin(t * 9 + i));
+    c.save(); c.translate(px, py); c.rotate(0.25 * Math.sin(a));
+    for (const side of [-1, 1]) { c.save(); c.scale(side * beat, 1); disc(c, 11, -6, 11, 9, colors[i % colors.length], { line: 2.5, shade: false }); disc(c, 8, 7, 7, 7, colors[i % colors.length], { line: 2.5, shade: false }); c.restore(); }
+    line(c, [[0, -9], [0, 10]], EDGE, 5);
+    c.restore();
+  });
 }
 
 // Specks drifting in the light: pollen outdoors, dust in a sunbeam indoors.

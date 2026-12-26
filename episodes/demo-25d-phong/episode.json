@@ -1,0 +1,1 @@
+{ "title": "Demo C 2.5D: phòng khách", "mix": "natural", "fps": 30, "render": { "mode": "2.5d", "quality": "balanced" }, "scenes": ["s01"] }

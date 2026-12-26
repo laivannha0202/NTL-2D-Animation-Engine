@@ -5,10 +5,17 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT } from "./env.mjs";
 import { SFX } from "./audio.mjs";
-import { RATE } from "./sounds.mjs";
+import { MOODS, RATE } from "./sounds.mjs";
 import { A } from "../src/story/acts.js";
 import { C } from "../src/story/comedy.js";
 import { CAST } from "../src/assets/characters/cast.js";
+import { SETS } from "../src/assets/environments/sets.js";
+import { LOOKS } from "../src/assets/environments/looks.js";
+import { WEATHERS } from "../src/assets/environments/weather.js";
+import { SHOT_MOVES, SHOT_SIZES } from "../src/story/camera.js";
+import { SUPPORTS } from "../src/story/motion2.js";
+import { TRANSITIONS } from "../src/engine/draw.js";
+import { FEATURES, QUALITY } from "../src/engine/modes.js";
 
 // name: [group, what the audience reads, typical seconds, strength 1-3, who (null = derived), limit]
 const ACTS = {
@@ -61,6 +68,11 @@ const ACTS = {
   "A.shy": ["Emotion", "xấu hổ: nhìn đi chỗ khác, mũi chân vẽ đất", 1.8, 1],
   "A.droop": ["Emotion", "thất vọng, mọi thứ rũ xuống", 1.6, 1],
   "A.pant": ["Recovery", "thở dốc rồi dịu dần, tay chống hông", 2, 1],
+  "A.sneak": ["Walk", "nhón chân rón rén; đè lên lúc đi chậm", 2, 1, ["bruno", "bibi", "mimi", "toro"]],
+  "A.crouch": ["Jump", "hạ thấp thủ thế; `depth` 0..1", 1.2, 1],
+  "A.toss": ["Interaction", "vung tay ném; đạo cụ `fall`/`fling` đúng lúc `at`", 0.9, 2, ["bruno", "bibi", "mimi", "toro"]],
+  "A.catch": ["Interaction", "đưa hai tay đón, người lún theo sức nặng", 1, 2, ["bruno", "bibi", "mimi", "toro", "zipp"]],
+  "A.slip": ["Recovery", "trượt chân, quạt tay, giữ được thăng bằng", 1.1, 2, ["bruno", "bibi", "mimi", "toro"]],
   "A.push": ["Interaction", "đẩy, hoặc `pull` để kéo, theo từng nhịp gắng", 2, 2],
   "A.sit": ["Interaction", "ngồi bệt, duỗi chân", 2, 1],
   "C.squash": ["Comedy", "va chạm mềm: bẹp rồi nảy về", 0.7, 3, null, "≥ 0,5 s để hồi phục"],
@@ -101,6 +113,7 @@ const SOUNDS = {
   pop: ["Pop", "pop (cũ)"], n_pop: ["Pop", "bật ra, mắt mở to"],
   boing: ["Boing", "nảy (cũ)"], n_spring: ["Boing", "lò xo mềm"],
   skid: ["Slide", "phanh (cũ)"], n_skid: ["Slide", "phanh"],
+  n_pour: ["Environmental", "rót nước; `dur`"], n_sip: ["Foley", "nhấp một ngụm"],
   splash: ["Environmental", "nước (cũ)"], n_splash: ["Environmental", "nước"], leaves: ["Environmental", "lá (cũ)"], n_leaves: ["Environmental", "lá"],
   chomp: ["Foley", "nhai"], rustle: ["Foley", "sột soạt"], rub: ["Foley", "dụi"], clink: ["Foley", "sứ (cũ)"], squeak: ["Foley", "rít (cũ)"], n_clink: ["Foley", "sứ chạm"], n_squeak: ["Foley", "cao su cọ"], n_cloth: ["Foley", "vải, lông cọ"],
   surprise: ["Surprise", "vút cao"], stretch: ["Boing", "kéo giãn"], whistle: ["Character vocal", "huýt sáo"], whistle_down: ["Whoosh", "huýt tụt"], stars: ["Foley", "sao quay"], sparkle: ["Foley", "lấp lánh (cũ)"], hmm: ["Character vocal", "hừm chung"], giggle: ["Laugh", "cười chung"], laugh: ["Laugh", "cười chung dài"], blink: ["Foley", "chớp mắt"], success: ["Foley", "hoàn thành"], n_chime: ["Foley", "ý hay, kết vui"], n_sparkle: ["Foley", "lấp lánh"],
@@ -174,7 +187,20 @@ const soundBlock = () => {
   ].join("\n");
 };
 
-export const DOCS = [["ANIMATION_LIBRARY.md", animationBlock], ["AUDIO_LIBRARY.md", soundBlock]];
+// Everything a scene can be staged with: sets, light, weather, camera, transitions, render modes.
+const stageBlock = () => {
+  const list = (values) => values.map((v) => `\`${v}\``).join(" ");
+  return [
+    table(["Bối cảnh", "Tên", "Mặt để đặt đồ (y)", "Ngoài trời"], SETS.map((s) => [`\`${s.id}\``, s.name, Object.entries(s.surfaces).map(([k, y]) => `${k} ${y}`).join(", "), s.outdoor ? "có" : ""])),
+    "", table(["`look`", "Bóng đổ (hướng, dài)", "Tia nắng", "Bóng lá"], Object.entries(LOOKS).map(([id, l]) => [`\`${id}\``, l.shadow.alpha ? `${l.shadow.dx > 0 ? "phải" : l.shadow.dx < 0 ? "trái" : "thẳng"}, ${l.shadow.length}` : "không", l.shafts, l.leaves])),
+    "", table(["`weather`", "Bảng màu", "Gió"], Object.entries(WEATHERS).map(([id, w]) => [`\`${id}\``, w.look ? `\`${w.look}\`` : "theo `look`", w.wind ?? "theo `wind`"])),
+    "", `Cỡ cảnh: ${list(SHOT_SIZES)}. Chuyển động máy: ${list(SHOT_MOVES)}, và \`rig: { dead, lead, damp, speed }\` cho máy bám có trọng lượng.`,
+    "", `Chuyển cảnh: ${list(TRANSITIONS)}. Mood nhạc: ${list(MOODS)}. Trạng thái thân (\`support\`): ${list(SUPPORTS)}.`,
+    "", table(["Tính năng 2.5D (`render`)", "preview", "balanced", "high"], FEATURES.map((k) => [`\`${k}\``, ...["preview", "balanced", "high"].map((q) => String(QUALITY[q][k]))])),
+  ].join("\n");
+};
+
+export const DOCS = [["ANIMATION_LIBRARY.md", animationBlock], ["AUDIO_LIBRARY.md", soundBlock], ["STAGE_LIBRARY.md", stageBlock]];
 const MARKS = /(<!-- catalog:start -->\n)[\s\S]*?(<!-- catalog:end -->)/;
 
 // The document with its generated block brought up to date.

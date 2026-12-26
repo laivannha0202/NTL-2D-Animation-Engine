@@ -1,0 +1,30 @@
+PASS  video codec: h264 yuv420p
+PASS  colour metadata: primaries, transfer, matrix, range = bt709, bt709, bt709, tv
+PASS  resolution: 1080x1920
+PASS  frame rate: 30/1
+PASS  frame count: 1890/1890
+PASS  audio codec: aac 48000Hz
+PASS  duration: 63.000000s / 63s
+PASS  A/V length: v=63.000000 a=63.000000
+PASS  decode integrity: no errors
+PASS  no unintended black frames: 2 inside transitions
+PASS  no frozen picture: none >= 0.7s
+PASS  no unexpected jump cuts: only scene boundaries and declared cuts
+PASS  no flashes: 1890 frames, mean luma 36-185
+PASS  frames match source (colour/timeline): min PSNR 33.3 dB at frame 1528 (18 samples)
+PASS  no gaps between layers: every pixel painted at the start, middle and end of each shot
+PASS  audio present and normalised: -16.3 LUFS (target -16), range 7.3 LU
+PASS  no clipping: true peak -2.8 dBTP after AAC (limit -1)
+PASS  mono compatible: 3.3 LU drop
+PASS  audio/timeline sync: 13 windows and 7 contacts, worst offset 0.00 ms
+PASS  no dropouts: level follows the mix
+PASS  alive without music: longest silence 0.00 s
+PASS  every sound is on the cue sheet: 287 declared, 287 cues: vocal 24, foley 205, sfx 53, ambience 5
+PASS  stereo balance: left -0.0 dB louder than right
+PASS  subjects stay in frame: 2460 samples, every frame
+PASS  actor motion: info 4
+PASS  props: nothing found
+PASS  contacts: info 1
+PASS  camera: nothing found
+PASS  continuity: nothing found
+PASS  end card is this episode's own: steal/pipo/0

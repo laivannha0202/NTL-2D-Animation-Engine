@@ -38,8 +38,9 @@ export default K.recorded(scene({
   ],
   things: { bubble: () => [760, 560, 120, 120] },
   fx: [[AT.stop - 0.35, "skid", "zipp"]],
-  under: ({ c }) => K.stack(c),
-  over: ({ c, t, actor }) => K.drawBubble(c, actor("bruno"), K.swell(size(t), t, t < 3 ? 0.75 : 0.5), t),
+  // The size changes under the first cut, from the close-up to the room.
+  props: { ...K.books(), ...K.bubble((t) => K.swell(size(t), t, t < 3 ? 0.75 : 0.5), { allow: [[2.95, 3.05, "đổi cỡ đúng lúc cắt cảnh"]] }) },
+  deep: K.seat(),
   sfx: [...K.snores(0, 11), [AT.shh, "mimi_ooh", { gain: 0.35 }], [6.7, "zipp_beep"], [7.1, "zipp_beep"], [7.5, "zipp_beep"], [6.7, "n_motor", { dur: 1.2, gain: 0.4 }], [AT.beep, "zipp_beep", { gain: 1 }], [AT.grow, "stretch", { gain: 0.5 }]],
   shots: K.shotsOf("s01"),
 }), []);

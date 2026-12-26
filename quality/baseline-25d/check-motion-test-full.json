@@ -1,0 +1,24 @@
+[
+  {
+    "id": "142009871b",
+    "episode": "motion-test",
+    "profile": null,
+    "scene": "clip",
+    "shot": null,
+    "frame": 0,
+    "timestamp": 0,
+    "sceneTime": 0,
+    "character": "pipo",
+    "prop": null,
+    "category": "joint-limit",
+    "severity": "MEDIUM",
+    "actual": "17 frames outside the squash limits",
+    "expected": "inside the character's limits",
+    "evidence": null,
+    "rootCause": null,
+    "suggestedFix": null,
+    "autoFix": null,
+    "fixStatus": "open",
+    "regression": null
+  }
+]

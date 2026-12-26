@@ -1,0 +1,4 @@
+mode=2.5d/balanced encoder=h264_qsv workers=4 frames=420
+rendered s01 420f in 21.0s
+D:\Phim hoạt hình 2d\output\DEMO-25D-VUON-25D-VERTICAL.mp4
+1 scene(s) rendered in 24.1s (h264_qsv)

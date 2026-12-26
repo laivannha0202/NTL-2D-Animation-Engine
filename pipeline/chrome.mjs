@@ -95,9 +95,12 @@ export async function openRenderer() {
     return {
       get dead() { return Boolean(dead); },
       evaluate,
-      // `extra`: { previous: path of the scene a dissolve comes from, tuning: camera corrections }.
-      load: (file, width, height, fps, { previous, tuning } = {}) =>
-        evaluate(`window.loadScene(${JSON.stringify(pathToFileURL(file).href)}, ${width}, ${height}, ${fps}, ${JSON.stringify({ previous: previous && pathToFileURL(previous).href, tuning })})`),
+      // `extra`: { previous: path of the scene a dissolve comes from, tuning, previousTuning:
+      // camera corrections of either, render: settings of modes.js for a 2.5D picture }.
+      load: (file, width, height, fps, { previous, tuning, previousTuning, render } = {}) =>
+        evaluate(`window.loadScene(${JSON.stringify(pathToFileURL(file).href)}, ${width}, ${height}, ${fps}, ${JSON.stringify({ previous: previous && pathToFileURL(previous).href, tuning, previousTuning, render })})`),
+      gaps: (i) => evaluate(`window.gaps(${i})`),
+      timeFrames: (list) => evaluate(`window.timeFrames(${JSON.stringify(list)})`),
       frame: async (i, type = "png") => Buffer.from(await evaluate(`window.frame(${i}, "${type}")`), "base64"),
       close,
     };

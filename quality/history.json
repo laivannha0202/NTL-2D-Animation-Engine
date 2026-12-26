@@ -106,5 +106,91 @@
       }
     ],
     "kept": false
+  },
+  {
+    "at": "2026-12-25T16:02:12.725Z",
+    "commit": "fe76c42",
+    "episode": "zz-thu",
+    "status": "FAILED",
+    "mode": "2.5d",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 1,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 1,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "corrections": [
+      {
+        "issue": "3db06df313",
+        "what": "camera s01 shot 2: {\"from\":3.8,\"to\":6,\"portrait\":true,\"dx\":90,\"dy\":0,\"zoom\":1}",
+        "accepted": false,
+        "before": 1000,
+        "after": 1000
+      }
+    ],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 27,
+        "of": 27,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 26,
+        "of": 27,
+        "failed": [
+          "subjects stay in frame"
+        ]
+      }
+    ],
+    "kept": false
+  },
+  {
+    "at": "2026-12-25T16:03:23.048Z",
+    "commit": "fe76c42",
+    "episode": "zz-thu",
+    "status": "COMPLETE",
+    "mode": "2.5d",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "corrections": [],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 27,
+        "of": 27,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 27,
+        "of": 27,
+        "failed": []
+      }
+    ],
+    "kept": false
   }
 ]

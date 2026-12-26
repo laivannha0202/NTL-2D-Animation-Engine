@@ -42,10 +42,10 @@
         "clock(c, x, y, t)",
         "counter(c, x, width, floorY = 880, topY = 690)",
         "fridge(c, x, floorY = 880, open = 0)",
-        "hangingLamp(c, x, y, t)",
+        "hangingLamp(c, x, y, t, air)",
         "oven(c, x, floorY = 880, open = 0, glow = 0)",
-        "potPlant(c, x, floorY, s = 1, t = 0)",
-        "sofa(c, x, floorY = 880)",
+        "potPlant(c, x, floorY, s = 1, t = 0, air)",
+        "sofa(c, x, floorY = 880, { sag } = {})",
         "table(c, x, topY, width, floorY = 880, { cloth } = {})",
         "tv(c, x, floorY = 880)",
         "workbench(c, x, floorY = 880)"

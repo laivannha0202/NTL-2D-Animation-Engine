@@ -82,6 +82,7 @@ export function stream(c, x, y, bottom, t, t0, t1) {
 
 // --- Props with a life of their own (src/story/props.js) -------------------------------
 export const FORK = [1180, TOP - 6, Math.PI / 2]; // lying beside the plate
+export const JUG_CUPS = 1 / 0.305; // full cups in a full jug
 export const LID = 94; // from the jug's base to the underside of its lid
 /** The jug. `arms(t)`: actors whose arms lie over it; other options as `jug()`, functions of t. */
 export const jugProp = (path, { arms = () => [], z = 887, level = () => 1, slosh = () => 0, closed = () => true, turn = () => 0, spin = () => 0, ...more } = {}) => ({
@@ -89,13 +90,13 @@ export const jugProp = (path, { arms = () => [], z = 887, level = () => 1, slosh
     jug(c, s.x, s.y, { tilt: s.rot, spin: spin(s.t, api), fill: s.level, slosh: slosh(s.t), closed: closed(s.t), turn: turn(s.t) });
     for (const who of arms(s.t, api)) armsOver(c, api.actor(who), ["armL", "handL", "armR", "handR"], s.t);
   },
-  z, grips: [[-38, -34], [44, -40]], box: [92, 120], weight: 1, material: "plastic", surface: TOP, hull: [[-40, 0], [40, 0]], level, points: { lip: [26, -100] }, path, ...more,
+  z, grips: [[-38, -34], [44, -40]], box: [92, 120], capacity: JUG_CUPS, weight: 1, material: "plastic", surface: TOP, hull: [[-40, 0], [40, 0]], level, points: { lip: [26, -100] }, path, ...more,
 });
 /** A cup; `juice` is a liquid(). */
 export const cupProp = (path, juice = liquid(0), more = {}) => ({
-  draw: (c, s) => cup(c, s.x, s.y, s.level, s.rot, juice.slosh(s.t)),
+  draw: (c, s, api) => cup(c, s.x, s.y, s.level, s.rot, juice.slosh(s.t) + api.sway(s.id)),
   // The paw holds it from behind, so the juice stays in view.
-  z: 886, arms: false, grips: [[0, -26], [0, -26]], box: [60, 62], weight: 0.25, material: "glass", surface: TOP, hull: [[-19, 0], [19, 0]], level: juice.at, juice: juice.changes, points: { rim: [24 * CUP_SCALE, -50 * CUP_SCALE], otherRim: [-24 * CUP_SCALE, -50 * CUP_SCALE] }, path, ...more,
+  z: 886, arms: false, grips: [[0, -26], [0, -26]], box: [60, 62], capacity: 1, weight: 0.25, material: "glass", surface: TOP, hull: [[-19, 0], [19, 0]], level: juice.at, juice: juice.changes, points: { rim: [24 * CUP_SCALE, -50 * CUP_SCALE], otherRim: [-24 * CUP_SCALE, -50 * CUP_SCALE] }, path, ...more,
 });
 export const forkProp = (path) => ({ draw: (c, s) => fork(c, s.x, s.y, { rot: s.rot, scale: 0.62 }), z: 907, grips: [[2, 6], [2, 6]], box: [24, 70], weight: 0.15, material: "metal", surface: TOP + 6, path });
 // Two empty cups that rattle with the table.
@@ -147,6 +148,7 @@ export const pulls = (times, length = 0.6) => (t) => times.reduce((most, at) => 
 // --- Recorded sound -------------------------------------------------------------------
 export const recorded = recorder({
   folder: "tap-02",
+  single: ["wings", "strain"],
   takes: {step: 6, strain: 4, crack: 3, click: 3, snap: 1, tap: 3, jug: 3, fridge: 1, rattle: 2, pop: 1, pour: 2, clink: 2, cup: 2, wings: 2, fall: 2, cloth: 2, swish: 3, whirl: 1},
   trim: { rattle: 0.8, wings: 2.5, cup: 1.4, cloth: 0.75, fall: 1.4, crack: 1, click: 1.8, strain: 0.7, tap: 1.25, snap: 1.4, clink: 1.2, jug: 1.2 },
   real: {

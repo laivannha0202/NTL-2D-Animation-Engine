@@ -213,6 +213,7 @@ function build(parts, { gag, guest, variant = 0, duration, portrait }) {
     id: portrait ? "end-vertical" : "end",
     duration,
     set: backdrop(parts),
+    deep: { look: "summerMorning" },
     motion: 3,
     surface: "grass",
     transitionIn: "iris",

@@ -24,18 +24,19 @@ export const breath = (t) => {
   return p < 0.42 ? 0.5 + 0.5 * Math.cos((p / 0.42) * Math.PI) : 0.5 - 0.5 * Math.cos(((p - 0.42) / 0.58) * Math.PI);
 };
 /** Snore cues for every breath in [from, to). */
-export const snores = (from, to, gain = 0.5) => {
+export const snores = (from, to, gain = 0.5, breathe = 0) => {
   const out = [];
-  for (let k = Math.ceil(from / SNORE); k * SNORE < to; k++) out.push([k * SNORE, "bruno_snore", { gain }]);
+  for (let k = Math.ceil((from + breathe) / SNORE); k * SNORE - breathe < to; k++) out.push([k * SNORE - breathe, "bruno_snore", { gain }]);
   return out;
 };
 const SEATED = { feet: [[-60, -20, 72], [60, -20, 72]], lift: -58 };
 export const seated = pose(() => SEATED);
-export const asleep = pose((t) => ({ ...SEATED, blink: 1, tilt: 0.17 - 0.05 * breath(t), hands: [[-104, -66, 40], [104, -66, 40]], sy: 1.03 - 0.05 * breath(t), sx: 0.985 + 0.025 * breath(t) }));
+/** Asleep on the seat; `breathe` shifts the breath, to go on from the scene before. */
+export const asleep = (breathe = 0) => pose((time, state, t = time + breathe) => ({ ...SEATED, blink: 1, tilt: 0.17 - 0.05 * breath(t), hands: [[-104, -66, 40], [104, -66, 40]], sy: 1.03 - 0.05 * breath(t), sx: 0.985 + 0.025 * breath(t) }));
 // Hanging under the bubble: arms and legs dangle and sway.
 export const dangling = pose((t) => ({ ...SEATED, feet: [[-54, -14 + 5 * Math.sin(t * 2.1), 34], [54, -14 + 5 * Math.sin(t * 2.1 + 1.4), 34]], blink: 1, tilt: 0.1 + 0.05 * Math.sin(t * 1.7), roll: 0.05 * Math.sin(t * 1.9), hands: [[-112, -78 + 6 * Math.sin(t * 2), 20], [112, -78 + 6 * Math.sin(t * 2 + 1), 20]] }));
 /** BRUNO as he sleeps on the sofa. `gait: "none"`: he is carried, he never walks here. */
-export const sleeper = (o = {}) => ({ who: "bruno", gait: "none", x: SOFA, y: SEAT, z: 860, yaw: 0.45, face: "normal", ...o, acts: [[-1, 99, asleep], ...(o.acts ?? [])] });
+export const sleeper = ({ breathe, ...o } = {}) => ({ who: "bruno", gait: "none", support: "sleeping", x: SOFA, y: SEAT, z: 860, yaw: 0.45, face: "normal", ...o, acts: [[-1, 99, asleep(breathe)], ...(o.acts ?? [])] });
 
 /** Screen point at the tip of BRUNO's nose, whatever his head does. */
 export function nose(s) {
@@ -75,25 +76,57 @@ const shift = (i, lean) => lean * i * i * 1.15;
 export const stackTop = (lean = 0) => [STACK + shift(BOOKS - 1, lean), BOOK * BOOKS];
 /** Where each book lies after the fall. */
 const RESTING = [[1440, 902, 0], [1395, 906, 0.05], [1500, 912, -0.06], [1345, 930, 0.12], [1560, 938, -0.1], [1450, 944, 0.04], [1300, 952, -0.08], [1610, 916, 0.09], [1520, 960, 0.02]];
-/** `fall` seconds since the stack gave way (negative: still standing). */
-export function stack(c, { lean = 0, fall = -1 } = {}) {
-  for (let i = 0; i < BOOKS; i++) {
-    const w = 112 - (i % 3) * 8, x0 = STACK + shift(i, lean) + ((i * 5) % 3) * 5 - 5, y0 = FLOOR - BOOK * i;
-    const time = 0.22 + i * 0.045, p = clamp(fall / time), [rx, ry, rot] = RESTING[i];
-    const x = lerp(x0, rx, p), y = lerp(y0, ry, p * p) - Math.sin(p * Math.PI) * 10 * i;
-    // One small bounce after landing.
-    const b = clamp((fall - time) / 0.22), hop = b > 0 && b < 1 ? Math.sin(b * Math.PI) * (6 + i * 2) : 0;
-    c.save(); c.translate(x, y - hop); c.rotate(lerp(lean * i * 0.03, rot + (p < 1 ? (rand(i) - 0.5) * 3 * Math.sin(p * Math.PI) : 0), Math.min(1, p * 3)));
-    box(c, -w / 2, -BOOK, w, BOOK, COLORS[i % COLORS.length], { r: 5 });
-    box(c, w / 2 - 14, -BOOK + 5, 10, BOOK - 10, "#fff3dc", { r: 2, line: 2, shade: false });
-    c.restore();
-  }
+const landing = (i) => 0.22 + i * 0.045; // seconds book i needs to reach the floor
+/** Place of book i, `fall` seconds after the stack gave way (negative: still standing). */
+function bookAt(i, lean, fall) {
+  const x0 = STACK + shift(i, lean) + ((i * 5) % 3) * 5 - 5, y0 = FLOOR - BOOK * i, time = landing(i), p = clamp(fall / time), [rx, ry, rot] = RESTING[i];
+  // One small bounce after landing.
+  const b = clamp((fall - time) / 0.22), hop = b > 0 && b < 1 ? Math.sin(b * Math.PI) * (6 + i * 2) : 0;
+  return [lerp(x0, rx, p), lerp(y0, ry, p * p) - Math.sin(p * Math.PI) * 10 * i - hop, lerp(lean * i * 0.03, rot + (p < 1 ? (rand(i) - 0.5) * 3 * Math.sin(p * Math.PI) : 0), Math.min(1, p * 3))];
 }
+/**
+ * The nine books as tracked props: `lean(t)` of the stack, and the moment `crash` it gives way
+ * (none: it stands; -9: it fell long ago).
+ */
+export const books = (lean = () => 0, crash = Infinity) => Object.fromEntries(Array.from({ length: BOOKS }, (_, i) => {
+  const w = 112 - (i % 3) * 8;
+  return [`book${i + 1}`, {
+    draw(c, s) {
+      c.save(); c.translate(s.x, s.y); c.rotate(s.rot);
+      box(c, -w / 2, -BOOK, w, BOOK, COLORS[i % COLORS.length], { r: 5 });
+      box(c, w / 2 - 14, -BOOK + 5, 10, BOOK - 10, "#fff3dc", { r: 2, line: 2, shade: false });
+      c.restore();
+    },
+    z: 870 + i * 0.1, box: [w, BOOK], hull: [[-w / 2, 0], [w / 2, 0], [w / 2, -BOOK], [-w / 2, -BOOK]], weight: 0.3, material: "paper", floor: FLOOR,
+    path: [{ t: 0, at: (t) => bookAt(i, t < crash ? lean(t) : lean(crash - 1e-6), t - crash) }],
+    ...(crash > 0 && crash < Infinity && { hits: [{ t: crash + landing(i) }] }),
+  }];
+}));
+/** The leaning stack as something to hold on to: hands on its two edges, `h` px up. */
+export const stackEdges = (lean, helpers) => ({
+  edges: { guide: true, z: 0, box: [112, BOOK * BOOKS], path: [{ t: 0, at: (t) => [STACK + lean(t) * 30, FLOOR, 0] }], helpers },
+});
+
+/** BRUNO's bubble: on his nose, `radius(t)` large (0: none). It shows over everybody. */
+export const bubble = (radius, { allow = [], who = "bruno" } = {}) => ({
+  bubble: {
+    draw: (c, s) => { const r = radius(s.t); if (r > 0) sleepBubble(c, s.x, s.y, r, s.t); },
+    z: 960, box: [120, 120], weight: 0, material: "film", allow, important: true,
+    path: [{ t: 0, by: who, hands: [], hold: (s, t) => [...bubbleAt(s, Math.max(radius(t), 1)), 0] }],
+  },
+});
+/** BRUNO's dangling foot, for whoever pulls him along by it. */
+export const leg = (at, helpers) => ({ leg: { guide: true, z: 0, box: [40, 40], path: [{ t: 0, at: (t) => [...at(t), 0] }], helpers } });
+/** How far the seat of the sofa gives under him: `sag(t)` px, a little with each breath. */
+export const seat = (depth = () => 13) => ({ look: "indoorDaylight", state: (t) => ({ sag: [SOFA - 660, depth(t) + 2 * breath(t)] }) });
 
 // --- Friends ---------------------------------------------------------------------------
 /** Paw to the lips. `side` 1 is the screen-right paw in front view. */
 export const shh = (side = 1) => pose(() => ({ contacts: side > 0 ? [null, { mark: "mouth", off: [2, 4, 8] }] : [{ mark: "mouth", off: [2, 4, 8] }, null], tilt: 0.08 }));
-/** Both hands to screen points [[x, y], [x, y]] given by `at(t)`; ZIPP's arms telescope there. */
+/**
+ * Both hands toward screen points [[x, y], [x, y]] given by `at(t)`; ZIPP's arms telescope there.
+ * Where they must really touch, a prop's `helpers` finish the reach.
+ */
 export const holdAt = (at, stretch = 0) => pose((t, { x, y, yaw, scale }) => ({
   hands: at(t).map(([px, py]) => [(px - x) / scale / Math.max(0.4, Math.cos(yaw)) - 60 * Math.tan(yaw) * 0.6, (py - y) / scale, 60 * 0.6]),
   ...(stretch && { stretch: [stretch, stretch] }),
@@ -111,6 +144,7 @@ export const nap = (tilt, lift = 0) => pose((t) => ({ blink: 1, tilt: tilt + 0.0
 // The CC0 recordings of TAP-02 (src/assets/audio/licenses.json); the room itself is `ambience`.
 const foley = recorder({
   folder: "tap-02",
+  single: ["wings"],
   takes: { step: 6, pop: 1, wings: 2, fall: 2, cloth: 2, swish: 3, tap: 3 },
   trim: { wings: 2.5, cloth: 0.75, fall: 1.4, tap: 1.25 },
   real: { n_step: ["step", 0.6], n_step_soft: ["step", 0.3], n_thud: ["fall", 0.7], n_cloth: ["cloth", 0.35], n_whoosh: ["swish", 0.6], n_takeoff: ["wings", 0.3] },

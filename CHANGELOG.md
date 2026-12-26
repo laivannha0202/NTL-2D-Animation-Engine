@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-26: chế độ 2.5D (nhánh `feature/premium-2-5d-engine`)
+
+### Thêm
+- Chế độ `2.5d` với ba mức `preview`, `balanced`, `high`; tập mới dùng sẵn, tập cũ bật trong `episode.json`. Bản 2D không đổi.
+- Nhân vật và đạo cụ đi vào chiều sâu (`depth`, `ground`), bóng đổ, bóng tiếp xúc, rim light, khói xa, làm mờ, gió và thời tiết.
+- Đạo cụ: `keep`, `fling`, va chạm `solid`, `capacity`, `guide`. Máy bám có trọng lượng (`rig`). Chuyển cảnh `pass`. Diễn xuất `A.sneak A.crouch A.toss A.catch A.slip`.
+- Lệnh `produce` (làm trọn một tập), `compare` (2D cạnh 2.5D), `depth` (đo tốc độ). Thư viện `STAGE_LIBRARY.md`.
+- Ba demo `demo-25d-vuon`, `demo-25d-bep`, `demo-25d-phong`; `motion-test-doc` cho khổ dọc.
+
+### Sửa
+- Tiếng trong bản dọc nghe đúng phía của khung dọc.
+- `dissolve` viết dạng object nhận đúng ảnh cảnh trước.
+- Tập 3: bong bóng và Bruno không nhảy chỗ qua cú cắt; các cú cắt đổi khung rõ hơn; Mimi không rời khung dọc.
+- Phép đo chân trượt không còn báo nhầm người đang ngủ, ngồi hay rơi.
+- Cảnh mẫu của `npm run new` đạt QA cả hai khổ.
+
 ## 2026-12-25: nâng cấp engine (nhánh `nang-cap-engine`)
 
 ### Thêm

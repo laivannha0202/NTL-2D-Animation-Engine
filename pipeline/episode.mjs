@@ -4,12 +4,18 @@ import { createHash } from "node:crypto";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, config } from "./env.mjs";
+import { transitionOf } from "../src/engine/stage.js";
+import { resolveRender } from "../src/engine/modes.js";
 
 // The closing card of an episode whose manifest says `"endcard": true`: each format has its
 // own scene, so the two cuts of a film may differ in length.
 const endName = (profile) => (config.profiles[profile]?.height > config.profiles[profile]?.width ? "end-vertical" : "end");
 
-export async function loadEpisode(id, fps, { profile = "full", endcard = true } = {}) {
+/**
+ * `mode` ("2d" | "2.5d"), `quality` and `debug` override the manifest's `render`. The result says
+ * for which format it was loaded (`size`): sounds are placed by that format's camera.
+ */
+export async function loadEpisode(id, fps, { profile = "full", endcard = true, mode, quality, debug } = {}) {
   const dir = join(ROOT, "episodes", id);
   const file = join(dir, "episode.json");
   if (!/^[\w-]+$/.test(id) || !existsSync(file)) throw new Error(`episode not found: ${id}`);
@@ -19,6 +25,7 @@ export async function loadEpisode(id, fps, { profile = "full", endcard = true } 
   // Small corrections found by `npm run improve`, kept apart from the scenes they adjust.
   const tuned = join(dir, "tuning.json");
   const tuning = existsSync(tuned) ? JSON.parse(readFileSync(tuned, "utf8")) : {};
+  const render = resolveRender(manifest.render, { mode, quality: quality ?? (profile === "preview" ? "preview" : undefined), debug });
   let start = 0;
   const scenes = [];
   for (const name of [...manifest.scenes, ...(manifest.endcard && endcard ? [endName(profile)] : [])]) {
@@ -31,12 +38,13 @@ export async function loadEpisode(id, fps, { profile = "full", endcard = true } 
     }
     const extra = {
       ...(tuning.scenes?.[name]?.camera && { tuning: tuning.scenes[name].camera }),
-      ...(scene.transitionIn === "dissolve" && scenes.length && { previous: scenes.at(-1).path }),
+      ...(transitionOf(scene.transitionIn)?.type === "dissolve" && scenes.length && { previous: scenes.at(-1).path, ...(scenes.at(-1).extra?.tuning && { previousTuning: scenes.at(-1).extra.tuning }) }),
+      ...(render && { render }),
     };
     scenes.push({ name, path, scene, frames, start, ...(Object.keys(extra).length && { extra }), ...(tuning.scenes?.[name]?.cues && { cueShift: tuning.scenes[name].cues }) });
     start += frames;
   }
-  return { id, dir, ...manifest, ...(tuning.loudness && { loudness: { ...manifest.loudness, ...tuning.loudness } }), fps: rate, scenes, frames: start };
+  return { id, dir, ...manifest, render, mode: render?.mode ?? "2d", size: config.profiles[profile] ?? config.profiles.full, ...(tuning.loudness && { loudness: { ...manifest.loudness, ...tuning.loudness } }), fps: rate, scenes, frames: start };
 }
 
 // The end card of every episode that has one, in episode order: [{ id, gag, signature }].
@@ -51,8 +59,12 @@ export async function endCards() {
   return cards;
 }
 
-// Output name without extension: manifests may set a release `filename`.
-export const outputName = (episode, profile) => (episode.filename ? `${episode.filename}-${profile.toUpperCase()}` : `${episode.id}-${profile}`);
+// Output name without extension: manifests may set a release `filename`. A 2.5D film never
+// overwrites the 2D one.
+export function outputName(episode, profile) {
+  if (episode.render) return `${episode.filename ?? episode.id.toUpperCase()}-25D-${profile.toUpperCase()}`;
+  return episode.filename ? `${episode.filename}-${profile.toUpperCase()}` : `${episode.id}-${profile}`;
+}
 
 // Hash of a file and everything it imports, or loads with `new URL`, by relative path.
 export function sourceHash(entries, extra = "") {

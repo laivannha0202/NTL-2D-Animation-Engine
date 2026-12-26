@@ -1,0 +1,86 @@
+[
+  {
+    "id": "cadd115d6a",
+    "episode": "motion-test",
+    "profile": "portrait",
+    "scene": "clip",
+    "shot": 2,
+    "frame": 336,
+    "timestamp": 5.6,
+    "sceneTime": 5.6,
+    "character": null,
+    "prop": "koko",
+    "category": "framing",
+    "severity": "HIGH",
+    "actual": "koko leaves the picture for 204 frames",
+    "expected": "in view for the whole shot",
+    "evidence": null,
+    "rootCause": null,
+    "suggestedFix": "follow it, or widen the shot",
+    "autoFix": {
+      "kind": "camera",
+      "portrait": true,
+      "need": {
+        "left": 97.78214285714292,
+        "right": 0,
+        "up": 0,
+        "down": 0
+      }
+    },
+    "fixStatus": "open",
+    "regression": null
+  },
+  {
+    "id": "eb5bb46e38",
+    "episode": "motion-test",
+    "profile": "portrait",
+    "scene": "clip",
+    "shot": 3,
+    "frame": 540,
+    "timestamp": 9,
+    "sceneTime": 9,
+    "character": null,
+    "prop": "pipo",
+    "category": "framing",
+    "severity": "HIGH",
+    "actual": "pipo leaves the picture for 5 frames",
+    "expected": "in view for the whole shot",
+    "evidence": null,
+    "rootCause": null,
+    "suggestedFix": "follow it, or widen the shot",
+    "autoFix": {
+      "kind": "camera",
+      "portrait": true,
+      "need": {
+        "left": 0,
+        "right": 0.9464285714285714,
+        "up": 0,
+        "down": 0
+      }
+    },
+    "fixStatus": "open",
+    "regression": null
+  },
+  {
+    "id": "142009871b",
+    "episode": "motion-test",
+    "profile": null,
+    "scene": "clip",
+    "shot": null,
+    "frame": 0,
+    "timestamp": 0,
+    "sceneTime": 0,
+    "character": "pipo",
+    "prop": null,
+    "category": "joint-limit",
+    "severity": "MEDIUM",
+    "actual": "17 frames outside the squash limits",
+    "expected": "inside the character's limits",
+    "evidence": null,
+    "rootCause": null,
+    "suggestedFix": null,
+    "autoFix": null,
+    "fixStatus": "open",
+    "regression": null
+  }
+]

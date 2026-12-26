@@ -21,7 +21,7 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 ## Danh mục
 
 <!-- catalog:start -->
-89 âm thanh. "s" và "Đỉnh" đo từ chính hàm tổng hợp; "Chưa dùng" = không scene hay module diễn xuất nào gọi.
+91 âm thanh. "s" và "Đỉnh" đo từ chính hàm tổng hợp; "Chưa dùng" = không scene hay module diễn xuất nào gọi.
 
 | ID | Nhóm | s | Đỉnh | Nhân vật | Dùng khi | Trạng thái |
 |---|---|---|---|---|---|---|
@@ -46,6 +46,7 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 | `whistle` | Character vocal | 1 | 0.2 | — | huýt sáo |  |
 | `leaves` | Environmental | 1 | 0.54 | — | lá (cũ) |  |
 | `n_leaves` | Environmental | 0.6 | 0.4 | — | lá |  |
+| `n_pour` | Environmental | 0.9 | 0.23 | — | rót nước; `dur` |  |
 | `n_splash` | Environmental | 0.6 | 0.3 | — | nước |  |
 | `splash` | Environmental | 0.8 | 1.12 | — | nước (cũ) | chưa dùng |
 | `blink` | Foley | 0.09 | 0.25 | — | chớp mắt |  |
@@ -54,6 +55,7 @@ Mỗi tập mới hỏi người dùng có dùng nhạc nền không nếu Serie
 | `n_chime` | Foley | 0.9 | 0.23 | — | ý hay, kết vui |  |
 | `n_clink` | Foley | 0.5 | 0.37 | — | sứ chạm |  |
 | `n_cloth` | Foley | 0.42 | 0.22 | — | vải, lông cọ |  |
+| `n_sip` | Foley | 0.3 | 0.2 | — | nhấp một ngụm |  |
 | `n_sparkle` | Foley | 0.7 | 0.13 | — | lấp lánh |  |
 | `n_squeak` | Foley | 0.16 | 0.18 | — | cao su cọ |  |
 | `rub` | Foley | 0.8 | 0.15 | — | dụi |  |

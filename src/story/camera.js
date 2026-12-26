@@ -37,6 +37,34 @@ export function shot(size, t, { on = [], x = 960, y = 640, vx = x, vy = y, move 
   return { ...base, ...rest, v: { ...base.v, ...v } };
 }
 
+/**
+ * A camera with weight, for shots with `follow` and `rig: { dead, lead, damp, speed }`. It rests
+ * while the subject stays within `dead` px of the middle, then catches up on a critically damped
+ * spring (`damp` seconds), looks `lead` px ahead of where the subject goes and never exceeds
+ * `speed` px/s. `read(t)` → { x, lead, width }. Simulated once at a fixed step, then only read.
+ */
+export function bakeFollow(read, from, to, { dead = 40, lead = 0, damp = 0.45, speed = 900, portrait = false } = {}) {
+  const STEP = 1 / 60, count = Math.max(2, Math.ceil((to - from) / STEP) + 1), out = new Float64Array(count * 2), quiet = portrait ? dead * 0.6 : dead, ahead = portrait ? lead * 0.5 : lead;
+  const first = read(from), rate = 2 / damp;
+  let x = first.x, v = 0, width = first.width, side = 0, before = first.x, goal = first.x;
+  for (let n = 0; n < count; n++) {
+    const now = read(Math.min(from + n * STEP, to - 0.001)), pace = (now.x - before) / STEP;
+    before = now.x;
+    side += ((Math.abs(pace) > 40 ? Math.sign(pace) : 0) - side) * (STEP / 0.5);
+    const want = now.x + side * ahead, off = want - goal;
+    if (Math.abs(off) > quiet) goal = want - Math.sign(off) * quiet;
+    v += (rate * rate * (goal - x) - 2 * rate * v) * STEP;
+    v = Math.min(speed, Math.max(-speed, v));
+    x += v * STEP;
+    width += (now.width - width) * (STEP / 0.6);
+    out[n * 2] = x; out[n * 2 + 1] = width;
+  }
+  return (t) => {
+    const p = Math.min(count - 1.001, Math.max(0, (t - from) / STEP)), i = Math.floor(p), k = p - i, at = (j) => out[i * 2 + j] + (out[i * 2 + 2 + j] - out[i * 2 + j]) * k;
+    return { x: at(0), width: at(1) };
+  };
+}
+
 /** Background blur over time for a rack focus: `focus: rack([[0, 0], [2, 7]])` → { back: px }. */
 export const rack = (keys) => (t) => {
   let i = 0;

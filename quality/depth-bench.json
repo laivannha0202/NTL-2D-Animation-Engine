@@ -1,0 +1,117 @@
+{
+ "size": {
+  "width": 1920,
+  "height": 1080
+ },
+ "cpu": "Intel(R) Core(TM) i9-8950HK CPU @ 2.90GHz",
+ "rows": [
+  {
+   "episode": "tap-01",
+   "setting": "2D",
+   "frames": 72,
+   "meanMs": 51.3,
+   "medianMs": 51.8,
+   "p95Ms": 55.7,
+   "ramMB": 142
+  },
+  {
+   "episode": "tap-01",
+   "setting": "2.5D preview",
+   "frames": 72,
+   "meanMs": 69.7,
+   "medianMs": 73.3,
+   "p95Ms": 81.1,
+   "ramMB": 247
+  },
+  {
+   "episode": "tap-01",
+   "setting": "2.5D balanced",
+   "frames": 72,
+   "meanMs": 90.8,
+   "medianMs": 94.4,
+   "p95Ms": 118.9,
+   "ramMB": 347
+  },
+  {
+   "episode": "tap-01",
+   "setting": "2.5D high",
+   "frames": 72,
+   "meanMs": 113.7,
+   "medianMs": 117.4,
+   "p95Ms": 160.9,
+   "ramMB": 296
+  },
+  {
+   "episode": "tap-02",
+   "setting": "2D",
+   "frames": 72,
+   "meanMs": 40.2,
+   "medianMs": 40.2,
+   "p95Ms": 47,
+   "ramMB": 136
+  },
+  {
+   "episode": "tap-02",
+   "setting": "2.5D preview",
+   "frames": 72,
+   "meanMs": 54.9,
+   "medianMs": 56,
+   "p95Ms": 71,
+   "ramMB": 273
+  },
+  {
+   "episode": "tap-02",
+   "setting": "2.5D balanced",
+   "frames": 72,
+   "meanMs": 85,
+   "medianMs": 84.5,
+   "p95Ms": 113.6,
+   "ramMB": 334
+  },
+  {
+   "episode": "tap-02",
+   "setting": "2.5D high",
+   "frames": 72,
+   "meanMs": 106.8,
+   "medianMs": 108.8,
+   "p95Ms": 147.4,
+   "ramMB": 338
+  },
+  {
+   "episode": "tap-03",
+   "setting": "2D",
+   "frames": 72,
+   "meanMs": 33.2,
+   "medianMs": 30.8,
+   "p95Ms": 49.6,
+   "ramMB": 138
+  },
+  {
+   "episode": "tap-03",
+   "setting": "2.5D preview",
+   "frames": 72,
+   "meanMs": 60.4,
+   "medianMs": 60.3,
+   "p95Ms": 70.2,
+   "ramMB": 371
+  },
+  {
+   "episode": "tap-03",
+   "setting": "2.5D balanced",
+   "frames": 72,
+   "meanMs": 84.2,
+   "medianMs": 85.5,
+   "p95Ms": 101.7,
+   "ramMB": 346
+  },
+  {
+   "episode": "tap-03",
+   "setting": "2.5D high",
+   "frames": 72,
+   "meanMs": 125.7,
+   "medianMs": 131.6,
+   "p95Ms": 153.3,
+   "ramMB": 324
+  }
+ ]
+}

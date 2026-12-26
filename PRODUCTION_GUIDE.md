@@ -73,6 +73,8 @@ Chuyển cảnh: `iris` mở và kết phim; `leaves` thời gian trôi ở ngo�
 
 ## Quay lại bản cũ
 
+Về 2D từ 2.5D: `docs/ROLLBACK_GUIDE.md`.
+
 - Bỏ cả đợt nâng cấp: `git switch main`. Nhánh `main` chưa bị đụng tới.
 - Bỏ riêng chỉnh tự động của một tập: xoá `episodes/<id>/tuning.json`.
 - Bỏ bảng màu của một cảnh: xoá dòng `look`.

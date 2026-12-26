@@ -78,9 +78,6 @@ export function measure(scene) {
   for (const who of ["bruno", "bibi"]) {
     for (let f = 1; f < Math.round(3.7 * FPS); f++) {
       const up = (k) => states[who][k].pose.feet.map((foot) => states[who][k].ch.pose.feet[0][1] - foot[1]);
-      // A footfall well outside the frame is deliberately silent.
-      const cam = scene.camera(f / FPS);
-      if (Math.abs(states[who][f].x - cam.x) > (1.25 * 960) / cam.zoom) continue;
       up(f).forEach((h, i) => { if (h < 0.5 && up(f - 1)[i] >= 0.5) landings.push(f); });
     }
   }

@@ -90,3 +90,33 @@ export async function bench(id, { counts = [1, 2, 3, 4, 6, 8], frames = 600, log
   rmSync(dir, { recursive: true, force: true });
   return report;
 }
+
+/**
+ * Drawing time per frame of 2D and of every 2.5D quality, on the same frames of one worker, and
+ * whether the picture is the same when frames are asked for in another order.
+ */
+export async function depthBench(ids, { log = console.log } = {}) {
+  const fps = config.fps, size = config.profiles.full, rows = [];
+  const settings = [["2D", { mode: "2d" }], ...["preview", "balanced", "high"].map((quality) => [`2.5D ${quality}`, { mode: "2.5d", quality }])];
+  for (const id of ids) for (const [name, view] of settings) {
+    const episode = await loadEpisode(id, fps, view), renderer = await openRenderer();
+    try {
+      const all = [];
+      const cost = await measure(async () => {
+        for (const s of episode.scenes) {
+          await renderer.load(s.path, size.width, size.height, episode.fps, s.extra);
+          const frames = Array.from({ length: 12 }, (_, i) => Math.floor(((i + 0.5) / 12) * s.frames));
+          await renderer.timeFrames([frames[0]]); // warm up
+          all.push(...await renderer.timeFrames(frames));
+        }
+      });
+      all.sort((a, b) => a - b);
+      const row = { episode: id, setting: name, frames: all.length, meanMs: +(all.reduce((a, b) => a + b, 0) / all.length).toFixed(1), medianMs: +all[all.length >> 1].toFixed(1), p95Ms: +all[Math.floor(all.length * 0.95)].toFixed(1), ramMB: cost.ramMB };
+      rows.push(row); log(JSON.stringify(row));
+    } finally {
+      await renderer.close();
+    }
+  }
+  writeFileSync(join(ROOT, "quality", "depth-bench.json"), `${JSON.stringify({ size, cpu: os.cpus()[0].model.trim(), rows }, null, 1)}\n`);
+  return rows;
+}

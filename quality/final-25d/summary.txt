@@ -1,0 +1,12 @@
+tap-01 full render=0 113s qa=0 pass=30 fail=0
+tap-01 vertical render=0 101s qa=0 pass=30 fail=0
+tap-02 full render=0 112s qa=0 pass=30 fail=0
+tap-02 vertical render=0 108s qa=0 pass=30 fail=0
+tap-03 full render=0 113s qa=0 pass=30 fail=0
+tap-03 vertical render=0 105s qa=0 pass=30 fail=0
+demo-25d-vuon full render=0 26s qa=0 pass=29 fail=0
+demo-25d-vuon vertical render=0 26s qa=0 pass=29 fail=0
+demo-25d-bep full render=0 25s qa=0 pass=29 fail=0
+demo-25d-bep vertical render=0 24s qa=0 pass=29 fail=0
+demo-25d-phong full render=0 24s qa=0 pass=29 fail=0
+demo-25d-phong vertical render=0 22s qa=0 pass=29 fail=0
