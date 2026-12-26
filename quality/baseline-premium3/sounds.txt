@@ -1,0 +1,9 @@
+
+> phim-hoat-hinh-2d@0.1.0 sounds
+> node pipeline/cli.mjs sounds
+
+{"files":280,"unlicensed":0,"broken":0,"clipped":0,"duplicates":0,"unused":134,"notAt48k":0,"staleLicences":0,"longSilentHead":4}
+recordings/tap-01/gust1.flac: 53 ms of silence first
+recordings/tap-02/whirl1-l.flac: 167 ms of silence first
+recordings/tap-02/whirl1-r.flac: 167 ms of silence first
+recordings/tap-02/whirl1.flac: 167 ms of silence first

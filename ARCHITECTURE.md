@@ -47,7 +47,9 @@ Catalog (`pipeline/catalog.mjs`) và `pipeline/motion-check.mjs` đọc cùng m�
 | `render.mjs` | Encoder có hạn giờ, dự phòng `h264_qsv → h264_nvenc → libx264`; segment có `.sha256`, hỏng hoặc thiếu dấu thì dựng lại |
 | `master.mjs` | Âm lượng, limiter đỉnh thật (4×), mã hoá AAC rồi **đo chính file AAC**; tối đa 5 lần, không đạt thì báo lỗi |
 | `check.mjs`, `issues.mjs` | Lỗi có cấu trúc (id, cảnh, frame, mức, kỳ vọng, nguyên nhân, cách sửa) |
-| `improve.mjs` | Thử từng cách sửa, giữ nếu tốt hơn và không sinh lỗi mới; giới hạn 3 vòng, 30 phút; chỉ ghi `tuning.json` và `quality/` |
+| `improve.mjs` | Thử từng cách sửa trong bộ nhớ, giữ nếu tốt hơn và không khổ nào xấu đi; giới hạn 3 vòng, 40 lần thử, 30 phút; chỉ ghi `tuning.json` và `quality/` |
+| `learning/` | `policy` cách sửa và giới hạn, `history` sổ ghi, `features` hoàn cảnh của lỗi, `ranker` xếp thứ tự, `evaluate` giữ lại từng tập để so với quy tắc, `rollback` trạng thái tốt cuối cùng và sổ phục hồi |
+| `produce.mjs` | Trọn một tập; `produce-all` bỏ qua tập đã xong từ cùng nguồn |
 | `regress.mjs` | Băm vài frame mỗi cảnh của mọi tập, so với `quality/baseline.json` |
 | `audio-audit.mjs` | Kiểm kê file âm thanh |
 
@@ -68,7 +70,7 @@ export default {
   irisAt, shake: [[t, cường độ]],
   camera: (t) => ({ x, y, zoom, rot }),
   vertical: (t) => ({ x, w }),
-  sfx: [[t, "boing", { gain, rate, pan, dur }]],
+  sfx: [[t, "boing", { gain, rate, pan, dur, on, contact }]], // on: ai hoặc vật nào kêu
   cuts: [t],                          // cắt máy có chủ ý, QA cho phép
   music: [[t, mood, bpm]], ambience,  // nhạc và âm nền theo cảnh
   recordings: [[t, file, { stem, gain, dur, from, fadeIn, fadeOut, bed }]], // bản thu, luôn ngoài stem music

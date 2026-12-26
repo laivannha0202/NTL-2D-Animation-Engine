@@ -1,0 +1,9 @@
+mode=2.5d/balanced encoder=h264_qsv workers=4 frames=2016
+rendered s01-van-nap 390f in 7.2s
+rendered s02-con-quay 390f in 6.6s
+rendered s03-hop-suc 390f in 6.6s
+rendered s04-pipo-mo 456f in 6.9s
+rendered s05-van-lai 240f in 4.2s
+rendered end 150f in 2.8s
+D:\Phim hoạt hình 2d\cache\baseline-wt\output\TAP-02-25D-PREVIEW.mp4
+6 scene(s) rendered in 48.0s (h264_qsv)

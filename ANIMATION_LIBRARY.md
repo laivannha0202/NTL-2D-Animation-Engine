@@ -56,7 +56,7 @@ import { C } from "../../../src/story/comedy.js";
 | `A.fall` | Fall | ngã lộn rồi bật dậy ngay |  | 1.6 | 3 | tất cả | roll lift sx sy |  |  | 1 |
 | `A.wings` | Flying | đặt trạng thái cánh | `state, lift = 0` | 1 | 1 | koko | hands spread bend lift |  |  | 1 |
 | `A.flap` | Flying | vỗ cánh 3 nhịp/s |  | 1.1 | 2 | koko | hands spread bend hairs | n_flap |  | 4 |
-| `A.pose` | Interaction | giữ một pose tùy chỉnh | `fragment` | 1 | 1 | tất cả | tilt |  |  | 16 |
+| `A.pose` | Interaction | giữ một pose tùy chỉnh | `fragment` | 1 | 1 | tất cả | tilt |  |  | 17 |
 | `A.hands` | Interaction | đưa hai tay tới vị trí cho trước | `goal` | 1 | 1 | tất cả | hands |  |  | 8 |
 | `A.sniff` | Interaction | ngửa mũi hít |  | 1.4 | 1 | tất cả | tilt lift sy blink |  |  | 2 |
 | `A.grab` | Interaction | vươn hai tay tới một điểm | `dx, y, spread = 30` | 1.6 | 1 | tất cả | hands |  |  | 1 |
@@ -73,8 +73,8 @@ import { C } from "../../../src/story/comedy.js";
 | `A.catch` | Interaction | đưa hai tay đón, người lún theo sức nặng | `at = 0.5` | 1 | 2 | bruno bibi mimi toro zipp | hands sy sx look | n_cloth |  | 0 |
 | `A.push` | Interaction | đẩy, hoặc `pull` để kéo, theo từng nhịp gắng | `side = 1, { pull = false, rate = 1.1 } = {}` | 2 | 2 |  |  |  |  | 0 |
 | `A.sit` | Interaction | ngồi bệt, duỗi chân |  | 2 | 1 | tất cả | feet lift lean sy | n_thud |  | 0 |
-| `A.jump` | Jump | nhún, bật, tiếp đất bẹp | `height = 120, air = 0.55` | 0.9 | 2 | tất cả | lift sx sy |  |  | 17 |
-| `A.crouch` | Jump | hạ thấp thủ thế; `depth` 0..1 | `depth = 1` | 1.2 | 1 |  |  |  |  | 0 |
+| `A.jump` | Jump | nhún, bật, tiếp đất bẹp | `height = 120, air = 0.55` | 0.9 | 2 | tất cả | lift sx sy |  |  | 16 |
+| `A.crouch` | Jump | hạ thấp thủ thế; `depth` 0..1 | `depth = 1` | 1.2 | 1 |  |  |  |  | 2 |
 | `A.surprise` | Reaction | giật mình, nảy lên, giơ tay |  | 1.4 | 2 | tất cả | sx sy hands |  |  | 10 |
 | `A.rub` | Reaction | dụi mắt không tin |  | 1.2 | 1 | tất cả | hands blink sy tilt | n_cloth |  | 1 |
 | `A.blinks` | Reaction | chớp mắt ở mốc chọn (delayed reaction) | `...times` | 1.2 | 1 | tất cả | blink |  |  | 6 |
@@ -87,7 +87,7 @@ import { C } from "../../../src/story/comedy.js";
 | `A.shake` | Recovery | lắc người |  | 1 | 2 | tất cả | roll sx |  |  | 4 |
 | `A.pant` | Recovery | thở dốc rồi dịu dần, tay chống hông |  | 2 | 1 |  |  |  |  | 0 |
 | `A.slip` | Recovery | trượt chân, quạt tay, giữ được thăng bằng |  | 1.1 | 2 | bruno bibi mimi toro | roll lean hands sy tilt | n_skid |  | 0 |
-| `C.stagger` | Recovery | loạng choạng rồi đứng vững |  | 1.1 | 2 | tất cả | roll tilt look | n_step_soft |  | 0 |
+| `C.stagger` | Recovery | loạng choạng rồi đứng vững |  | 1.1 | 2 | tất cả | roll tilt look | n_step_soft |  | 1 |
 | `A.windup` | Run | lấy đà sâu trước khi lao |  | 0.5 | 2 | tất cả | sy sx lean tilt |  |  | 6 |
 | `A.wheel` | Run | quay bánh tại chỗ | `rate = 30` | 1.5 | 2 | zipp | spin antenna |  |  | 3 |
 | `A.slide` | Slide | phanh, ngả ra sau |  | 1.2 | 2 | tất cả | lean sx sy feet hands |  |  | 2 |

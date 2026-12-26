@@ -84,18 +84,21 @@ export const stemOf = (sound) => (VOICE.test(sound) || GENERIC_VOICE.test(sound)
 // A value that changes over a scene: a constant, or [[seconds, value], ...] switching there.
 const stepAt = (spec, t) => (Array.isArray(spec) ? spec.findLast(([at]) => at <= t)?.[1] : spec);
 
-// Corrections of `npm run improve`: { "sound@seconds in the scene": shift in seconds }.
-const shifted = (scene, sound, t) => t + (scene.cueShift?.[`${sound}@${Math.round(t * 1000) / 1000}`] ?? 0);
+// Corrections of `npm run improve`: { "sound@seconds in the scene": shift in seconds, or
+// { shift, gain, rate } }.
+export const cueKey = (sound, t) => `${sound}@${Math.round(t * 1000) / 1000}`;
+export const cueTuning = (entry, sound, t) => { const own = entry.cueShift?.[cueKey(sound, t)]; return { shift: 0, gain: 1, ...(typeof own === "number" ? { shift: own } : own) }; };
 
 const FULL = { width: 1920, height: 1080 };
 /**
- * How a sound at world x (`k`: its size on the receding floor, 1 on the stage line) is heard
- * through the camera of `size` at scene time t: { pan, near }. `near` (0..1) falls with depth
+ * How a sound at world x (`k`: its size on the receding floor, 1 on the stage line; `v`: its x and
+ * k in the tall picture, where that stages it elsewhere) is heard through the camera of `size` at
+ * scene time t: { pan, near }. `near` (0..1) falls with depth
  * and beyond the edge of the picture; it never reaches silence, because what happens outside
  * the frame is still part of the story.
  */
-export function heardAt(entry, t, { x, k = 1 }, { width, height } = FULL) {
-  const { scene } = entry, tuning = entry.extra?.tuning, cam = cameraFor(tuning ? { ...scene, tuning } : scene, t, width, height);
+export function heardAt(entry, t, place, { width, height } = FULL) {
+  const { x, k = 1 } = height > width && place.v ? place.v : place, { scene } = entry, tuning = entry.extra?.tuning, cam = cameraFor(tuning ? { ...scene, tuning } : scene, t, width, height);
   // The camera's shake moves the picture, not the ears.
   const [u] = toScreen(cam, width, height, x, cam.y), off = (u - width / 2) / (width / 2), beyond = Math.max(0, Math.abs(off) - 1.1);
   return { pan: Math.round(Math.max(-1, Math.min(1, off)) * 45) / 100, near: Math.round(1000 * Math.min(1, k) ** 0.7 * Math.max(0.28, 1 / (1 + 1.4 * beyond))) / 1000 };
@@ -111,9 +114,10 @@ export function cueSheet(episode, fps) {
   return episode.scenes.flatMap((entry) => {
     const { name, scene, start } = entry;
     const cue = (t, sound, opts) => {
-      const time = Math.max(0, start / fps + shifted(entry, sound, t) - (opts.lead ?? 0));
+      const own = cueTuning(entry, sound, t), time = Math.max(0, start / fps + t + own.shift - (opts.lead ?? 0));
       const place = opts.x === undefined || opts.pan !== undefined ? { pan: opts.pan ?? 0, near: 1 } : heardAt(entry, t, opts, episode.size);
-      return { scene: name, sound, stem: opts.stem ?? stemOf(sound), time, sample: Math.round(time * RATE), gain: (opts.gain ?? 1) * place.near, rate: opts.rate, pan: place.pan, ...(opts.x !== undefined && { x: opts.x, near: place.near }) };
+      const rate = own.rate ? (opts.rate ?? 1) * own.rate : opts.rate, tall = episode.size?.height > episode.size?.width && opts.v;
+      return { id: `${name}/${cueKey(sound, t)}`, scene: name, sound, stem: opts.stem ?? stemOf(sound), time, sample: Math.round(time * RATE), gain: (opts.gain ?? 1) * own.gain * place.near, rate, pan: place.pan, ...(opts.x !== undefined && { x: tall ? tall.x : opts.x, near: place.near }), ...(opts.contact?.length && { contacts: [opts.contact].flat() }) };
     };
     const synthesised = (scene.sfx ?? []).map(([t, sound, opts = {}]) => {
       const space = scene.ambience ?? scene.spaceAt?.(t);
@@ -204,11 +208,11 @@ function fade([left, right], a, b) {
 
 // Voices never shout over one another: one that starts while another is still sounding
 // steps back.
-function playCues(stems, episode, fps, library) {
+function playCues(stems, episode, fps, library, only) {
   const natural = episode.mix === "natural";
   const used = new Map();
   let speaking = 0;
-  for (const cue of cueSheet(episode, fps).filter((c) => !c.file).sort((a, b) => a.sample - b.sample)) {
+  for (const cue of cueSheet(episode, fps).filter((c) => !c.file && only(c)).sort((a, b) => a.sample - b.sample)) {
     if (!SFX[cue.sound]) throw new Error(`${cue.scene}: unknown sound "${cue.sound}"`);
     const n = used.get(cue.sound) ?? 0;
     used.set(cue.sound, n + 1);
@@ -245,9 +249,9 @@ function looped(side, from, length) {
 
 // Recordings already carry the room they were made in, so they are laid after the reflections.
 // A room recording crosses over into the next scene's.
-function layRecordings(stems, episode, fps, library) {
+function layRecordings(stems, episode, fps, library, only) {
   const total = stems.foley[0].length, half = Math.round(RATE * 0.1);
-  for (const cue of cueSheet(episode, fps).filter((c) => c.file)) {
+  for (const cue of cueSheet(episode, fps).filter((c) => c.file && only(c))) {
     let sides = library.recording(cue.file);
     let { sample } = cue, length = Math.round(cue.dur * RATE), fades = [cue.fadeIn * RATE, cue.fadeOut * RATE];
     if (cue.bed) {
@@ -374,13 +378,24 @@ function control(stems, settings = {}) {
   }
 }
 
+/** Only the cues `only` accepts, dry and unmixed, as one stereo track: what a check compares with. */
+export function solo(episode, fps, only, { library = soundLibrary() } = {}) {
+  const total = Math.round((episode.frames / fps) * RATE), stems = Object.fromEntries(STEMS.map((name) => [name, stereo(total)])), out = stereo(total);
+  playCues(stems, episode, fps, library, only);
+  layRecordings(stems, episode, fps, library, only);
+  control(stems, episode.stems);
+  for (const name of STEMS) stems[name].forEach((side, c) => mixInto(out[c], side, 0));
+  return out;
+}
+
 /** The stereo master `[left, right]`, with `.stems` holding the parts that add up to it. */
 export function mix(episode, fps, { library = soundLibrary() } = {}) {
   const total = Math.round((episode.frames / fps) * RATE);
   const stems = Object.fromEntries(STEMS.map((name) => [name, stereo(total)]));
-  playCues(stems, episode, fps, library);
+  const every = () => true;
+  playCues(stems, episode, fps, library, every);
   reverberate(stems, episode, fps);
-  layRecordings(stems, episode, fps, library);
+  layRecordings(stems, episode, fps, library, every);
   layAmbience(stems.ambience, episode, fps);
   const unducked = layMusic(stems.music, episode, fps, library);
   duck(stems.ambience, [stems.vocal], 0.3);

@@ -1,8 +1,8 @@
 // Measures encoder quality/speed and the best worker count on real episode frames.
-import { mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import os from "node:os";
-import { ENCODERS, ROOT, config, tools, run, encoderArgs, encoderStatus } from "./env.mjs";
+import { ENCODERS, ROOT, config, tools, run, encoderArgs, encoderStatus, workFolder } from "./env.mjs";
 import { loadEpisode } from "./episode.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { renderSlot, renderSegment } from "./render.mjs";
@@ -48,16 +48,14 @@ async function encoderBench(dir, frames, fps) {
 export async function bench(id, { counts = [1, 2, 3, 4, 6, 8], frames = 600, log = console.log } = {}) {
   const fps = config.fps;
   const episode = await loadEpisode(id, fps);
-  const dir = join(ROOT, "cache", "bench");
-  rmSync(dir, { recursive: true, force: true });
-  mkdirSync(dir, { recursive: true });
+  const dir = workFolder("bench", id);
   const size = config.profiles.full;
   const scene = episode.scenes.reduce((a, b) => (b.frames > a.frames ? b : a));
 
   const renderer = await openRenderer();
   const sample = Math.min(150, scene.frames);
   try {
-    await renderer.load(scene.path, size.width, size.height, fps);
+    await renderer.load(scene.path, size.width, size.height, fps, scene.extra);
     for (let i = 0; i < sample; i++) writeFileSync(join(dir, `f${String(i).padStart(5, "0")}.png`), await renderer.frame(i));
   } finally {
     await renderer.close();
@@ -67,7 +65,7 @@ export async function bench(id, { counts = [1, 2, 3, 4, 6, 8], frames = 600, log
   const { encoder } = encoders.find((e) => e.ok);
 
   // The same frames through the real segment renderer with n workers (Chrome start included).
-  const job = { path: scene.path, frames: Math.min(frames, scene.frames), file: join(dir, "workers.mp4") };
+  const job = { path: scene.path, extra: scene.extra, frames: Math.min(frames, scene.frames), file: join(dir, "workers.mp4") };
   const workers = [];
   for (const n of counts) {
     const m = await measure(async () => {

@@ -18,27 +18,27 @@ const day = (id, name, shots, music) => ({ id, name, env: "kitchen", light: "N�
 
 export const SCENES = [
   day("s01", "Vặn nắp", [
-    shot(3.8, "Trung cảnh rộng", [900, 690, 1.35], { x: 880, w: 780 }, ["toro", "jug"], "Toro thong thả đi tới bàn, bụng réo, muốn uống nước ép.", { tf: "happy", sfx: ["stomach"], to: [920, 700, 1.5], vsee: ["jug"] }),
+    shot(3.8, "Trung cảnh rộng", [900, 690, 1.35], { x: 880, w: 780 }, ["toro", "jug"], "Toro từ cuối bếp thong thả đi tới bàn, bụng réo, muốn uống nước ép.", { tf: "happy", sfx: ["stomach"], to: [920, 700, 1.5], vsee: ["jug"] }),
     shot(3.2, "Cận trung", [905, 745, 2.0], { x: 910, w: 560 }, ["toro", "jug"], "Toro dùng tay vặn: nắp không nhúc nhích.", { tf: "angry", sfx: ["n_squeak", "toro_hum"] }),
     shot(2.9, "Cận trung", [870, 745, 1.85], { x: 860, w: 620 }, ["toro", "jug"], "Toro kẹp cờ lê, cờ lê trượt cái tạch; Toro giật mình rụt vào mai, trượt lùi.", { tf: "surprised", sfx: ["n_tick", "n_skid"] }),
-    shot(3.1, "Trung cảnh", [920, 720, 1.7], { x: 935, w: 800 }, ["toro", "pipo", "jug"], "Pipo bay xuống, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.", { toro: 700, sfx: ["n_flap", "n_tick", "pipo_tweet"], vsee: ["pipo", "jug"] }),
+    shot(3.1, "Trung cảnh", [920, 720, 1.7], { x: 935, w: 800 }, ["toro", "pipo", "jug"], "Pipo từ xa lượn tới, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.", { toro: 700, sfx: ["n_flap", "n_tick", "pipo_tweet"], vsee: ["pipo", "jug"] }),
   ], "morning"),
   day("s02", "Con quay gấu", [
-    shot(4.2, "Trung cảnh rộng", [960, 660, 1.35], { x: 960, w: 860 }, ["toro", "jug"], "Bruno đi vào, thèm nước ép, tự tin mời Toro tránh sang bên.", { toro: 700, bruno: 1060, bf: "happy", sfx: ["stomach", "bruno_yum"], vsee: ["jug"] }),
+    shot(4.2, "Trung cảnh rộng", [960, 660, 1.35], { x: 960, w: 860 }, ["toro", "jug"], "Bruno từ sau quầy vòng ra, tiến tới sau bàn, thèm nước ép, tự tin mời Toro tránh sang bên.", { toro: 700, bruno: 1060, bf: "happy", sfx: ["stomach", "bruno_yum"], vsee: ["jug"] }),
     shot(2.7, "Cận trung", [1000, 690, 1.8], { x: 1000, w: 640 }, ["bruno", "jug"], "Bruno ôm bình, phồng má vặn hết sức.", { bruno: 1060, bf: "angry", sfx: ["bruno_grr", "n_squeak"] }),
     shot(3.0, "Toàn cảnh, bám", [1200, 660, 1.3], { follow: ["bruno"], min: 700, max: 780 }, ["bruno"], "Chân trượt: Bruno ôm bình xoay tít như con quay, va mềm vào tủ lạnh.", { bruno: 1400, bf: "panic", beat: "Gấu thành con quay", sfx: ["n_whoosh", "n_thud"], follow: ["bruno"] }),
     shot(1.3, "Cận", [960, 780, 1.9], { x: 940, w: 640 }, ["toro", "pipo"], "Bàn rung: cốc và đĩa nảy tưng tưng, Toro và Pipo nảy theo.", { toro: 700, tf: "surprised", sfx: ["n_clink"], vsee: ["pipo"] }),
     shot(1.8, "Cận trung", [1620, 700, 1.75], { x: 1610, w: 640 }, ["bruno"], "Bruno choáng, giơ bình ra xem: nắp vẫn trơ trơ.", { bruno: 1650, bf: "confused", sfx: ["stars", "bruno_oh"] }),
   ], "sneaky"),
   day("s03", "Hợp sức", [
-    shot(3.8, "Trung cảnh rộng", [960, 670, 1.4], { x: 960, w: 820 }, ["toro", "bruno", "jug"], "Bruno đặt bình về bàn; Toro gãi đầu, nảy ra ý cùng làm.", { bruno: 1060, tf: "confused", sfx: ["toro_hum", "n_chime"], vsee: ["jug"] }),
+    shot(3.8, "Trung cảnh rộng", [960, 670, 1.4], { x: 960, w: 820 }, ["toro", "bruno", "jug"], "Bruno từ phía tủ lạnh ôm bình tiến lại, đặt về bàn; Toro gãi đầu, nảy ra ý cùng làm.", { bruno: 1060, tf: "confused", sfx: ["toro_hum", "n_chime"], vsee: ["jug"] }),
     shot(2.6, "Cận trung", [960, 710, 1.85], { x: 960, w: 660 }, ["toro", "bruno", "pipo", "jug"], "Bruno ôm bình, Toro ghì cờ lê, Pipo cắp cờ lê kéo phụ: một, hai…", { bruno: 1060, tf: "angry", bf: "angry", sfx: ["n_squeak"], vsee: ["toro", "pipo", "jug"] }),
     shot(1.8, "Cận", [955, 715, 2.2], { x: 955, w: 560 }, ["jug", "pipo"], "…ba! Cả ba dồn hết sức, bình rung bần bật.", { bruno: 1060, tf: "panic", bf: "panic", sfx: ["stretch"] }),
     shot(2.4, "Toàn cảnh", [955, 660, 1.3], { x: 955, w: 900 }, ["toro", "bruno", "jug"], "BỤP! Cả hai bật ra hai phía ngồi phịch; bình xoay tít một mình trên bàn.", { toro: 620, bruno: 1290, beat: "Bình thắng", sfx: ["n_pop", "n_thud"], vsee: ["jug"] }),
     shot(2.4, "Cận", [955, 740, 1.7], { x: 955, w: 800 }, ["jug", "pipo"], "Bình đứng im ngay ngắn, nắp vẫn đóng chặt. Khoảng lặng, tiếng thở dài.", { toro: 620, bruno: 1290, tf: "tired", bf: "tired", sfx: ["bruno_oh"], vsee: ["jug", "pipo"] }),
   ], "chase"),
   day("s04", "Pipo mở nắp", [
-    shot(2.4, "Trung cảnh rộng", [955, 690, 1.35], { x: 955, w: 860 }, ["toro", "bruno", "pipo", "jug"], "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu.", { toro: 620, bruno: 1290, tf: "tired", bf: "tired", sfx: ["n_sparkle", "pipo_tweet"], vsee: ["pipo", "jug"] }),
+    shot(2.4, "Trung cảnh rộng", [955, 690, 1.35], { x: 955, w: 860 }, ["toro", "bruno", "pipo", "jug"], "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, lượn một vòng qua cuối bếp rồi đáp lên nắp.", { toro: 620, bruno: 1290, tf: "tired", bf: "tired", sfx: ["n_sparkle", "pipo_tweet"], vsee: ["pipo", "jug"] }),
     shot(3.0, "Cận", [965, 720, 2.4], { x: 965, w: 480 }, ["pipo", "jug"], "Pipo vỗ cánh xoay tròn trên nắp; nắp xoay theo… bốp! Nắp bật ra.", { beat: "Bé nhất mở được", sfx: ["n_flap", "n_pop"] }),
     shot(2.4, "Trung cảnh", [955, 690, 1.45], { x: 955, w: 860 }, ["toro", "bruno", "jug"], "Toro và Bruno tròn mắt nhìn lại lần hai, vội chạy tới.", { toro: 700, bruno: 1200, tf: "surprised", bf: "surprised", sfx: ["toro_hum", "bruno_gasp"], vsee: ["jug"] }),
     shot(2.6, "Cận trung", [975, 735, 1.9], { x: 985, w: 560, y: 790 }, ["toro", "jug"], "Bruno nâng bình rót đầy hai cốc và một giọt lên đĩa cho Pipo; Toro nhấp nhổm rồi vỗ tay mừng.", { bruno: 1090, tf: "happy", bf: "happy", sfx: ["n_splash"] }),

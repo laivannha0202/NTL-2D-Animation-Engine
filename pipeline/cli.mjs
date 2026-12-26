@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import os from "node:os";
 import { ENCODERS, ROOT, config, tools, run, encoderStatus } from "./env.mjs";
-import { endCards, loadEpisode } from "./episode.mjs";
+import { endCards, loadEpisode, outputName } from "./episode.mjs";
 import { RENDER_VERSION } from "../src/engine/modes.js";
 
 const USAGE = `usage: node pipeline/cli.mjs <command>
@@ -18,9 +18,19 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
   audio <episode> [--stems] [--profile p]  audio mix (WAV) only, optionally one WAV per stem
   qa <episode> [--profile p]               automated checks
   check <episode> [--profile p] [--json]   motion, props, continuity, camera and sound events, without rendering
-  improve <episode> [--final]              check, correct what has a safe rule, render, check again, keep or put back
+  improve <episode> [--final] [--dry|--suggest]  check, correct what has a safe rule, render, check again, keep or
+                                           put back; --dry: try and change nothing, --suggest: only list
+  improve-all [episode...] [--dry|--suggest]     the same with --final for every main episode
   approve <episode>                        mark as accepted: improve never changes it
-  produce <episode>                        validate, check, preview, improve, render both formats, QA, artwork, report
+  produce <episode>                        validate, check, improve, render both formats, QA, artwork, preview, report
+  produce-all [episode...] [--fresh]       produce each; finished ones are kept, an interrupted run goes on
+  report [episode...]                      what the finished films are and how QA judged them (quality/videos.json)
+  learn [--dry]                            practise corrections on faults made for it, in memory (quality/learning/)
+  learn --off|--observe|--auto             who orders corrections; --auto needs an evaluation better than the rules
+  learn --freeze|--unfreeze                use the record without adding to it
+  learn-evaluate                           learned order against the rules, one film held out at a time
+  learn-status | learn-rollback            what is known; undo the last practice, mode change and unfinished runs
+  feedback <episode> good|bad [note]       a person's verdict, kept with the record
   compare <episode> [--profile p]          2D | 2.5D of the same moments: stills and a side-by-side video
   depth [episode...]                       drawing time of 2D and each 2.5D quality (quality/depth-bench.json)
   regress [episode...] [--mode m] [--update]  compare sampled frames of every film with the accepted ones
@@ -41,11 +51,14 @@ const USAGE = `usage: node pipeline/cli.mjs <command>
 
 const { values: opt, positionals: [command, ...args] } = parseArgs({
   allowPositionals: true,
-  options: { mode: { type: "string" }, quality: { type: "string" }, debug: { type: "string" }, profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, stems: { type: "boolean" }, json: { type: "boolean" }, final: { type: "boolean" }, update: { type: "boolean" } },
+  options: { mode: { type: "string" }, quality: { type: "string" }, debug: { type: "string" }, profile: { type: "string" }, encoder: { type: "string" }, workers: { type: "string" }, all: { type: "boolean" }, stems: { type: "boolean" }, json: { type: "boolean" }, final: { type: "boolean" }, update: { type: "boolean" }, ...Object.fromEntries(["dry", "suggest", "fresh", "off", "observe", "auto", "freeze", "unfreeze"].map((name) => [name, { type: "boolean" }])) },
 });
 // How the picture is made, for every command that makes or measures one.
 const view = () => ({ mode: opt.mode, quality: opt.quality, debug: opt.debug });
 const need = (v, what) => { if (!v) throw new Error(`missing ${what}\n${USAGE}`); return v; };
+// The films of the series; demos and tests are named on the command line.
+const MAIN = ["tap-01", "tap-02", "tap-03"];
+const DONE = ["COMPLETE", "NEEDS_REVIEW"];
 const safeName = (v) => { if (!/^[\w-]+$/.test(v)) throw new Error(`use letters, digits, - or _: ${v}`); return v; };
 
 async function doctor() {
@@ -180,7 +193,7 @@ async function main() {
       const { mix, writeWav } = await import("./audio.mjs");
       const episode = await loadEpisode(need(args[0], "episode"), config.fps, { profile, ...view() });
       mkdirSync(join(ROOT, "output"), { recursive: true });
-      const file = join(ROOT, "output", `${episode.id}.wav`);
+      const file = join(ROOT, "output", `${outputName(episode, profile)}.wav`);
       const master = mix(episode, episode.fps);
       writeWav(file, master);
       console.log(file);
@@ -217,17 +230,64 @@ async function main() {
     case "improve": {
       const { improve } = await import("./improve.mjs");
       const { line } = await import("./issues.mjs");
-      const r = await improve(need(args[0], "episode"), { final: opt.final, mode: opt.mode, quality: opt.quality });
-      console.log(`${r.status}\nbefore ${JSON.stringify(r.before)}\nafter  ${JSON.stringify(r.after)}\nstopped: ${r.stopped}; report: quality/episodes/${args[0]}.json`);
+      const act = opt.dry ? "dry" : opt.suggest ? "suggest" : "auto";
+      const r = await improve(need(args[0], "episode"), { final: opt.final, act, mode: opt.mode, quality: opt.quality });
+      console.log(`${r.status}\nbefore ${JSON.stringify(r.before)}\nafter  ${JSON.stringify(r.after)}\nstopped: ${r.stopped}${act === "dry" ? "" : `; report: quality/episodes/${args[0]}.json`}`);
       for (const i of r.open.slice(0, 12)) console.log(line(i));
-      if (!["COMPLETE", "NEEDS_REVIEW"].includes(r.status) && !(r.status === "INCOMPLETE" && !opt.final)) process.exitCode = 1;
+      if (!DONE.includes(r.status) && !(r.status === "INCOMPLETE" && (!opt.final || act !== "auto"))) process.exitCode = 1;
       return;
+    }
+    case "improve-all": {
+      const { improve } = await import("./improve.mjs"), act = opt.dry ? "dry" : opt.suggest ? "suggest" : "auto";
+      for (const id of args.length ? args : MAIN) {
+        const r = await improve(id, { final: true, act, mode: opt.mode, quality: opt.quality });
+        console.log(`${id}: ${r.status}, ${r.corrections.filter((c) => c.accepted).length} correction(s), ${r.stopped}`);
+        if (act === "auto" && !DONE.includes(r.status)) process.exitCode = 1;
+      }
+      return;
+    }
+    case "learn": {
+      const { learn, learnMode } = await import("./learn.mjs");
+      const change = opt.off ? { mode: "off" } : opt.observe ? { mode: "observe" } : opt.auto ? { mode: "auto" } : opt.freeze ? { frozen: true } : opt.unfreeze ? { frozen: false } : null;
+      const r = change ? learnMode(change) : await learn({ dry: opt.dry });
+      console.log(JSON.stringify(r));
+      if (r.status === "FAILED") process.exitCode = 1;
+      return;
+    }
+    case "learn-evaluate": {
+      const { learnEvaluate } = await import("./learn.mjs"), r = await learnEvaluate();
+      console.log(r.why ?? JSON.stringify({ kinds: r.kinds, rules: r.rules, learned: r.learned, paired: r.paired, better: r.better }, null, 1));
+      return;
+    }
+    case "learn-status": return console.log(JSON.stringify((await import("./learn.mjs")).learnStatus(), null, 1));
+    case "learn-rollback": return console.log(JSON.stringify((await import("./learn.mjs")).learnRollback()));
+    case "feedback": {
+      if (!["good", "bad"].includes(args[1])) throw new Error("say good or bad");
+      return console.log(JSON.stringify((await import("./learn.mjs")).feedback(safeName(need(args[0], "episode")), args[1] === "good", args.slice(2).join(" "))));
     }
     case "produce": {
       const { produce } = await import("./produce.mjs");
       const r = await produce(safeName(need(args[0], "episode")), { mode: opt.mode, quality: opt.quality });
       console.log(`${r.status}: ${r.report}`);
-      if (!["COMPLETE", "NEEDS_REVIEW"].includes(r.status)) process.exitCode = 1;
+      if (!DONE.includes(r.status)) process.exitCode = 1;
+      return;
+    }
+    case "produce-all": {
+      const { produceAll } = await import("./produce.mjs"), ids = (args.length ? args : MAIN).map(safeName);
+      const results = await produceAll(ids, { mode: opt.mode ?? "2.5d", quality: opt.quality ?? "high", fresh: opt.fresh });
+      for (const r of results) console.log(`${r.episode}: ${r.status}${r.error ? ` (${r.error})` : ""}\n${[...(r.files ?? []), r.report].filter(Boolean).map((f) => `  ${f}`).join("\n")}`);
+      if (results.some((r) => !DONE.includes(r.status))) process.exitCode = 1;
+      return;
+    }
+    case "report": {
+      const { describe } = await import("./produce.mjs"), { writeJson } = await import("./learning/history.mjs"), rows = [];
+      for (const id of (args.length ? args : MAIN).map(safeName)) for (const profile of ["full", "vertical", "preview"]) {
+        const file = join(ROOT, "output", `${outputName(await loadEpisode(id, config.fps, { profile, ...view() }), profile)}.mp4`);
+        rows.push(existsSync(file) ? { episode: id, profile, ...(await describe(file)) } : { episode: id, profile, missing: true });
+      }
+      writeJson(join(ROOT, "quality", "videos.json"), rows);
+      for (const r of rows) console.log(r.missing ? `${r.episode} ${r.profile}: no film` : `${r.file}: ${r.passed}/${r.checks} checks, ${r.resolution}, ${r.seconds.toFixed(2)} s, ${r.lufs} LUFS, ${r.truePeak} dBTP, ${(r.bytes / 1e6).toFixed(1)} MB${r.failed.length ? `; FAILED ${r.failed.join(", ")}` : ""}`);
+      if (rows.some((r) => r.missing || r.failed.length || !r.checks)) process.exitCode = 1;
       return;
     }
     case "depth": {

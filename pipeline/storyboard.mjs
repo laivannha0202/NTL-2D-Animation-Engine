@@ -3,7 +3,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { ROOT, config, tools, run } from "./env.mjs";
+import { ROOT, config, tools, run, workFolder } from "./env.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { loadEpisode } from "./episode.mjs";
 
@@ -50,9 +50,8 @@ export async function storyboard(id) {
   writeFileSync(join(animaticDir, "episode.json"), `${JSON.stringify({ title: `${code} animatic`, scenes: SCENES.map((s) => s.id) }, null, 2)}\n`);
 
   // Boards: the middle frame of every shot, four scenes to a page.
-  const out = join(dir, "storyboard"), work = join(ROOT, "cache", "storyboard");
+  const out = join(dir, "storyboard"), work = workFolder("storyboard", id);
   rmSync(out, { recursive: true, force: true });
-  rmSync(work, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   const renderer = await openRenderer();
   const pages = [];
@@ -89,11 +88,9 @@ async function finalBoards(id, code) {
   // The end card is the same for every episode, so it is not part of the boards.
   const episode = await loadEpisode(id, config.fps, { endcard: false }), dir = episode.dir;
   const notes = JSON.parse(readFileSync(join(dir, "shot-notes.json"), "utf8"));
-  const out = join(dir, "storyboard-final"), work = join(ROOT, "cache", "storyboard-final");
+  const out = join(dir, "storyboard-final"), work = workFolder("storyboard", `${id}-final`);
   rmSync(out, { recursive: true, force: true });
-  rmSync(work, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  mkdirSync(work, { recursive: true });
   const round = (v) => Math.round(v * 100) / 100;
   const rounded = (view) => Object.fromEntries(Object.entries(view).map(([k, v]) => [k, round(v)]));
 
@@ -119,8 +116,8 @@ async function finalBoards(id, code) {
   for (const [format, width, height] of formats) {
     const renderer = await openRenderer();
     try {
-      for (const { name, path } of episode.scenes) {
-        await renderer.load(path, width, height, config.fps);
+      for (const { name, path, extra } of episode.scenes) {
+        await renderer.load(path, width, height, config.fps, extra);
         for (const shot of list.filter((s) => s.sceneId === name)) {
           writeFileSync(join(work, `${format}-${String(list.indexOf(shot)).padStart(3, "0")}.png`), await renderer.frame(Math.round(shot.local * config.fps)));
         }

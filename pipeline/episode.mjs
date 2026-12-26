@@ -13,9 +13,10 @@ const endName = (profile) => (config.profiles[profile]?.height > config.profiles
 
 /**
  * `mode` ("2d" | "2.5d"), `quality` and `debug` override the manifest's `render`. The result says
- * for which format it was loaded (`size`): sounds are placed by that format's camera.
+ * for which format it was loaded (`size`): sounds are placed by that format's camera. `tuning`
+ * tries corrections without writing them.
  */
-export async function loadEpisode(id, fps, { profile = "full", endcard = true, mode, quality, debug } = {}) {
+export async function loadEpisode(id, fps, { profile = "full", endcard = true, mode, quality, debug, tuning: trial } = {}) {
   const dir = join(ROOT, "episodes", id);
   const file = join(dir, "episode.json");
   if (!/^[\w-]+$/.test(id) || !existsSync(file)) throw new Error(`episode not found: ${id}`);
@@ -24,7 +25,7 @@ export async function loadEpisode(id, fps, { profile = "full", endcard = true, m
   const rate = manifest.fps ?? fps;
   // Small corrections found by `npm run improve`, kept apart from the scenes they adjust.
   const tuned = join(dir, "tuning.json");
-  const tuning = existsSync(tuned) ? JSON.parse(readFileSync(tuned, "utf8")) : {};
+  const tuning = trial ?? (existsSync(tuned) ? JSON.parse(readFileSync(tuned, "utf8")) : {});
   const render = resolveRender(manifest.render, { mode, quality: quality ?? (profile === "preview" ? "preview" : undefined), debug });
   let start = 0;
   const scenes = [];

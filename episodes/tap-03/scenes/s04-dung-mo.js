@@ -39,9 +39,11 @@ export default K.recorded(scene({
       acts: [[2.7, AT.stop, K.no], [AT.turn, 6.6, K.phew], [AT.pop + 0.6, 10.9, K.cringe]],
     },
     {
+      // From the far corner, small, straight for the shine.
       who: "pipo", y: K.FLOOR, z: 930,
-      x: [[0, 1420], [AT.shine + 0.5, 1400], [AT.near, 1190], [AT.close, 1116, "linear"], [AT.stop + 0.6, 1140], [AT.turn + 0.4, 1150], [AT.wag, 1128], [AT.pop, 1096, "inOutSine"], [AT.pop + 0.4, 1215, "outQuad"], [8.9, 1330]],
-      air: [[0, 470], [AT.near, 610], [AT.close, 600], [AT.pop, 595], [8.4, 470], [12, 460]],
+      depth: [[0, 480], [AT.shine + 0.5, 450], [AT.near, 0, "inOutSine"]],
+      x: [[0, 1560], [AT.shine + 0.5, 1540], [AT.near, 1190], [AT.close, 1116, "linear"], [AT.stop + 0.6, 1140], [AT.turn + 0.4, 1150], [AT.wag, 1128], [AT.pop, 1096, "inOutSine"], [AT.pop + 0.4, 1215, "outQuad"], [8.9, 1330]],
+      air: [[0, 560], [AT.shine + 0.5, 560], [AT.near, 610, "inOutSine"], [AT.close, 600], [AT.pop, 595], [8.4, 470], [12, 460]],
       yaw: [[0, -0.75], [AT.turn, -0.75], [AT.turn + 0.45, 0.85], [AT.pop, 0.85], [AT.pop + 0.3, -0.75]],
       watch: [[0, "bubble"], [AT.close, "mimi"], [AT.turn, "far"], [AT.pop + 0.1, "bruno"]],
       face: [[0, "normal"], [AT.shine, "happy"], [AT.near, "normal"], [AT.stop, "surprised"], [AT.turn, "happy"], [AT.pop, "panic"], [11, "surprised"]],
@@ -62,6 +64,6 @@ export default K.recorded(scene({
     if (t < 1.5) K.armsOver(c, actor("zipp"), ["armL", "handL", "armR", "handR"], t);
     if (t >= AT.pop) K.popped(c, ...K.bubbleAt(actor("bruno"), R), R, t, AT.pop);
   },
-  sfx: [...K.snores(0, 7, 0.3), [10.4, "bruno_snore", { gain: 0.6 }], [AT.shine, "n_sparkle"], [AT.shine + 0.5, "pipo_tweet", { gain: 0.6 }], [2.7, "n_alert", { gain: 0.7 }], [AT.turn + 0.2, "mimi_ooh", { gain: 0.4, rate: 0.85 }], [6.7, "pipo_sing", { gain: 0.5 }], [AT.pop, "n_pop", { gain: 1 }], [AT.drop, "n_fall"], [AT.hit, "n_spring"], [AT.second, "n_spring", { gain: 0.5 }]],
+  sfx: [...K.snores(0, 7, 0.3), [10.4, "bruno_snore", { gain: 0.6 }], [AT.shine, "n_sparkle", { on: "bubble" }], [AT.shine + 0.5, "pipo_tweet", { gain: 0.6 }], [2.7, "n_alert", { gain: 0.7, on: "zipp" }], [AT.turn + 0.2, "mimi_ooh", { gain: 0.4, rate: 0.85 }], [6.7, "pipo_sing", { gain: 0.5 }], [AT.pop, "n_pop", { gain: 1, x: 850 }], [AT.drop, "n_fall", { on: "bruno" }], [AT.hit, "n_spring", { on: "bruno" }], [AT.second, "n_spring", { gain: 0.5, on: "bruno" }]],
   shots: K.shotsOf("s04"),
-}), [[1.0, "wings", 0.4, 0.2], [AT.near, "wings", 0.3], [AT.pop, "pop", 1], [AT.hit, "fall", 0.9], [AT.second, "fall", 0.4], [AT.pop + 0.2, "wings", 0.4]]);
+}), [[1.0, "wings", 0.4, undefined, { on: "pipo" }], [AT.near, "wings", 0.3, undefined, { on: "pipo" }], [AT.pop, "pop", 1, undefined, { x: 850 }], [AT.hit, "fall", 0.9, undefined, { on: "bruno" }], [AT.second, "fall", 0.4, undefined, { on: "bruno" }], [AT.pop + 0.2, "wings", 0.4, undefined, { on: "pipo" }]]);

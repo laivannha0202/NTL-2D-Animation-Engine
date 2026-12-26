@@ -37,8 +37,10 @@ export default K.recorded(scene({
       acts: [[AT.catch - 0.38, AT.still + 0.4, K.holdAt(edge(1, 128), 105)], [AT.done, AT.done + 0.5, A.screen("done")], [AT.done - 0.1, AT.crash, K.pose(() => ({ hands: [[-120, -160, 0], [120, -160, 0]] }))], [AT.crash, 13, K.cringe]],
     },
     {
+      // In from the back of the room to the top of the stack.
       who: "pipo", z: 910, y: K.FLOOR,
-      x: [[0, 1800], [AT.land, K.STACK], [AT.mimic, K.STACK], [2.6, K.stackTop(0.12)[0]], [AT.tip, K.stackTop(-0.1)[0]], [4.0, K.stackTop(0.62)[0]], [4.8, K.stackTop(-0.6)[0]], [5.6, K.stackTop(0.42)[0]], [6.3, K.stackTop(-0.2)[0]], [AT.still, K.STACK], [AT.crash - 0.05, K.STACK], [9.5, 1480]],
+      depth: [[0, 480], [AT.land, 0, "inOutSine"]],
+      x: [[0, 2050], [AT.land, K.STACK, "inOutSine"], [AT.mimic, K.STACK], [2.6, K.stackTop(0.12)[0]], [AT.tip, K.stackTop(-0.1)[0]], [4.0, K.stackTop(0.62)[0]], [4.8, K.stackTop(-0.6)[0]], [5.6, K.stackTop(0.42)[0]], [6.3, K.stackTop(-0.2)[0]], [AT.still, K.STACK], [AT.crash - 0.05, K.STACK], [9.5, 1480]],
       air: [[0, 500], [AT.land, 216, "inOutSine"], [AT.crash - 0.05, 216], [9.3, 400, "outQuad"], [12, 380]],
       perch: [[AT.land, AT.crash]],
       yaw: -0.7,
@@ -61,6 +63,6 @@ export default K.recorded(scene({
     if (t > AT.catch && t < AT.still + 0.4) for (const who of ["mimi", "zipp"]) K.armsOver(c, actor(who), ["armL", "handL", "armR", "handR"], t);
   },
   shake: [[AT.thud, 10, 0.4]],
-  sfx: [...K.snores(-1, 9, 0.3, BREATH), [0.4, "pipo_tweet", { gain: 0.6 }], [AT.mimic, "pipo_mimic", { rate: 0.6 }], [2.45, "pipo_mimic", { rate: 0.7 }], [AT.catch, "n_servo", { gain: 0.6 }], [AT.tip, "stretch", { gain: 0.5 }], [4.4, "n_squeak"], [5.2, "n_squeak"], [6.0, "n_squeak", { gain: 0.7 }], [7.3, "mimi_ooh", { gain: 0.4, rate: 0.85 }], [AT.done, "zipp_done"], [AT.inhale, "bruno_snore", { gain: 0.9, rate: 0.9 }], [AT.grow, "stretch", { gain: 0.8, rate: 0.7 }]],
+  sfx: [...K.snores(-1, 9, 0.3, BREATH), [0.4, "pipo_tweet", { gain: 0.6 }], [AT.mimic, "pipo_mimic", { rate: 0.6 }], [2.45, "pipo_mimic", { rate: 0.7 }], [AT.catch, "n_servo", { gain: 0.6, on: "zipp" }], [AT.tip, "stretch", { gain: 0.5, on: "book5" }], [4.4, "n_squeak", { on: "book5" }], [5.2, "n_squeak", { on: "book5" }], [6.0, "n_squeak", { gain: 0.7, on: "book5" }], [7.3, "mimi_ooh", { gain: 0.4, rate: 0.85 }], [AT.done, "zipp_done"], [AT.inhale, "bruno_snore", { gain: 0.9, rate: 0.9 }], [AT.grow, "stretch", { gain: 0.8, rate: 0.7, on: "bubble" }]],
   shots: K.shotsOf("s02"),
-}), [[0.3, "wings", 0.4, 0.2], [AT.crash, "swish", 0.5], ...[0, 0.06, 0.13, 0.21, 0.3].map((d, i) => [AT.thud + d, i % 2 ? "tap" : "fall", 1.1 - i * 0.12, 0.1, { layered: true }])]);
+}), [[0.3, "wings", 0.4, undefined, { on: "pipo" }], [AT.crash, "swish", 0.5, undefined, { on: "book9" }], ...K.tumble(AT.crash)]);

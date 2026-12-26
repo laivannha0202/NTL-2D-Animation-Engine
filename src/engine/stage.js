@@ -23,23 +23,30 @@ export const TRANSITION = 0.6;
 export const transitionOf = (spec) => (!spec ? null : { duration: TRANSITION, ...(typeof spec === "string" ? { type: spec } : spec) });
 
 // `scene.tuning`: [{ from, to, portrait, dx, dy, zoom }], small corrections measured by
-// `npm run improve`; each covers whole shots, so it never moves the picture by itself.
-function tuned(view, scene, t, portrait) {
-  const fix = scene.tuning?.find((f) => f.portrait === portrait && t >= f.from && t < f.to);
+// `npm run improve`; each covers whole shots, so it never moves the picture by itself. `smooth`
+// (seconds) calms a shot that trembles: the camera becomes its own average over that long.
+export function cameraFor(scene, t, W, H) {
+  const portrait = H > W, fix = scene.tuning?.find((f) => f.portrait === portrait && t >= f.from && t < f.to), [sx, sy] = shakeOffset(t, scene.shake);
+  let view = plainCamera(scene, t, W, H);
+  if (fix?.smooth) {
+    const sum = { x: 0, y: 0, scale: 0 }, n = 12;
+    for (let i = -n; i <= n; i++) { const v = plainCamera(scene, clamp(t + (i / n) * fix.smooth, fix.from, Math.min(fix.to, scene.duration) - 1e-3), W, H); for (const key of Object.keys(sum)) sum[key] += v[key] / (2 * n + 1); }
+    view = { ...view, ...sum };
+  }
+  view = { ...view, x: view.x + sx, y: view.y + sy };
   return fix ? { ...view, x: view.x + (fix.dx ?? 0), y: view.y + (fix.dy ?? 0), scale: view.scale * (fix.zoom ?? 1) } : view;
 }
 
-export function cameraFor(scene, t, W, H) {
+function plainCamera(scene, t, W, H) {
   const cam = { x: 960, y: 540, zoom: 1, rot: 0, ...scene.camera?.(t) };
-  const [sx, sy] = shakeOffset(t, scene.shake);
   if (H > W) {
     // Portrait: frame a world column around the action; `anchor` is the ground's height.
     const v = { x: cam.x, w: 1100, anchor: 0.7, ...scene.vertical?.(t) };
     const scale = W / v.w;
     // `y`, when a shot gives one, is the height in the middle of the frame.
-    return tuned({ x: v.x + sx, y: (v.y ?? GROUND - (H * (v.anchor - 0.5)) / scale) + sy, scale, rot: cam.rot }, scene, t, true);
+    return { x: v.x, y: v.y ?? GROUND - (H * (v.anchor - 0.5)) / scale, scale, rot: cam.rot };
   }
-  return tuned({ x: cam.x + sx, y: cam.y + sy, scale: (W / 1920) * cam.zoom, rot: cam.rot }, scene, t, false);
+  return { x: cam.x, y: cam.y, scale: (W / 1920) * cam.zoom, rot: cam.rot };
 }
 
 // Offscreen pictures the size of the output or a share of it, one per nesting level. They are
@@ -91,11 +98,27 @@ export function renderFrame(ctx, scene, t, W, H, { step = 1 / 30, before, render
     ctx.fillRect(0, 0, W, H);
   }
 
-  const start = transitionOf(scene.transitionIn), end = transitionOf(scene.transitionOut);
-  if (start) transition(ctx, start.type, clamp(t / start.duration), W, H, scene.irisAt, { ...start, before });
-  if (end) transition(ctx, end.type, clamp((scene.duration - step - t) / end.duration), W, H, scene.irisAt, { ...end, leaving: true });
+  const start = transitionOf(scene.transitionIn), end = transitionOf(scene.transitionOut), lens = render && ((paint) => nearLens(ctx, W, H, render, paint));
+  if (start) transition(ctx, start.type, clamp(t / start.duration), W, H, scene.irisAt, { ...start, before, lens });
+  if (end) transition(ctx, end.type, clamp((scene.duration - step - t) / end.duration), W, H, scene.irisAt, { ...end, leaving: true, lens });
   if (render?.debug === "layers") legend(ctx, seen, cam, zoom, W, H);
   ctx.restore();
+}
+
+// Something passing right in front of the lens: out of focus, and drawn along its way by speed.
+function nearLens(c, W, H, render, paint) {
+  const k = render.buffer, w = Math.round(W * k), h = Math.round(H * k), s = buffer(w, h);
+  nested++;
+  s.setTransform(new DOMMatrix([w / W, 0, 0, h / H, 0, 0]).multiply(c.getTransform()));
+  paint(s);
+  const smear = buffer(w, h), long = 0.022 * w;
+  nested--;
+  // An even average of copies along the way it moves.
+  for (let i = 0; i < 5; i++) { smear.globalAlpha = 1 / (i + 1); smear.drawImage(s.canvas, (i / 4 - 0.5) * long, 0); }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = `blur(${((3 * Math.min(W, H)) / 1080).toFixed(2)}px)`;
+  const pad = Math.ceil(long / k);
+  c.drawImage(smear.canvas, -pad, -pad, W + pad * 2, H + pad * 2);
+  c.restore();
 }
 
 function flatPainter(c, view) {

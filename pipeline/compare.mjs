@@ -1,10 +1,10 @@
 // Side by side, at half size, with the sound of the second.
 //   npm run compare -- <episode> [--profile vertical]         the same film in 2D and in 2.5D
 //   node pipeline/compare.mjs <before> <after> [name]         two episodes (both rendered, full)
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { ROOT, config, tools, run } from "./env.mjs";
+import { ROOT, config, tools, run, workFolder } from "./env.mjs";
 import { loadEpisode, outputName } from "./episode.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { render } from "./render.mjs";
@@ -22,8 +22,7 @@ async function beside(left, right, out, [a, b], width, height) {
 export async function compareModes(id, { profile = "full", quality } = {}) {
   const size = config.profiles[profile], flat = await render(id, { profile, mode: "2d", log: () => {} }), deep = await render(id, { profile, mode: "2.5d", quality, log: () => {} });
   const base = join(ROOT, "output", `${id.toUpperCase()}-2D-25D-${profile.toUpperCase()}`), video = await beside(flat.file, deep.file, `${base}.mp4`, ["2D", "2.5D"], size.width / 2, size.height / 2);
-  const work = join(ROOT, "cache", "compare"), renderer = await openRenderer();
-  rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true });
+  const work = workFolder("compare", id), renderer = await openRenderer();
   let n = 0;
   try {
     // The middle of every shot, up to eight.

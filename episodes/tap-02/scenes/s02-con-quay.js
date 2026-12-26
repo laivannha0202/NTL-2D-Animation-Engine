@@ -29,12 +29,14 @@ export default K.recorded(scene({
       acts: [[AT.rattle, AT.rattle + 0.7, K.pose((t) => ({ lift: 34 * Math.sin(Math.PI * K.clamp((t - AT.rattle - 0.05) / 0.32)) }))], [AT.slip + 0.2, 8.4, K.recoil]],
     },
     {
-      who: "bruno", y: K.BACK, z: 868,
-      x: [[0, 1640], [AT.arrive, 1060], [AT.slip, 1060], [AT.bump, 1655, "inOutSine"]],
+      // From behind the counter, round its end and forward to the far side of the table.
+      who: "bruno", y: K.BACK,
+      depth: [[0, 340], [0.95, 340, "linear"], [AT.arrive, 0]],
+      x: [[0, 2010], [0.95, 1560, "linear"], [AT.arrive, 1060], [AT.slip, 1060], [AT.bump, 1655, "inOutSine"]],
       yaw: YAW,
       watch: [[0, "jug"], [AT.aside, "toro"], [AT.grip, "jug"], [AT.slip, "ahead"], [AT.look, "held"]],
       face: [[0, "happy"], [AT.aside, "smug"], [AT.grip + 0.2, "angry"], [AT.slip, "panic"], [AT.dizzy, "confused"], [AT.look + 0.6, "surprised"]],
-      acts: [[AT.hungry, 3.2, A.rumble()], [AT.aside, 4.1, K.pose(() => ({ hands: [[-70, -128, 120], [96, -96, 20]], lean: 0.1 }))], [AT.grip, 13.4, K.bearHug(effort)], [AT.look - 0.3, 13.6, K.inspect],
+      acts: [[AT.grip + 0.6, AT.slip, K.drive(effort)], [AT.hungry, 3.2, A.rumble()], [AT.aside, 4.1, K.pose(() => ({ hands: [[-70, -128, 120], [96, -96, 20]], lean: 0.1 }))], [AT.grip, 13.4, K.bearHug(effort)], [AT.look - 0.3, 13.6, K.inspect],
         [AT.bump, AT.bump + 0.8, C.squash(0.22, null)], [AT.dizzy + 0.2, 11.2, A.pose({})], [AT.look + 0.5, 12.9, C.eyePop()]],
     },
     {
@@ -42,7 +44,8 @@ export default K.recorded(scene({
       yaw: -0.75,
       watch: [[0, "toro"], [0.6, "bruno"]],
       face: [[0, "happy"], [AT.slip, "surprised"]],
-      acts: [[AT.rattle, AT.rattle + 0.9, A.jump(60, 0.36)]],
+      // Tossed up with the plates: a stretch on the way, a soft give on landing.
+      acts: [[AT.rattle, AT.rattle + 1, K.exact((t) => { const p = K.clamp((t - AT.rattle - 0.06) / 0.44), d = t - AT.rattle - 0.5; return { lift: 64 * 4 * p * (1 - p), sy: p > 0 && p < 1 ? 1 + 0.08 * Math.abs(1 - 2 * p) * K.clamp(p * 6) : d > 0 ? 1 + 0.08 * Math.exp(-14 * d) - 0.13 * K.clamp(d / 0.1) * Math.exp(-7 * d) : 1, hands: [[-60, -46 - 20 * Math.sin(p * Math.PI), 0], [60, -46 - 20 * Math.sin(p * Math.PI), 0]] }; })]],
     },
   ],
   props: {
@@ -71,6 +74,6 @@ export default K.recorded(scene({
     K.table(c);
     K.ware(c, { t, hop: rattle(t) });
   },
-  sfx: [[0.5, "bruno_yum"], [2.4, "stomach", { gain: 0.6 }], [AT.grip + 0.4, "bruno_grr"], [5.8, "bruno_grr", { rate: 1.15 }], [AT.slip + 0.1, "bruno_gasp"], [AT.dizzy + 0.3, "stars", { gain: 0.5 }], [AT.look + 0.7, "bruno_oh"], [AT.rattle + 0.1, "pipo_tweet", { gain: 0.6 }]],
+  sfx: [[0.5, "bruno_yum"], [2.4, "stomach", { gain: 0.6, on: "bruno" }], [AT.grip + 0.4, "bruno_grr"], [5.8, "bruno_grr", { rate: 1.15 }], [AT.slip + 0.1, "bruno_gasp"], [AT.dizzy + 0.3, "stars", { gain: 0.5, on: "bruno" }], [AT.look + 0.7, "bruno_oh"], [AT.rattle + 0.1, "pipo_tweet", { gain: 0.6 }]],
   shots: K.shotsOf("s02"),
-}), [[0.7, "wings", 0.25, 0.1], [AT.grip + 0.1, "cloth", 0.5], [AT.grip + 0.5, "strain", 0.6], [5.4, "strain", 0.7], [6.2, "strain", 0.8], [AT.slip, "swish", 0.7], [AT.slip + 0.1, "whirl", 0.8], [AT.bump, "fridge", 1], [AT.rattle, "rattle", 0.8], [AT.rattle + 0.35, "cup", 0.6], [AT.rattle + 0.6, "rattle", 0.35], [12.0, "tap", 0.35]]);
+}), [...[[0.7, "wings", 0.25, "pipo"], [AT.grip + 0.1, "cloth", 0.5, "bruno"], [AT.grip + 0.5, "strain", 0.6, "jug"], [5.4, "strain", 0.7, "jug"], [6.2, "strain", 0.8, "jug"], [AT.slip, "swish", 0.7, "bruno"], [AT.slip + 0.1, "whirl", 0.8, "bruno"], [AT.bump, "fridge", 1, "bruno"], [AT.rattle, "rattle", 0.8, "cupB"], [AT.rattle + 0.35, "cup", 0.6, "cupA"], [AT.rattle + 0.6, "rattle", 0.35, "cupB"], [12.0, "tap", 0.35, "jug"]].map(([t, sound, gain, on]) => [t, sound, gain, undefined, { on }])]);

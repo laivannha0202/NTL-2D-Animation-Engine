@@ -16,7 +16,7 @@
 | 9b. Trọn vòng 6c–9 | báo cáo `quality/episodes/ep002.json` | `npm run improve -- ep002 --final` | không |
 | 10. Người dùng duyệt | khoá tập khỏi sửa tự động | `npm run approve -- ep002` | — |
 
-Làm bằng 2.5D: `docs/PRODUCTION_2_5D.md`. Các bước 6–9 gộp trong một lệnh: `npm run produce -- <id>`.
+Làm bằng 2.5D: `docs/PRODUCTION_2_5D.md`. Các bước 6–9 gộp trong một lệnh: `npm run produce -- <id>`; cả ba tập: `npm run produce:all` hoặc `scripts\produce-all.ps1`. Chạy lại là làm tiếp chỗ dở.
 
 Tập Chestnut Valley Pals: viết `episodes/<id>/storyboard.js`, chạy `npm run storyboard -- <id>` để sinh shot list, timeline, bảng và animatic (`<id>-animatic`). Âm thanh: `AUDIO_LIBRARY.md`; chuyển động: `ANIMATION_LIBRARY.md`.
 

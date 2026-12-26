@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT } from "../pipeline/env.mjs";
-import { LIMITS, cameraFix, candidates, converge, tuningFile } from "../pipeline/improve.mjs";
+import { LIMITS, candidates, converge, tuningFile } from "../pipeline/improve.mjs";
+import { ACTIONS, BOUNDS } from "../pipeline/learning/policy.mjs";
 import { inspect } from "../pipeline/check.mjs";
 import { issue, weight } from "../pipeline/issues.mjs";
 import { loadEpisode } from "../pipeline/episode.mjs";
@@ -56,14 +57,14 @@ export default scene({ id: "demo", duration: 2, set: yard, motion: 3, cast: [{ w
   const r = await converge({}, { measure, write, propose: (issues) => candidates(episode, issues) });
   assert.ok(weight(r.after) < weight(r.before) && !r.after.some((i) => i.category === "framing"), JSON.stringify(r.tried));
   const [fix] = r.tuning.scenes.demo.camera;
-  assert.ok(Math.abs(fix.dx) <= LIMITS.shift && fix.dx > 0);
+  assert.ok(Math.abs(fix.dx) <= BOUNDS.dx[1] && fix.dx > 0);
   assert.match(readFileSync(join(dir, "scenes", "demo.js"), "utf8"), /x: 700/, "the scene itself is untouched");
   assert.ok(existsSync(tuningFile(ID)));
 });
 
 test("a correction never moves the camera further than its limit", () => {
   const far = { sceneTime: 0, autoFix: { portrait: false, need: { left: 0, right: 4000, up: 0, down: 0 } } };
-  assert.equal(cameraFix({ duration: 2, shots: [{ t: 0 }] }, far).dx, LIMITS.shift);
+  assert.equal(ACTIONS["camera.shift"].propose({ duration: 2, shots: [{ t: 0 }] }, far).dx, BOUNDS.dx[1]);
 });
 
 test("camera presets give both formats a framing, and moves change it over the shot", () => {

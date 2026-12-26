@@ -1,0 +1,9 @@
+mode=2.5d/balanced encoder=h264_qsv workers=4 frames=1950
+rendered s01-quet 420f in 8.4s
+rendered s02-up-xo 360f in 7.6s
+rendered s03-gio-xoay 360f in 6.5s
+rendered s04-duoi-mem 390f in 6.4s
+rendered s05-chiec-la-nua 270f in 4.9s
+rendered end 150f in 2.6s
+D:\Phim hoạt hình 2d\cache\baseline-wt\output\TAP-01-25D-PREVIEW.mp4
+6 scene(s) rendered in 52.1s (h264_qsv)

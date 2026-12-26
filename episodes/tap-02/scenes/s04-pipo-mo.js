@@ -5,7 +5,7 @@ import { C } from "../../../src/story/comedy.js";
 import { kitchen } from "../../../src/assets/environments/sets.js";
 import * as K from "../common.js";
 
-const AT = { shine: 0.5, hop: 1.4, land: 2.0, turn: 2.7, open: 5.0, back: 5.6, gather: 6.4, pour: 7.9, drop: 10.05, set: 10.15, grab: 10.95, pass: 11.5, clink: 12.5, sip: 13.35, down: 14.3 };
+const AT = { shine: 0.35, hop: 0.75, land: 2.0, turn: 2.7, open: 5.0, back: 5.6, gather: 6.4, pour: 7.9, drop: 10.05, set: 10.15, grab: 10.95, pass: 11.5, clink: 12.5, sip: 13.35, down: 14.3 };
 const TURN = 3 * Math.PI;
 const turned = (t) => K.kf(t, [[AT.turn, 0], [AT.open, TURN, "inOutSine"]]);
 // BRUNO holds the jug over cup 1, cup 2, then lets one drop fall on the plate. The lip is over
@@ -48,13 +48,15 @@ export default K.recorded(scene({
     },
     {
       who: "pipo", z: 906, y: 900,
-      x: [[0, 1140], [AT.hop, 1140], [AT.land, K.JUG], [AT.open, K.JUG], [5.35, K.JUG + 20], [6.4, 1150]],
-      air: [[0, 60], [AT.hop, 60], [1.7, 250, "outQuad"], [AT.land, 176, "inQuad"], [AT.open, 176], [5.3, 300, "outQuad"], [6.4, 62, "inOutSine"]],
+      // A wide turn through the back of the kitchen for a run-up, then down onto the shiny lid.
+      depth: [[0, 0], [AT.hop, 0], [1.35, 430, "inOutSine"], [AT.land - 0.05, 0, "inOutSine"], [AT.open, 0], [5.6, 190, "outQuad"], [6.4, 0]],
+      x: [[0, 1140], [AT.hop, 1140], [1.15, 1240, "outQuad"], [1.6, 880, "inOutSine"], [AT.land, K.JUG, "outQuad"], [AT.open, K.JUG], [5.35, K.JUG + 20], [6.4, 1150]],
+      air: [[0, 60], [AT.hop, 60], [1.35, 330, "outQuad"], [AT.land, 176, "inOutSine"], [AT.open, 176], [5.3, 300, "outQuad"], [6.4, 62, "inOutSine"]],
       perch: [[-1, AT.hop], [AT.land, AT.open + 0.1], [6.5, 14]],
-      yaw: [[0, -0.75], [AT.turn, -0.75], [AT.open, -0.75 + 2 * TURN / 3 * 2, "inOutSine"]],
+      yaw: [[0, -0.75], [AT.hop, -0.75], [1.05, 0.9], [1.3, -0.9], [1.75, 0.5], [AT.land + 0.1, -0.75], [AT.turn, -0.75], [AT.open, -0.75 + 2 * TURN / 3 * 2, "inOutSine"]],
       watch: [[0, "jug"], [6.4, "toro"]],
       face: [[0, "normal"], [AT.shine + 0.2, "happy"], [AT.open, "surprised"], [6.0, "happy"]],
-      acts: [[AT.shine + 0.2, 1.3, A.pose({ tilt: 0.35, crest: 1 })], [AT.turn, AT.open, K.pose((t) => ({ hands: [[-58, -40 - 26 * Math.sin(t * 25), 0], [58, -40 - 26 * Math.sin(t * 25), 0]], lift: 3 * Math.abs(Math.sin(t * 25)) }))], [13.0, 14.9, A.peck()]],
+      acts: [[AT.shine, AT.hop, A.pose({ tilt: 0.35, crest: 1 })], [AT.turn, AT.open, K.pose((t) => ({ hands: [[-58, -40 - 26 * Math.sin(t * 25), 0], [58, -40 - 26 * Math.sin(t * 25), 0]], lift: 3 * Math.abs(Math.sin(t * 25)) }))], [13.0, 14.9, A.peck()]],
     },
   ],
   props: {
@@ -100,8 +102,8 @@ export default K.recorded(scene({
     K.glint(c, K.JUG, K.TOP - 112, t, K.clamp((t - AT.shine) / 0.3) - K.clamp((t - AT.land) / 0.3));
     K.spark(c, ...MEET, t - AT.clink);
   },
-  sfx: [[AT.shine, "n_sparkle"], [AT.shine + 0.6, "pipo_tweet"], [3.6, "pipo_sing", { gain: 0.6 }], [AT.open + 0.3, "bruno_gasp"], [AT.open + 0.75, "toro_hum", { rate: 1.3, gain: 0.7 }], [7.0, "bruno_yum"], [AT.clink + 0.3, "bruno_cheer"], [AT.clink + 0.12, "n_chime", { gain: 0.45 }], [13.0, "pipo_tweet", { gain: 0.6 }], [14.2, "bruno_yum", { gain: 0.5 }]],
+  sfx: [[AT.shine, "n_sparkle", { on: "jug" }], [AT.shine + 0.35, "pipo_tweet"], [3.6, "pipo_sing", { gain: 0.6 }], [AT.open + 0.3, "bruno_gasp"], [AT.open + 0.75, "toro_hum", { rate: 1.3, gain: 0.7 }], [7.0, "bruno_yum"], [AT.clink + 0.3, "bruno_cheer"], [AT.clink + 0.12, "n_chime", { gain: 0.45, on: "clink" }], [13.0, "pipo_tweet", { gain: 0.6 }], [14.2, "bruno_yum", { gain: 0.5 }]],
   shots: K.shotsOf("s04"),
-}), [[AT.hop, "wings", 0.4], [AT.land, "tap", 0.35], ...[2.7, 3.7, 4.4].map((at) => [at, "wings", 0.45]), ...[3.1, 3.45, 3.75, 4.0, 4.25, 4.5, 4.7].map((at) => [at, "click", 0.55]), [AT.open, "pop", 1], [AT.open + 0.02, "wings", 0.4],
+}), [...[AT.hop, 2.7, 3.7, 4.4, AT.open + 0.02].map((at) => [at, "wings", 0.42, undefined, { on: "pipo" }]), [AT.land, "tap", 0.35, undefined, { on: "jug" }], ...[3.1, 3.45, 3.75, 4.0, 4.25, 4.5, 4.7].map((at) => [at, "click", 0.55, undefined, { on: "jug" }]), [AT.open, "pop", 1, undefined, { on: "lid" }],
   // The running part of each recording, exactly as long as the juice runs.
-  [POURS[0][0], "pour", 0.75, 0, { from: 0.72, dur: 0.72, fadeIn: 0.03, fadeOut: 0.12 }], [POURS[1][0], "pour", 0.75, 0, { from: 0.5, dur: 0.58, fadeIn: 0.03, fadeOut: 0.12 }], [AT.drop, "cup", 0.3]]);
+  [POURS[0][0], "pour", 0.75, undefined, { on: "cupA", from: 0.72, dur: 0.72, fadeIn: 0.03, fadeOut: 0.12 }], [POURS[1][0], "pour", 0.75, undefined, { on: "cupB", from: 0.5, dur: 0.58, fadeIn: 0.03, fadeOut: 0.12 }], [AT.drop, "cup", 0.3, undefined, { on: "pipo" }]]);

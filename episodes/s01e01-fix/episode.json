@@ -1,0 +1,7 @@
+{
+  "title": "S01E01 – The Runaway Cake (bản ứng viên, chưa duyệt)",
+  "filename": "S01E01-FIX",
+  "mix": "natural",
+  "fps": 60,
+  "scenes": ["s01-morning", "s02-invention", "s03-runaway", "s04-chase", "s05-control", "s06-yard", "s07-robot", "s08-plan", "s09-landing", "s10-share", "s11-end"]
+}

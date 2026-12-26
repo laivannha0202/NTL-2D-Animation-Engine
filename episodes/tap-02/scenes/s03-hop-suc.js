@@ -36,12 +36,14 @@ export default K.recorded(scene({
       acts: [[AT.think, 2.3, A.think()], [AT.idea, 3.4, A.point()], [AT.form, AT.burst, K.wrenchLid(pull)], [AT.burst, AT.burst + 0.7, K.recoil], [AT.burst + 0.1, 9.9, K.shell(0.7)], [AT.sigh, 13.4, K.slump]],
     },
     {
-      who: "bruno", y: K.BACK, z: 868,
-      x: [[0, 1330], [AT.place - 0.1, 1060], [AT.burst, 1060], [AT.burst + 0.75, 1285, "outQuad"]],
+      // Back from the fridge with the jug in his arms, out of the depth of the room.
+      who: "bruno", y: K.BACK, run: false,
+      depth: [[-0.8, 420], [AT.place - 0.2, 0]],
+      x: [[-0.8, 1480], [AT.place - 0.2, 1060], [AT.burst, 1060], [AT.burst + 0.75, 1285, "outQuad"]],
       yaw: -0.75,
       watch: [[0, "jug"], [AT.idea, "toro"], [AT.form, "jug"]],
       face: [[0, "sad"], [AT.idea + 0.5, "happy"], [AT.form + 0.5, "angry"], [7.2, "panic"], [AT.burst, "surprised"], [AT.still + 0.4, "tired"]],
-      acts: [[-0.6, AT.place + 0.2, K.bearHug(() => 0)], [AT.form, AT.burst, K.bearHug(pull)], [AT.burst + 0.35, 13.6, K.sit], [AT.burst + 0.55, AT.burst + 1.2, C.squash(0.2, null)], [AT.sigh, 13.4, A.pose({ tilt: 0.16 })]],
+      acts: [[-0.6, AT.place + 0.2, K.bearHug(() => 0)], [AT.form, AT.burst, K.bearHug(pull)], [AT.form + 0.4, AT.burst, K.drive(pull)], [AT.burst + 0.35, 13.6, K.sit], [AT.burst + 0.55, AT.burst + 1.2, C.squash(0.2, null)], [AT.sigh, 13.4, A.pose({ tilt: 0.16 })]],
     },
     {
       who: "pipo", z: 906, y: 900,
@@ -51,13 +53,15 @@ export default K.recorded(scene({
       yaw: [[0, -0.75], [3.6, -0.75], [4.2, 0.75], [8.8, 0.75], [9.4, -0.75]],
       watch: [[0, "toro"], [AT.form, "jug"]],
       face: [[0, "normal"], [4.2, "happy"], [7.0, "angry"], [AT.burst, "surprised"], [9.9, "confused"]],
+      // Round behind everybody's heads to the end of the wrench.
+      depth: [[0, 0], [3.5, 0], [3.85, 210], [4.2, 0], [AT.burst, 0], [8.7, 260, "outQuad"], [9.5, 0]],
       acts: [[4.2, AT.burst, K.pose((t) => ({ lean: -0.12, lift: 12 * pull(t) + 3 * Math.sin(t * 40) * pull(t), feet: [[-12, 8, 0], [12, 8, 0]] }))], [10.8, 11.6, A.pose({ tilt: 0.35 })]],
     },
   ],
   props: {
     ...K.cups(rattle),
     jug: K.jugProp([
-      { t: 0, by: "bruno", hold: (s) => { const j = K.hugged(s); return [j.x, j.y, 0]; } },
+      { t: 0, by: "bruno", hold: (s, t) => { const j = K.hugged(s, 0.9 * (1 - K.clamp((t - 0.75) / 0.35))); return [j.x, j.y, 0.05 * Math.sin(t * 9)]; } },
       { t: AT.place - 0.35, at: onTable, over: 0.35, sound: "jug", opts: { gain: 0.6 } },
     ], { spin: (t) => (t < AT.burst ? 0 : whirl(t).spin * (8 * Math.PI) / 26), arms: (t) => (t < AT.place + 0.1 || (t > AT.form + 0.1 && t < AT.burst) ? ["bruno"] : []) }),
     fork: K.forkProp([{ t: 0, at: K.FORK }]),
@@ -74,6 +78,6 @@ export default K.recorded(scene({
     const { c, t } = api;
     if (t > AT.form + 0.1 && t < AT.burst) K.armsOver(c, api.actor("toro"), ["armL", "handL", "armR", "handR", "tool"], t);
   },
-  sfx: [[AT.think + 0.2, "toro_hum", { gain: 0.6 }], [AT.idea, "n_chime", { gain: 0.6 }], [3.1, "bruno_yum", { gain: 0.7 }], [4.2, "pipo_tweet", { gain: 0.6 }], [6.6, "bruno_grr"], [11.7, "bruno_oh", { gain: 0.8, rate: 0.85 }], [12.3, "toro_hum", { gain: 0.5, rate: 0.85 }]],
+  sfx: [[AT.think + 0.2, "toro_hum", { gain: 0.6 }], [AT.idea, "n_chime", { gain: 0.6, on: "toro" }], [3.1, "bruno_yum", { gain: 0.7 }], [4.2, "pipo_tweet", { gain: 0.6 }], [6.6, "bruno_grr"], [11.7, "bruno_oh", { gain: 0.8, rate: 0.85 }], [12.3, "toro_hum", { gain: 0.5, rate: 0.85 }]],
   shots: K.shotsOf("s03"),
-}), [[3.5, "wings", 0.35, 0.1], [AT.form + 0.15, "click", 0.5], [4.6, "strain", 0.6], [5.5, "strain", 0.7], [6.4, "strain", 0.7], [6.9, "strain", 0.8], [7.4, "strain", 0.9], [7.8, "strain", 1], [AT.burst, "pop", 0.9], [AT.burst + 0.02, "snap", 0.6], [AT.burst + 0.1, "whirl", 0.55], [AT.burst + 0.55, "fall", 0.9, 0.2], [AT.burst + 0.1, "rattle", 0.4], [8.9, "wings", 0.35, 0.1], ...[8.9, 9.3, 9.65, 9.95, 10.2, 10.4, 10.55].map((at, i) => [at, "jug", 0.35 - i * 0.03])]);
+}), [...[[3.5, "wings", 0.35, "pipo"], [AT.form + 0.15, "click", 0.5], [4.6, "strain", 0.6], [5.5, "strain", 0.7], [6.4, "strain", 0.7], [6.9, "strain", 0.8], [7.4, "strain", 0.9], [7.8, "strain", 1], [AT.burst, "pop", 0.9], [AT.burst + 0.02, "snap", 0.6], [AT.burst + 0.1, "whirl", 0.55], [AT.burst + 0.55, "fall", 0.9, "bruno"], [AT.burst + 0.1, "rattle", 0.4, "cupB"], [8.9, "wings", 0.35, "pipo"], ...[8.9, 9.3, 9.65, 9.95, 10.2, 10.4, 10.55].map((at, i) => [at, "jug", 0.35 - i * 0.03])].map(([t, sound, gain, on = "jug"]) => [t, sound, gain, undefined, { on }])]);

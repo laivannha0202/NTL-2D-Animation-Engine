@@ -1,0 +1,158 @@
+{
+  "at": "2026-12-26T13:17:19.401Z",
+  "data": "simulated faults in real scenes",
+  "budget": {
+    "trials": 6,
+    "rounds": 2
+  },
+  "minimum": 4,
+  "folds": [
+    {
+      "held": "tap-01",
+      "learnedFrom": [
+        "tap-02",
+        "tap-03"
+      ],
+      "trials": 134,
+      "wins": 78,
+      "rules": {
+        "cases": 32,
+        "unseen": 17,
+        "firstTry": 0.688,
+        "solved": 0.813,
+        "trials": 1.688,
+        "removed": 0.828,
+        "newFaults": 9,
+        "putBack": 0.426,
+        "seconds": 2.472
+      },
+      "learned": {
+        "cases": 32,
+        "unseen": 17,
+        "firstTry": 0.75,
+        "solved": 0.813,
+        "trials": 1.594,
+        "removed": 0.813,
+        "newFaults": 7,
+        "putBack": 0.412,
+        "seconds": 2.347
+      }
+    },
+    {
+      "held": "tap-02",
+      "learnedFrom": [
+        "tap-01",
+        "tap-03"
+      ],
+      "trials": 141,
+      "wins": 66,
+      "rules": {
+        "cases": 43,
+        "unseen": 21,
+        "firstTry": 0.767,
+        "solved": 0.884,
+        "trials": 1.651,
+        "removed": 0.891,
+        "newFaults": 6,
+        "putBack": 0.394,
+        "seconds": 1.707
+      },
+      "learned": {
+        "cases": 43,
+        "unseen": 21,
+        "firstTry": 0.86,
+        "solved": 0.884,
+        "trials": 1.535,
+        "removed": 0.891,
+        "newFaults": 6,
+        "putBack": 0.364,
+        "seconds": 1.653
+      }
+    },
+    {
+      "held": "tap-03",
+      "learnedFrom": [
+        "tap-01",
+        "tap-02"
+      ],
+      "trials": 141,
+      "wins": 84,
+      "rules": {
+        "cases": 27,
+        "unseen": 20,
+        "firstTry": 0.519,
+        "solved": 0.593,
+        "trials": 2.444,
+        "removed": 0.629,
+        "newFaults": 19,
+        "putBack": 0.636,
+        "seconds": 1.509
+      },
+      "learned": {
+        "cases": 27,
+        "unseen": 20,
+        "firstTry": 0.593,
+        "solved": 0.593,
+        "trials": 2.444,
+        "removed": 0.629,
+        "newFaults": 22,
+        "putBack": 0.652,
+        "seconds": 1.474
+      }
+    }
+  ],
+  "kinds": {
+    "aside": {
+      "made": 30,
+      "noticed": 11
+    },
+    "high": {
+      "made": 31,
+      "noticed": 16
+    },
+    "tight": {
+      "made": 34,
+      "noticed": 10
+    },
+    "shaky": {
+      "made": 34,
+      "noticed": 34
+    },
+    "hop": {
+      "made": 23,
+      "noticed": 23
+    },
+    "late": {
+      "made": 8,
+      "noticed": 8
+    }
+  },
+  "rules": {
+    "cases": 102,
+    "unseen": 58,
+    "firstTry": 0.676,
+    "solved": 0.784,
+    "trials": 1.873,
+    "removed": 0.802,
+    "newFaults": 34,
+    "putBack": 0.487,
+    "seconds": 1.895
+  },
+  "learned": {
+    "cases": 102,
+    "unseen": 58,
+    "firstTry": 0.755,
+    "solved": 0.784,
+    "trials": 1.794,
+    "removed": 0.797,
+    "newFaults": 35,
+    "putBack": 0.481,
+    "seconds": 1.823
+  },
+  "paired": {
+    "gained": 8,
+    "lost": 0,
+    "chance": 0.0078
+  },
+  "better": false
+}

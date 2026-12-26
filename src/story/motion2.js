@@ -385,7 +385,8 @@ function planFor(actor, spec, keys, portrait) {
     run: spec.run,
     end: Math.max(...tracks.map((list) => list.at(-1)[0]), 0) + 2,
   }));
-  if (deep) plan.project ??= (X, Z) => project(X, Z, 0, typeof spec.y === "number" ? spec.y : FLOOR);
+  // The floor it walks on: with keys for `y`, the height it starts from.
+  if (deep) plan.project ??= (X, Z) => project(X, Z, 0, track(0, spec.y, FLOOR));
   return plan;
 }
 
@@ -455,7 +456,7 @@ export function actorState2(actor, t, target, portrait = false) {
   const speed = speedAt(keys, t);
   const x = at.x + (over.dx ?? 0), y = at.y;
   const yaw = facing(spec, keys, t);
-  const context = { yaw, x, y, scale, motion: spec.motion };
+  const context = { yaw, x, y, scale, motion: spec.motion, soft: spec.motion >= 3 || spec.limits };
   const manner = spec.motion >= 3 ? MANNER[spec.who] : undefined;
   let pose = idle(ch, t + (spec.phase ?? 0));
 
@@ -546,7 +547,7 @@ export function actorState2(actor, t, target, portrait = false) {
   }
 
   // No act may press or stretch a body further than its design allows.
-  if (spec.motion >= 3) for (const key of ["sx", "sy"]) pose[key] = clamp(pose[key], ...ch.limits.squash);
+  if (spec.motion >= 3 || spec.limits) for (const key of ["sx", "sy"]) pose[key] = clamp(pose[key], ...ch.limits.squash);
 
   if (pose.contacts) applyContacts(pose, ch, arms, yaw, arc);
   // Faces of the acting layer: an act may name the mouth, and brows stay inside the head.
@@ -646,8 +647,8 @@ export function soundEvents(cast, duration) {
     const add = (t, sound, opts = {}, round = snap) => {
       const at = round(t);
       if (at < from || at >= to) return;
-      const { x, k } = placeOf(actor, at);
-      events.push([at, sound, { x, ...(k !== 1 && { k }), ...opts }]);
+      const { x, k } = placeOf(actor, at), own = actor.portrait && placeOf({ ...actor, ...actor.portrait }, at), tall = own && { x: own.x + (actor.portrait.dx ?? 0), k: own.k };
+      events.push([at, sound, { x, ...(k !== 1 && { k }), ...(tall && (tall.x !== x || tall.k !== k) && { v: tall }), ...opts }]);
     };
     for (const [t0, t1, act] of actor.acts ?? []) for (const [t, sound, opts] of act.events?.(t0, t1, actor) ?? []) add(t, sound, opts);
     for (const move of actor.moves ?? []) for (const [t, sound, opts] of move.events ?? []) add(t, sound, opts);

@@ -1,20 +1,27 @@
-// Rule-based optimisation of a finished episode: measure, propose small corrections, try them,
-// keep only what measures better and breaks nothing, put everything back otherwise. No model
-// and no learning: a fixed set of rules, plus a record of what was found and what helped.
+// Optimisation of a finished episode: measure, propose small corrections, try them, keep only
+// what measures better in both formats and breaks nothing, put everything back otherwise.
 //
-// It writes `episodes/<id>/tuning.json` (camera margins, sound offsets, the limiter's ceiling)
-// and `quality/`, never a scene, a character or the engine. Approved episodes are not touched.
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+// The corrections and their bounds are in learning/policy.mjs. Rules give the order they are
+// tried in; the record of earlier trials may take that over (learning/ranker.mjs) once it has
+// been shown to do better. It writes `episodes/<id>/tuning.json` and `quality/`, never a scene,
+// a character or the engine. Approved episodes are not touched.
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { ROOT, config } from "./env.mjs";
-import { loadEpisode } from "./episode.mjs";
+import { existsSync, rmSync } from "node:fs";
+import { ROOT, config, pickEncoder } from "./env.mjs";
+import { loadEpisode, outputName } from "./episode.mjs";
 import { inspect } from "./check.mjs";
 import { BLOCKING, count, issue, weight } from "./issues.mjs";
+import { addTrials, readJson, readTrials, writeJson } from "./learning/history.mjs";
+import { featuresOf } from "./learning/features.mjs";
+import { ACTIONS, applyPatch, decides, readPolicy } from "./learning/policy.mjs";
+import { rank } from "./learning/ranker.mjs";
+import * as stable from "./learning/rollback.mjs";
 
-// Bounds of what may change by itself, and of the work spent on it; `improve` in
-// config/render.json overrides them. `cue` is in frames of the film.
-export const LIMITS = { rounds: 3, minutes: 30, cpuMinutes: 25, memoryGB: 12, renders: 4, attempts: 3, scenes: 6, shift: 90, widen: 0.86, cue: 4, ...config.improve };
+// How much work one run may spend; `improve` in config/render.json overrides it. `trials` are
+// measured without rendering; the two final renders have a budget of their own (`renders`).
+export const LIMITS = { rounds: 3, trials: 40, perIssue: 4, minutes: 30, cpuMinutes: 25, memoryGB: 12, renders: 4, attempts: 3, scenes: 6, ...config.improve };
 /**
  * How a run ended. COMPLETE: both formats rendered and passed. INCOMPLETE: nothing failed, but
  * not everything was checked. TIMEOUT: a limit was reached first. FAILED: a check failed and no
@@ -23,80 +30,67 @@ export const LIMITS = { rounds: 3, minutes: 30, cpuMinutes: 25, memoryGB: 12, re
  */
 export const STATUS = ["COMPLETE", "INCOMPLETE", "TIMEOUT", "FAILED", "ROLLED_BACK", "NEEDS_REVIEW"];
 export function verdict({ final, expected, reports, stopped, changed, open }) {
-  const failed = reports.some((r) => !r.passed), done = reports.length === expected;
+  const failed = reports.some((r) => !r.passed), distinct = (key) => new Set(reports.map((r) => r[key]).filter((v) => v !== undefined)).size;
+  // As many reports as formats, each of another format, all of the same candidate.
+  const whole = reports.length === expected && (distinct("profile") === 0 || distinct("profile") === expected) && distinct("candidate") <= 1;
+  const ended = failed ? "FAILED" : stopped === "time" || !whole ? "TIMEOUT" : !final ? "INCOMPLETE" : open.some((i) => i.severity !== "LOW" && i.severity !== "INFO") ? "NEEDS_REVIEW" : "COMPLETE";
   // Corrections nobody has seen rendered and checked in both formats do not stay.
-  const keep = changed && !failed && done && final;
-  const status = failed ? (changed ? "ROLLED_BACK" : "FAILED") : stopped === "time" || !done ? (changed ? "ROLLED_BACK" : "TIMEOUT") : !final ? "INCOMPLETE" : open.some((i) => i.severity !== "LOW" && i.severity !== "INFO") ? "NEEDS_REVIEW" : "COMPLETE";
-  return { status, keep };
+  const keep = changed && ["COMPLETE", "NEEDS_REVIEW"].includes(ended);
+  return { status: changed && !keep && ended !== "INCOMPLETE" ? "ROLLED_BACK" : ended, keep };
 }
 const QUALITY = join(ROOT, "quality");
-const readJson = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : fallback);
-function writeJson(file, data) {
-  mkdirSync(join(file, ".."), { recursive: true });
-  // Whole or not at all, even if the process dies here.
-  writeFileSync(`${file}.partial`, `${JSON.stringify(data, null, 2)}\n`);
-  renameSync(`${file}.partial`, file);
-}
 export const tuningFile = (id) => join(ROOT, "episodes", id, "tuning.json");
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-/** A camera correction that brings a lost subject back, within limits, or null. */
-export function cameraFix(scene, found) {
-  const { need, portrait } = found.autoFix, shots = scene.shots ?? [], i = shots.findLastIndex((s) => s.t <= found.sceneTime + 1e-6);
-  const from = shots[i]?.t ?? 0, to = shots[i + 1]?.t ?? scene.duration, pad = 14;
-  const both = need.left > 0 && need.right > 0;
-  const dx = both ? 0 : clamp(need.right ? need.right + pad : need.left ? -(need.left + pad) : 0, -LIMITS.shift, LIMITS.shift);
-  const dy = need.up && need.down ? 0 : clamp(need.down ? need.down + pad : need.up ? -(need.up + pad) : 0, -LIMITS.shift, LIMITS.shift);
-  return dx || dy || both ? { from, to, portrait, dx: Math.round(dx), dy: Math.round(dy), zoom: both ? LIMITS.widen : 1 } : null;
-}
-
-/** Corrections for the problems that have a rule. */
-export function candidates(episode, issues) {
-  const out = [];
-  for (const found of issues) {
-    if (!found.autoFix || !BLOCKING.has(found.severity)) continue;
+/** Corrections for the problems that have any, in the order the rules would try them. */
+export function candidates(episode, issues, { disabled = [] } = {}) {
+  return issues.filter((i) => i.severity !== "INFO").flatMap((found) => {
     const entry = episode.scenes.find((s) => s.name === found.scene);
-    if (found.autoFix.kind === "camera") {
-      const fix = cameraFix(entry.scene, found);
-      if (fix) out.push({ issue: found.id, what: `camera ${found.scene} shot ${found.shot}: ${JSON.stringify(fix)}`, apply(t) { const list = ((((t.scenes ??= {})[found.scene] ??= {}).camera) ??= []); const at = list.findIndex((c) => c.from === fix.from && c.portrait === fix.portrait); if (at < 0) list.push(fix); else list[at] = { ...fix, dx: clamp(list[at].dx + fix.dx, -LIMITS.shift, LIMITS.shift), dy: clamp(list[at].dy + fix.dy, -LIMITS.shift, LIMITS.shift), zoom: Math.max(LIMITS.widen, Math.min(list[at].zoom, fix.zoom) * (list[at].dx || list[at].dy ? 0.94 : 1)) }; } });
-    } else if (found.autoFix.kind === "cue" && Math.abs(found.autoFix.shift) <= LIMITS.cue / (episode.fps ?? 30)) {
-      const { key, shift } = found.autoFix;
-      out.push({ issue: found.id, what: `sound ${key} by ${(shift * 1000).toFixed(0)} ms`, apply(t) { (((t.scenes ??= {})[found.scene] ??= {}).cues ??= {})[key] = Math.round(shift * 10000) / 10000; } });
-    }
-  }
-  return out;
+    if (!entry) return [];
+    const options = Object.entries(ACTIONS).filter(([name, a]) => a.for.includes(found.category) && !disabled.includes(name));
+    if (!options.length) return [];
+    const features = featuresOf(entry, found);
+    return options.flatMap(([action, { propose }]) => {
+      const patch = propose(entry.scene, found);
+      return patch ? [{ issue: found.id, category: found.category, severity: found.severity, scene: found.scene, action, features, patch, what: `${action} for ${found.category} in ${found.scene} at ${(found.sceneTime ?? 0).toFixed(1)}s${patch.portrait ? ", tall" : ""}`, apply: (t) => applyPatch(t, found.scene, patch) }] : [];
+    });
+  });
 }
 
 /**
  * Try corrections one at a time: keep the ones after which the episode measures better.
- * `measure(tuning)` → issues, `write(tuning)` persists it. Bounded by rounds and time.
+ * `measure(tuning)` → issues (with `.formats`, the weight of each format, when there are
+ * several), `order(candidates)` → the order to try them in. Bounded by rounds, trials and time.
  */
-export async function converge(tuning, { measure, propose, write, until = Infinity, rounds = LIMITS.rounds, clock = () => performance.now() }) {
+export async function converge(tuning, { measure, propose, write = async () => {}, order = (list) => list, until = Infinity, rounds = LIMITS.rounds, trials = LIMITS.trials, clock = () => performance.now() }) {
   let best = tuning, issues = await measure(best);
-  const before = issues, tried = [], spent = new Map(), touched = (t) => Object.keys(t.scenes ?? {}).length, first = touched(tuning);
+  const before = issues, tried = [], spent = new Map(), touched = (t) => Object.keys(t.scenes ?? {}).length, first = touched(tuning), end = (stopped) => ({ tuning: best, before, after: issues, tried, stopped });
+  const spend = (key, most) => { const n = (spent.get(key) ?? 0) + 1; if (n > most) return false; spent.set(key, n); return true; };
   for (let round = 0; round < rounds; round++) {
+    const proposed = new Set(issues.map((i) => i.id));
     let better = false;
-    for (const candidate of propose(issues)) {
-      const tries = (spent.get(candidate.what) ?? 0) + 1;
-      if (tries > LIMITS.attempts) continue;
-      spent.set(candidate.what, tries);
-      if (clock() > until) return { tuning: best, before, after: issues, tried, stopped: "time" };
-      const trial = structuredClone(best);
+    for (const candidate of order(propose(issues))) {
+      // Another correction has already settled it.
+      if (proposed.has(candidate.issue) && !issues.some((i) => i.id === candidate.issue)) continue;
+      if (!spend(candidate.what, LIMITS.attempts) || (proposed.has(candidate.issue) && !spend(candidate.issue, LIMITS.perIssue))) continue;
+      if (clock() > until) return end("time");
+      if (tried.length >= trials) return end("trials");
+      const trial = structuredClone(best), t0 = performance.now();
       candidate.apply(trial);
       if (touched(trial) - first > LIMITS.scenes) continue;
       await write(trial);
       const now = await measure(trial), known = new Set(issues.filter((i) => BLOCKING.has(i.severity)).map((i) => i.id));
-      const worse = now.filter((i) => BLOCKING.has(i.severity) && !known.has(i.id));
-      const accepted = weight(now) < weight(issues) && !worse.length;
-      tried.push({ issue: candidate.issue, what: candidate.what, accepted, before: weight(issues), after: weight(now), ...(worse.length && { broke: worse.map((i) => i.category) }) });
+      const worse = now.filter((i) => BLOCKING.has(i.severity) && !known.has(i.id)), harmed = now.formats?.some((w, i) => w > issues.formats[i]);
+      const accepted = weight(now) < weight(issues) && !worse.length && !harmed;
+      tried.push({ issue: candidate.issue, what: candidate.what, accepted, before: weight(issues), after: weight(now), ms: Math.round(performance.now() - t0), ...(worse.length && { broke: worse.map((i) => i.category) }), ...(harmed && { harmed: true }), candidate });
       if (accepted) { best = trial; issues = now; better = true; } else await write(best);
     }
-    if (!better) return { tuning: best, before, after: issues, tried, stopped: "nothing left to improve" };
+    if (!better) return end("nothing left to improve");
   }
-  return { tuning: best, before, after: issues, tried, stopped: "rounds" };
+  return end("rounds");
 }
 
 const commitId = () => spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8", windowsHide: true }).stdout?.trim() ?? "";
+const FORMATS = ["full", "vertical"];
 
 export function remember(entry) {
   const file = join(QUALITY, "history.json"), history = readJson(file, []);
@@ -111,45 +105,72 @@ export function approve(id) {
   writeJson(file, data);
 }
 
-/** The whole cycle for one episode; `final` also renders and checks both release formats. */
-export async function improve(id, { final = false, mode, quality, log = console.log } = {}) {
+/** Both formats measured with a tuning that is only in memory; `.formats` are their weights. */
+export async function measureBoth(id, tuning, { mode, quality } = {}) {
+  const each = await Promise.all(FORMATS.map((profile) => inspect(id, { profile, mode, quality, tuning })));
+  return Object.assign(each.flat().filter((x, i, all) => all.findIndex((y) => y.id === x.id) === i), { formats: each.map(weight) });
+}
+/** What `tried` says for the record. */
+export const trialsOf = (id, tried, { origin, engine, outcome = null }) => tried.map(({ candidate, accepted, before, after, broke, ms, harmed }) => ({ at: new Date().toISOString(), origin, engine, episode: id, scene: candidate.scene, action: candidate.action, features: candidate.features, patch: candidate.patch, issue: candidate.issue, severity: candidate.severity, before, after, accepted, ...(broke && { broke }), ...(harmed && { harmed }), ms, outcome: accepted ? outcome : null }));
+
+/**
+ * The whole cycle for one episode; `final` also renders and checks both release formats.
+ * `act`: "auto" (the default), "dry" (try, measure, change nothing) or "suggest" (only list).
+ */
+export async function improve(id, { final = false, act = "auto", mode, quality, log = console.log } = {}) {
   if (approvedEpisodes()[id]) throw new Error(`${id} is approved: its picture and sound are not changed automatically`);
-  const until = performance.now() + LIMITS.minutes * 60000, cpu0 = process.cpuUsage(), file = tuningFile(id), original = existsSync(file) ? readFileSync(file, "utf8") : null;
-  const restore = () => (original === null ? rmSync(file, { force: true }) : writeFileSync(file, original));
-  const save = (tuning) => (Object.keys(tuning).length ? writeJson(file, tuning) : rmSync(file, { force: true }));
-  const measure = async () => (await Promise.all(["full", "vertical"].map((profile) => inspect(id, { profile, mode, quality })))).flat().filter((x, i, all) => all.findIndex((y) => y.id === x.id) === i);
-  const { render } = await import("./render.mjs"), { qa } = await import("./qa.mjs");
+  for (const saved of stable.recover(id)) log(`0. ${saved}: a run that ended early was undone first`);
+  const until = performance.now() + LIMITS.minutes * 60000, cpu0 = process.cpuUsage(), file = tuningFile(id), policy = readPolicy(), { learned, why } = decides(policy);
+  const episode = await loadEpisode(id, config.fps, { mode, quality }), known = learned ? [...readTrials("production"), ...readTrials("simulated")] : [];
+  const order = (list) => (learned ? rank(list, known) : list), propose = (issues) => candidates(episode, issues, policy), measure = (tuning) => measureBoth(id, tuning, { mode, quality });
+  log(`1. checking ${id} without rendering; order of corrections: ${learned ? "learned" : `rules (${why})`}`);
+  const start = readJson(file, {});
+  if (act === "suggest") {
+    const open = await measure(start), list = order(propose(open));
+    for (const c of list) log(`   ${c.what}${c.estimate ? ` (success ${(c.estimate.success * 100).toFixed(0)}% of ${c.estimate.attempts})` : ""}`);
+    return { episode: id, status: "INCOMPLETE", before: count(open), after: count(open), corrections: [], suggestions: list.map(({ what, action, patch }) => ({ what, action, patch })), stopped: "suggestions only", qa: [], kept: false, open };
+  }
+  const beyond = () => (performance.now() > until ? "time" : process.cpuUsage(cpu0).user / 6e7 > LIMITS.cpuMinutes ? "cpu time" : process.memoryUsage.rss() / 2 ** 30 > LIMITS.memoryGB ? "memory" : null);
+  const result = await converge(start, { measure, propose, order, until });
+  for (const t of result.tried) log(`   ${t.accepted ? "kept    " : "put back"} ${t.what} (${t.before} -> ${t.after})`);
+  const changed = result.tried.some((t) => t.accepted), corrections = result.tried.map(({ candidate, ...t }) => ({ ...t, action: candidate.action, patch: candidate.patch }));
+  if (act === "dry") return { episode: id, status: "INCOMPLETE", before: count(result.before), after: count(result.after), corrections, stopped: `dry run: nothing written (${result.stopped})`, qa: [], kept: false, open: result.after };
+
+  const formats = final ? FORMATS : ["preview"], engine = commitId();
+  const learn = (outcome) => { if (policy.mode !== "off" && !policy.frozen) addTrials(trialsOf(id, result.tried, { origin: "production", engine, outcome })); };
+  const { render, segmentJobs } = await import("./render.mjs"), { qa } = await import("./qa.mjs");
+  stable.begin(id, formats.map((profile) => outputName(episode, profile)));
   try {
-    const episode = await loadEpisode(id, config.fps, { mode, quality });
-    const beyond = () => (performance.now() > until ? "time" : process.cpuUsage(cpu0).user / 6e7 > LIMITS.cpuMinutes ? "cpu time" : process.memoryUsage.rss() / 2 ** 30 > LIMITS.memoryGB ? "memory" : null);
-    log(`1. checking ${id} without rendering`);
-    const result = await converge(readJson(file, {}), { measure, write: save, propose: (issues) => candidates(episode, issues), until });
-    for (const t of result.tried) log(`   ${t.accepted ? "kept    " : "put back"} ${t.what} (${t.before} -> ${t.after})`);
-    await save(result.tuning);
-    log(`2. rendering ${final ? "both formats" : "a preview"}: only changed scenes are drawn again`);
-    const reports = [], formats = final ? ["full", "vertical"] : ["preview"];
-    let stopped = result.stopped;
+    if (Object.keys(result.tuning).length) writeJson(file, result.tuning); else if (existsSync(file)) rmSync(file);
+    // The same pictures and tuning for every report of this run.
+    const encoder = pickEncoder(), jobs = await Promise.all(FORMATS.map(async (profile) => segmentJobs(await loadEpisode(id, config.fps, { profile, mode, quality }), profile, encoder, episode.fps).map((j) => j.file)));
+    const candidate = createHash("sha256").update(JSON.stringify([result.tuning, jobs])).digest("hex").slice(0, 12);
+    log(`2. rendering ${final ? "both formats" : "a preview"} of candidate ${candidate}: only changed scenes are drawn again`);
+    const reports = [];
+    let { stopped } = result;
     for (const [n, profile] of formats.entries()) {
       const limit = beyond() ?? (n >= LIMITS.renders ? "renders" : null);
       if (limit) { log(`   stopped: out of ${limit}`); stopped = "time"; break; }
       const r = await render(id, { profile, mode, quality, log: (m) => log(`   ${m}`) });
       const report = await qa(id, { profile, mode, quality });
       log(`   ${profile}: ${report.checks.filter((c) => c.pass).length}/${report.checks.length} checks, ${r.rendered} scene(s) drawn in ${r.seconds.toFixed(0)} s`);
-      reports.push(report);
+      reports.push({ ...report, candidate });
     }
     const failed = reports.flatMap((r) => r.checks.filter((c) => !c.pass).map((c) => issue({ episode: id, profile: r.profile, category: c.name, severity: "HIGH", actual: c.detail, expected: "pass" })));
-    const changed = result.tried.some((t) => t.accepted);
-    const { status, keep } = verdict({ final, expected: formats.length, reports, stopped, changed, open: result.after });
-    // A correction the rendered film does not bear out, or nobody saw rendered in both formats,
-    // is no correction.
-    if (changed && !keep) { restore(); log("   corrections put back: not proven on both rendered formats"); }
+    // Judged over the whole run: a correction that settled nothing in the end is none.
+    const { status, keep } = verdict({ final, expected: formats.length, reports, stopped, changed: changed && weight(result.after) < weight(result.before), open: result.after });
+    // Neither an unproven correction nor a film that fails replaces what was good.
+    if (["COMPLETE", "NEEDS_REVIEW"].includes(status) || (status === "INCOMPLETE" && !changed)) stable.commit(id);
+    else { stable.restore(id); log(`   put back the last good state${changed ? ": corrections not proven on both rendered formats" : ""}`); }
+    learn(keep ? "kept" : `rolled back: ${status}`);
     log(`   ${status}`);
-    const summary = { episode: id, status, mode: episode.mode, before: count(result.before), after: count(result.after), corrections: result.tried, stopped, qa: reports.map((r) => ({ profile: r.profile, passed: r.checks.filter((c) => c.pass).length, of: r.checks.length, failed: r.checks.filter((c) => !c.pass).map((c) => c.name) })), kept: keep };
+    const summary = { episode: id, status, mode: episode.mode, candidate, order: learned ? "learned" : "rules", before: count(result.before), after: count(result.after), corrections, stopped, qa: reports.map((r) => ({ profile: r.profile, passed: r.checks.filter((c) => c.pass).length, of: r.checks.length, failed: r.checks.filter((c) => !c.pass).map((c) => c.name) })), kept: keep };
     remember(summary);
     writeJson(join(QUALITY, "episodes", `${id}.json`), { ...summary, issues: [...failed, ...result.after] });
     return { ...summary, open: [...failed, ...result.after] };
   } catch (error) {
-    restore();
+    stable.restore(id);
+    learn(`rolled back: ${error.message.slice(0, 120)}`);
     throw error;
   }
 }

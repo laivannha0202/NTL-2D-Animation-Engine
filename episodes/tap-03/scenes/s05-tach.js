@@ -42,6 +42,7 @@ export default K.recorded(scene({
       acts: [[AT.sleep, AT.jump, K.pose((t) => ({ blink: 1, tilt: -0.12 + 0.015 * Math.sin(t * 2), antenna: 0.9 }))], [AT.jump, 12.9, A.surprise()]],
     },
     {
+      depth: [[0, 0], [0.4, 0], [1.05, 280], [AT.sit + 0.3, 0]],
       who: "pipo", z: 948, y: BED, support: [[0, "airborne"], [AT.sit + 0.3, "resting"], [AT.jump, "airborne"]],
       x: [[0, 1330], [AT.sit + 0.3, ZIPP + 2], [AT.jump, ZIPP + 2], [AT.jump + 0.5, ZIPP + 60, "outQuad"]],
       air: [[0, 498], [AT.sit + 0.3, 186, "inOutSine"], [AT.jump, 186], [AT.jump + 0.4, 330, "outQuad"], [15, 310]],
@@ -64,6 +65,6 @@ export default K.recorded(scene({
     else K.popped(c, x + 30, y - 9, 30, t, AT.tick);
   },
   shake: [[AT.rumble, 7, 1.1]],
-  sfx: [[0, "bruno_snore", { gain: 0.35 }], [2.6, "bruno_snore", { gain: 0.25 }], [0.5, "mimi_ooh", { gain: 0.4, rate: 0.8 }], [AT.tick, "n_tick", { gain: 1 }], [AT.wake, "bruno_gasp"], [AT.stretch + 0.1, "bruno_yum", { rate: 0.8 }], [AT.melt, "bruno_hmm", { gain: 0.5 }], [AT.rumble, "stomach", { gain: 1.3 }], [AT.jump, "zipp_alert", { gain: 0.6 }], [AT.jump + 0.05, "mimi_ooh", { rate: 1.3 }], [AT.jump + 0.2, "n_tweet"], [AT.sorry, "bruno_oh", { gain: 0.6 }], [13.4, "n_chime", { gain: 0.7 }]],
+  sfx: [[0, "bruno_snore", { gain: 0.35 }], [2.6, "bruno_snore", { gain: 0.25 }], [0.5, "mimi_ooh", { gain: 0.4, rate: 0.8 }], [AT.tick, "n_tick", { gain: 1, on: "pipo" }], [AT.wake, "bruno_gasp"], [AT.stretch + 0.1, "bruno_yum", { rate: 0.8 }], [AT.melt, "bruno_hmm", { gain: 0.5 }], [AT.rumble, "stomach", { gain: 1.3, on: "bruno" }], [AT.jump, "zipp_alert", { gain: 0.6 }], [AT.jump + 0.05, "mimi_ooh", { rate: 1.3 }], [AT.jump + 0.2, "n_tweet", { on: "pipo" }], [AT.sorry, "bruno_oh", { gain: 0.6 }], [13.4, "n_chime", { gain: 0.7 }]],
   shots: K.shotsOf("s05"),
-}), [[0.7, "wings", 0.35, 0.2], [AT.sit, "cloth", 0.5], [AT.jump, "wings", 0.45, 0.1], [AT.jump, "swish", 0.5]]);
+}), [[0.7, "wings", 0.35, undefined, { on: "pipo" }], [AT.sit, "cloth", 0.5, undefined, { on: "mimi" }], [AT.jump, "wings", 0.45, undefined, { on: "pipo" }], [AT.jump, "swish", 0.5, undefined, { on: "mimi" }]]);

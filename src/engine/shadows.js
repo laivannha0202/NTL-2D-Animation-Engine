@@ -76,7 +76,8 @@ const tint = (from, color, blur = 0) => {
 /** Lay the shadow of an outline on the ground. */
 export function castShadow(c, from, sun, ground, lift = 0) {
   if (!sun?.alpha) return;
-  const s = tint(from, "rgb(34,52,96)", 2);
+  // The farther the body from the ground, the softer the edge of its shadow.
+  const s = tint(from, "rgb(34,52,96)", 2 + Math.min(4, lift / 70));
   c.save(); c.transform(...castMatrix(sun, ground)); c.globalAlpha = sun.alpha * 1.25 * castAlpha(lift);
   c.drawImage(s.own, 0, 0, from.pw, from.ph, from.x, from.y, from.w, from.h);
   c.restore();

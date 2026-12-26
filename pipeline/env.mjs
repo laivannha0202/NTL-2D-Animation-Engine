@@ -1,5 +1,5 @@
 // Configuration and tool discovery.
-import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { spawn, spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +34,16 @@ function findChrome() {
   const hit = chromeCandidates().find(existsSync);
   if (!hit) throw new Error('Chrome not found; set "chrome" in config/render.json');
   return hit;
+}
+
+const isAlive = (pid) => { try { process.kill(pid, 0); return true; } catch (error) { return error.code === "EPERM"; } };
+export { isAlive };
+/** A folder under cache/<kind>/ that only this run uses; what dead runs left there is removed. */
+export function workFolder(kind, name) {
+  const base = join(ROOT, "cache", kind);
+  mkdirSync(base, { recursive: true });
+  for (const d of readdirSync(base)) { const owner = Number(d.match(/\.(\d+)\.[^.]+$/)?.[1]); if (owner && owner !== process.pid && !isAlive(owner)) rmSync(join(base, d), { recursive: true, force: true }); }
+  return mkdtempSync(join(base, `${name}.${process.pid}.`));
 }
 
 let cached;

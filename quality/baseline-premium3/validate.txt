@@ -1,0 +1,26 @@
+
+> phim-hoat-hinh-2d@0.1.0 validate
+> node --test --test-reporter=spec tests/characters.test.mjs
+
+✔ assets: cast, approved heights, unique parts and existing source files (15909.6556ms)
+✔ assets: ASSET_REGISTRY.json matches the modules (2.1188ms)
+✔ lock: design v3 data is unchanged (2.3909ms)
+✔ colour: palettes are the approved ones and nothing outside them is painted (0.4387ms)
+✔ colour: every palette colour is visible from the front (0.2423ms)
+✔ silhouette: no two characters share an outline (0.2836ms)
+✔ rig: every part is drawn and pivots sit on their part (0.4382ms)
+✔ rig: poses use declared controls and stay inside the limits (1.2093ms)
+✔ rig: tail, wings and beak move without moving anything else (0.3351ms)
+✔ small size: PIPO's beak states and KOKO's rear tail stay readable (0.2742ms)
+✔ expressions: all ten look different on every character (0.2011ms)
+✔ multi-angle: height, ground contact and main colour hold from every side (0.2455ms)
+✔ multi-angle: turning never pops and left mirrors right (0.1503ms)
+✔ BIBI: the tail leaves most of the body visible from behind (0.1701ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16096.0532

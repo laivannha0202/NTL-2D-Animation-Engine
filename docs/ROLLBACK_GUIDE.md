@@ -1,3 +1,19 @@
+# Quay lại bản trước
+
+## Đợt 2026-12-26 (một commit trên `main`, ngay sau `f582b00`)
+
+| Muốn | Làm |
+|---|---|
+| Lấy lại sáu video cũ | `cp output/backup/f582b00/TAP-* output/` |
+| Bỏ điều hệ thống đã học | `npm run learn:rollback` (một bước), hoặc xoá `quality/learning/` |
+| Tắt học | `npm run learn -- --off` |
+| Trả một tập về kịch bản cảnh cũ | `git checkout f582b00 -- episodes/tap-01` |
+| Bỏ cả đợt, giữ nguyên lịch sử | `git revert <commit>`. Tìm commit: `git log --oneline f582b00..main` |
+
+`git checkout` ở trên ghi đè sửa đổi chưa commit của tập đó, nên commit trước. Video cũ chỉ có trên máy đã dựng: `output/` không nằm trong git.
+
+Lần `improve` hoặc `produce` bị ngắt tự trả bản tốt ở lần chạy sau; `npm run learn:rollback` làm ngay.
+
 # Quay lại 2D
 
 | Muốn | Làm |

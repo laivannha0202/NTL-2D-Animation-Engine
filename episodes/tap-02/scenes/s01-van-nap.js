@@ -22,17 +22,21 @@ export default K.recorded(scene({
   split: 885,
   cast: [
     {
-      who: "toro", y: K.FRONT, z: 902,
-      x: [[0, 560], [AT.arrive, 845], [AT.slip, 845], [AT.slip + 0.75, 700, "outQuad"]],
+      // From the back of the kitchen, unhurried, to the near side of the table.
+      who: "toro", y: K.FRONT, run: false,
+      x: [[-0.5, 520], [AT.arrive, 845], [AT.slip, 845], [AT.slip + 0.75, 700, "outQuad"]],
+      depth: [[-0.5, 330], [AT.arrive, 0]],
       yaw: 0.75,
       watch: [[0, "jug"], [AT.land - 0.5, "pipo"]],
       face: [[0, "happy"], [AT.grip + 0.3, "angry"], [6.6, "confused"], [AT.tool, "normal"], [AT.bite, "angry"], [AT.slip, "surprised"], [AT.peek, "confused"]],
       acts: [[AT.hungry, 3.7, A.rumble()], [AT.grip, 6.5, K.gripLid], [AT.tool, AT.slip, K.wrenchLid(pull)], [AT.slip, AT.slip + 0.8, K.recoil], [AT.slip + 0.05, AT.peek + 0.5, K.shell()]],
     },
     {
+      // In from the window side, small, on a curve down to the fork.
       who: "pipo", from: AT.fly - 0.3, z: 906, y: 900,
-      x: [[AT.fly, 1420], [AT.pick - 0.05, 1170, "outQuad"], [AT.pick + 0.1, 1170], [AT.land, 1052]],
-      air: [[AT.fly, 330], [AT.pick - 0.05, 58, "inOutSine"], [AT.pick + 0.1, 58], [10.7, 120, "outQuad"], [AT.land, 56, "inQuad"]],
+      depth: [[AT.fly - 0.3, 520], [AT.pick - 0.1, 0, "outQuad"]],
+      x: [[AT.fly - 0.3, 1700], [AT.pick - 0.05, 1170, "outQuad"], [AT.pick + 0.1, 1170], [AT.land, 1052]],
+      air: [[AT.fly - 0.3, 400], [AT.fly + 0.2, 300], [AT.pick - 0.05, 58, "inOutSine"], [AT.pick + 0.1, 58], [10.7, 120, "outQuad"], [AT.land, 56, "inQuad"]],
       perch: [[AT.pick - 0.1, AT.pick + 0.2], [AT.land, 14]],
       yaw: -0.75,
       watch: [[0, "fork"], [AT.land, "jug"], [12.4, "toro"]],
@@ -64,6 +68,6 @@ export default K.recorded(scene({
     const { c, t } = api;
     if (t > AT.grip && t < AT.slip) K.armsOver(c, api.actor("toro"), t < AT.tool ? ["armL", "handL", "armR", "handR"] : ["armL", "handL", "armR", "handR", "tool"], t);
   },
-  sfx: [[4.6, "toro_hum", { gain: 0.5 }], [6.5, "toro_hum", { gain: 0.6, rate: 0.9 }], [AT.slip + 0.05, "toro_hum", { rate: 1.35, gain: 0.7 }], [AT.fly, "pipo_tweet", { gain: 0.7 }], [2.6, "stomach", { gain: 0.35, rate: 1.2 }]],
+  sfx: [[4.6, "toro_hum", { gain: 0.5 }], [6.5, "toro_hum", { gain: 0.6, rate: 0.9 }], [AT.slip + 0.05, "toro_hum", { rate: 1.35, gain: 0.7 }], [AT.fly, "pipo_tweet", { gain: 0.7 }], [2.6, "stomach", { gain: 0.35, rate: 1.2, on: "toro" }]],
   shots: K.shotsOf("s01"),
-}), [[4.2, "strain", 0.5], [5.0, "strain", 0.6], [5.8, "strain", 0.6], [AT.tool + 0.1, "cloth", 0.4], [AT.bite, "click", 0.5], [8.1, "strain", 0.6], [AT.slip, "snap", 0.7], [AT.slip + 0.12, "jug", 0.35], [AT.fly, "wings", 0.5, 0.2], ...TAPS.map((at) => [at, "tap", 0.5])]);
+}), [...[[4.2, "strain", 0.5], [5.0, "strain", 0.6], [5.8, "strain", 0.6], [AT.tool + 0.1, "cloth", 0.4], [AT.bite, "click", 0.5], [8.1, "strain", 0.6], [AT.slip, "snap", 0.7], [AT.slip + 0.12, "jug", 0.35], ...TAPS.map((at) => [at, "tap", 0.5])].map((cue) => [...cue, undefined, { on: "jug" }]), [AT.fly, "wings", 0.5, undefined, { on: "pipo" }]]);

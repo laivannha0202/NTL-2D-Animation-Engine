@@ -78,6 +78,7 @@ Chỉ khi cần ví dụ diễn xuất đầy đủ: `episodes/acting-after/comm
 
 ## Bất biến
 
+- Tiếng không tự sinh thì ghi `on: "<ai hoặc vật nào>"`, không ghi `pan`; va chạm nào cũng có `sound`, `group` hoặc `mute`.
 - Theo Series Bible về lời thoại, nhạc, an toàn. Phim không lời phải hiểu được khi tắt tiếng.
 - Không sửa nhân vật, `CHARACTER_LOCK.json`; không vẽ lại nhân vật trong tập.
 - Một hằng số thời gian cho hình và tiếng; tiếng từ act, bước, `fx` là tự sinh.

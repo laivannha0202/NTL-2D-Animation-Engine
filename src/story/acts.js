@@ -31,7 +31,7 @@ const clapTimes = (t0, t1) => presses(t0 - 0.1, t1, 7).flatMap((p, i) => [p, p +
 const acting = (state) => state?.motion >= 3;
 
 export const A = {
-  surprise: () => made((ch, t, t0) => surprise(ch, t, t0), { timing: { rise: 0.2, fall: 0.35, overshoot: 0 } }),
+  surprise: () => made((ch, t, t0, t1, state) => surprise(ch, t, t0, state?.soft), { timing: { rise: 0.2, fall: 0.35, overshoot: 0 } }),
   laugh: () => (ch, t, t0, t1, state) => (acting(state) ? G.laugh(ch, t) : laugh(ch, t)),
   // With `motion: 3` each stomp is heard when the foot lands.
   angry: () => made((ch, t, t0, t1, state) => (acting(state) ? G.angry(ch, t - t0) : angry(ch, t)), {
@@ -40,7 +40,7 @@ export const A = {
   fear: () => (ch, t, t0, t1, state) => (acting(state) ? G.fear(ch, t) : fear(ch, t)),
   fall: () => made((ch, t, t0) => fall(ch, t, t0), { timing: SHARP }),
   slide: () => (ch, t, t0, t1) => slide(ch, t, t0, t1 - 0.3),
-  jump: (height = 120, air = 0.55) => made((ch, t, t0, t1, state) => jump(t, t0 + 0.2, air, height, acting(state)), { timing: SHARP }),
+  jump: (height = 120, air = 0.55) => made((ch, t, t0, t1, state) => jump(t, t0 + 0.2, air, height, state?.soft), { timing: SHARP }),
   // Fixed pose eased in and out.
   pose: (fragment) => () => fragment,
   hands: (goal) => (ch, t, t0, t1) => hands(ch, goal, env(t, t0, t1)),

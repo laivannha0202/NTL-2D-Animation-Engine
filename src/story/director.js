@@ -27,6 +27,15 @@ const track = (t, value, fallback) => (value === undefined ? fallback : Array.is
 const value = (v, t) => (typeof v === "function" ? v(t) : v);
 const keysOf = (value) => (Array.isArray(value) ? value : [[0, value]]);
 
+// An actor's place in the tall picture, where it may have been staged elsewhere.
+const tallPlace = (actor, t) => { const p = placeOf({ ...actor, ...actor.portrait }, t); return { ...p, x: p.x + (actor.portrait?.dx ?? 0) }; };
+
+/** Options that place a sound at `wide` in the wide picture and at `tall` in the tall one. */
+export const heardFrom = ({ x, k = 1 }, tall) => ({
+  x, ...(k !== 1 && { k }),
+  ...(tall && (Math.abs(tall.x - x) > 0.5 || Math.abs((tall.k ?? 1) - k) > 1e-3) && { v: { x: tall.x, k: tall.k ?? 1 } }),
+});
+
 // World position of hand `i` (0 is screen-left in front view).
 export const handOf = (state, i = 0) => state.hand(i);
 
@@ -91,8 +100,10 @@ export function scene(spec) {
   // `spec.wind` (1 = a summer breeze) moves hair, tails and cloth with the trees; `spec.weather`
   // brings its own. `spec.deep` holds what only the 2.5D picture uses: { look, state(t), focus,
   // leaves (true: some come down in front of the cast) }.
+  // `spec.limits` keeps every body inside its design's squash limits and lands jumps softly, which
+  // `motion: 3` always does.
   const weather = weatherOf(spec.weather), breeze = spec.wind ?? weather?.wind;
-  const plain = (spec.cast ?? []).map((a) => ({ ...a, ...(breeze && { wind: breeze }), ...(spec.motion && { motion: spec.motion }), ...(!a.watch && spec.watch && { watch: spec.watch }) }));
+  const plain = (spec.cast ?? []).map((a) => ({ ...a, ...(breeze && { wind: breeze }), ...(spec.motion && { motion: spec.motion }), ...(spec.limits && { limits: true }), ...(!a.watch && spec.watch && { watch: spec.watch }) }));
   // Props are placed by the hands their holder's own acting gives; then the hands are put
   // exactly on the props. Reading the first from the actor without its holds keeps the two
   // from depending on each other.
@@ -203,8 +214,8 @@ export function scene(spec) {
   // Dust and impacts: `[t, kind, who]`, placed where that actor's feet are at `t`.
   const effects = (spec.fx ?? []).map(([at, kind, who]) => {
     if (!FX[kind]) throw new Error(`${spec.id}: unknown effect "${kind}"`);
-    const actor = byId.get(who), { x, y } = placeOf(actor, at), way = placeOf(actor, at + 0.12).x - placeOf(actor, Math.max(0, at - 0.12)).x;
-    return { at, kind, x, y, direction: Math.sign(way) || 1 };
+    const actor = byId.get(who), { x, y } = placeOf(actor, at), tall = tallPlace(actor, at), way = placeOf(actor, at + 0.12).x - placeOf(actor, Math.max(0, at - 0.12)).x;
+    return { at, kind, x, y, tall, direction: Math.sign(way) || 1 };
   });
 
   // Hard running kicks up a little dust from exactly where each foot comes down.
@@ -214,28 +225,50 @@ export function scene(spec) {
       if (settle || speed * (actor.scale ?? 1) < 480 || at >= spec.duration) continue;
       const down = stepsAt(plan, at + 0.001).feet[foot];
       const before = stepsAt(plan, Math.max(0, at - 0.05)).feet[foot];
-      effects.push({ at, kind: "step", x: down.x, y: down.y, direction: Math.sign(down.x - before.x) || 1 });
+      const shift = tallPlace(actor, at).x - placeOf(actor, at).x;
+      effects.push({ at, kind: "step", x: down.x, y: down.y, tall: { x: down.x + shift, y: down.y }, direction: Math.sign(down.x - before.x) || 1 });
     }
   }
+
+  // Where a sound of `name` (an actor, a prop or a thing) comes from at choreography time t, in
+  // both formats: `v` is there when the tall picture has it somewhere else.
+  const source = (name, t) => {
+    const of = (portrait) => {
+      const actor = byId.get(name);
+      if (actor) return portrait ? tallPlace(actor, t) : placeOf(actor, t);
+      if (props.has(name)) return props.get(name).at(t, portrait);
+      if (spec.things?.[name]) return { x: spec.things[name](t, { actor: (id) => stateOf(id, time.unwarp(t), portrait), portrait })[0], k: 1 };
+      throw new Error(`${spec.id}: a sound comes from "${name}", which is not in the scene`);
+    };
+    return heardFrom(of(false), of(true));
+  };
 
   // Body sounds keep the place they happen at. Which side they are heard on, and how near,
   // depends on the camera of the format being made, so the soundtrack works that out.
   const placed = [
     ...soundEvents(cast, spec.duration),
-    ...effects.flatMap(({ at, kind, x }) => FX[kind].sounds.map(([sound, gain]) => [at, sound, { x, gain }])),
-    // What a prop touches is heard on the moment it touches.
-    ...[...props.values()].flatMap((p) => p.contacts.filter((c) => c.sound).map((c) => { const { x, k } = p.at(c.t); return [c.t, c.sound, { x, ...(k !== 1 && { k }), ...c.opts }]; })),
+    ...effects.flatMap(({ at, kind, x, tall }) => FX[kind].sounds.map(([sound, gain]) => [at, sound, { ...heardFrom({ x }, tall), gain }])),
+    // What a prop touches is heard on the moment it touches, and carries the contact's name.
+    ...[...props.values()].flatMap((p) => p.contacts.filter((c) => c.sound).map((c) => [c.t, c.sound, { ...heardFrom(p.at(c.t), p.at(c.t, true)), contact: c.id, ...c.opts }])),
     // Gusts are heard in the leaves as they pass through them.
     ...(breeze && setAt(0)?.outdoor ? gusts(0, spec.duration - 1).map((g) => [g.t + 0.5, "n_leaves", { x: 1500, gain: Math.round(14 * g.power * Math.min(breeze, 1.6)) / 100, own: true }]) : []),
   ];
   const body = placed.map(([at, sound, opts]) => [time.unwarp(at), sound, opts]);
-  const authored = (spec.sfx ?? []).map(([at, ...rest]) => [time.unwarp(at), ...rest]);
+  // A sound may say who or what makes it (`on: "pail"`); a voice belongs to whoever has it.
+  const authored = (spec.sfx ?? []).map(([at, sound, opts = {}]) => {
+    const { on, ...rest } = opts, voice = spec.motion >= 3 && rest.x === undefined && rest.pan === undefined ? plain.find((a) => sound.startsWith(`${a.who}_`)) : undefined, who = on ?? (voice && (voice.id ?? voice.who));
+    return [time.unwarp(at), sound, who ? { ...source(who, at), ...rest } : rest];
+  });
 
   return {
     id: spec.id,
     duration: spec.duration,
     shots,
-    cuts: shots.slice(1).map((s) => s.t),
+    // Entries that share one computed camera are one shot.
+    cuts: shots.slice(1).filter((s, i) => !s.at || s.at !== shots[i].at).map((s) => s.t),
+    /** The same scene with some of its description changed: an object, or (spec) → object. */
+    vary: (change) => scene({ ...spec, ...(typeof change === "function" ? change(spec) : change) }),
+    place: (t) => setAt(time.warp(t))?.id,
     ...(spec.transitionIn && { transitionIn: spec.transitionIn }),
     ...(spec.transitionOut && { transitionOut: spec.transitionOut }),
     ...(spec.irisAt && { irisAt: spec.irisAt }),
@@ -249,6 +282,8 @@ export function scene(spec) {
     ...(spec.lapse && { lapse: spec.lapse }),
     // [[from, to, why]]: sudden changes that are the joke, not a glitch (motion and prop checks).
     ...(spec.intended && { intended: spec.intended }),
+    // Where a sound made by `name` at picture time t comes from, for recordings added later.
+    source: (name, t) => source(name, time.warp(t)),
     music: spec.music,
     ambience: spec.ambience,
     // What the soundtrack needs at scene time t: the ground underfoot and the space heard.
@@ -332,7 +367,7 @@ export function scene(spec) {
       if (!between) spec.middle?.(api);
       spec.over?.(api);
       // Dust ages in picture time: it keeps drifting through an impact hold.
-      for (const e of effects) drawFx(c, e.kind, e.x, e.y, picture - time.unwarp(e.at), e.direction);
+      for (const e of effects) { const { x, y } = portrait ? e.tall : e; drawFx(c, e.kind, x, y, picture - time.unwarp(e.at), e.direction); }
       g.soft(blur.front ?? 0, (p) => set.front(p, t + (spec.clock ?? 0), state));
       weather?.front?.(c, t, g.air, sun);
       spec.hud?.(api);

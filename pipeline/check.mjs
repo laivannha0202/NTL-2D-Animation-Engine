@@ -4,7 +4,7 @@ import { ROOT, config } from "./env.mjs";
 import { loadEpisode } from "./episode.mjs";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { RATE, STEMS, cueSheet } from "./audio.mjs";
+import { RATE, STEMS, cueSheet, cueTuning } from "./audio.mjs";
 import { measureScene } from "./motion-check.mjs";
 import { issue, bySeverity } from "./issues.mjs";
 import { cameraFor, transitionOf } from "../src/engine/stage.js";
@@ -89,15 +89,36 @@ function propIssues(entry, base, size, cues) {
         const other = known.get(c.with), [ax, ay] = p.point(c.own, c.t, portrait), [bx, by] = other.point(c.other, c.t, portrait), gap = Math.hypot(ax - bx, ay - by);
         if (gap > 5) add(f, { category: "contact-gap", severity: "HIGH", actual: `${round(gap)} px between ${p.id} and ${c.with}`, expected: "touching on the frame it is heard" });
       }
-      if (c.sound) {
-        const at = entry.start / fps + c.t, near = cues.filter((q) => q.scene === entry.name && q.sound === c.sound).sort((a, b) => Math.abs(a.time - at) - Math.abs(b.time - at))[0], off = near ? near.time - at : Infinity;
-        if (Math.abs(off) > 1 / fps + 1e-6) add(f, { category: "contact-sound", severity: "HIGH", actual: near ? `"${c.sound}" is ${round(off * fps, 1)} frames away` : `no "${c.sound}" is heard`, expected: "within one frame of the contact", ...(near && Math.abs(off) <= 4 / fps && { auto: { kind: "cue", key: `${c.sound}@${Math.round((near.time - entry.start / fps) * 1000) / 1000}`, shift: -off } }) });
-        const { inside } = seesAt(cameraFor(scene, c.t, size.width, size.height), size, s.x, s.y - 20);
-        if (!inside && c.kind !== "grab") add(f, { category: "contact-offscreen", severity: c.away ? "INFO" : size.height > size.width ? "LOW" : "MEDIUM", ...(c.away && { cause: c.away }), actual: `${c.kind} of ${p.id} is outside the picture`, expected: "in view, or silent" });
+      const heard = soundOf(entry, c, cues, fps);
+      if (!heard.cue && !p.guide) {
+        if (c.mute) add(f, { category: "contact-unheard", severity: "INFO", actual: `the ${c.kind} of ${p.id} is silent`, expected: `intended: ${c.mute}` });
+        else if (heard.expected) add(f, { category: "contact-sound", severity: "HIGH", actual: `no "${heard.expected}" is heard`, expected: "the sound declared for it" });
+        else if (NEEDS_SOUND.has(c.kind)) add(f, { category: "contact-unheard", severity: "MEDIUM", actual: `nothing is heard of the ${c.kind} of ${p.id}`, expected: "a sound of its own or of its `group`, or `mute: why`" });
+      }
+      if (heard.cue) {
+        const { cue, off } = heard, reach = 1 / fps;
+        const key = cue.id.slice(entry.name.length + 1), had = entry.cueShift?.[key]?.shift ?? entry.cueShift?.[key] ?? 0;
+        if (Math.abs(off) > reach + 1e-6) add(f, { category: "contact-sound", severity: "HIGH", actual: `"${cue.sound}" is ${round(off * fps, 1)} frames away`, expected: c.group ? `within one frame of a sound of "${c.group}"` : "within one frame of the contact", ...(Math.abs(off) <= 4 / fps && { auto: { kind: "cue", key, shift: had - off } }) });
+        // Where it is seen, worked out here from the prop and the camera alone.
+        const cam = cameraFor(scene, c.t, size.width, size.height), { u, inside } = seesAt(cam, size, s.x, s.y - 20), side = Math.max(-1, Math.min(1, (u - size.width / 2) / (size.width / 2))) * 0.45;
+        if (Math.abs(cue.pan - side) > (c.group ? 0.2 : 0.09) && !(scene.shake ?? []).some(([at]) => c.t >= at && c.t < at + 0.65)) add(f, { category: "contact-side", severity: "HIGH", actual: `heard at ${round(cue.pan, 2)}, seen at ${round(side, 2)}`, expected: "the side the picture shows it on", fix: "place the sound with `on: \"<prop>\"`" });
+        if (!inside && c.kind !== "grab") add(f, { category: "contact-offscreen", severity: c.away ? "INFO" : size.height > size.width ? "LOW" : "MEDIUM", ...(c.away && { cause: c.away }), actual: `${c.kind} of ${p.id} is outside the picture`, expected: "in view, or silent", auto: { kind: "camera", portrait, need: outside(cam, size, s.x, s.y - 20) } });
       }
     }
   }
   return out;
+}
+
+// How far (world px) a point is past each side of the picture.
+const outside = (cam, size, x, y) => { const { u, v } = seesAt(cam, size, x, y); return { left: Math.max(0, -u) / cam.scale, right: Math.max(0, u - size.width) / cam.scale, up: Math.max(0, -v) / cam.scale, down: Math.max(0, v - size.height) / cam.scale }; };
+
+// Contacts that are heard in life; a hand closing on something may well be silent.
+export const NEEDS_SOUND = new Set(["impact", "touch", "place"]);
+/** The cue that is the sound of contact `c`: { cue, off (seconds it is late), expected }. */
+export function soundOf(entry, c, cues, fps) {
+  const at = entry.start / fps + c.t, name = c.sound ? c.id : c.group;
+  const cue = cues.filter((q) => q.scene === entry.name && q.contacts?.includes(name)).sort((a, b) => Math.abs(a.time - at) - Math.abs(b.time - at))[0];
+  return { cue, off: cue && cue.time - at, expected: c.sound ?? c.group };
 }
 
 // Things marked `solid` that go into each other. Different rows of the floor never meet.
@@ -139,7 +160,7 @@ function sightIssues(entry, base, size) {
   const profile = portrait ? "portrait" : "landscape", every = Math.max(1, Math.round(fps / 15)), runs = new Map();
   const note = (key, bad, t, more) => {
     const run = runs.get(key) ?? { seconds: 0, t, worst: 0, more };
-    if (bad > 0) { run.seconds += every / fps; if (bad > run.worst) Object.assign(run, { worst: bad, at: t }); }
+    if (bad > 0) { run.seconds += every / fps; if (bad > run.worst) Object.assign(run, { worst: bad, at: t, more }); }
     runs.set(key, run);
   };
   for (let f = 0; f < frames; f += every) {
@@ -149,7 +170,8 @@ function sightIssues(entry, base, size) {
       if (!see.has(id)) return;
       const head = headOf(s), front = order.slice(i + 1).flatMap((o) => [headOf(o.s), trunkOf(o.s)]), covered = hidden(head, front), shown = inside(head, { left, top, right, bottom });
       note(`${shot}|${id}|hidden`, covered > 0.45 ? covered : 0, t, { character: id, category: "face-hidden", actual: (v) => `${round(v * 100)}% of the face is behind somebody`, expected: "the face of who the shot is about", fix: "move one of them, or change who is in front" });
-      note(`${shot}|${id}|cut`, shown < 0.5 ? 1 - shown : 0, t, { character: id, category: "face-cut", actual: (v) => `${round(v * 100)}% of the face is outside the picture`, expected: "the whole face", fix: "raise or widen the shot" });
+      const need = { left: Math.max(0, left - head.x + head.rx), right: Math.max(0, head.x + head.rx - right), up: Math.max(0, top - head.y + head.ry), down: Math.max(0, head.y + head.ry - bottom) };
+      note(`${shot}|${id}|cut`, shown < 0.5 ? 1 - shown : 0, t, { character: id, category: "face-cut", auto: { kind: "camera", portrait, need }, actual: (v) => `${round(v * 100)}% of the face is outside the picture`, expected: "the whole face", fix: "raise or widen the shot" });
     });
     for (const p of scene.props ?? []) if (p.important) {
       const [x, y, w, h] = p.box(t, portrait), row = p.row(t), covered = hidden({ x, y, rx: w / 2, ry: h / 2 }, order.filter((o) => o.z > row).flatMap((o) => [headOf(o.s), trunkOf(o.s)]));
@@ -168,7 +190,8 @@ function seams(episode, base) {
   const out = [];
   for (let i = 1; i < episode.scenes.length; i++) {
     const a = episode.scenes[i - 1], b = episode.scenes[i], t = (a.frames - 1) / base.fps;
-    if (b.scene.lapse || b.scene.endcard || !a.scene.props || !b.scene.props) continue;
+    // Another place is another moment: nothing there has to be where it was here.
+    if (b.scene.lapse || b.scene.endcard || !a.scene.props || !b.scene.props || a.scene.place?.(t) !== b.scene.place?.(0)) continue;
     if (a.scene.sun && b.scene.sun && a.scene.sun.dx * b.scene.sun.dx < 0) out.push(issue({ ...base, scene: b.name, start: b.start, t: 0, category: "light-direction", severity: "MEDIUM", actual: "shadows change sides across the cut", expected: "one sun while time runs on", fix: "use the same `look`, or declare `lapse`" }));
     const next = new Map(b.scene.props.map((p) => [p.id, p]));
     const add = (o) => out.push(issue({ ...base, scene: b.name, start: b.start, t: 0, ...o }));
@@ -251,7 +274,7 @@ function audioIssues(episode, base, cues) {
   const last = {};
   for (const c of cues.filter((q) => q.file && !q.bed).sort((a, b) => a.time - b.time)) {
     const before = last[c.sound], apart = before?.x !== undefined && c.x !== undefined && Math.abs(before.x - c.x) > 180;
-    if (before?.file === c.file && c.time - before.time < 0.35) add(c, { category: "repeated-take", severity: apart ? "INFO" : "LOW", actual: `${c.file} twice in ${round(c.time - before.time, 2)} s`, expected: apart ? "intended: two bodies" : "another take of the sound" });
+    if (before?.file === c.file && Math.abs((c.rate ?? 1) / (before.rate ?? 1) - 1) < 0.02 && c.time - before.time < 0.35) add(c, { category: "repeated-take", severity: apart ? "INFO" : "LOW", auto: { kind: "cue", key: c.id.slice(c.scene.length + 1) }, actual: `${c.file} twice in ${round(c.time - before.time, 2)} s`, expected: apart ? "intended: two bodies" : "another take of the sound" });
     last[c.sound] = c;
   }
   if (cues.some((c) => c.stem === "music")) out.push(issue({ ...base, category: "stem", severity: "HIGH", actual: "a sound effect sits on the music stem", expected: "vocal, foley, sfx or ambience" }));
@@ -268,11 +291,12 @@ export function cueLedger(episode, fps, cues = cueSheet(episode, fps)) {
   const key = (scene, sound, sample) => `${scene}|${sound}|${sample}`;
   for (const c of cues) { const k = key(c.scene, c.sound, c.sample); left.set(k, [...(left.get(k) ?? []), c]); }
   let declared = 0;
-  for (const { name, scene, start, cueShift } of episode.scenes) {
+  for (const entry of episode.scenes) {
+    const { name, scene, start } = entry;
     const all = [...(scene.sfx ?? []).map(([t, sound, o = {}]) => [t, sound, o]), ...(scene.recordings ?? []).map(([t, file, o]) => [t, o.sound ?? file, o])];
     for (const [t, sound, o] of all) {
       declared++;
-      const shift = cueShift?.[`${sound}@${Math.round(t * 1000) / 1000}`] ?? 0, sample = Math.round(Math.max(0, start / fps + t + shift - (o.lead ?? 0)) * RATE), found = left.get(key(name, sound, sample))?.shift();
+      const { shift } = cueTuning(entry, sound, t), sample = Math.round(Math.max(0, start / fps + t + shift - (o.lead ?? 0)) * RATE), found = left.get(key(name, sound, sample))?.shift();
       if (!found) problems.push(`missing: ${name} ${sound} at ${round(t, 2)}s`);
       else if (!(found.gain > 0) || !Number.isFinite(found.gain)) problems.push(`silent: ${name} ${sound} at ${round(t, 2)}s`);
     }
@@ -286,8 +310,8 @@ export function cueLedger(episode, fps, cues = cueSheet(episode, fps)) {
 }
 
 /** All problems of an episode in one format that show without rendering it. */
-export async function inspect(id, { profile = "full", episode, mode, quality } = {}) {
-  episode ??= await loadEpisode(id, config.fps, { profile, mode, quality });
+export async function inspect(id, { profile = "full", episode, mode, quality, tuning } = {}) {
+  episode ??= await loadEpisode(id, config.fps, { profile, mode, quality, tuning });
   const size = config.profiles[profile];
   if (!size) throw new Error(`unknown profile "${profile}"`);
   const { fps } = episode, cues = cueSheet(episode, fps), issues = [];

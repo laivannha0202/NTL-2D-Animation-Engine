@@ -1,0 +1,9 @@
+mode=2.5d/balanced encoder=h264_qsv workers=4 frames=2037
+rendered s01-bong-bong 345f in 7.9s
+rendered s02-chong-sach 387f in 6.7s
+rendered s03-gau-bay 360f in 5.8s
+rendered s04-dung-mo 360f in 7.0s
+rendered s05-tach 435f in 7.1s
+rendered end 150f in 2.6s
+D:\Phim hoạt hình 2d\cache\baseline-wt\output\TAP-03-25D-PREVIEW.mp4
+6 scene(s) rendered in 53.2s (h264_qsv)

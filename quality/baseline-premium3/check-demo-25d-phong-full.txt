@@ -1,0 +1,24 @@
+[
+  {
+    "id": "df30bf1d10",
+    "episode": "demo-25d-phong",
+    "profile": null,
+    "scene": "s01",
+    "shot": 3,
+    "frame": 255,
+    "timestamp": 8.5,
+    "sceneTime": 8.5,
+    "character": null,
+    "prop": "bubble",
+    "category": "prop-teleport",
+    "severity": "INFO",
+    "actual": "77.8 px in one frame",
+    "expected": "intended: bong bóng nổ",
+    "evidence": null,
+    "rootCause": "two placements without a move between them",
+    "suggestedFix": "add a phase (`by`, `at`, `fall`) that carries it there",
+    "autoFix": null,
+    "fixStatus": "open",
+    "regression": null
+  }
+]

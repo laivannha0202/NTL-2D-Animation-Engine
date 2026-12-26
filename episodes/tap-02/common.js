@@ -123,10 +123,12 @@ export function spark(c, x, y, age) {
 
 // Where BRUNO's jug is while he hugs it: in front of the belly, whichever way he faces.
 // `out` 0..1 holds it away from him to have a look at the lid.
-export const hugged = (s, out = 0) => ({ x: s.x + Math.sin(s.yaw) * (96 + 70 * out), y: s.y - (s.pose.lift ?? 0) - 74 - 46 * out, front: Math.cos(s.yaw) > -0.15 });
+export const hugged = (s, out = 0) => ({ x: s.x + Math.sin(s.yaw) * (96 + 70 * out) * s.scale, y: s.y - ((s.pose.lift ?? 0) + 74 + 46 * out) * s.scale, front: Math.cos(s.yaw) > -0.15 });
 
 // Acts. A constant or time-driven pose fragment; the director eases it in and out.
 export const pose = (make) => (ch, t) => make(t);
+/** The same, to the letter from the first frame to the last: for heights that keys already ease. */
+export const exact = (make) => Object.assign(pose(make), { timing: { rise: 0.01, fall: 0.01, overshoot: 0 } });
 const strain = (t, rate = 31) => Math.sin(t * rate);
 // TORO: both hands on the lid, with the wrench, and holding the jug by its sides.
 export const gripLid = pose((t) => ({ hands: [[-14 + 5 * strain(t, 9), -150, 88], [34 + 5 * strain(t, 9), -146, 84]], lean: 0.04, tilt: 0.03 * strain(t) }));
@@ -140,6 +142,8 @@ export const inspect = pose((t) => ({ hands: [[-62, -138, 132], [6, -138, 140]],
 export const sit = pose((t) => ({ feet: [[-52, -20, 90], [52, -20, 90]], lift: -58, lean: -0.1, hands: [[-104, -64, 40], [104, -64, 40]], sy: 1 + 0.015 * Math.sin(t * 2.2) }));
 // TORO thrown back on his heels, inside his small range.
 export const recoil = pose(() => ({ lean: -0.03, tilt: -0.06, hands: [[-84, -92, 40], [84, -92, 40]] }));
+// Whole body into it: weight on the back foot, then hips and shoulders go round after the paws.
+export const drive = (power) => pose((t) => ({ roll: 0.035 * power(t) * Math.sin(t * 6.5), headYaw: 0.12 * power(t) * Math.sin(t * 6.5 - 0.6), crouch: 0.45 * power(t) }));
 export const slump = pose((t) => ({ tilt: 0.12, sy: 0.96 + 0.015 * Math.sin(t * 2.4) }));
 
 // Three pulls and the last, longest one: 0..1 effort at t.
@@ -155,6 +159,7 @@ export const recorded = recorder({
     n_step: ["step", 0.75], n_step_soft: ["step", 0.4], n_thud: ["fall", 0.7], n_cloth: ["cloth", 0.35], n_whoosh: ["swish", 0.6], n_takeoff: ["wings", 0.3],
   },
   beds: { s01: ["kitchen1", 0.26], s02: ["kitchen2", 0.26], s03: ["kitchen3", 0.403], s04: ["kitchen4", 0.268], s05: ["kitchen5", 0.348] },
+  skip: { whirl1: 0.15 },
   // Length of every clip in seconds.
   seconds: {step1: 0.314, step2: 0.259, step3: 0.278, step4: 0.266, step5: 0.277, step6: 0.289, strain1: 0.744, strain2: 0.674, strain3: 0.631, strain4: 0.896, crack1: 0.526, crack2: 0.675, crack3: 0.515, click1: 0.363, click2: 0.351, click3: 0.361, snap1: 0.345, tap1: 0.172, tap2: 0.222, tap3: 0.155, jug1: 0.287, jug2: 0.418, jug3: 0.298, fridge1: 0.552, rattle1: 0.733, rattle2: 0.605, pop1: 0.254, pour1: 1.4, pour2: 1.399, clink1: 0.474, clink2: 0.459, cup1: 0.306, cup2: 0.341, wings1: 1.053, wings2: 0.982, fall1: 0.773, fall2: 0.574, cloth1: 0.558, cloth2: 0.448, swish1: 0.47, swish2: 0.44, swish3: 0.44, whirl1: 2.1},
 });

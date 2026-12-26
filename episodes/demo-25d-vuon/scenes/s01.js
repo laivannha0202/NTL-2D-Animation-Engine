@@ -48,8 +48,8 @@ export default scene({
       { t: AT.take, reach: 0.55, by: "koko", hold: K.inWings(-84), over: 0.5, sound: "n_cloth", opts: { gain: 0.35 } },
       { t: AT.done, by: "koko", hold: K.inWings(-60, () => 14), over: 0.5 },
     ]),
-    leafA: leafProp([{ t: 0, at: lying(LEAVES[0], 0) }, { t: AT.gust, fall: [1650, 915, 9], arc: 420, over: 2.1 }]),
-    leafB: leafProp([{ t: 0, at: lying(LEAVES[1], 1) }, { t: AT.gust + 0.05, fall: [1480, 934, -7], arc: 300, over: 1.8 }]),
+    leafA: leafProp([{ t: 0, at: lying(LEAVES[0], 0) }, { t: AT.gust, fall: [1650, 915, 9], arc: 420, over: 2.1, mute: "lá rơi trên cỏ" }]),
+    leafB: leafProp([{ t: 0, at: lying(LEAVES[1], 1) }, { t: AT.gust + 0.05, fall: [1480, 934, -7], arc: 300, over: 1.8, mute: "lá rơi trên cỏ" }]),
     // This one goes up, turns round and settles on his head.
     last: leafProp([{ t: 0, at: lying(LEAVES[2], 2) }, { t: AT.gust + 0.1, by: "koko", hands: [], over: AT.land - AT.gust - 0.1, arc: 250, hold: (s) => { const h = headOf(s); return [h.x + 6, h.y - h.ry - 6, -0.25]; } }], { z: 960, arms: false }),
   },

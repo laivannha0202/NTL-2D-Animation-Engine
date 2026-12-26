@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-26: chiều sâu, âm thanh theo khung, học từ lần sửa (nhánh `nang-cap-premium-3`)
+
+### Thêm
+- Ba tập: nhân vật vào từ xa, vòng quanh đồ vật; tiếng đi theo người và vật ở cả hai khổ.
+- `sfx` có `on`; đạo cụ có `group`, `mute`; bản thu có `skip`.
+- `check` và QA đối chiếu từng va chạm với tiếng của nó.
+- Lệnh `produce:all`, `improve:all`, `quality:report`, `learn`, `learn:evaluate`, `learn:status`, `learn:rollback`, `feedback`; `improve --dry`, `--suggest`; script `scripts/produce-all.ps1`.
+
+### Đổi
+- Chuyển cảnh `leaves` ở 2.5D: lá lớn hơn, nhoè theo gió, trôi qua lần cắt.
+- `improve` chỉ giữ bản sửa khi cả hai khổ cùng đạt; bị ngắt thì lần sau tự trả bản tốt.
+- Tiếp đất êm hơn; bóng mềm dần khi nhân vật rời đất.
+
+### Sửa
+- Preview tập 1 không còn trượt QA ở cảnh lá.
+- Nhiều lệnh chạy cùng lúc không còn xoá file tạm của nhau; WAV hai khổ không còn ghi đè.
+- Bảng storyboard cuối đúng chế độ hình của tập.
+
 ## 2026-12-26: chế độ 2.5D (nhánh `feature/premium-2-5d-engine`)
 
 ### Thêm

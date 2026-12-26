@@ -16,13 +16,18 @@
 //     ],                                                    rolls to rest (physics.js letGo)
 //     helpers: [{ by, hands, on, off, grips }],           a second pair of hands on it
 //     touch: [{ t, with: "other", own: "rim", other: "rim", sound }],   two props meeting
-//     hits: [{ t, sound, opts }],                         contacts of a prop moved by a function
+//     hits: [{ t, sound, opts, group }],                  contacts of a prop moved by a function
 //     capacity,                                           how much a full one holds, for pouring
 //   } }
 //
 // On the receding floor a phase says `ground: [X, Z, rot]` instead of `at`: X across, Z px behind
 // the stage line; the prop is as large there as a character would be. `keep: true` with `by`
 // carries it exactly as it lay when the hand closed on it, turning with the body.
+//
+// Every contact has a name, `<prop>/<kind>@<ms>`, which its sound carries. Several contacts may
+// be heard as one event: they share a `group`, and the sounds made for it say `contact: "<group>"`.
+// `mute: "why"` on a phase or hit: it is meant to be silent. Any other impact, touch or put-down
+// that nothing is heard of is reported.
 //
 // `away: "why"` on a phase: it is meant to end outside the picture. `guide: true` marks a prop
 // that is only something to hold on to, drawn elsewhere: it need not go on after a cut.
@@ -185,10 +190,10 @@ function build(id, spec, { free }) {
   }
 
   const contacts = [
-    ...path.flatMap((p, i) => (p.fling ? flight(p, i).impacts.filter((hit) => hit.speed > 220).map((hit, n) => ({ t: p.t + hit.t, kind: "impact", sound: p.sound, opts: { ...p.opts, gain: (p.opts?.gain ?? 1) * clamp(hit.speed / 1100, 0.15, 1) * (n ? 0.7 : 1) } })) : i === 0 ? [] : [{ t: p.by ? p.t : p.t + p.over, kind: p.by ? (p.passed ? "transfer" : "grab") : p.fall ? "impact" : "place", who: p.by, sound: p.sound, opts: p.opts, ...(p.away && { away: p.away }) }])),
+    ...path.flatMap((p, i) => (p.fling ? flight(p, i).impacts.filter((hit) => hit.speed > 220).map((hit, n) => ({ t: p.t + hit.t, kind: "impact", sound: p.sound, opts: { ...p.opts, gain: (p.opts?.gain ?? 1) * clamp(hit.speed / 1100, 0.15, 1) * (n ? 0.7 : 1) } })) : i === 0 ? [] : [{ t: p.by ? p.t : p.t + p.over, kind: p.by ? (p.passed ? "transfer" : "grab") : p.fall ? "impact" : "place", who: p.by, sound: p.sound, opts: p.opts, ...(p.away && { away: p.away }), ...(p.group && { group: p.group }), ...(p.mute && { mute: p.mute }) }])),
     ...(spec.touch ?? []).map((c) => ({ kind: "touch", ...c })),
     ...(spec.hits ?? []).map((c) => ({ kind: "impact", ...c })),
-  ].filter((c) => c.kind !== "grab" || c.sound || c.t > 0).sort((a, b) => a.t - b.t);
+  ].filter((c) => c.kind !== "grab" || c.sound || c.t > 0).sort((a, b) => a.t - b.t).map((c) => ({ ...c, id: `${id}/${c.kind}@${Math.round(c.t * 1000)}` }));
 
   // Where eyes look while the holder's own pose is still being worked out.
   function rough(t, homeOf) {

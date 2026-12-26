@@ -43,7 +43,7 @@
     "start": 3,
     "end": 6.5,
     "duration": 3.5,
-    "action": "Mimi rón rén đi vào, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
+    "action": "Mimi rón rén từ cửa cuối phòng đi tới, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
     "camera": {
       "from": {
         "x": 900,
@@ -83,7 +83,7 @@
     "start": 6.5,
     "end": 11.5,
     "duration": 5,
-    "action": "Zipp lao vào kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
+    "action": "Zipp từ cửa cuối phòng lao tới, kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
     "camera": {
       "from": {
         "x": 1080,
@@ -126,7 +126,7 @@
     "start": 11.5,
     "end": 15,
     "duration": 3.5,
-    "action": "Pipo bay vào đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
+    "action": "Pipo từ cuối phòng bay tới đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
     "camera": {
       "from": {
         "x": 1200,
@@ -371,7 +371,7 @@
     "start": 29.4,
     "end": 36.4,
     "duration": 7,
-    "action": "Bruno trôi ngang phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu về ghế như dắt bóng bay.",
+    "action": "Bruno trôi ngang và lùi sâu vào phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu vòng sau đống sách rồi ra trước, về ghế như dắt bóng bay.",
     "camera": {
       "from": {
         "x": 900,
@@ -415,7 +415,7 @@
     "start": 36.4,
     "end": 39.4,
     "duration": 3,
-    "action": "Pipo mê đồ lấp lánh: mắt sáng lên, bay tới sát bong bóng.",
+    "action": "Pipo ở góc xa mê đồ lấp lánh: mắt sáng lên, bay từ xa tới sát bong bóng.",
     "camera": {
       "from": {
         "x": 860,

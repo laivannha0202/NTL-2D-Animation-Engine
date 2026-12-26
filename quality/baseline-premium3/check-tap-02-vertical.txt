@@ -1,0 +1,24 @@
+[
+  {
+    "id": "281be825af",
+    "episode": "tap-02",
+    "profile": null,
+    "scene": "s02-con-quay",
+    "shot": null,
+    "frame": 704,
+    "timestamp": 23.467,
+    "sceneTime": 10.466666666666667,
+    "character": "pipo",
+    "prop": null,
+    "category": "shape-pop",
+    "severity": "INFO",
+    "actual": "0.36 in one frame",
+    "expected": "intended: squash on landing",
+    "evidence": null,
+    "rootCause": null,
+    "suggestedFix": "give the act more time, or list the moment in `intended`",
+    "autoFix": null,
+    "fixStatus": "open",
+    "regression": null
+  }
+]

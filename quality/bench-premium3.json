@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-26T12:41:57.178Z",
+  "scene": "s01-quet",
+  "frames": 150,
+  "encoder": "h264_qsv",
+  "encoders": [
+    {
+      "encoder": "h264_qsv",
+      "ok": true,
+      "fps": 71.8,
+      "seconds": 2.09,
+      "cpuPercent": 47,
+      "ramMB": 279,
+      "sizeMB": 2.27,
+      "ssim": 0.992742,
+      "vmaf": 96.957518
+    },
+    {
+      "encoder": "h264_nvenc",
+      "ok": false,
+      "reason": "Driver does not support the required nvenc API version. Required: 13.1 Found: 13.0\r; The minimum required Nvidia driver for nvenc is 610.00 or newer\r; [enc:h264_nvenc @ 00000264d40c7a80] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.\r"
+    },
+    {
+      "encoder": "libx264",
+      "ok": true,
+      "fps": 39.8,
+      "seconds": 3.77,
+      "cpuPercent": 93,
+      "ramMB": 939,
+      "sizeMB": 2.47,
+      "ssim": 0.994731,
+      "vmaf": 97.484717
+    }
+  ],
+  "workers": [
+    {
+      "workers": 1,
+      "seconds": 74.5,
+      "fps": 5.6,
+      "cpuPercent": 33,
+      "ramMB": 855
+    },
+    {
+      "workers": 2,
+      "seconds": 46.4,
+      "fps": 9.1,
+      "cpuPercent": 45,
+      "ramMB": 1592
+    },
+    {
+      "workers": 3,
+      "seconds": 35.2,
+      "fps": 11.9,
+      "cpuPercent": 55,
+      "ramMB": 1536
+    },
+    {
+      "workers": 4,
+      "seconds": 30.4,
+      "fps": 13.8,
+      "cpuPercent": 63,
+      "ramMB": 1899
+    },
+    {
+      "workers": 6,
+      "seconds": 26.2,
+      "fps": 16,
+      "cpuPercent": 76,
+      "ramMB": 2648
+    },
+    {
+      "workers": 8,
+      "seconds": 29.5,
+      "fps": 14.2,
+      "cpuPercent": 92,
+      "ramMB": 4140
+    }
+  ],
+  "recommendedWorkers": 6
+}

@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, s
 import { once } from "node:events";
 import { join } from "node:path";
 import os from "node:os";
-import { ENCODERS, ROOT, config, tools, run, lowPriority, encoderArgs, encoderWorks, pickEncoder } from "./env.mjs";
+import { ENCODERS, ROOT, config, isAlive, tools, run, lowPriority, encoderArgs, encoderWorks, pickEncoder } from "./env.mjs";
 import { loadEpisode, sourceHash, outputName } from "./episode.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { mix, writeWav, cueSheet } from "./audio.mjs";
@@ -15,13 +15,14 @@ import { master } from "./master.mjs";
 
 export class EncoderError extends Error {}
 
+// Each worker is Chrome (~1 GB); half of what is free stays with the user.
+export const workersFor = (freeGB) => Math.max(1, Math.floor(freeGB / 2));
 export function defaultWorkers() {
   if (config.workers !== "auto") return config.workers;
   const bench = join(ROOT, "cache", "bench.json");
   const measured = existsSync(bench) ? JSON.parse(readFileSync(bench, "utf8")).recommendedWorkers : 4;
-  // Each worker is Chrome + FFmpeg (~1 GB); leave two logical CPUs and most RAM to the user.
-  const byMemory = Math.floor(os.freemem() / 2 ** 30 / 2);
-  return Math.max(1, Math.min(measured, config.maxWorkers, os.availableParallelism() - 2, byMemory));
+  // Two logical CPUs are left to the user.
+  return Math.max(1, Math.min(measured, config.maxWorkers, os.availableParallelism() - 2, workersFor(os.freemem() / 2 ** 30)));
 }
 
 const seconds = (ms) => new Promise((ok) => setTimeout(ok, ms * 1000).unref());
@@ -144,14 +145,13 @@ export function cachedSegment(file) {
   return readFileSync(sealOf(file), "utf8").trim() === seal(file);
 }
 
-const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (error) { return error.code === "EPERM"; } };
 // Partial files of a run that no longer exists.
 export function sweepPartials(dir) {
   if (!existsSync(dir)) return 0;
   const stale = readdirSync(dir).filter((f) => {
     if (!f.includes(".partial.")) return false;
     const owner = Number(f.match(/\.(\d+)\.partial\./)?.[1]);
-    return !(owner && owner !== process.pid && alive(owner));
+    return !(owner && owner !== process.pid && isAlive(owner));
   });
   for (const f of stale) rmSync(join(dir, f), { force: true });
   return stale.length;
@@ -192,20 +192,28 @@ export function segmentJobs(episode, profile, encoder, fps) {
   });
 }
 
-async function renderJobs(jobs, size, fps, encoder, workers, fast, log) {
+async function renderJobs(jobs, size, fps, encoder, workers, fast, log, stats) {
   const queue = jobs.filter((j) => !cachedSegment(j.file));
   for (const j of jobs) if (!queue.includes(j)) log(`cached   ${j.name}`);
+  stats.cached = jobs.length - queue.length;
   if (!queue.length) return 0;
   const slots = Array.from({ length: workers }, () => renderSlot());
+  const watch = setInterval(() => { stats.minFreeGB = Math.min(stats.minFreeGB, os.freemem() / 2 ** 30); }, 500);
   try {
     for (const job of queue) {
+      // Short of memory: fewer workers, never a poorer picture. Open browsers already count.
+      const fit = workersFor(os.freemem() / 2 ** 30 + 2 * slots.length);
+      if (fit < slots.length) { log(`memory is short: ${fit} worker(s) from here`); await Promise.all(slots.splice(fit).map((slot) => slot.close())); }
       const t0 = performance.now();
       const show = process.stderr.isTTY && ((n, of) => n % 15 === 0 && process.stderr.write(`\r${job.name} ${n}/${of}  `));
       await renderSegment(slots, job, size, fps, encoder, fast, show || undefined);
       if (show) process.stderr.write("\r");
-      log(`rendered ${job.name} ${job.frames}f in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+      const took = (performance.now() - t0) / 1000;
+      stats.segments.push({ name: job.name, frames: job.frames, seconds: Math.round(took * 10) / 10, workers: slots.length });
+      log(`rendered ${job.name} ${job.frames}f in ${took.toFixed(1)}s`);
     }
   } finally {
+    clearInterval(watch);
     await Promise.all(slots.map((slot) => slot.close()));
   }
   return queue.length;
@@ -215,7 +223,7 @@ export async function mux(episode, jobs, profile, fps) {
   const out = join(ROOT, "output");
   mkdirSync(out, { recursive: true });
   const base = join(out, outputName(episode, profile));
-  const wav = `${base}.wav`, aac = `${base}.${process.pid}.partial.m4a`, list = join(jobs[0].dir, "concat.txt"), file = `${base}.mp4`, partial = `${base}.${process.pid}.partial.mp4`;
+  const wav = `${base}.wav`, aac = `${base}.${process.pid}.partial.m4a`, list = join(jobs[0].dir, `concat.${process.pid}.partial.txt`), file = `${base}.mp4`, partial = `${base}.${process.pid}.partial.mp4`;
   try {
     writeWav(wav, mix(episode, fps));
     writeFileSync(`${base}.cues.json`, JSON.stringify(cueSheet(episode, fps), null, 2));
@@ -229,7 +237,7 @@ export async function mux(episode, jobs, profile, fps) {
     // The old film stays in place until the new one is whole.
     renameSync(partial, file);
   } finally {
-    for (const f of [aac, partial]) rmSync(f, { force: true });
+    for (const f of [aac, partial, list]) rmSync(f, { force: true });
   }
   return file;
 }
@@ -247,13 +255,13 @@ export async function render(id, { profile = "full", encoder, workers, mode, qua
   const fast = profile === "preview";
   let chosen = pickEncoder(encoder ?? config.encoder);
   const n = workers ?? defaultWorkers();
-  const failed = [];
+  const failed = [], stats = { segments: [], cached: 0, minFreeGB: os.freemem() / 2 ** 30 }, cpu0 = os.cpus();
   const attempt = async () => {
     const jobs = segmentJobs(episode, profile, chosen, fps);
     mkdirSync(jobs[0].dir, { recursive: true });
     sweepPartials(jobs[0].dir);
     log(`mode=${episode.mode}${episode.render ? `/${episode.render.quality}` : ""} encoder=${chosen} workers=${n} frames=${episode.frames}`);
-    const rendered = await renderJobs(jobs, config.profiles[profile], fps, chosen, n, fast, log);
+    const rendered = await renderJobs(jobs, config.profiles[profile], fps, chosen, n, fast, log, stats);
     return { jobs, rendered };
   };
   const t0 = performance.now();
@@ -269,6 +277,10 @@ export async function render(id, { profile = "full", encoder, workers, mode, qua
       chosen = next;
     }
   }
-  const file = await mux(episode, result.jobs, profile, fps);
-  return { file, episode, encoder: chosen, workers: n, rendered: result.rendered, seconds: (performance.now() - t0) / 1000 };
+  const drawn = (performance.now() - t0) / 1000, file = await mux(episode, result.jobs, profile, fps), seconds = (performance.now() - t0) / 1000;
+  const sum = (list, pick) => list.reduce((all, c) => all + pick(c.times), 0), every = (times) => Object.values(times).reduce((a, b) => a + b, 0), cpu1 = os.cpus(), busy = 1 - (sum(cpu1, (x) => x.idle) - sum(cpu0, (x) => x.idle)) / Math.max(1, sum(cpu1, every) - sum(cpu0, every));
+  const summary = { episode: id, profile, mode: episode.mode, quality: episode.render?.quality ?? null, encoder: chosen, workers: n, frames: episode.frames, seconds: Math.round(seconds * 10) / 10, pictureSeconds: Math.round(drawn * 10) / 10, soundSeconds: Math.round((seconds - drawn) * 10) / 10, cpuPercent: Math.round(busy * 100), minFreeGB: Math.round(stats.minFreeGB * 10) / 10, cached: stats.cached, segments: stats.segments };
+  // A run that found everything in the cache says nothing about the cost of the film.
+  if (stats.segments.length) writeFileSync(file.replace(/\.mp4$/, ".render.json"), `${JSON.stringify(summary, null, 2)}\n`);
+  return { file, episode, encoder: chosen, workers: n, rendered: result.rendered, seconds, stats: summary };
 }

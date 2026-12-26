@@ -17,7 +17,6 @@ const quiet = () => {};
 const cleanup = () => {
   rmSync(dir, { recursive: true, force: true });
   rmSync(join(ROOT, "cache", "segments", ID), { recursive: true, force: true });
-  rmSync(join(ROOT, "cache", "qa"), { recursive: true, force: true });
   for (const f of readdirSync(join(ROOT, "output"))) if (f.startsWith(ID)) rmSync(join(ROOT, "output", f));
 };
 before(() => {

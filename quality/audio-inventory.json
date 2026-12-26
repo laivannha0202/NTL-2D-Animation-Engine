@@ -5,7 +5,7 @@
   "broken": 0,
   "clipped": 0,
   "duplicates": 0,
-  "unused": 137,
+  "unused": 103,
   "notAt48k": 0,
   "staleLicences": 0,
   "longSilentHead": 4
@@ -27,8 +27,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom1-r.flac",
@@ -46,8 +50,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom1.flac",
@@ -88,8 +96,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom2-r.flac",
@@ -107,8 +119,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom2.flac",
@@ -149,8 +165,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom3-r.flac",
@@ -168,8 +188,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom3.flac",
@@ -210,8 +234,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom4-r.flac",
@@ -229,8 +257,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom4.flac",
@@ -271,8 +303,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom5-r.flac",
@@ -290,8 +326,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/broom5.flac",
@@ -480,7 +520,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 0,
    "stems": [
     "foley"
    ],
@@ -503,9 +543,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/brush3-l.flac",
@@ -713,7 +757,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 2,
    "stems": [
     "foley"
    ],
@@ -759,7 +803,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
+   "uses": 1,
    "stems": [
     "foley"
    ],
@@ -783,8 +827,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "vocal"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/cross1-r.flac",
@@ -862,9 +910,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/door1.flac",
@@ -881,13 +933,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
-   "stems": [
-    "foley"
-   ],
-   "episodes": [
-    "tap-01"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-01/door2-l.flac",
@@ -923,9 +971,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/door2.flac",
@@ -942,13 +994,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
-   "stems": [
-    "foley"
-   ],
-   "episodes": [
-    "tap-01"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-01/drop1-l.flac",
@@ -965,7 +1013,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 2,
    "stems": [
     "foley"
    ],
@@ -988,13 +1036,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
-   "stems": [
-    "foley"
-   ],
-   "episodes": [
-    "tap-01"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-01/drop1.flac",
@@ -1202,7 +1246,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 2,
    "stems": [
     "vocal"
    ],
@@ -1244,7 +1288,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
+   "uses": 1,
    "stems": [
     "vocal"
    ],
@@ -1344,8 +1388,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "sfx"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/gust1.flac",
@@ -1408,7 +1456,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 2,
    "stems": [
     "foley"
    ],
@@ -1431,7 +1479,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 4,
+   "uses": 3,
    "stems": [
     "foley"
    ],
@@ -1478,8 +1526,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/leaves2.flac",
@@ -1542,9 +1594,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/leaves3.flac",
@@ -1561,7 +1617,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
+   "uses": 1,
    "stems": [
     "foley"
    ],
@@ -1584,9 +1640,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 2,
+   "stems": [
+    "vocal"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/mutter1-r.flac",
@@ -1622,7 +1682,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 3,
+   "uses": 1,
    "stems": [
     "vocal"
    ],
@@ -1645,9 +1705,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 3,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/pail1-r.flac",
@@ -1665,8 +1729,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/pail1.flac",
@@ -1683,7 +1751,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 4,
+   "uses": 1,
    "stems": [
     "foley"
    ],
@@ -1706,9 +1774,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 2,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/pail2-r.flac",
@@ -1744,7 +1816,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
+   "uses": 1,
    "stems": [
     "foley"
    ],
@@ -1885,9 +1957,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "sfx"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/pop1-r.flac",
@@ -1923,7 +1999,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
+   "uses": 1,
    "stems": [
     "sfx"
    ],
@@ -1965,7 +2041,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 2,
    "stems": [
     "foley"
    ],
@@ -1988,13 +2064,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
-   "stems": [
-    "foley"
-   ],
-   "episodes": [
-    "tap-01"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-01/quack1-l.flac",
@@ -2011,9 +2083,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 2,
+   "stems": [
+    "vocal"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/quack1-r.flac",
@@ -2049,13 +2125,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
-   "stems": [
-    "vocal"
-   ],
-   "episodes": [
-    "tap-01"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-01/quack2-l.flac",
@@ -2152,7 +2224,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 3,
    "stems": [
     "foley"
    ],
@@ -2175,13 +2247,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
-   "stems": [
-    "foley"
-   ],
-   "episodes": [
-    "tap-01"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-01/soil2-l.flac",
@@ -2343,7 +2411,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 9,
+   "uses": 10,
    "stems": [
     "foley"
    ],
@@ -2389,7 +2457,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 12,
+   "uses": 11,
    "stems": [
     "foley"
    ],
@@ -2412,7 +2480,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 5,
+   "uses": 9,
    "stems": [
     "foley"
    ],
@@ -2435,7 +2503,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 5,
+   "uses": 4,
    "stems": [
     "foley"
    ],
@@ -2550,7 +2618,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 6,
+   "uses": 9,
    "stems": [
     "foley"
    ],
@@ -2573,7 +2641,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 10,
+   "uses": 8,
    "stems": [
     "foley"
    ],
@@ -2619,7 +2687,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 6,
+   "uses": 7,
    "stems": [
     "foley"
    ],
@@ -2665,7 +2733,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 6,
+   "uses": 7,
    "stems": [
     "foley"
    ],
@@ -2711,7 +2779,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 4,
+   "uses": 6,
    "stems": [
     "foley"
    ],
@@ -2734,7 +2802,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 3,
    "stems": [
     "sfx"
    ],
@@ -2757,9 +2825,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 5,
+   "stems": [
+    "sfx"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/swish1.flac",
@@ -2776,7 +2848,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 10,
+   "uses": 3,
    "stems": [
     "sfx"
    ],
@@ -2818,9 +2890,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 3,
+   "stems": [
+    "sfx"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/swish2.flac",
@@ -2837,7 +2913,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 8,
+   "uses": 5,
    "stems": [
     "sfx"
    ],
@@ -2860,7 +2936,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
+   "uses": 2,
    "stems": [
     "sfx"
    ],
@@ -2883,9 +2959,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 4,
+   "stems": [
+    "sfx"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/swish3.flac",
@@ -2902,7 +2982,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 6,
+   "uses": 2,
    "stems": [
     "sfx"
    ],
@@ -2971,7 +3051,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 6,
+   "uses": 5,
    "stems": [
     "foley"
    ],
@@ -3014,8 +3094,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "sfx"
+   ],
+   "episodes": [
+    "tap-01"
+   ]
   },
   {
    "file": "recordings/tap-01/whirl1.flac",
@@ -3136,8 +3220,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/click1.flac",
@@ -3441,7 +3529,8 @@
     "foley"
    ],
    "episodes": [
-    "tap-02"
+    "tap-02",
+    "tap-03"
    ]
   },
   {
@@ -3484,8 +3573,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/cloth2-r.flac",
@@ -3728,8 +3821,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/cup1-r.flac",
@@ -3746,9 +3843,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/cup1.flac",
@@ -3765,7 +3866,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 4,
+   "uses": 3,
    "stems": [
     "foley"
    ],
@@ -3808,8 +3909,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/cup2.flac",
@@ -3849,9 +3954,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-03"
+   ]
   },
   {
    "file": "recordings/tap-02/fall1-r.flac",
@@ -3868,7 +3977,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 4,
+   "uses": 3,
    "stems": [
     "foley"
    ],
@@ -3916,9 +4025,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-03"
+   ]
   },
   {
    "file": "recordings/tap-02/fall2-r.flac",
@@ -3958,13 +4071,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
-   "stems": [
-    "foley"
-   ],
-   "episodes": [
-    "tap-03"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-02/fridge1-l.flac",
@@ -4062,8 +4171,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/jug1.flac",
@@ -4341,8 +4454,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "sfx"
+   ],
+   "episodes": [
+    "tap-03"
+   ]
   },
   {
    "file": "recordings/tap-02/pop1-r.flac",
@@ -4482,9 +4599,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/pour2.flac",
@@ -4501,13 +4622,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
-   "stems": [
-    "foley"
-   ],
-   "episodes": [
-    "tap-02"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-02/rattle1-l.flac",
@@ -4543,9 +4660,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/rattle1.flac",
@@ -4562,7 +4683,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
+   "uses": 1,
    "stems": [
     "foley"
    ],
@@ -4604,9 +4725,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/rattle2.flac",
@@ -4623,13 +4748,9 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 1,
-   "stems": [
-    "foley"
-   ],
-   "episodes": [
-    "tap-02"
-   ]
+   "uses": 0,
+   "stems": [],
+   "episodes": []
   },
   {
    "file": "recordings/tap-02/snap1-l.flac",
@@ -4666,8 +4787,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/snap1.flac",
@@ -4707,7 +4832,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 7,
+   "uses": 8,
    "stems": [
     "foley"
    ],
@@ -4730,7 +4855,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 14,
+   "uses": 12,
    "stems": [
     "foley"
    ],
@@ -4754,7 +4879,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 11,
+   "uses": 10,
    "stems": [
     "foley"
    ],
@@ -4783,7 +4908,8 @@
     "foley"
    ],
    "episodes": [
-    "tap-02"
+    "tap-02",
+    "tap-03"
    ]
   },
   {
@@ -4801,7 +4927,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 11,
+   "uses": 14,
    "stems": [
     "foley"
    ],
@@ -4825,7 +4951,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 13,
+   "uses": 11,
    "stems": [
     "foley"
    ],
@@ -4849,12 +4975,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 2,
+   "uses": 6,
    "stems": [
     "foley"
    ],
    "episodes": [
-    "tap-02"
+    "tap-02",
+    "tap-03"
    ]
   },
   {
@@ -4896,7 +5023,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 11,
+   "uses": 8,
    "stems": [
     "foley"
    ],
@@ -4920,12 +5047,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 4,
+   "uses": 5,
    "stems": [
     "foley"
    ],
    "episodes": [
-    "tap-02"
+    "tap-02",
+    "tap-03"
    ]
   },
   {
@@ -4943,7 +5071,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 15,
+   "uses": 16,
    "stems": [
     "foley"
    ],
@@ -4967,7 +5095,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 8,
+   "uses": 6,
    "stems": [
     "foley"
    ],
@@ -4996,7 +5124,8 @@
     "foley"
    ],
    "episodes": [
-    "tap-02"
+    "tap-02",
+    "tap-03"
    ]
   },
   {
@@ -5014,7 +5143,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 7,
+   "uses": 10,
    "stems": [
     "foley"
    ],
@@ -5038,7 +5167,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 11,
+   "uses": 9,
    "stems": [
     "foley"
    ],
@@ -5062,7 +5191,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 3,
+   "uses": 2,
    "stems": [
     "foley"
    ],
@@ -5336,8 +5465,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/strain4.flac",
@@ -5396,9 +5529,13 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 0,
-   "stems": [],
-   "episodes": []
+   "uses": 1,
+   "stems": [
+    "sfx"
+   ],
+   "episodes": [
+    "tap-03"
+   ]
   },
   {
    "file": "recordings/tap-02/swish1.flac",
@@ -5415,7 +5552,7 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 3,
+   "uses": 2,
    "stems": [
     "sfx"
    ],
@@ -5620,8 +5757,12 @@
    "clipped": false,
    "duplicateOf": null,
    "uses": 0,
-   "stems": [],
-   "episodes": []
+   "stems": [
+    "foley"
+   ],
+   "episodes": [
+    "tap-02"
+   ]
   },
   {
    "file": "recordings/tap-02/tap2-r.flac",
@@ -5667,7 +5808,8 @@
     "foley"
    ],
    "episodes": [
-    "tap-02"
+    "tap-02",
+    "tap-03"
    ]
   },
   {
@@ -5850,13 +5992,12 @@
    "broken": false,
    "clipped": false,
    "duplicateOf": null,
-   "uses": 4,
+   "uses": 3,
    "stems": [
     "foley"
    ],
    "episodes": [
-    "tap-02",
-    "tap-03"
+    "tap-02"
    ]
   },
   {
@@ -5922,8 +6063,7 @@
     "foley"
    ],
    "episodes": [
-    "tap-02",
-    "tap-03"
+    "tap-02"
    ]
   }
  ]

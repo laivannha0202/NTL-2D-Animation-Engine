@@ -69,7 +69,25 @@ Chuyển cảnh: `iris` mở và kết phim; `leaves` thời gian trôi ở ngo�
 | `npm run regress` | So hình mọi tập với bản đã chấp nhận; `--update` để chấp nhận hình mới |
 | `npm run sounds` | Kiểm kê file âm thanh |
 
-Đây là **tối ưu theo quy tắc**, không phải AI tự học. Nó chỉ được sửa: lề máy quay (≤ 90 px, nới ≤ 14%), lệch tiếng (≤ 4 frame), trần limiter, segment hỏng, encoder dự phòng. Kết quả ghi ở `episodes/<id>/tuning.json`; xoá file đó là về như cũ. Lịch sử: `quality/history.json`.
+`--dry`: thử trong bộ nhớ, không ghi gì. `--suggest`: chỉ liệt kê. `npm run improve:all`: cả ba tập.
+
+Nó chỉ được sửa: máy quay (dời ≤ 90 px, cỡ 0,86–1,12, làm êm ≤ 0,5 giây), lệch tiếng (≤ 4 frame), cao độ một tiếng lặp (±7%), encoder dự phòng. Danh sách và giới hạn: `pipeline/learning/policy.mjs`. Kết quả ghi ở `episodes/<id>/tuning.json`; xoá file đó là về như cũ. Bản sửa chỉ được giữ khi **cả hai khổ** của cùng một phiên bản qua QA; không thì tuning và video tốt trước đó được trả lại, kể cả khi máy tắt giữa chừng (lần chạy sau tự trả). Video lỗi nằm ở `cache/failed/<id>/`.
+
+### Học từ các lần sửa
+
+Mỗi lần thử được ghi vào `quality/learning/trials.*.jsonl`. `production` là phim thật, `simulated` là lỗi tạo ra để luyện; hai loại không trộn file. Xếp hạng: `(thành công + 1) / (lần thử + 2)` trong hoàn cảnh giống nhất có ít nhất 4 lần thử, cộng mức giảm lỗi, trừ lỗi phát sinh, rollback và thời gian.
+
+| Lệnh | Việc |
+|---|---|
+| `npm run learn` | Luyện trên lỗi tạo sẵn, trong bộ nhớ; `-- --dry` không ghi |
+| `npm run learn:evaluate` | Giữ lại từng tập, học từ hai tập kia, so với quy tắc cùng ngân sách |
+| `npm run learn:status` | Đã biết gì, ai đang quyết thứ tự |
+| `npm run learn:rollback` | Bỏ lần luyện cuối, lần đổi chế độ cuối, lần chạy dở |
+| `npm run learn -- --observe` / `--auto` / `--off` | Chỉ ghi / cho xếp thứ tự / tắt. `--auto` bị từ chối khi lần đánh giá cuối chưa hơn quy tắc |
+| `npm run learn -- --freeze` / `--unfreeze` | Dùng điều đã biết, không ghi thêm |
+| `npm run feedback -- tap-01 good "ghi chú"` | Ý kiến người duyệt |
+
+Mặc định là `observe`: quy tắc quyết định, hệ thống chỉ ghi.
 
 ## Quay lại bản cũ
 
@@ -77,5 +95,6 @@ Về 2D từ 2.5D: `docs/ROLLBACK_GUIDE.md`.
 
 - Bỏ cả đợt nâng cấp: `git switch main`. Nhánh `main` chưa bị đụng tới.
 - Bỏ riêng chỉnh tự động của một tập: xoá `episodes/<id>/tuning.json`.
+- Bỏ điều hệ thống đã học: `npm run learn:rollback`, hoặc xoá `quality/learning/`.
 - Bỏ bảng màu của một cảnh: xoá dòng `look`.
 - Video, sheet trước nâng cấp: `output/backup/truoc/`. Việc đang làm dở của bạn trước nâng cấp: `output/backup/truoc-nang-cap.patch` và `truoc-nang-cap-tap-03.tar`.

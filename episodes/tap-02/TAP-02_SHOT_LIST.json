@@ -20,7 +20,7 @@
       ]
     },
     "characterPositions": "TORO x=845; PIPO x=1085",
-    "characterActions": "Toro thong thả đi tới bàn, bụng réo, muốn uống nước ép.",
+    "characterActions": "Toro từ cuối bếp thong thả đi tới bàn, bụng réo, muốn uống nước ép.",
     "facialExpressions": "TORO: happy; PIPO: normal",
     "background": "kitchen",
     "props": [],
@@ -30,7 +30,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Toro thong thả đi tới bàn, bụng réo, muốn uống nước ép.",
+    "purpose": "Toro từ cuối bếp thong thả đi tới bàn, bụng réo, muốn uống nước ép.",
     "gaze": "Nhìn nắp bình",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -118,7 +118,7 @@
       "to": null
     },
     "characterPositions": "TORO x=700; PIPO x=1085",
-    "characterActions": "Pipo bay xuống, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.",
+    "characterActions": "Pipo từ xa lượn tới, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.",
     "facialExpressions": "TORO: normal; PIPO: normal",
     "background": "kitchen",
     "props": [],
@@ -130,7 +130,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Pipo bay xuống, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.",
+    "purpose": "Pipo từ xa lượn tới, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.",
     "gaze": "Nhìn nắp bình",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -152,7 +152,7 @@
       "to": null
     },
     "characterPositions": "TORO x=700; BRUNO x=1060; PIPO x=1085",
-    "characterActions": "Bruno đi vào, thèm nước ép, tự tin mời Toro tránh sang bên.",
+    "characterActions": "Bruno từ sau quầy vòng ra, tiến tới sau bàn, thèm nước ép, tự tin mời Toro tránh sang bên.",
     "facialExpressions": "TORO: normal; BRUNO: happy; PIPO: normal",
     "background": "kitchen",
     "props": [],
@@ -163,7 +163,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Bruno đi vào, thèm nước ép, tự tin mời Toro tránh sang bên.",
+    "purpose": "Bruno từ sau quầy vòng ra, tiến tới sau bàn, thèm nước ép, tự tin mời Toro tránh sang bên.",
     "gaze": "Nhìn nắp bình",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -316,7 +316,7 @@
       "to": null
     },
     "characterPositions": "TORO x=845; BRUNO x=1060; PIPO x=1085",
-    "characterActions": "Bruno đặt bình về bàn; Toro gãi đầu, nảy ra ý cùng làm.",
+    "characterActions": "Bruno từ phía tủ lạnh ôm bình tiến lại, đặt về bàn; Toro gãi đầu, nảy ra ý cùng làm.",
     "facialExpressions": "TORO: confused; BRUNO: normal; PIPO: normal",
     "background": "kitchen",
     "props": [],
@@ -327,7 +327,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Bruno đặt bình về bàn; Toro gãi đầu, nảy ra ý cùng làm.",
+    "purpose": "Bruno từ phía tủ lạnh ôm bình tiến lại, đặt về bàn; Toro gãi đầu, nảy ra ý cùng làm.",
     "gaze": "Nhìn nắp bình",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -478,7 +478,7 @@
       "to": null
     },
     "characterPositions": "TORO x=620; BRUNO x=1290; PIPO x=1085",
-    "characterActions": "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu.",
+    "characterActions": "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, lượn một vòng qua cuối bếp rồi đáp lên nắp.",
     "facialExpressions": "TORO: tired; BRUNO: tired; PIPO: normal",
     "background": "kitchen",
     "props": [],
@@ -489,7 +489,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu.",
+    "purpose": "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, lượn một vòng qua cuối bếp rồi đáp lên nắp.",
     "gaze": "Nhìn nắp bình",
     "secondaryAction": "—",
     "comedyBeat": "—"

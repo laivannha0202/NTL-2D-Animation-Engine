@@ -5,7 +5,7 @@
     "start": 0,
     "end": 3.8,
     "duration": 3.8,
-    "action": "Toro thong thả đi tới bàn, bụng réo, muốn uống nước ép.",
+    "action": "Toro từ cuối bếp thong thả đi tới bàn, bụng réo, muốn uống nước ép.",
     "camera": {
       "from": {
         "x": 900,
@@ -124,7 +124,7 @@
     "start": 9.9,
     "end": 13,
     "duration": 3.1,
-    "action": "Pipo bay xuống, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.",
+    "action": "Pipo từ xa lượn tới, bắt chước: gõ cán nĩa cạch cạch vào bình. Toro ló đầu ra nhìn.",
     "camera": {
       "from": {
         "x": 920,
@@ -162,7 +162,7 @@
     "start": 13,
     "end": 17.2,
     "duration": 4.2,
-    "action": "Bruno đi vào, thèm nước ép, tự tin mời Toro tránh sang bên.",
+    "action": "Bruno từ sau quầy vòng ra, tiến tới sau bàn, thèm nước ép, tự tin mời Toro tránh sang bên.",
     "camera": {
       "from": {
         "x": 960,
@@ -359,7 +359,7 @@
     "start": 26,
     "end": 29.8,
     "duration": 3.8,
-    "action": "Bruno đặt bình về bàn; Toro gãi đầu, nảy ra ý cùng làm.",
+    "action": "Bruno từ phía tủ lạnh ôm bình tiến lại, đặt về bàn; Toro gãi đầu, nảy ra ý cùng làm.",
     "camera": {
       "from": {
         "x": 960,
@@ -562,7 +562,7 @@
     "start": 39,
     "end": 41.4,
     "duration": 2.4,
-    "action": "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, bay lên đậu.",
+    "action": "Hai bạn chịu thua. Pipo thấy nắp bóng lấp lánh, mê ngay, lượn một vòng qua cuối bếp rồi đáp lên nắp.",
     "camera": {
       "from": {
         "x": 955,

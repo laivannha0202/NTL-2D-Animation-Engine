@@ -25,6 +25,9 @@ npm run check -- tap-01                              # chuyển động, đạo 
 npm run improve -- tap-01 --final                    # kiểm, sửa an toàn, render hai khổ, QA, ghi quality/
 npm run regress                                      # hình của mọi tập có đổi ngoài ý muốn không
 npm run produce -- <tập>                             # cả tập: kiểm, sửa an toàn, hai khổ, QA, báo cáo
+npm run produce:all                                  # cả ba tập; chạy lại là làm tiếp
+npm run quality:report                               # file, dung lượng, SHA-256, âm lượng, QA của mọi video
+npm run learn:status                                 # hệ học đã biết gì, ai đang quyết
 npm run render -- tap-01 --mode 2d                   # bản 2D của một tập 2.5D
 ```
 
@@ -37,7 +40,9 @@ npm run render -- tap-01 --mode 2d                   # bản 2D của một tậ
 | `ANIMATION_LIBRARY.md`, `AUDIO_LIBRARY.md`, `STAGE_LIBRARY.md` | Catalog sinh từ code (`npm run catalog`) |
 | `docs/PRODUCTION_2_5D.md` | Làm phim 2.5D |
 | `docs/ENGINE_2_5D_ARCHITECTURE.md`, `docs/TECHNICAL_RESEARCH_2_5D.md` | Kiến trúc 2.5D, đối chiếu với dự án khác |
-| `docs/ROLLBACK_GUIDE.md` | Quay lại 2D |
+| `docs/ROLLBACK_GUIDE.md` | Quay lại 2D, bản trước, trạng thái trước khi học |
+| `docs/WINDOWS_P2000_GUIDE.md` | Chạy lại trên máy Windows có Quadro P2000 |
+| `PREMIUM_2_5D_UPGRADE_REPORT.md` | Đợt chiều sâu, tự học: lỗi, kiểm thử, video, việc cần duyệt |
 | `FULL_2_5D_UPGRADE_REPORT.md`, `docs/PERFORMANCE_REPORT.md` | Kết quả đợt 2.5D: lỗi, kiểm thử, tốc độ, việc cần duyệt |
 | `ENGINE_UPGRADE_REPORT.md`, `CARTOON_COMEDY_REPORT.md`, `TOKEN_OPTIMIZATION_REPORT.md` | Đợt nâng cấp 2026-12-24 |
 | `ARCHITECTURE.md` | Engine và pipeline |

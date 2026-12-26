@@ -192,5 +192,165 @@
       }
     ],
     "kept": false
+  },
+  {
+    "at": "2026-12-26T12:49:56.737Z",
+    "commit": "f582b00",
+    "episode": "tap-01",
+    "status": "COMPLETE",
+    "mode": "2.5d",
+    "candidate": "5e6c6b358c57",
+    "order": "rules",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 4
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 4
+    },
+    "corrections": [],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 31,
+        "of": 31,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 31,
+        "of": 31,
+        "failed": []
+      }
+    ],
+    "kept": false
+  },
+  {
+    "at": "2026-12-26T12:58:51.468Z",
+    "commit": "f582b00",
+    "episode": "tap-02",
+    "status": "COMPLETE",
+    "mode": "2.5d",
+    "candidate": "dc8a066d2091",
+    "order": "rules",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "corrections": [],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 31,
+        "of": 31,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 31,
+        "of": 31,
+        "failed": []
+      }
+    ],
+    "kept": false
+  },
+  {
+    "at": "2026-12-26T13:07:48.227Z",
+    "commit": "f582b00",
+    "episode": "tap-03",
+    "status": "COMPLETE",
+    "mode": "2.5d",
+    "candidate": "393a79d5ecb5",
+    "order": "rules",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 4
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 4
+    },
+    "corrections": [],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 31,
+        "of": 31,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 31,
+        "of": 31,
+        "failed": []
+      }
+    ],
+    "kept": false
+  },
+  {
+    "at": "2026-12-26T13:30:51.229Z",
+    "commit": "f582b00",
+    "episode": "tap-03",
+    "status": "COMPLETE",
+    "mode": "2.5d",
+    "candidate": "4bf8fc080ff2",
+    "order": "rules",
+    "before": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 4
+    },
+    "after": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 4
+    },
+    "corrections": [],
+    "stopped": "nothing left to improve",
+    "qa": [
+      {
+        "profile": "full",
+        "passed": 31,
+        "of": 31,
+        "failed": []
+      },
+      {
+        "profile": "vertical",
+        "passed": 31,
+        "of": 31,
+        "failed": []
+      }
+    ],
+    "kept": false
   }
 ]

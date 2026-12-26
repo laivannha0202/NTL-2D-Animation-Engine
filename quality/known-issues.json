@@ -400,7 +400,7 @@
   "expected": "chủ thể ở trong khung",
   "actual": "koko 204 frame (bản cũ 102), pipo 5 (bản cũ 3)",
   "cause": "demo chỉ dàn cho khung ngang",
-  "fix": "giữ nguyên hai bản làm đối chứng; bản chạy đúng khổ dọc là motion-test-doc",
+  "fix": "bản kế nhiệm motion-test-doc sạch ở cả hai khổ; hai bản đối chứng giữ nguyên",
   "files": "episodes/motion-test-doc",
   "before": "quality/baseline-25d/check-motion-test-vertical.json",
   "after": "check motion-test-doc: không còn framing, face-cut",
@@ -422,12 +422,12 @@
   "expected": "trong giới hạn squash",
   "actual": "17 frame vượt",
   "cause": "diễn của demo gốc",
-  "fix": "không sửa để giữ đối chứng; motion-test-doc dùng cùng diễn nên cũng còn",
-  "files": "",
+  "fix": "sửa ở motion-test-doc; motion-test giữ nguyên làm đối chứng",
+  "files": "episodes/motion-test-doc",
   "before": "quality/baseline-25d/check-motion-test-full.json",
-  "after": "như trước",
+  "after": "check motion-test-doc: không còn joint-limit",
   "guard": "joint-limit",
-  "status": "open"
+  "status": "fixed"
  },
  {
   "id": "D14",
@@ -444,11 +444,123 @@
   "expected": "API nvenc 13.1",
   "actual": "driver có 13.0",
   "cause": "driver NVIDIA cũ hơn bản FFmpeg cần",
-  "fix": "cập nhật driver; hiện dùng h264_qsv",
+  "fix": "cần driver 610 trở lên; hiện dùng h264_qsv, dự phòng libx264",
   "files": "",
   "before": "quality/baseline-25d/doctor.txt",
-  "after": "SKIPPED",
+  "after": "SKIPPED với driver 572.76",
   "guard": "test nvenc (skipped)",
   "status": "skipped"
+ },
+ {
+  "id": "P01",
+  "problem": "Chuyển cảnh lá: PSNR 29,3 dB ở frame 1528 bản preview tập 1",
+  "cause": "nén màu 4:2:0 mất chi tiết của lá nhỏ, nét; nén không mất dữ liệu cũng chỉ đạt 30,02 dB",
+  "fix": "lá to hơn, nhoè theo chuyển động (chỉ 2.5D), trôi liên tục qua lần cắt; ngưỡng 30 giữ nguyên",
+  "guard": "QA frames match source",
+  "status": "fixed"
+ },
+ {
+  "id": "P02",
+  "problem": "Bản dọc: vài tiếng nghe sai phía",
+  "cause": "vị trí tiếng tính theo khung ngang hoặc ghi pan cố định",
+  "fix": "`on` đặt tiếng theo nhân vật, đạo cụ, tính riêng từng khổ",
+  "guard": "contact-side; tests/premium",
+  "status": "fixed"
+ },
+ {
+  "id": "P03",
+  "problem": "Sách tập 3 rơi: 9 va chạm không khớp tiếng khai",
+  "cause": "tiếng dồn chung, không gắn với từng cuốn",
+  "fix": "nhóm `crash`: 5 tiếng cho 9 cú, mỗi tiếng ở giữa hai cú, xa nhất 0,68 frame; mốc của nhóm siết còn 1 frame",
+  "guard": "contact-unheard, contact-sound; QA đo trên AAC",
+  "status": "fixed"
+ },
+ {
+  "id": "P04",
+  "problem": "Hai va chạm khác nhau ở giây 18 của tập 1 dùng chung một tiếng",
+  "cause": "Bibi đâm chậu và Koko úp xô cùng gọi `thud1`",
+  "fix": "úp xô dùng tiếng xô",
+  "guard": "repeated-take",
+  "status": "fixed"
+ },
+ {
+  "id": "P05",
+  "problem": "Tiếng xoáy vào trễ 0,15–0,19 giây",
+  "cause": "khoảng lặng đầu file thu",
+  "fix": "`skip` khi phát, không sửa file gốc",
+  "guard": "QA contacts; npm run sounds",
+  "status": "fixed"
+ },
+ {
+  "id": "P06",
+  "problem": "`improve` có thể báo giữ một bản đã trả lại",
+  "cause": "kết luận và hành động tính ở hai nơi",
+  "fix": "một hàm `verdict`; hết giờ thì trả lại",
+  "guard": "tests/improve, tests/premium",
+  "status": "fixed"
+ },
+ {
+  "id": "P07",
+  "problem": "Hai lệnh QA, đo tốc độ hoặc test chạy cùng lúc xoá file của nhau",
+  "cause": "chung thư mục `cache/qa`, chung danh sách ghép",
+  "fix": "mỗi tiến trình một thư mục",
+  "guard": "tests/premium",
+  "status": "fixed"
+ },
+ {
+  "id": "P08",
+  "problem": "`audio` khổ dọc ghi đè WAV khổ ngang",
+  "cause": "tên file không có khổ",
+  "fix": "tên theo khổ",
+  "guard": "tests/premium",
+  "status": "fixed"
+ },
+ {
+  "id": "P09",
+  "problem": "`produce` để lại preview của phiên bản cũ",
+  "cause": "preview làm trước bước sửa",
+  "fix": "preview làm sau cùng, từ phiên bản đã đạt",
+  "guard": "produce",
+  "status": "fixed"
+ },
+ {
+  "id": "P10",
+  "problem": "Storyboard cuối vẽ bằng 2D dù tập là 2.5D",
+  "cause": "không truyền chế độ vẽ",
+  "fix": "vẽ đúng chế độ của tập",
+  "guard": "xem bảng",
+  "status": "fixed"
+ },
+ {
+  "id": "P11",
+  "problem": "Tiếng đã khai cho một cú nắm bị mất mà không báo",
+  "cause": "bộ kiểm chỉ xét các loại va chạm mạnh",
+  "fix": "đã khai tiếng thì phải nghe được",
+  "guard": "tests/props",
+  "status": "fixed"
+ },
+ {
+  "id": "P12",
+  "problem": "S01E01: máy nhảy ở 74,0 và 165,7 giây, rung nhẹ, khớp quá giới hạn",
+  "cause": "keyframe máy của tập cũ",
+  "fix": "chỉ sửa trên bản ứng viên `episodes/s01e01-fix`; bản gốc giữ nguyên, chờ duyệt",
+  "guard": "camera-jump",
+  "status": "needs-review"
+ },
+ {
+  "id": "P13",
+  "problem": "S01E01: nhân vật lệch chỗ qua nhiều lần cắt",
+  "cause": "dàn dựng gốc của tập",
+  "fix": "chưa sửa: phải dựng lại cảnh; còn 24 lỗi MEDIUM",
+  "guard": "seam-actor",
+  "status": "open"
+ },
+ {
+  "id": "P14",
+  "problem": "Đo thử: bộ kiểm chỉ thấy 102 trên 160 lỗi tạo sẵn",
+  "cause": "dời hoặc phóng máy vừa phải không làm mất chủ thể nên không bị coi là lỗi; rung, giật máy và trễ tiếng thấy đủ",
+  "fix": "chưa sửa; cần người xem bố cục",
+  "guard": "learn:evaluate, mục kinds",
+  "status": "open"
  }
 ]

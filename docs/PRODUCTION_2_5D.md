@@ -45,6 +45,8 @@ export default scene({
 ```
 
 - Khung dọc có bố cục riêng (`v`). Mọi thứ trong `see` phải nằm trong **cả hai** khung.
+- Nhân vật có `depth` thì đừng đặt `z` cố định, trừ khi luôn ở trước hoặc sau: hàng được tính từ chỗ đứng. Đạo cụ đổi hàng theo thời gian: `z: (t) => …`. Vòng quanh vật: cho `depth` lồi lên rồi về 0.
+- Vật đang bay mà đi sâu: `y` là độ cao, `depth` là độ xa; hai thứ tách nhau.
 - Trong nhà: `look: "indoorDaylight"`, bỏ `wind`.
 - Lá rơi chỉ có khi khai `deep: { leaves: true }`.
 - Cảnh đã duyệt mà chưa muốn đổi màu 2D: dùng `deep: { look }`, chỉ tác dụng ở 2.5D.
@@ -56,7 +58,7 @@ export default scene({
 npm run produce -- <id>
 ```
 
-Lệnh này chạy lần lượt: kiểm nhân vật, preview, `check`, `improve`, render hai khổ, QA, ảnh bìa (chỉ khi tập có thư mục `art/`), báo cáo ở `output/`. Gặp lỗi thì dừng và in `FAILED`, không báo xong.
+Lệnh này chạy lần lượt: kiểm nhân vật, `check`, `improve`, render hai khổ, QA, ảnh bìa (chỉ khi tập có thư mục `art/`), preview của đúng phiên bản đó, báo cáo ở `output/`. Gặp lỗi thì dừng và in `FAILED`, không báo xong.
 
 Từng bước riêng:
 

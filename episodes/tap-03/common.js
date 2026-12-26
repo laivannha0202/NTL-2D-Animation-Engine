@@ -2,6 +2,7 @@
 import { clamp, kf, lerp, rand, TAU } from "../../src/engine/math.js";
 import { box } from "../../src/assets/environments/kit.js";
 import { sleepBubble } from "../../src/assets/props/effects.js";
+import { project } from "../../src/engine/projection.js";
 import { recorder } from "../tap-02/recorded.js";
 import { armsOver, shotsFrom } from "../tap-02/stage.js";
 import { FLOOR, SCENES, SEAT, SOFA, timeline } from "./storyboard.js";
@@ -42,13 +43,15 @@ export const sleeper = ({ breathe, ...o } = {}) => ({ who: "bruno", gait: "none"
 export function nose(s) {
   const { lift = 0, tilt = 0, sy = 1, headYaw = 0, roll = 0 } = s.pose, dx = Math.sin(s.yaw + headYaw) * 112, dy = -59;
   const x = dx * Math.cos(tilt) - dy * Math.sin(tilt), y = -188 + dx * Math.sin(tilt) + dy * Math.cos(tilt);
-  return [s.x + x - y * Math.sin(roll) * 0.6, s.y - lift + y * sy];
+  return [s.x + (x - y * Math.sin(roll) * 0.6) * s.scale, s.y + (y * sy - lift) * s.scale];
 }
 /** Where a bubble of radius r hangs on that nose: small ones ahead of it, huge ones above. */
 export const bubbleAt = (s, r) => {
-  const [x, y] = nose(s), up = 0.15 + 0.4 * clamp((r - 60) / 120);
-  return [x + r * Math.cos(up), y - r * Math.sin(up)];
+  const [x, y] = nose(s), up = 0.15 + 0.4 * clamp((r - 60) / 120), far = r * s.scale;
+  return [x + far * Math.cos(up), y - far * Math.sin(up)];
 };
+/** A place in the air over the floor, X across and `y` high at the front, `Z` px farther back. */
+export const over = ([x, y], Z = 0) => { const s = project(x, Z, 0, y); return [s.x, s.y]; };
 export const drawTiny = sleepBubble;
 export const drawBubble = (c, s, r, t) => sleepBubble(c, ...bubbleAt(s, r), r, t);
 /** Radius of a bubble whose full size is `size`, breathing in and out. */
@@ -76,7 +79,7 @@ const shift = (i, lean) => lean * i * i * 1.15;
 export const stackTop = (lean = 0) => [STACK + shift(BOOKS - 1, lean), BOOK * BOOKS];
 /** Where each book lies after the fall. */
 const RESTING = [[1440, 902, 0], [1395, 906, 0.05], [1500, 912, -0.06], [1345, 930, 0.12], [1560, 938, -0.1], [1450, 944, 0.04], [1300, 952, -0.08], [1610, 916, 0.09], [1520, 960, 0.02]];
-const landing = (i) => 0.22 + i * 0.045; // seconds book i needs to reach the floor
+export const landing = (i) => 0.22 + i * 0.045; // seconds book i needs to reach the floor
 /** Place of book i, `fall` seconds after the stack gave way (negative: still standing). */
 function bookAt(i, lean, fall) {
   const x0 = STACK + shift(i, lean) + ((i * 5) % 3) * 5 - 5, y0 = FLOOR - BOOK * i, time = landing(i), p = clamp(fall / time), [rx, ry, rot] = RESTING[i];
@@ -99,9 +102,15 @@ export const books = (lean = () => 0, crash = Infinity) => Object.fromEntries(Ar
     },
     z: 870 + i * 0.1, box: [w, BOOK], hull: [[-w / 2, 0], [w / 2, 0], [w / 2, -BOOK], [-w / 2, -BOOK]], weight: 0.3, material: "paper", floor: FLOOR,
     path: [{ t: 0, at: (t) => bookAt(i, t < crash ? lean(t) : lean(crash - 1e-6), t - crash) }],
-    ...(crash > 0 && crash < Infinity && { hits: [{ t: crash + landing(i) }] }),
+    // Nine books, one crash: `tumble` below makes its sounds.
+    ...(crash > 0 && crash < Infinity && { hits: [{ t: crash + landing(i), group: "crash" }] }),
   }];
 }));
+/**
+ * The crash of the books: one sound for every two landings, falls and knocks in turn and softer
+ * as they go, midway between the two so that neither is a frame away from what is heard.
+ */
+export const tumble = (crash) => [["fall", 1.1], ["tap", 0.85], ["fall", 0.8], ["tap", 0.7], ["fall", 0.6]].map(([sound, gain], n) => [crash + (landing(n * 2) + landing(Math.min(n * 2 + 1, BOOKS - 1))) / 2, sound, gain, undefined, { on: `book${n * 2 + 1}`, contact: "crash", layered: true }]);
 /** The leaning stack as something to hold on to: hands on its two edges, `h` px up. */
 export const stackEdges = (lean, helpers) => ({
   edges: { guide: true, z: 0, box: [112, BOOK * BOOKS], path: [{ t: 0, at: (t) => [STACK + lean(t) * 30, FLOOR, 0] }], helpers },
@@ -138,6 +147,8 @@ export const cringe = pose((t) => ({ blink: 1, sy: 0.94, sx: 1.035, tilt: 0.02 *
 export const phew = pose(() => ({ sy: 0.94, sx: 1.03, tilt: 0.12, ears: 0.5 }));
 export const heave = pose((t) => ({ lean: -0.13 - 0.03 * Math.sin(t * 9), tilt: 0.03 * Math.sin(t * 27) }));
 export const shove = pose((t) => ({ lean: 0.24, hands: [[-24, -128, 74], [34, -128, 74]], tilt: 0.02 * Math.sin(t * 21) }));
+// On tiptoe past somebody asleep.
+export const tiptoe = pose((t) => ({ hands: [[-46, -168 - 8 * Math.sin(t * 5), 46], [46, -168 + 8 * Math.sin(t * 5), 46]], sy: 0.95 + 0.03 * Math.abs(Math.sin(t * 5)), lean: 0.08, ears: 0.35 }));
 export const nap = (tilt, lift = 0) => pose((t) => ({ blink: 1, tilt: tilt + 0.02 * Math.sin(t * 2.2), lift, sy: 0.97 + 0.02 * Math.sin(t * 2.2), ears: 0.7, ...(lift && { feet: [[-34, -18, 60], [34, -18, 60]], hands: [[-30, -70, 60], [30, -70, 60]] }) }));
 
 // --- Sound -----------------------------------------------------------------------------

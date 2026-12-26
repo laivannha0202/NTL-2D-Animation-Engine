@@ -123,13 +123,13 @@ export const TRANSITIONS = ["iris", "wipe", "fade", "leaves", "whip", "dissolve"
 // A drift of leaves in front of the lens. Everything on the covered side of `edge` (0..1 of
 // the width) is hidden; leaves stick out past it.
 const DRIFT = ["#6b9c58", "#8dbb6c", "#e8913a", "#f3c969", "#a9cf7d"];
-function drift(c, from, to, W, H) {
+function drift(c, from, to, W, H, across = 13, flow = 0) {
   if (to <= from) return;
-  const size = Math.max(W, H) / 13;
+  const size = Math.max(W, H) / across;
   c.fillStyle = DRIFT[1];
   c.fillRect(from + size * 0.4, 0, Math.max(0, to - from - size * 0.8), H);
-  for (let x = Math.floor(from / size), n = 0; x * size <= to; x++) for (let y = -1; y * size < H + size; y++, n++) {
-    const k = (x + 60) * 41 + y * 7, px = Math.min(Math.max((x + rand(k)) * size, from), to), py = (y + rand(k + 1)) * size;
+  for (let x = Math.floor((from - flow) / size), n = 0; x * size + flow <= to; x++) for (let y = -1; y * size < H + size; y++, n++) {
+    const k = (x + 60) * 41 + y * 7, px = Math.min(Math.max((x + rand(k)) * size + flow, from), to), py = (y + rand(k + 1)) * size;
     c.save(); c.translate(px, py); c.rotate(rand(k + 2) * TAU); c.scale(size / 46, size / 46);
     c.beginPath(); c.moveTo(44, 0); c.quadraticCurveTo(4, -40, -30, -22); c.quadraticCurveTo(-48, 0, -30, 22); c.quadraticCurveTo(4, 40, 44, 0); c.closePath();
     c.fillStyle = DRIFT[Math.floor(rand(k + 3) * DRIFT.length)]; c.fill(); c.lineWidth = 3; c.strokeStyle = "#7a5560"; c.stroke();
@@ -141,9 +141,11 @@ function drift(c, from, to, W, H) {
 /**
  * Screen-space transition; p = 0 fully covered, 1 fully visible. `leaving` marks the end of a
  * scene. Options: `color` (iris, wipe, fade), `direction` 1 | -1 (wipe, leaves, whip),
- * `before`: the last picture of the previous scene (dissolve).
+ * `before`: the last picture of the previous scene (dissolve), `lens(paint)`: draws what goes by
+ * right in front of the lens, out of focus and smeared by its speed (leaves in a 2.5D picture).
+ * Sharp leaves of many colours that fill the frame are also more than 4:2:0 video can carry.
  */
-export function transition(c, type, p, W, H, center = [0.5, 0.5], { color = "#14182e", direction = 1, leaving = false, before } = {}) {
+export function transition(c, type, p, W, H, center = [0.5, 0.5], { color = "#14182e", direction = 1, leaving = false, before, lens } = {}) {
   if (p >= 1) return;
   const k = ease.inOutSine(clamp(p));
   c.save();
@@ -160,8 +162,10 @@ export function transition(c, type, p, W, H, center = [0.5, 0.5], { color = "#14
     // One gust: it covers the end of a scene and carries on across the start of the next.
     const wide = W * 0.12;
     if (direction < 0) { c.translate(W, 0); c.scale(-1, 1); }
-    if (leaving) drift(c, -wide, (1 - k) * (W + 2 * wide) - wide, W, H);
-    else drift(c, k * (W + 2 * wide) - wide, W + wide, W, H);
+    const [from, to] = leaving ? [-wide, (1 - k) * (W + 2 * wide) - wide] : [k * (W + 2 * wide) - wide, W + wide];
+    // The gust itself keeps going at one speed through the cut.
+    if (lens) lens((s) => drift(s, from, to, W, H, 9, (leaving ? -1 : 1) * clamp(p) * W * 0.3));
+    else drift(c, from, to, W, H);
   } else if (type === "whip") {
     // The picture runs off sideways, smeared; the next one runs in the same way.
     const speed = ease.inQuad(1 - clamp(p)), shift = (leaving ? -1 : 1) * direction * speed * W, blur = speed * W * 0.22;

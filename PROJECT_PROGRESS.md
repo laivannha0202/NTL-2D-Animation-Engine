@@ -1,5 +1,19 @@
 # Tiến độ nâng cấp
 
+## Đợt cao cấp 2.5D (gốc `f582b00`, đã gộp vào `main`)
+
+| Phần | Trạng thái |
+|---|---|
+| Ba tập, hai khổ và preview | COMPLETE: QA 31/31 |
+| Va chạm, tiếng theo khổ, chuyển cảnh lá | COMPLETE |
+| Học từ lần sửa | Đã triển khai; chưa đủ tốt để quyết định, đang `observe` |
+| NVENC | SKIPPED: driver cũ |
+| Xem ở tốc độ thật, nghe, điện thoại | NEEDS_REVIEW |
+| `s01e01-fix` | NEEDS_REVIEW: bản ứng viên, còn lỗi dàn dựng |
+| Linux, macOS | NOT_VERIFIED |
+
+Kết quả: `PREMIUM_2_5D_UPGRADE_REPORT.md`.
+
 ## Đợt 2.5D (nhánh `feature/premium-2-5d-engine`, gốc `fe76c42`, đã gộp vào `main`)
 
 | Phần | Trạng thái |

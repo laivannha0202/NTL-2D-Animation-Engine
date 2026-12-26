@@ -50,7 +50,7 @@
       "to": null
     },
     "characterPositions": "BRUNO x=640; MIMI x=1450→1090",
-    "characterActions": "Mimi rón rén đi vào, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
+    "characterActions": "Mimi rón rén từ cửa cuối phòng đi tới, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
     "facialExpressions": "BRUNO: normal; MIMI: happy",
     "background": "living",
     "props": [
@@ -62,7 +62,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Mimi rón rén đi vào, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
+    "purpose": "Mimi rón rén từ cửa cuối phòng đi tới, thấy bạn ngủ thì mỉm cười, đưa tay lên miệng: suỵt.",
     "gaze": "Nhìn bong bóng",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -84,7 +84,7 @@
       "to": null
     },
     "characterPositions": "BRUNO x=640; MIMI x=1080; ZIPP x=1750→1280",
-    "characterActions": "Zipp lao vào kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
+    "characterActions": "Zipp từ cửa cuối phòng lao tới, kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
     "facialExpressions": "BRUNO: normal; MIMI: scared; ZIPP: happy",
     "background": "living",
     "props": [
@@ -98,7 +98,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Zipp lao vào kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
+    "purpose": "Zipp từ cửa cuối phòng lao tới, kêu bíp bíp; Mimi chặn lại. Zipp phanh, bíp thêm một tiếng: bong bóng to lên một nấc. Cả hai đứng hình.",
     "gaze": "Nhìn bong bóng",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -120,7 +120,7 @@
       "to": null
     },
     "characterPositions": "MIMI x=1040; ZIPP x=1230; PIPO x=1440",
-    "characterActions": "Pipo bay vào đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
+    "characterActions": "Pipo từ cuối phòng bay tới đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
     "facialExpressions": "MIMI: scared; ZIPP: surprised; PIPO: happy",
     "background": "living",
     "props": [
@@ -133,7 +133,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Pipo bay vào đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
+    "purpose": "Pipo từ cuối phòng bay tới đậu lên chồng sách, khoái chí nhại tiếng ngáy.",
     "gaze": "Nhìn bong bóng",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -326,7 +326,7 @@
       "to": null
     },
     "characterPositions": "BRUNO x=1120→700; ZIPP x=1180→800; MIMI x=1330→960",
-    "characterActions": "Bruno trôi ngang phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu về ghế như dắt bóng bay.",
+    "characterActions": "Bruno trôi ngang và lùi sâu vào phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu vòng sau đống sách rồi ra trước, về ghế như dắt bóng bay.",
     "facialExpressions": "BRUNO: normal; ZIPP: panic; MIMI: angry",
     "background": "living",
     "props": [
@@ -340,7 +340,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Bruno trôi ngang phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu về ghế như dắt bóng bay.",
+    "purpose": "Bruno trôi ngang và lùi sâu vào phòng; Zipp vươn tay giữ chân gấu, bị kéo đi. Mimi đẩy phụ, hai bạn dắt gấu vòng sau đống sách rồi ra trước, về ghế như dắt bóng bay.",
     "gaze": "Nhìn bong bóng",
     "secondaryAction": "—",
     "comedyBeat": "Dắt gấu như dắt bóng bay"
@@ -362,7 +362,7 @@
       "to": null
     },
     "characterPositions": "BRUNO x=640; PIPO x=1250→1010",
-    "characterActions": "Pipo mê đồ lấp lánh: mắt sáng lên, bay tới sát bong bóng.",
+    "characterActions": "Pipo ở góc xa mê đồ lấp lánh: mắt sáng lên, bay từ xa tới sát bong bóng.",
     "facialExpressions": "BRUNO: normal; PIPO: happy",
     "background": "living",
     "props": [
@@ -375,7 +375,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Pipo mê đồ lấp lánh: mắt sáng lên, bay tới sát bong bóng.",
+    "purpose": "Pipo ở góc xa mê đồ lấp lánh: mắt sáng lên, bay từ xa tới sát bong bóng.",
     "gaze": "Nhìn bong bóng",
     "secondaryAction": "—",
     "comedyBeat": "—"

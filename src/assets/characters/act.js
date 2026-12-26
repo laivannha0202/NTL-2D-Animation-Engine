@@ -83,14 +83,16 @@ export function jump(t, t0, airtime, height, soft = false) {
     const stretch = 1 + 0.16 * Math.abs(1 - 2 * air), release = soft ? progress(t, t0, t0 + 0.1) : 1;
     return { lift: 4 * height * air * (1 - air), ...sq(0.8 + (stretch - 0.8) * release) };
   }
-  return sq(1 - 0.24 * Math.exp(-7 * (t - t0 - airtime)) * Math.cos((t - t0 - airtime) * 20));
+  // `soft`: the body gives over two frames instead of being flat on the first.
+  const since = t - t0 - airtime, give = soft ? progress(since, 0, 0.075) : 1;
+  return sq(1 + 0.16 * (1 - give) - 0.24 * give * Math.exp(-7 * since) * Math.cos(since * 20));
 }
 
 // The little pop-up "what?!": quick squash, hop and a settle.
-export function surprise(ch, t, t0) {
+export function surprise(ch, t, t0, soft = false) {
   const d = t - t0;
   if (d < 0) return {};
-  const pose = { ...jump(t, t0 + 0.1, 0.34, 46) };
+  const pose = { ...jump(t, t0 + 0.1, 0.34, 46, soft) };
   const open = window01(t, t0, t0 + 1.4, 0.12, 0.4);
   pose.hands = hands(ch, ([lat, y, fwd], i, side) => [lat + side * 26 * open, y - 86 * open, fwd + 20 * open]);
   if (ch.id === "bibi") Object.assign(pose, { tail: -0.3 * open, ears: -0.2 * open });

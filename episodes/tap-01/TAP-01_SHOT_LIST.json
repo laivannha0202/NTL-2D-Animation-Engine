@@ -53,7 +53,7 @@
       "to": null
     },
     "characterPositions": "KOKO x=540; BIBI x=900",
-    "characterActions": "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn.",
+    "characterActions": "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn ở xa, băng qua cỏ tới gần Koko.",
     "facialExpressions": "KOKO: happy; BIBI: happy",
     "background": "house",
     "props": [],
@@ -64,7 +64,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn.",
+    "purpose": "Koko chỉnh kính hài lòng; Bibi chạy ra từ cửa tròn ở xa, băng qua cỏ tới gần Koko.",
     "gaze": "Nhìn chiếc lá",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -183,7 +183,7 @@
       "to": null
     },
     "characterPositions": "KOKO x=800; BIBI x=1100",
-    "characterActions": "Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.",
+    "characterActions": "Koko chạy tới, giơ cao xô, dừng một nhịp rồi úp; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.",
     "facialExpressions": "KOKO: angry; BIBI: happy",
     "background": "house",
     "props": [
@@ -197,7 +197,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Koko chạy tới úp xô; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.",
+    "purpose": "Koko chạy tới, giơ cao xô, dừng một nhịp rồi úp; Bibi nhào giúp, trượt vào chậu hoa làm đổ đất.",
     "gaze": "Nhìn chiếc lá",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -284,7 +284,7 @@
       "to": null
     },
     "characterPositions": "KOKO x=760",
-    "characterActions": "Koko giậm chân, chạy lại chộp chổi.",
+    "characterActions": "Koko giậm chân, chạy vòng sau xô tới chộp chổi rồi vòng ra trước.",
     "facialExpressions": "KOKO: angry",
     "background": "house",
     "props": [],
@@ -294,7 +294,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Koko giậm chân, chạy lại chộp chổi.",
+    "purpose": "Koko giậm chân, chạy vòng sau xô tới chộp chổi rồi vòng ra trước.",
     "gaze": "Nhìn chiếc lá",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -351,7 +351,7 @@
       "to": null
     },
     "characterPositions": "KOKO x=760; BIBI x=1180",
-    "characterActions": "Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn.",
+    "characterActions": "Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn; chổi rơi xuống cỏ sau lưng Koko.",
     "facialExpressions": "KOKO: panic; BIBI: surprised",
     "background": "house",
     "props": [],
@@ -362,7 +362,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn.",
+    "purpose": "Gió hất tung chổi, lá, đất lên mái vòm và cửa tròn; chổi rơi xuống cỏ sau lưng Koko.",
     "gaze": "Nhìn chiếc lá",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -450,7 +450,7 @@
       "to": null
     },
     "characterPositions": "KOKO x=500; BIBI x=1000",
-    "characterActions": "Bibi dựng chậu hoa, rồi lùi từng bước, đuôi đẩy lá và đất thành đống, hất gọn vào xô.",
+    "characterActions": "Bibi dựng chậu hoa, vòng ra sau chậu, rồi lùi từng bước phía trước chậu, đuôi đẩy lá và đất thành đống, hất gọn vào xô.",
     "facialExpressions": "KOKO: surprised; BIBI: normal",
     "background": "house",
     "props": [],
@@ -462,7 +462,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Bibi dựng chậu hoa, rồi lùi từng bước, đuôi đẩy lá và đất thành đống, hất gọn vào xô.",
+    "purpose": "Bibi dựng chậu hoa, vòng ra sau chậu, rồi lùi từng bước phía trước chậu, đuôi đẩy lá và đất thành đống, hất gọn vào xô.",
     "gaze": "Nhìn chiếc lá",
     "secondaryAction": "—",
     "comedyBeat": "—"
@@ -517,7 +517,7 @@
       "to": null
     },
     "characterPositions": "KOKO x=560; BIBI x=870",
-    "characterActions": "Koko tự hào chỉnh kính ngắm lối đá sạch bong.",
+    "characterActions": "Koko tự hào chỉnh kính ngắm lối đá sạch bong; Bibi từ nhà chạy lại đứng cạnh.",
     "facialExpressions": "KOKO: smug; BIBI: happy",
     "background": "house",
     "props": [],
@@ -527,7 +527,7 @@
     ],
     "transition": "cắt",
     "animationNotes": "motion 3, tay góc 3/4",
-    "purpose": "Koko tự hào chỉnh kính ngắm lối đá sạch bong.",
+    "purpose": "Koko tự hào chỉnh kính ngắm lối đá sạch bong; Bibi từ nhà chạy lại đứng cạnh.",
     "gaze": "Nhìn chiếc lá",
     "secondaryAction": "—",
     "comedyBeat": "—"

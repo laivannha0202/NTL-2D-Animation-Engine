@@ -32,7 +32,7 @@ export default K.recorded(scene({
       yaw: -0.75,
       watch: [[0, "toro"], [0.35, "lid"], [AT.cap, "jug"], [AT.proud, "toro"]],
       face: [[0, "happy"], [AT.screw[0], "normal"], [AT.proud, "happy"]],
-      acts: [[AT.nod, 0.8, A.pose({ tilt: 0.12 })], [AT.cap + 0.05, 4.0, K.bearHug(heave)], [AT.proud, 6.2, A.clap()]],
+      acts: [[AT.nod, 0.8, A.pose({ tilt: 0.12 })], [AT.cap + 0.05, 4.0, K.bearHug(heave)], [AT.cap + 0.3, 4.0, K.drive(heave)], [AT.proud, 5.4, A.clap()], [5.6, 8.4, A.pose({ tilt: -0.14, sy: 1.02 })]],
     },
     {
       who: "pipo", z: 906, y: 900, x: [[0, 1150]], air: [[0, 62]], perch: [[-1, 14]],
@@ -64,6 +64,6 @@ export default K.recorded(scene({
     K.table(c);
     K.ware(c, { t, hop: 0.18 * heave(t), drop: 1 });
   },
-  sfx: [[0.3, "bruno_yum"], [AT.screw[0] + 0.1, "bruno_hmm", { gain: 0.5 }], [AT.proud, "bruno_cheer", { gain: 0.6 }], ...AT.blinks.map((at) => [at, "blink", { gain: 1 }]), [AT.sink + 0.2, "toro_hum", { gain: 0.8, rate: 0.75 }], [7.2, "pipo_tweet", { gain: 0.5 }]],
+  sfx: [[0.3, "bruno_yum"], [AT.screw[0] + 0.1, "bruno_hmm", { gain: 0.5 }], [AT.proud, "bruno_cheer", { gain: 0.6 }], ...AT.blinks.map((at) => [at, "blink", { gain: 1, on: "toro" }]), [AT.sink + 0.2, "toro_hum", { gain: 0.8, rate: 0.75 }], [7.2, "pipo_tweet", { gain: 0.5 }]],
   shots: K.shotsOf("s05"),
-}), [...AT.screw.flatMap((at) => [[at, "crack", 1], [at + 0.05, "strain", 0.3]]), [AT.sink + 0.1, "cloth", 0.4], [6.9, "cup", 0.4], [7.8, "pop", 0.5]]);
+}), [...AT.screw.flatMap((at) => [[at, "crack", 1, undefined, { on: "jug" }], [at + 0.05, "strain", 0.3, undefined, { on: "jug" }]]), [AT.sink + 0.1, "cloth", 0.4, undefined, { on: "toro" }], [6.9, "cup", 0.4, undefined, { on: "toro" }], [7.8, "pop", 0.5]]);

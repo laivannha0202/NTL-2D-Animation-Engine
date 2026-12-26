@@ -1,14 +1,14 @@
 // Automated checks on a rendered MP4. No model calls.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, config, tools, run } from "./env.mjs";
+import { ROOT, config, tools, run, workFolder } from "./env.mjs";
 import { endCards, loadEpisode, outputName } from "./episode.mjs";
 import { repeats } from "../src/story/endcard.js";
 import { cameraFor, transitionOf } from "../src/engine/stage.js";
 import { toScreen } from "../src/engine/projection.js";
 import { openRenderer } from "./chrome.mjs";
-import { STEMS, cueSheet, mix, writeWav, RATE } from "./audio.mjs";
-import { cueLedger, inspect } from "./check.mjs";
+import { STEMS, cueSheet, mix, solo, writeWav, RATE } from "./audio.mjs";
+import { NEEDS_SOUND, cueLedger, inspect, soundOf } from "./check.mjs";
 import { BLOCKING, count, line } from "./issues.mjs";
 import { loudness } from "./master.mjs";
 const ff = (args) => run(tools().ffmpeg, ["-hide_banner", "-nostats", ...args]);
@@ -16,9 +16,11 @@ const numbers = (text, re) => [...text.matchAll(re)].map((m) => Number(m[1]));
 
 async function pcm(file, work, name) {
   const raw = join(work, `${name}.f32`);
-  await ff(["-loglevel", "error", "-y", "-i", file, "-map", "0:a:0", "-ac", "1", "-ar", String(RATE), "-f", "f32le", raw]);
-  const b = readFileSync(raw);
-  return new Float32Array(b.buffer, b.byteOffset, b.length >> 2);
+  await ff(["-loglevel", "error", "-y", "-i", file, "-map", "0:a:0", "-ac", "2", "-ar", String(RATE), "-f", "f32le", raw]);
+  const b = readFileSync(raw), all = new Float32Array(b.buffer, b.byteOffset, b.length >> 2), n = all.length >> 1;
+  const sides = [new Float32Array(n), new Float32Array(n)], mono = new Float32Array(n);
+  for (let i = 0; i < n; i++) { sides[0][i] = all[2 * i]; sides[1][i] = all[2 * i + 1]; mono[i] = (all[2 * i] + all[2 * i + 1]) / 2; }
+  return Object.assign(mono, { sides });
 }
 
 // Offset (in samples) that best aligns `b` with `a`.
@@ -75,6 +77,35 @@ export function dropouts(out, ref, drop = 12) {
   return levels.filter((l) => l.gap - usual > drop).map((l) => l.at);
 }
 
+/**
+ * Every contact the picture shows, followed to the coded film: which cue is its sound, whether
+ * that cue has a voice of its own, is still there after coding, on its frame and on its side.
+ * `out` and `ref`: the decoded film and the mix it was made from (mono, with `.sides`); `own`:
+ * the contact cues alone. A contact that cannot be measured is a problem, never a pass.
+ */
+export function measureContacts(episode, fps, cues, { out, ref, own }) {
+  const rows = [], frame = 1 / fps, end = Math.min(out.length, ref.length), known = new Map();
+  const balance = (sides, a, b) => dB(rms(sides[0], a, b)) - dB(rms(sides[1], a, b));
+  // Coding and mastering change every moment by about the same gain.
+  const usual = (() => { const gaps = []; for (let i = 0; i + RATE <= end; i += RATE) { const want = dB(rms(ref, i, i + RATE)); if (want > -50) gaps.push(want - dB(rms(out, i, i + RATE))); } return gaps.sort((a, b) => a - b)[gaps.length >> 1] ?? 0; })();
+  const listen = (cue) => {
+    const from = Math.max(0, cue.sample), to = Math.min(end, from + Math.round(0.2 * RATE)), reach = Math.round(1.5 * frame * RATE), a = Math.max(0, from - reach), b = Math.min(end, to + reach);
+    const loud = Math.max(...own.map((side) => rms(side, from, to))), mixed = rms(ref, from, to);
+    if (loud < 0.0004) return { bad: "its sound is silent" };
+    if (mixed < 0.0008 || b - a < 4 * reach) return { bad: "cannot be measured" };
+    const lag = bestLag(out.subarray(a, b), ref.subarray(a, b), reach, b - a) / RATE, lost = dB(mixed) - dB(rms(out, from, to)) - usual, side = balance(out.sides, from, to) - balance(ref.sides, from, to);
+    const bad = Math.abs(lag) > frame ? `${(lag * 1000).toFixed(0)} ms off` : lost > 9 ? `${lost.toFixed(0)} dB lost` : Math.abs(side) > 3 ? `side moved by ${side.toFixed(1)} dB` : null;
+    return { bad, lag, lost, side, own: dB(loud) };
+  };
+  for (const entry of episode.scenes) for (const p of entry.scene.props ?? []) for (const c of p.contacts) {
+    if (p.guide || c.mute || c.t < 0 || c.t >= entry.scene.duration || !(c.sound || NEEDS_SOUND.has(c.kind))) continue;
+    const at = entry.start / fps + c.t, { cue, off } = soundOf(entry, c, cues, fps);
+    if (cue && !known.has(cue.id)) known.set(cue.id, listen(cue));
+    rows.push({ contact: c.id, at, group: c.group ?? null, cue: cue?.id ?? null, frames: cue ? off * fps : null, ...(cue ? known.get(cue.id) : { bad: "no sound" }) });
+  }
+  return rows;
+}
+
 // Scenes that declare subjects(t, portrait) promise they are visible: the centre of each
 // must be inside the picture and at least half of its width on screen. Every frame is checked.
 export function framingProblems(episode, size, fps) {
@@ -124,9 +155,15 @@ export async function qa(id, { profile = "full", file, mode, quality } = {}) {
   const size = config.profiles[profile];
   file ??= join(ROOT, "output", `${outputName(episode, profile)}.mp4`);
   if (!existsSync(file)) throw new Error(`nothing to check: ${file} (run render first)`);
-  const work = join(ROOT, "cache", "qa", `${id}-${profile}-${episode.mode}`);
-  rmSync(work, { recursive: true, force: true });
-  mkdirSync(work, { recursive: true });
+  const work = workFolder("qa", `${id}-${profile}-${episode.mode}`);
+  try {
+    return await examine(episode, { id, profile, file, size, fps, work });
+  } finally {
+    rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+}
+
+async function examine(episode, { id, profile, file, size, fps, work }) {
   const checks = [];
   const check = (name, pass, detail) => checks.push({ name, pass: Boolean(pass), detail });
   const duration = episode.frames / fps;
@@ -233,17 +270,14 @@ export async function qa(id, { profile = "full", file, mode, quality } = {}) {
   writeWav(reference, master);
   const out = await pcm(file, work, "out"), ref = await pcm(reference, work, "ref"), frame = 1 / fps;
   const windows = syncWindows(out, ref), late = windows.filter((w) => Math.abs(w.lag) > frame / 2);
-  // Every picked-out contact on its own: is it heard on the frame it is seen?
-  const events = episode.scenes.flatMap(({ scene, start }) => (scene.props ?? []).flatMap((p) => p.contacts.filter((c) => c.sound && c.t >= 0 && c.t < scene.duration).map((c) => ({ prop: p.id, at: start / fps + c.t }))));
-  const half = Math.round(0.12 * RATE), reach = Math.round(1.5 * frame * RATE);
-  const missed = events.flatMap(({ prop, at }) => {
-    const from = Math.round(at * RATE) - half - reach, to = from + 2 * (half + reach);
-    if (from < 0 || to > Math.min(out.length, ref.length) || rms(ref, from + reach, to - reach) < 0.003) return [];
-    const lag = bestLag(out.subarray(from, to), ref.subarray(from, to), reach, to - from) / RATE;
-    return Math.abs(lag) > frame ? [`${prop} ${at.toFixed(2)}s (${(lag * 1000).toFixed(0)} ms)`] : [];
-  });
   const worstLag = windows.reduce((m, w) => (Math.abs(w.lag) > Math.abs(m) ? w.lag : m), 0);
-  check("audio/timeline sync", windows.length ? !late.length && !missed.length : lufs < target.I - 4, late.length || missed.length ? `${late.map((w) => `${w.at.toFixed(1)}s: ${(w.lag * 1000).toFixed(1)} ms`).concat(missed).slice(0, 6).join("; ")}` : `${windows.length} windows and ${events.length} contacts, worst offset ${(worstLag * 1000).toFixed(2)} ms`);
+  check("audio/timeline sync", windows.length ? !late.length : lufs < target.I - 4, late.length ? late.map((w) => `${w.at.toFixed(1)}s: ${(w.lag * 1000).toFixed(1)} ms`).slice(0, 6).join("; ") : `${windows.length} windows, worst offset ${(worstLag * 1000).toFixed(2)} ms`);
+  // Every contact on its own: is it heard in the film, on the frame and the side it is seen?
+  const sheet = cueSheet(episode, fps), contacts = measureContacts(episode, fps, sheet, { out, ref, own: solo(episode, fps, (c) => c.contacts?.length) });
+  if (contacts.length) {
+    const bad = contacts.filter((c) => c.bad), furthest = contacts.reduce((m, c) => Math.max(m, Math.abs(c.frames ?? 0)), 0);
+    check("every contact is heard", !bad.length, bad.length ? bad.slice(0, 8).map((c) => `${c.contact} ${c.at.toFixed(2)}s: ${c.bad}`).join("; ") : `${contacts.length} contacts through ${new Set(contacts.map((c) => c.cue)).size} sounds, at most ${furthest.toFixed(2)} frames apart`);
+  }
 
   const holes = dropouts(out, ref);
   check("no dropouts", !holes.length, holes.length ? `at ${holes.slice(0, 8).join(", ")}s` : "level follows the mix");
@@ -253,7 +287,7 @@ export async function qa(id, { profile = "full", file, mode, quality } = {}) {
     const quiet = quietWithoutMusic(Object.fromEntries(STEMS.map((name) => [name, master.stems[name].map((side) => side.subarray(0, length))])));
     check("alive without music", quiet.seconds < 1, `longest silence ${quiet.seconds.toFixed(2)} s${quiet.seconds ? ` at ${quiet.at.toFixed(1)}s` : ""}`);
   }
-  const sheet = cueSheet(episode, fps), kinds = Object.fromEntries(STEMS.map((name) => [name, sheet.filter((c) => c.stem === name).length]));
+  const kinds = Object.fromEntries(STEMS.map((name) => [name, sheet.filter((c) => c.stem === name).length]));
   const { declared, problems } = cueLedger(episode, fps, sheet), unheard = unheardCues(master.stems, sheet);
   check("every sound is on the cue sheet", (sheet.length > 0 || peakOf(master.stems) === 0) && !problems.length && !unheard.length, problems.length || unheard.length ? [...problems, ...unheard.map((x) => `not heard: ${x}`)].slice(0, 6).join("; ") : `${declared} declared, ${sheet.length} cues: ${Object.entries(kinds).filter(([, n]) => n).map(([name, n]) => `${name} ${n}`).join(", ")}`);
   const [left, right] = master.map((side) => dB(rms(side, 0, side.length)));
@@ -275,8 +309,7 @@ export async function qa(id, { profile = "full", file, mode, quality } = {}) {
     check("end card is this episode's own", !clash, clash ?? endcard.signature);
   }
 
-  const report = { file, episode: id, profile, mode: episode.mode, quality: episode.render?.quality ?? null, passed: checks.every((c) => c.pass), checks, issues };
+  const report = { file, episode: id, profile, mode: episode.mode, quality: episode.render?.quality ?? null, passed: checks.every((c) => c.pass), checks, contacts, issues };
   writeFileSync(join(ROOT, "output", `${outputName(episode, profile)}.qa.json`), JSON.stringify(report, null, 2));
-  rmSync(work, { recursive: true, force: true });
   return report;
 }

@@ -1,5 +1,44 @@
 # Hiệu năng 2.5D
 
+## Đợt 2026-12-26, mức `high`
+
+Render mới hoàn toàn, 6 worker, `h264_qsv`, đo một lần (tập 3 ngang và dọc dùng lại cảnh kết đã có):
+
+| Video | Giây |
+|---|---|
+| Tập 1 ngang | 152,5 |
+| Tập 1 dọc | 136,9 |
+| Tập 1 preview | 44,9 |
+| Tập 2 ngang | 151,3 |
+| Tập 2 dọc | 132,2 |
+| Tập 2 preview | 48,7 |
+| Tập 3 ngang | 167,5 |
+| Tập 3 dọc | 148,8 |
+| Tập 3 preview | 49,9 |
+
+Trọn ba tập dựng mới, kể cả kiểm, QA, ảnh bìa, preview: 1.623 giây. Chạy lại khi không đổi gì: dưới 24 giây.
+
+| Worker | Frame/giây | CPU | RAM (MB) |
+|---|---|---|---|
+| 1 | 5,6 | 33% | 855 |
+| 2 | 9,1 | 45% | 1.592 |
+| 3 | 11,9 | 55% | 1.536 |
+| 4 | 13,8 | 63% | 1.899 |
+| 6 | 16,0 | 76% | 2.648 |
+| 8 | 14,2 | 92% | 4.140 |
+
+| Encoder | Frame/giây | CPU | RAM (MB) | SSIM | VMAF |
+|---|---|---|---|---|---|
+| h264_qsv | 71,8 | 47% | 279 | 0,9927 | 96,96 |
+| libx264 | 39,8 | 93% | 939 | 0,9947 | 97,48 |
+| h264_nvenc | SKIPPED | | | | |
+
+Quadro P2000 suốt lúc render: trung bình 3,7%, cao nhất 10%, VRAM 386–424 MB (163 lần đo, gồm cả hệ điều hành).
+
+Vẽ một frame tập 1: 2D 53,3 ms; 2.5D `preview` 75,2; `balanced` 96,0; `high` 122,7. Lần đo trước là 51,3 / 69,7 / 90,8 / 113,7, tức `high` chậm hơn khoảng 8%, 2D chậm hơn 4% dù không đổi: một phần là chênh lệch giữa hai lần đo. Render cả tập lâu hơn bản cũ (100–112 giây) chủ yếu vì bản cũ dùng `balanced`.
+
+## Đợt 2.5D đầu
+
 Máy: i9-8950HK (12 luồng), 63,8 GB RAM, Windows, Node 26.12, FFmpeg 9.1, encoder `h264_qsv`.
 
 ## Vẽ một frame
