@@ -1,9 +1,11 @@
 {
   "name": "phim-hoat-hinh-2d",
-  "version": "0.1.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "doctor": "node pipeline/cli.mjs doctor",
     "new": "node pipeline/cli.mjs new",
@@ -40,6 +42,33 @@
     "art": "node pipeline/cli.mjs art",
     "validate": "node --test --test-reporter=spec tests/characters.test.mjs",
     "clean": "node pipeline/cli.mjs clean",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs tests/v4/*.test.mjs",
+    "lock": "node pipeline/cli.mjs lock",
+    "v4:doctor": "node pipeline/v4.mjs doctor",
+    "v4:audit": "node pipeline/v4.mjs audit",
+    "v4:clean": "node pipeline/v4.mjs clean",
+    "v4:tts:prepare": "node pipeline/v4.mjs tts:prepare",
+    "v4:tts:test": "node pipeline/v4.mjs tts:test",
+    "v4:tts:bench": "node pipeline/v4.mjs tts:bench",
+    "v4:audio:test": "node pipeline/v4.mjs audio:test",
+    "v4:graphics:test": "node pipeline/v4.mjs graphics:test",
+    "v4:camera:test": "node pipeline/v4.mjs camera:test",
+    "v4:research:test": "node pipeline/v4.mjs research:test",
+    "v4:factcheck:test": "node pipeline/v4.mjs factcheck:test",
+    "v4:qa": "node pipeline/v4.mjs qa",
+    "v4:learn:eval": "node pipeline/v4.mjs learn:eval",
+    "v4:benchmark": "node pipeline/v4.mjs benchmark",
+    "v4:verify": "node pipeline/v4.mjs verify",
+    "v4:status": "node pipeline/v4.mjs status",
+    "v4:unlock": "node pipeline/v4.mjs unlock",
+    "thegioi": "node pipeline/thegioi.mjs",
+    "thegioi:doctor": "node pipeline/thegioi.mjs doctor",
+    "thegioi:probe": "node pipeline/thegioi.mjs probe",
+    "thegioi:test": "node pipeline/thegioi.mjs test",
+    "thegioi:status": "node pipeline/thegioi.mjs status",
+    "thegioi:resume": "node pipeline/thegioi.mjs resume",
+    "thegioi:cancel": "node pipeline/thegioi.mjs cancel",
+    "thegioi:feedback": "node pipeline/thegioi.mjs feedback",
+    "thegioi:install": "node pipeline/omp/install.mjs"
   }
 }

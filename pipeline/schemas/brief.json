@@ -1,0 +1,119 @@
+{
+ "type": "object",
+ "properties": {
+  "keywords": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "kind": {
+   "enum": [
+    "news",
+    "statistics",
+    "history",
+    "general"
+   ]
+  },
+  "topic": {
+   "type": "string",
+   "minLength": 1
+  },
+  "centralQuestion": {
+   "type": "string",
+   "minLength": 1
+  },
+  "audience": {
+   "type": "string"
+  },
+  "countries": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "places": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "period": {
+   "type": "string"
+  },
+  "updateNeeded": {
+   "type": "boolean"
+  },
+  "entities": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "concepts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "dataNeeded": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "assumptions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "status": {
+      "enum": [
+       "UNVERIFIED"
+      ]
+     }
+    },
+    "required": [
+     "text",
+     "status"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "queries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lang": {
+      "type": "string",
+      "minLength": 1
+     },
+     "group": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "q",
+     "lang"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "topic",
+  "centralQuestion",
+  "assumptions",
+  "queries"
+ ],
+ "additionalProperties": false
+}

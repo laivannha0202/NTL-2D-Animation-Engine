@@ -1,0 +1,70 @@
+[
+ {
+  "claimId": "claim-001",
+  "statement": "Tỷ lệ hộ gia đình có internet tại Quốc gia Mẫu A đạt 20% năm 2020.",
+  "type": "statistic",
+  "sourceIds": [
+   "src-001",
+   "src-003"
+  ],
+  "value": 20,
+  "unit": "%",
+  "location": "Quốc gia Mẫu A",
+  "period": "2020",
+  "calculation": "",
+  "status": "",
+  "reason": "",
+  "lastVerifiedAt": "",
+  "historical": true
+ },
+ {
+  "claimId": "claim-002",
+  "statement": "Tỷ lệ hộ gia đình có internet tại Quốc gia Mẫu A đạt 25% năm 2025.",
+  "type": "statistic",
+  "sourceIds": [
+   "src-001",
+   "src-003"
+  ],
+  "value": 25,
+  "unit": "%",
+  "location": "Quốc gia Mẫu A",
+  "period": "2025",
+  "calculation": "",
+  "status": "",
+  "reason": "",
+  "lastVerifiedAt": "",
+  "central": true
+ },
+ {
+  "claimId": "claim-003",
+  "statement": "Từ 2020 đến 2025, tỷ lệ hộ gia đình có internet tại Quốc gia Mẫu A tăng 5 điểm phần trăm.",
+  "type": "calculation",
+  "sourceIds": [
+   "src-002"
+  ],
+  "value": 5,
+  "unit": "điểm phần trăm",
+  "location": "Quốc gia Mẫu A",
+  "period": "2020–2025",
+  "calculation": "pp([ds-001:2020], [ds-001:2025])",
+  "status": "",
+  "reason": "",
+  "lastVerifiedAt": ""
+ },
+ {
+  "claimId": "claim-004",
+  "statement": "Từ 2020 đến 2025, tỷ lệ hộ gia đình có internet tại Quốc gia Mẫu A tăng tương đối 25%.",
+  "type": "calculation",
+  "sourceIds": [
+   "src-002"
+  ],
+  "value": 25,
+  "unit": "%",
+  "location": "Quốc gia Mẫu A",
+  "period": "2020–2025",
+  "calculation": "pct([ds-001:2020], [ds-001:2025])",
+  "status": "",
+  "reason": "",
+  "lastVerifiedAt": ""
+ }
+]

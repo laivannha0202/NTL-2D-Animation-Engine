@@ -5,16 +5,23 @@
   import { renderFrame } from "./engine/stage.js";
   const canvas = document.getElementById("stage");
   let ctx, scene, fps, before, render;
-  window.loadScene = async (url, width, height, rate, { previous, tuning, previousTuning, render: settings } = {}) => {
+  // A module that exports `fromData` builds its scene from `data` (graphics shots); any scene
+  // may have things to `load` (fonts, pictures) before its first frame.
+  const open = async (url, data) => {
+    const module = await import(url), made = module.fromData ? module.fromData(data) : module.default;
+    await made.load?.();
+    return made;
+  };
+  window.loadScene = async (url, width, height, rate, { previous, tuning, previousTuning, render: settings, data, previousData } = {}) => {
     canvas.width = width; canvas.height = height; fps = rate; render = settings;
     // CPU canvas: readback for encoding is the hot path, not rasterisation.
     ctx ??= canvas.getContext("2d", { alpha: false, willReadFrequently: true });
-    scene = (await import(url)).default;
+    scene = await open(url, data);
     if (tuning) scene = { ...scene, tuning };
     before = undefined;
     if (previous) {
       // A dissolve starts from the last picture of the scene before.
-      const own = (await import(previous)).default, last = previousTuning ? { ...own, tuning: previousTuning } : own;
+      const own = await open(previous, previousData), last = previousTuning ? { ...own, tuning: previousTuning } : own;
       before = new OffscreenCanvas(width, height);
       const c = before.getContext("2d", { willReadFrequently: true });
       renderFrame(c, last, (Math.round(last.duration * fps) - 1) / fps, width, height, { step: 1 / fps, render });
@@ -28,12 +35,13 @@
     const url = canvas.toDataURL(`image/${type}`, 0.97);
     return url.slice(url.indexOf(",") + 1);
   };
-  // Share of the picture nothing is painted on: a gap between layers or past their edge.
+  // Share of the picture nothing is painted on: a gap between layers or past their edge. Only
+  // there does the clearing colour show, whichever it is; a pink thing in a photo stays pink.
   window.gaps = (i) => {
-    draw(i, { clear: "#ff00ff" });
-    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const cleared = (clear) => { draw(i, { clear }); return ctx.getImageData(0, 0, canvas.width, canvas.height).data; };
+    const data = cleared("#ff00ff"), other = cleared("#00ff00");
     let bare = 0;
-    for (let p = 0; p < data.length; p += 4) if (data[p] > 190 && data[p + 1] < 60 && data[p + 2] > 190) bare++;
+    for (let p = 0; p < data.length; p += 4) if (data[p] > 190 && data[p + 1] < 60 && data[p + 2] > 190 && other[p] < 60 && other[p + 1] > 190 && other[p + 2] < 60) bare++;
     return bare / (data.length / 4);
   };
   // Milliseconds to draw each of the given frames, without encoding.

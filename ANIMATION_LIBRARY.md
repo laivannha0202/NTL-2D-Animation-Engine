@@ -60,7 +60,7 @@ import { C } from "../../../src/story/comedy.js";
 | `A.hands` | Interaction | đưa hai tay tới vị trí cho trước | `goal` | 1 | 1 | tất cả | hands |  |  | 8 |
 | `A.sniff` | Interaction | ngửa mũi hít |  | 1.4 | 1 | tất cả | tilt lift sy blink |  |  | 2 |
 | `A.grab` | Interaction | vươn hai tay tới một điểm | `dx, y, spread = 30` | 1.6 | 1 | tất cả | hands |  |  | 1 |
-| `A.press` | Interaction | bấm remote theo từng lần | `times` | 4 | 1 | bibi bruno mimi | hands look sy tilt | n_click | vẽ remote bằng drawPressing | 7 |
+| `A.press` | Interaction | bấm remote theo từng lần | `times` | 4 | 1 | bibi bruno mimi | hands look sy tilt | n_click | vẽ remote bằng drawPressing | 8 |
 | `A.adjustGlasses` | Interaction | chỉnh kính |  | 1.6 | 1 | koko | hands spread bend tilt glasses | n_cloth n_tick |  | 7 |
 | `A.sweep` | Interaction | quét nhà |  | 2.5 | 1 | koko | hands spread bend lean look | n_cloth | vẽ chổi trong `over` | 4 |
 | `A.wrench` | Interaction | cầm cờ lê |  | 2 | 1 | toro | hold hands |  |  | 1 |

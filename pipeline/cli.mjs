@@ -6,6 +6,7 @@ import os from "node:os";
 import { ENCODERS, ROOT, config, tools, run, encoderStatus } from "./env.mjs";
 import { endCards, loadEpisode, outputName } from "./episode.mjs";
 import { RENDER_VERSION } from "../src/engine/modes.js";
+import { assertUnlocked, readLock } from "./lock.mjs";
 
 const USAGE = `usage: node pipeline/cli.mjs <command>
   doctor                                   check tools and encoders
@@ -56,8 +57,8 @@ const { values: opt, positionals: [command, ...args] } = parseArgs({
 // How the picture is made, for every command that makes or measures one.
 const view = () => ({ mode: opt.mode, quality: opt.quality, debug: opt.debug });
 const need = (v, what) => { if (!v) throw new Error(`missing ${what}\n${USAGE}`); return v; };
-// The films of the series; demos and tests are named on the command line.
-const MAIN = ["tap-01", "tap-02", "tap-03"];
+// What is made when no film is named: only what the user has queued in config/production.json.
+const queued = () => { const { queue } = readLock(); if (!queue.length) throw new Error("hàng đợi sản xuất đang trống; tap-01, tap-02, tap-03 đã ngừng sản xuất và chỉ còn là dữ liệu kiểm thử hồi quy. Ghi rõ tên tập nếu muốn làm việc với tập đó"); return queue; };
 const DONE = ["COMPLETE", "NEEDS_REVIEW"];
 const safeName = (v) => { if (!/^[\w-]+$/.test(v)) throw new Error(`use letters, digits, - or _: ${v}`); return v; };
 
@@ -239,7 +240,8 @@ async function main() {
     }
     case "improve-all": {
       const { improve } = await import("./improve.mjs"), act = opt.dry ? "dry" : opt.suggest ? "suggest" : "auto";
-      for (const id of args.length ? args : MAIN) {
+      if (act === "auto") assertUnlocked("improve-all");
+      for (const id of args.length ? args : queued()) {
         const r = await improve(id, { final: true, act, mode: opt.mode, quality: opt.quality });
         console.log(`${id}: ${r.status}, ${r.corrections.filter((c) => c.accepted).length} correction(s), ${r.stopped}`);
         if (act === "auto" && !DONE.includes(r.status)) process.exitCode = 1;
@@ -273,7 +275,8 @@ async function main() {
       return;
     }
     case "produce-all": {
-      const { produceAll } = await import("./produce.mjs"), ids = (args.length ? args : MAIN).map(safeName);
+      assertUnlocked("produce-all");
+      const { produceAll } = await import("./produce.mjs"), ids = (args.length ? args : queued()).map(safeName);
       const results = await produceAll(ids, { mode: opt.mode ?? "2.5d", quality: opt.quality ?? "high", fresh: opt.fresh });
       for (const r of results) console.log(`${r.episode}: ${r.status}${r.error ? ` (${r.error})` : ""}\n${[...(r.files ?? []), r.report].filter(Boolean).map((f) => `  ${f}`).join("\n")}`);
       if (results.some((r) => !DONE.includes(r.status))) process.exitCode = 1;
@@ -281,7 +284,7 @@ async function main() {
     }
     case "report": {
       const { describe } = await import("./produce.mjs"), { writeJson } = await import("./learning/history.mjs"), rows = [];
-      for (const id of (args.length ? args : MAIN).map(safeName)) for (const profile of ["full", "vertical", "preview"]) {
+      for (const id of (args.length ? args : queued()).map(safeName)) for (const profile of ["full", "vertical", "preview"]) {
         const file = join(ROOT, "output", `${outputName(await loadEpisode(id, config.fps, { profile, ...view() }), profile)}.mp4`);
         rows.push(existsSync(file) ? { episode: id, profile, ...(await describe(file)) } : { episode: id, profile, missing: true });
       }
@@ -349,8 +352,9 @@ async function main() {
       return console.log(`${r.shots} shots, ${r.seconds}s, ${r.pages} board page(s) in ${r.dir}`);
     }
     case "clean": return clean(opt.all);
+    case "lock": { const lock = readLock(); console.log(JSON.stringify(lock, null, 2)); if (lock.locked) process.exitCode = 3; return; }
     default: console.log(USAGE); if (command) process.exitCode = 1;
   }
 }
 
-main().catch((error) => { console.error(`error: ${error.message}`); process.exitCode = 1; });
+main().catch((error) => { console.error(`error: ${error.message}`); process.exitCode = error.code === "PRODUCTION_LOCKED" ? 3 : 1; });

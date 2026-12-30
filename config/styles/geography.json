@@ -1,0 +1,56 @@
+{
+ "id": "geography",
+ "name": "Địa lý",
+ "purpose": "Bản đồ, tuyến đường, vùng",
+ "colors": {
+  "bgTop": "#e6f4f1",
+  "bgBottom": "#d3e9ee",
+  "surface": "#ffffff",
+  "text": "#0f2e33",
+  "muted": "#3f5d62",
+  "accent": "#0e6b6b",
+  "onAccent": "#ffffff",
+  "highlight": "#ffbe0b",
+  "grid": "#cfe0e2",
+  "water": "#c4e2f0",
+  "land": "#eef0dc",
+  "border": "#7d978f",
+  "subtitleBg": "#111827",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#c2410c",
+  "#0e6b6b",
+  "#4d6a1c",
+  "#6b3fa0",
+  "#1d4ed8",
+  "#525252"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.18,
+  "blur": 28,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "motif": "contours",
+ "accent2": "#c2410c"
+}

@@ -1,7 +1,7 @@
 // Integration tests with the installed Chrome and FFmpeg. Uses a throwaway episode.
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
 import { ENCODERS, ROOT, chromeCandidates, config, encoderStatus, liveChildren, pickEncoder, tools, run } from "../pipeline/env.mjs";
@@ -105,9 +105,11 @@ test("partial files of dead runs are swept; those of a live one are left alone",
   const folder = join(ROOT, "cache", "segments", ID, "sweep"), other = spawn(process.execPath, ["-e", "setTimeout(() => {}, 60000)"]);
   try {
     mkdirSync(folder, { recursive: true });
-    for (const name of ["a.999999.partial.mp4", `b.${other.pid}.partial.mp4`, "c.partial.mp4", "d.mp4"]) writeFileSync(join(folder, name), "x");
+    const long = new Date(Date.now() - 3600e3), young = "e.999999.partial.mp4";
+    for (const name of ["a.999999.partial.mp4", `b.${other.pid}.partial.mp4`, "c.partial.mp4", "d.mp4", young]) { writeFileSync(join(folder, name), "x"); if (name !== young) utimesSync(join(folder, name), long, long); }
     assert.equal(sweepPartials(folder), 2);
-    assert.deepEqual(readdirSync(folder).sort(), [`b.${other.pid}.partial.mp4`, "d.mp4"]);
+    // A process that cannot be seen may be in another container: its fresh file stays too.
+    assert.deepEqual(readdirSync(folder).sort(), [`b.${other.pid}.partial.mp4`, "d.mp4", young]);
   } finally {
     other.kill();
   }

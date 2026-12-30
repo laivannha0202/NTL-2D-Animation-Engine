@@ -2,10 +2,12 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, config, tools, run, workFolder } from "./env.mjs";
+import { hashFile, writeJson } from "./files.mjs";
 import { endCards, loadEpisode, outputName } from "./episode.mjs";
 import { repeats } from "../src/story/endcard.js";
 import { cameraFor, transitionOf } from "../src/engine/stage.js";
 import { toScreen } from "../src/engine/projection.js";
+import { RULES, compositionIssues, frameAt, movingAt } from "./composition.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { STEMS, cueSheet, mix, solo, writeWav, RATE } from "./audio.mjs";
 import { NEEDS_SOUND, cueLedger, inspect, soundOf } from "./check.mjs";
@@ -51,7 +53,7 @@ export function syncWindows(out, ref, { step = 5, length = 2, reach = 0.05 } = {
 }
 
 const rms = (side, from, to) => { let sum = 0, n = 0; for (let i = Math.max(0, from); i < Math.min(side.length, to); i += 4) { sum += side[i] ** 2; n++; } return Math.sqrt(sum / (n || 1)); };
-const peakOf = (stems) => STEMS.reduce((m, name) => Math.max(m, ...stems[name].map((side) => rms(side, 0, side.length))), 0);
+const peakOf = (stems) => STEMS.reduce((m, name) => Math.max(m, 0, ...stems[name].map((side) => rms(side, 0, side.length))), 0);
 const dB = (v) => 20 * Math.log10(v + 1e-9);
 
 /** Longest stretch (seconds) in which everything but the music is silent. */
@@ -106,25 +108,39 @@ export function measureContacts(episode, fps, cues, { out, ref, own }) {
   return rows;
 }
 
-// Scenes that declare subjects(t, portrait) promise they are visible: the centre of each
-// must be inside the picture and at least half of its width on screen. Every frame is checked.
+// Scenes that declare subjects(t, portrait) promise they are visible: the centre of each inside
+// the picture with half of its width, on every frame. Of a body also the face and trunk that are
+// really drawn, when the slice is more than a passage; and somebody unlisted who plays along and
+// is sliced by the edge.
 export function framingProblems(episode, size, fps) {
   const scenes = episode.scenes.filter((s) => s.scene.subjects);
   if (!scenes.length) return null;
   const portrait = size.height > size.width;
   const lost = [];
   let samples = 0;
-  for (const { name, scene, start, frames, extra } of scenes) {
+  for (const entry of scenes) {
+    const { name, scene, start, frames, extra } = entry;
     const view = extra?.tuning ? { ...scene, tuning: extra.tuning } : scene;
+    const slices = new Map(), passage = RULES.seconds * fps;
+    const over = (id) => { const run = slices.get(id); slices.delete(id); if (run?.length >= passage) lost.push(...run); };
     for (let f = 0; f < frames; f++) {
-      const t = f / fps;
+      const t = f / fps, shot = scene.shots?.findLast((s) => s.t <= t + 1e-6), crop = portrait ? shot?.v?.crop ?? shot?.crop : shot?.crop;
       const cam = cameraFor(view, t, size.width, size.height);
+      const frame = scene.order && !crop ? frameAt(entry, size, t, { view }) : null, sliced = frame?.actors.filter((a) => a.listed && (a.head.shown < RULES.face || a.trunk.shown < RULES.trunk)) ?? [];
+      const moving = sliced.length ? movingAt(scene, frame, t, portrait) : null, cut = new Set(sliced.filter((a) => !moving.has(a.id)).map((a) => a.id));
+      for (const id of slices.keys()) if (!cut.has(id)) over(id);
       for (const s of scene.subjects(t, portrait)) {
         samples++;
+        const at = `${name} ${(start / fps + t).toFixed(2)}s ${s.name}`;
         const [x, y] = toScreen(cam, size.width, size.height, s.x, s.y);
         const half = (s.w * cam.scale) / 4;
-        if (x - half < 0 || x + half > size.width || y < 0 || y > size.height) lost.push(`${name} ${(start / fps + t).toFixed(2)}s ${s.name}`);
+        if (x - half < 0 || x + half > size.width || y < 0 || y > size.height) lost.push(at);
+        else if (cut.has(s.name)) slices.set(s.name, [...(slices.get(s.name) ?? []), at]);
       }
+    }
+    for (const id of slices.keys()) over(id);
+    for (const found of compositionIssues(entry, { episode: episode.id, scene: name, start, fps }, size)) {
+      if (found.category === "cut-character" && found.severity !== "INFO") lost.push(`${name} ${found.timestamp.toFixed(2)}s ${found.character} (sliced, not listed)`);
     }
   }
   return { lost, samples };
@@ -149,11 +165,11 @@ const GROUPS = {
   continuity: { of: /^(seam-\w+|object-permanence|light-direction)$/, applies: (s, i) => i > 0 && s.actors?.length },
 };
 
-export async function qa(id, { profile = "full", file, mode, quality } = {}) {
-  const episode = await loadEpisode(id, config.fps, { profile, mode, quality });
-  const { fps } = episode;
+/** `source`: an episode's id, or one already loaded. With `holds` it may show a still picture while something is read. */
+export async function qa(source, { profile = "full", file, mode, quality } = {}) {
+  const episode = typeof source === "string" ? await loadEpisode(source, config.fps, { profile, mode, quality }) : source, { id, fps } = episode;
   const size = config.profiles[profile];
-  file ??= join(ROOT, "output", `${outputName(episode, profile)}.mp4`);
+  file ??= join(episode.out ?? join(ROOT, "output"), `${outputName(episode, profile)}.mp4`);
   if (!existsSync(file)) throw new Error(`nothing to check: ${file} (run render first)`);
   const work = workFolder("qa", `${id}-${profile}-${episode.mode}`);
   try {
@@ -200,9 +216,9 @@ async function examine(episode, { id, profile, file, size, fps, work }) {
   const stray = starts.map((s, i) => [s, ends[i] ?? duration]).filter(([s, e]) => !allowed.some(([x, y]) => s >= x - 0.05 && e <= y + 0.05));
   check("no unintended black frames", !stray.length, stray.length ? JSON.stringify(stray) : `${starts.length} inside transitions`);
 
-  const freeze = (await ff(["-i", file, "-vf", "freezedetect=n=-60dB:d=0.7", "-an", "-f", "null", "-"])).err;
+  const still = episode.holds ?? 0.7, freeze = (await ff(["-i", file, "-vf", `freezedetect=n=-60dB:d=${still}`, "-an", "-f", "null", "-"])).err;
   const frozen = numbers(freeze, /freeze_start: ([\d.]+)/g);
-  check("no frozen picture", !frozen.length, frozen.length ? `freeze at ${frozen.join(", ")}s` : "none >= 0.7s");
+  check("no frozen picture", !frozen.length, frozen.length ? `freeze at ${frozen.join(", ")}s` : `none >= ${still}s`);
 
   // Hard jumps are only legal on scene boundaries and the camera cuts a scene declares.
   const cuts = (await ff(["-i", file, "-vf", "select='gt(scene,0.28)',showinfo", "-an", "-f", "null", "-"])).err;
@@ -289,7 +305,7 @@ async function examine(episode, { id, profile, file, size, fps, work }) {
   }
   const kinds = Object.fromEntries(STEMS.map((name) => [name, sheet.filter((c) => c.stem === name).length]));
   const { declared, problems } = cueLedger(episode, fps, sheet), unheard = unheardCues(master.stems, sheet);
-  check("every sound is on the cue sheet", (sheet.length > 0 || peakOf(master.stems) === 0) && !problems.length && !unheard.length, problems.length || unheard.length ? [...problems, ...unheard.map((x) => `not heard: ${x}`)].slice(0, 6).join("; ") : `${declared} declared, ${sheet.length} cues: ${Object.entries(kinds).filter(([, n]) => n).map(([name, n]) => `${name} ${n}`).join(", ")}`);
+  check("every sound is on the cue sheet", (sheet.length > 0 || peakOf({ ...master.stems, narration: [] }) === 0 || episode.score) && !problems.length && !unheard.length, problems.length || unheard.length ? [...problems, ...unheard.map((x) => `not heard: ${x}`)].slice(0, 6).join("; ") : `${declared} declared, ${sheet.length} cues: ${Object.entries(kinds).filter(([, n]) => n).map(([name, n]) => `${name} ${n}`).join(", ")}`);
   const [left, right] = master.map((side) => dB(rms(side, 0, side.length)));
   check("stereo balance", Math.abs(left - right) < 4, `left ${(left - right).toFixed(1)} dB louder than right`);
 
@@ -309,7 +325,7 @@ async function examine(episode, { id, profile, file, size, fps, work }) {
     check("end card is this episode's own", !clash, clash ?? endcard.signature);
   }
 
-  const report = { file, episode: id, profile, mode: episode.mode, quality: episode.render?.quality ?? null, passed: checks.every((c) => c.pass), checks, contacts, issues };
-  writeFileSync(join(ROOT, "output", `${outputName(episode, profile)}.qa.json`), JSON.stringify(report, null, 2));
+  const report = { file, film: hashFile(file), at: new Date().toISOString(), episode: id, profile, mode: episode.mode, quality: episode.render?.quality ?? null, passed: checks.every((c) => c.pass), checks, contacts, issues };
+  writeJson(join(episode.out ?? join(ROOT, "output"), `${outputName(episode, profile)}.qa.json`), report);
   return report;
 }

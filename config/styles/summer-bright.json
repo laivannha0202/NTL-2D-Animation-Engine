@@ -1,0 +1,56 @@
+{
+ "id": "summer-bright",
+ "name": "Mùa hè rực rỡ",
+ "purpose": "Hoạt hình và chủ đề đời sống vui, nắng ấm, trời trong",
+ "colors": {
+  "bgTop": "#cdeeff",
+  "bgBottom": "#fff6da",
+  "surface": "#ffffff",
+  "text": "#17324d",
+  "muted": "#46607a",
+  "accent": "#b4470b",
+  "onAccent": "#ffffff",
+  "highlight": "#ffc93c",
+  "grid": "#d5e2ec",
+  "water": "#bfe4fb",
+  "land": "#f4efd8",
+  "border": "#8ca0ab",
+  "subtitleBg": "#111827",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#0b5fa5",
+  "#d9660b",
+  "#1f7a3d",
+  "#8a2f8f",
+  "#b3243b",
+  "#57606a"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.18,
+  "blur": 28,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "motif": "sun",
+ "accent2": "#2f8f4e"
+}

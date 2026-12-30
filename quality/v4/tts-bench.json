@@ -1,0 +1,136 @@
+{
+  "measuredAt": "2026-12-29T15:57:17.306Z",
+  "host": {
+    "cpu": "Intel(R) Core(TM) i9-8950HK CPU @ 2.90GHz",
+    "logicalCpus": 12,
+    "ramGB": 63,
+    "platform": "linux"
+  },
+  "device": "AUTO",
+  "coldStartSeconds": 2.052,
+  "loadSecondsInWorker": 1.973,
+  "backend": "onnx-cpu",
+  "threads": 6,
+  "versions": {
+    "vieneu": "3.9.2",
+    "onnxruntime": "1.32.0",
+    "sea-g2p": "0.13.1"
+  },
+  "warm": [
+    {
+      "audioSeconds": 2.545,
+      "missSeconds": 2.558,
+      "hitSeconds": 0.001,
+      "rtf": 0.968,
+      "hitCached": true
+    },
+    {
+      "audioSeconds": 5.84,
+      "missSeconds": 5.619,
+      "hitSeconds": 0.002,
+      "rtf": 0.96,
+      "hitCached": true
+    },
+    {
+      "audioSeconds": 2.32,
+      "missSeconds": 2.08,
+      "hitSeconds": 0.001,
+      "rtf": 0.893,
+      "hitCached": true
+    },
+    {
+      "audioSeconds": 6.17,
+      "missSeconds": 5.035,
+      "hitSeconds": 0.002,
+      "rtf": 0.814,
+      "hitCached": true
+    }
+  ],
+  "firstAudioSeconds": 0.389,
+  "peakRssMB": 1380,
+  "threadRuns": [
+    {
+      "backend": "onnx-cpu",
+      "workers": 1,
+      "threadsPerWorker": 1,
+      "coldStartSeconds": 1.943,
+      "sentences": 4,
+      "audioSeconds": 16.875,
+      "wallSeconds": 15.308,
+      "rtf": 0.907,
+      "peakRssMB": 1377
+    },
+    {
+      "backend": "onnx-cpu",
+      "workers": 1,
+      "threadsPerWorker": 2,
+      "coldStartSeconds": 1.895,
+      "sentences": 4,
+      "audioSeconds": 16.875,
+      "wallSeconds": 15.742,
+      "rtf": 0.933,
+      "peakRssMB": 1377
+    },
+    {
+      "backend": "onnx-cpu",
+      "workers": 1,
+      "threadsPerWorker": 4,
+      "coldStartSeconds": 1.973,
+      "sentences": 4,
+      "audioSeconds": 16.875,
+      "wallSeconds": 24.425,
+      "rtf": 1.447,
+      "peakRssMB": 1379
+    },
+    {
+      "backend": "onnx-cpu",
+      "workers": 1,
+      "threadsPerWorker": 6,
+      "coldStartSeconds": 2.505,
+      "sentences": 4,
+      "audioSeconds": 16.875,
+      "wallSeconds": 22.338,
+      "rtf": 1.324,
+      "peakRssMB": 1380
+    }
+  ],
+  "workerRuns": [
+    {
+      "backend": "onnx-cpu",
+      "workers": 1,
+      "threadsPerWorker": 6,
+      "coldStartSeconds": 2.345,
+      "sentences": 8,
+      "audioSeconds": 37.135,
+      "wallSeconds": 53.912,
+      "rtf": 1.452,
+      "peakRssMB": 1388
+    },
+    {
+      "backend": "onnx-cpu",
+      "workers": 2,
+      "threadsPerWorker": 3,
+      "coldStartSeconds": 2.398,
+      "sentences": 8,
+      "audioSeconds": 37.135,
+      "wallSeconds": 57.419,
+      "rtf": 1.546,
+      "peakRssMB": 2766
+    },
+    {
+      "backend": "onnx-cpu",
+      "workers": 4,
+      "threadsPerWorker": 1,
+      "coldStartSeconds": 2.974,
+      "sentences": 8,
+      "audioSeconds": 37.135,
+      "wallSeconds": 67.777,
+      "rtf": 1.825,
+      "peakRssMB": 5465
+    }
+  ],
+  "notMeasured": [
+    "GPU/VRAM: môi trường TTS không có torch CUDA, nên chưa đo giọng đọc trên GPU",
+    "Chạy batch > 1: đường ONNX CPU sinh từng câu một"
+  ]
+}

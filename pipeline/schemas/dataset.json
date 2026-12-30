@@ -1,0 +1,64 @@
+{
+ "type": "object",
+ "properties": {
+  "datasetId": {
+   "type": "string",
+   "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+  },
+  "sourceId": {
+   "type": "string",
+   "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "unit": {
+   "type": "string"
+  },
+  "period": {
+   "type": "string"
+  },
+  "locator": {
+   "type": "string"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+     },
+     "label": {
+      "type": "string"
+     },
+     "value": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "period": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "value"
+    ],
+    "additionalProperties": true
+   },
+   "minItems": 1
+  }
+ },
+ "required": [
+  "datasetId",
+  "sourceId",
+  "title",
+  "unit",
+  "rows"
+ ],
+ "additionalProperties": true
+}

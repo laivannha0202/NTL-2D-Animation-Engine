@@ -1,0 +1,1118 @@
+TAP version 13
+# Subtest: hands meet their body marks, with arms of the locked length
+ok 1 - hands meet their body marks, with arms of the locked length
+  ---
+  duration_ms: 1438.315014
+  type: 'test'
+  ...
+# Subtest: no hand or forearm hides an eye or ZIPP's screen, except when rubbing the eyes
+ok 2 - no hand or forearm hides an eye or ZIPP's screen, except when rubbing the eyes
+  ---
+  duration_ms: 1515.634739
+  type: 'test'
+  ...
+# Subtest: brows stay inside the head at every expression and angle
+ok 3 - brows stay inside the head at every expression and angle
+  ---
+  duration_ms: 111.918222
+  type: 'test'
+  ...
+# Subtest: cheer keeps the head up and throws the arms out in a V, clear of the ears
+ok 4 - cheer keeps the head up and throws the arms out in a V, clear of the ears
+  ---
+  duration_ms: 591.557114
+  type: 'test'
+  ...
+# Subtest: ZIPP points with the whole arm below its screen
+ok 5 - ZIPP points with the whole arm below its screen
+  ---
+  duration_ms: 4.276112
+  type: 'test'
+  ...
+# Subtest: cheer and fear stay alive while held, and angry really stomps
+ok 6 - cheer and fear stay alive while held, and angry really stomps
+  ---
+  duration_ms: 598.109872
+  type: 'test'
+  ...
+# Subtest: the act layer changes nothing without motion: 3
+ok 7 - the act layer changes nothing without motion: 3
+  ---
+  duration_ms: 20.342999
+  type: 'test'
+  ...
+# Subtest: assets: cast, approved heights, unique parts and existing source files
+ok 8 - assets: cast, approved heights, unique parts and existing source files
+  ---
+  duration_ms: 30016.558933
+  type: 'test'
+  ...
+# Subtest: assets: ASSET_REGISTRY.json matches the modules
+ok 9 - assets: ASSET_REGISTRY.json matches the modules
+  ---
+  duration_ms: 1.596195
+  type: 'test'
+  ...
+# Subtest: lock: design v3 data is unchanged
+ok 10 - lock: design v3 data is unchanged
+  ---
+  duration_ms: 3.798441
+  type: 'test'
+  ...
+# Subtest: colour: palettes are the approved ones and nothing outside them is painted
+ok 11 - colour: palettes are the approved ones and nothing outside them is painted
+  ---
+  duration_ms: 0.465723
+  type: 'test'
+  ...
+# Subtest: colour: every palette colour is visible from the front
+ok 12 - colour: every palette colour is visible from the front
+  ---
+  duration_ms: 0.245197
+  type: 'test'
+  ...
+# Subtest: silhouette: no two characters share an outline
+ok 13 - silhouette: no two characters share an outline
+  ---
+  duration_ms: 0.166078
+  type: 'test'
+  ...
+# Subtest: rig: every part is drawn and pivots sit on their part
+ok 14 - rig: every part is drawn and pivots sit on their part
+  ---
+  duration_ms: 0.18144
+  type: 'test'
+  ...
+# Subtest: rig: poses use declared controls and stay inside the limits
+ok 15 - rig: poses use declared controls and stay inside the limits
+  ---
+  duration_ms: 1.227678
+  type: 'test'
+  ...
+# Subtest: rig: tail, wings and beak move without moving anything else
+ok 16 - rig: tail, wings and beak move without moving anything else
+  ---
+  duration_ms: 0.651845
+  type: 'test'
+  ...
+# Subtest: small size: PIPO's beak states and KOKO's rear tail stay readable
+ok 17 - small size: PIPO's beak states and KOKO's rear tail stay readable
+  ---
+  duration_ms: 0.19128
+  type: 'test'
+  ...
+# Subtest: expressions: all ten look different on every character
+ok 18 - expressions: all ten look different on every character
+  ---
+  duration_ms: 0.122818
+  type: 'test'
+  ...
+# Subtest: multi-angle: height, ground contact and main colour hold from every side
+ok 19 - multi-angle: height, ground contact and main colour hold from every side
+  ---
+  duration_ms: 0.18819
+  type: 'test'
+  ...
+# Subtest: multi-angle: turning never pops and left mirrors right
+ok 20 - multi-angle: turning never pops and left mirrors right
+  ---
+  duration_ms: 0.778091
+  type: 'test'
+  ...
+# Subtest: BIBI: the tail leaves most of the body visible from behind
+ok 21 - BIBI: the tail leaves most of the body visible from behind
+  ---
+  duration_ms: 0.110433
+  type: 'test'
+  ...
+# Subtest: comedy acts keep volume, stay inside each character's limits and recover
+ok 22 - comedy acts keep volume, stay inside each character's limits and recover
+  ---
+  duration_ms: 40.69274
+  type: 'test'
+  ...
+# Subtest: every character has a startled voice that exists
+ok 23 - every character has a startled voice that exists
+  ---
+  duration_ms: 0.347368
+  type: 'test'
+  ...
+# Subtest: smears and dust end on time
+ok 24 - smears and dust end on time
+  ---
+  duration_ms: 1.074172
+  type: 'test'
+  ...
+# Subtest: impact hold stops the action briefly, then catches up without a jump
+ok 25 - impact hold stops the action briefly, then catches up without a jump
+  ---
+  duration_ms: 6.473732
+  type: 'test'
+  ...
+# Subtest: eye pop widens the eyes within the cap, leaves the design alone and ends
+ok 26 - eye pop widens the eyes within the cap, leaves the design alone and ends
+  ---
+  duration_ms: 18.796719
+  type: 'test'
+  ...
+# Subtest: a run that ends in a standstill does not snap the arms
+ok 27 - a run that ends in a standstill does not snap the arms
+  ---
+  duration_ms: 64.584041
+  type: 'test'
+  ...
+# Subtest: demo: effects carry exactly their own sounds, on the frame they are seen
+ok 28 - demo: effects carry exactly their own sounds, on the frame they are seen
+  ---
+  duration_ms: 201.70297
+  type: 'test'
+  ...
+# Subtest: demo: bones, limits and framing hold in both formats; eyes follow the object
+ok 29 - demo: bones, limits and framing hold in both formats; eyes follow the object
+  ---
+  duration_ms: 3522.747828
+  type: 'test'
+  ...
+# Subtest: catalogs match the code
+ok 30 - catalogs match the code
+  ---
+  duration_ms: 3399.771587
+  type: 'test'
+  ...
+# Subtest: skill: discoverable layout and no dead references
+ok 31 - skill: discoverable layout and no dead references
+  ---
+  duration_ms: 3.877878
+  type: 'test'
+  ...
+# Subtest: template: a new episode builds, draws and plans without edits
+ok 32 - template: a new episode builds, draws and plans without edits
+  ---
+  duration_ms: 3803.543048
+  type: 'test'
+  ...
+# Subtest: a sound is heard on the side its format shows it, not on the side of the other
+ok 33 - a sound is heard on the side its format shows it, not on the side of the other
+  ---
+  duration_ms: 3.410647
+  type: 'test'
+  ...
+# Subtest: a sound in the middle of the tall picture is not lost because the wide camera looks away
+ok 34 - a sound in the middle of the tall picture is not lost because the wide camera looks away
+  ---
+  duration_ms: 0.415061
+  type: 'test'
+  ...
+# Subtest: directed scenes keep every step and contact; recordings take the side of the format too
+ok 35 - directed scenes keep every step and contact; recordings take the side of the format too
+  ---
+  duration_ms: 293.071014
+  type: 'test'
+  ...
+# Subtest: depth and tuning reach the ear; two channels of widened music fold back to one
+ok 36 - depth and tuning reach the ear; two channels of widened music fold back to one
+  ---
+  duration_ms: 14.175303
+  type: 'test'
+  ...
+# Subtest: the cue ledger finds a sound that is missing, doubled, or silent on its stem
+ok 37 - the cue ledger finds a sound that is missing, doubled, or silent on its stem
+  ---
+  duration_ms: 336.065735
+  type: 'test'
+  ...
+# Subtest: checks measure the tall picture where the tall picture is drawn
+ok 38 - checks measure the tall picture where the tall picture is drawn
+  ---
+  duration_ms: 273.470526
+  type: 'test'
+  ...
+# Subtest: made wrong on purpose, each fault is found
+ok 39 - made wrong on purpose, each fault is found
+  ---
+  duration_ms: 2304.539684
+  type: 'test'
+  ...
+# Subtest: sleeping feet are not planted feet, and a real slide is still found
+ok 40 - sleeping feet are not planted feet, and a real slide is still found
+  ---
+  duration_ms: 174.553408
+  type: 'test'
+  ...
+# Subtest: improve calls nothing finished that was not rendered and checked in both formats
+ok 41 - improve calls nothing finished that was not rendered and checked in both formats
+  ---
+  duration_ms: 0.904665
+  type: 'test'
+  ...
+# Subtest: a dissolve gets the picture before it however it is written, and the cache notices every setting
+ok 42 - a dissolve gets the picture before it however it is written, and the cache notices every setting
+  ---
+  duration_ms: 539.374563
+  type: 'test'
+  ...
+# Subtest: a frame is the same alone, in any order and after other films; nothing shows between layers
+ok 43 - a frame is the same alone, in any order and after other films; nothing shows between layers
+  ---
+  duration_ms: 4500.89266
+  type: 'test'
+  ...
+# Subtest: only a declared guide is excused from continuity; a prop without a drawing is not
+ok 44 - only a declared guide is excused from continuity; a prop without a drawing is not
+  ---
+  duration_ms: 297.637556
+  type: 'test'
+  ...
+# Subtest: somebody sitting or flying is in front of the furniture; only distance puts them behind it
+ok 45 - somebody sitting or flying is in front of the furniture; only distance puts them behind it
+  ---
+  duration_ms: 2.706865
+  type: 'test'
+  ...
+# Subtest: the ground runs to the horizon: farther is smaller and higher, and back again
+ok 46 - the ground runs to the horizon: farther is smaller and higher, and back again
+  ---
+  duration_ms: 3.096195
+  type: 'test'
+  ...
+# Subtest: screen and world agree both ways, also with a turned camera, in both formats
+ok 47 - screen and world agree both ways, also with a turned camera, in both formats
+  ---
+  duration_ms: 0.488952
+  type: 'test'
+  ...
+# Subtest: near layers travel further than far ones; a flat zoom is the default
+ok 48 - near layers travel further than far ones; a flat zoom is the default
+  ---
+  duration_ms: 0.637859
+  type: 'test'
+  ...
+# Subtest: a layer never shakes when the camera creeps
+ok 49 - a layer never shakes when the camera creeps
+  ---
+  duration_ms: 1.881284
+  type: 'test'
+  ...
+# Subtest: matrices undo each other, and a new parent leaves a thing where it was
+ok 50 - matrices undo each other, and a new parent leaves a thing where it was
+  ---
+  duration_ms: 1.321802
+  type: 'test'
+  ...
+# Subtest: render settings: 2D is nothing at all, unknown names and newer versions are refused
+ok 51 - render settings: 2D is nothing at all, unknown names and newer versions are refused
+  ---
+  duration_ms: 0.695824
+  type: 'test'
+  ...
+# Subtest: shadows lie on the ground, away from the light, and stay there when the body leaves it
+ok 52 - shadows lie on the ground, away from the light, and stay there when the body leaves it
+  ---
+  duration_ms: 0.413537
+  type: 'test'
+  ...
+# Subtest: equal rows keep their order; flicker and hidden faces are measured
+ok 53 - equal rows keep their order; flicker and hidden faces are measured
+  ---
+  duration_ms: 1.677139
+  type: 'test'
+  ...
+# Subtest: solid things meet only in the same row, and nothing fast slips through
+ok 54 - solid things meet only in the same row, and nothing fast slips through
+  ---
+  duration_ms: 7.253878
+  type: 'test'
+  ...
+# Subtest: a thrown thing speeds up, bounces lower each time, slides and lies flat, the same every time
+ok 55 - a thrown thing speeds up, bounces lower each time, slides and lies flat, the same every time
+  ---
+  duration_ms: 11.215731
+  type: 'test'
+  ...
+# Subtest: one wind: gusts travel, repeat exactly, and never blow backward for long
+ok 56 - one wind: gusts travel, repeat exactly, and never blow backward for long
+  ---
+  duration_ms: 2.125909
+  type: 'test'
+  ...
+# Subtest: a camera with weight rests, catches up smoothly and stops without trembling
+ok 57 - a camera with weight rests, catches up smoothly and stops without trembling
+  ---
+  duration_ms: 3.828972
+  type: 'test'
+  ...
+# Subtest: walking out of the distance: grows evenly, feet stay where they were put
+ok 58 - walking out of the distance: grows evenly, feet stay where they were put
+  ---
+  duration_ms: 627.70235
+  type: 'test'
+  ...
+# Subtest: standing still under a moving camera makes no steps; a diagonal faces its way
+ok 59 - standing still under a moving camera makes no steps; a diagonal faces its way
+  ---
+  duration_ms: 2196.347768
+  type: 'test'
+  ...
+# Subtest: two bodies pass each other in depth with one change of order
+ok 60 - two bodies pass each other in depth with one change of order
+  ---
+  duration_ms: 954.224019
+  type: 'test'
+  ...
+# Subtest: a prop taken far away grows with its bearer, stays in the hands and never jumps
+ok 61 - a prop taken far away grows with its bearer, stays in the hands and never jumps
+  ---
+  duration_ms: 263.925701
+  type: 'test'
+  ...
+# Subtest: `keep` carries a thing exactly as it lay when the hand closed on it
+ok 62 - `keep` carries a thing exactly as it lay when the hand closed on it
+  ---
+  duration_ms: 60.326157
+  type: 'test'
+  ...
+# Subtest: camera presets keep both formats apart; tuning and rotation reach the same camera
+ok 63 - camera presets keep both formats apart; tuning and rotation reach the same camera
+  ---
+  duration_ms: 0.791209
+  type: 'test'
+  ...
+# Subtest: no episode repeats the end card of another
+ok 64 - no episode repeats the end card of another
+  ---
+  duration_ms: 484.219587
+  type: 'test'
+  ...
+# Subtest: a hundred new episodes all get a card, never the same one or the same gag too soon
+ok 65 - a hundred new episodes all get a card, never the same one or the same gag too soon
+  ---
+  duration_ms: 19.231022
+  type: 'test'
+  ...
+# Subtest: an episode can bring a gag of its own
+ok 66 - an episode can bring a gag of its own
+  ---
+  duration_ms: 69.358636
+  type: 'test'
+  ...
+# Subtest: each format closes with its own cut
+ok 67 - each format closes with its own cut
+  ---
+  duration_ms: 2077.413216
+  type: 'test'
+  ...
+# Subtest: Shorts: nothing that matters sits under the platform's buttons
+ok 68 - Shorts: nothing that matters sits under the platform's buttons
+  ---
+  duration_ms: 349.861185
+  type: 'test'
+  ...
+# Subtest: every gag and guest moves cleanly in both layouts
+ok 69 - every gag and guest moves cleanly in both layouts
+  ---
+  duration_ms: 3869.964681
+  type: 'test'
+  ...
+# Subtest: keyframes hold the ends and interpolate vectors
+ok 70 - keyframes hold the ends and interpolate vectors
+  ---
+  duration_ms: 2.591039
+  type: 'test'
+  ...
+# Subtest: IK keeps bone lengths, also when the target is out of reach or on the root
+ok 71 - IK keeps bone lengths, also when the target is out of reach or on the root
+  ---
+  duration_ms: 0.496035
+  type: 'test'
+  ...
+# Subtest: squash preserves volume and settles back to rest
+ok 72 - squash preserves volume and settles back to rest
+  ---
+  duration_ms: 0.291851
+  type: 'test'
+  ...
+# Subtest: feet are on the ground exactly when the footstep sound plays
+ok 73 - feet are on the ground exactly when the footstep sound plays
+  ---
+  duration_ms: 0.457956
+  type: 'test'
+  ...
+# Subtest: a planted foot does not slide, and its step is heard when it lands
+ok 74 - a planted foot does not slide, and its step is heard when it lands
+  ---
+  duration_ms: 2.763621
+  type: 'test'
+  ...
+# Subtest: cues land on the sample matching their scene time
+ok 75 - cues land on the sample matching their scene time
+  ---
+  duration_ms: 45.016217
+  type: 'test'
+  ...
+# Subtest: every sound is finite and audible
+ok 76 - every sound is finite and audible
+  ---
+  duration_ms: 3603.114249
+  type: 'test'
+  ...
+# Subtest: a five-minute soundtrack has the exact length
+ok 77 - a five-minute soundtrack has the exact length
+  ---
+  duration_ms: 9188.217624
+  type: 'test'
+  ...
+# Subtest: invalid episodes are rejected with a reason
+ok 78 - invalid episodes are rejected with a reason
+  ---
+  duration_ms: 1.8451
+  type: 'test'
+  ...
+# Subtest: lag estimator recovers a known audio offset
+ok 79 - lag estimator recovers a known audio offset
+  ---
+  duration_ms: 309.563366
+  type: 'test'
+  ...
+# Subtest: a correction that helps is kept, one that breaks something else is put back
+ok 80 - a correction that helps is kept, one that breaks something else is put back
+  ---
+  duration_ms: 5.973568
+  type: 'test'
+  ...
+# Subtest: it stops: after its rounds, after its time, and when nothing helps
+ok 81 - it stops: after its rounds, after its time, and when nothing helps
+  ---
+  duration_ms: 7.961694
+  type: 'test'
+  ...
+# Subtest: a subject outside the frame is brought back by the least camera correction
+ok 82 - a subject outside the frame is brought back by the least camera correction
+  ---
+  duration_ms: 336.904524
+  type: 'test'
+  ...
+# Subtest: a correction never moves the camera further than its limit
+ok 83 - a correction never moves the camera further than its limit
+  ---
+  duration_ms: 0.221237
+  type: 'test'
+  ...
+# Subtest: camera presets give both formats a framing, and moves change it over the shot
+ok 84 - camera presets give both formats a framing, and moves change it over the shot
+  ---
+  duration_ms: 2.299562
+  type: 'test'
+  ...
+# Subtest: the last frame is fully covered at any frame rate, and unknown transitions are refused
+ok 85 - the last frame is fully covered at any frame rate, and unknown transitions are refused
+  ---
+  duration_ms: 1.598563
+  type: 'test'
+  ...
+# Subtest: a tuned shot shifts only its own time span and format
+ok 86 - a tuned shot shifts only its own time span and format
+  ---
+  duration_ms: 0.407393
+  type: 'test'
+  ...
+# Subtest: a gag's clock runs in order and waits longer for a slow mind
+ok 87 - a gag's clock runs in order and waits longer for a slow mind
+  ---
+  duration_ms: 1.826236
+  type: 'test'
+  ...
+# Subtest: looks are complete, and an unknown one is refused
+ok 88 - looks are complete, and an unknown one is refused
+  ---
+  duration_ms: 0.420408
+  type: 'test'
+  ...
+# Subtest: a planted foot keeps its world position at every speed, also diagonally and turning back
+ok 89 - a planted foot keeps its world position at every speed, also diagonally and turning back
+  ---
+  duration_ms: 13968.315665
+  type: 'test'
+  ...
+# Subtest: running has a flight phase, walking never does, and stride grows with speed
+ok 90 - running has a flight phase, walking never does, and stride grows with speed
+  ---
+  duration_ms: 117.286288
+  type: 'test'
+  ...
+# Subtest: each footstep is heard on the first frame that shows its foot down
+ok 91 - each footstep is heard on the first frame that shows its foot down
+  ---
+  duration_ms: 53.90828
+  type: 'test'
+  ...
+# Subtest: every ground contact lasts two frames and has exactly one step sound, also speeding up
+ok 92 - every ground contact lasts two frames and has exactly one step sound, also speeding up
+  ---
+  duration_ms: 1194.125461
+  type: 'test'
+  ...
+# Subtest: after a stop and a turn on the spot the feet come back under the body
+ok 93 - after a stop and a turn on the spot the feet come back under the body
+  ---
+  duration_ms: 18.967949
+  type: 'test'
+  ...
+# Subtest: a jump takes the feet off the ground with the body
+ok 94 - a jump takes the feet off the ground with the body
+  ---
+  duration_ms: 16.880682
+  type: 'test'
+  ...
+# Subtest: frames do not depend on the order they are asked in
+ok 95 - frames do not depend on the order they are asked in
+  ---
+  duration_ms: 110.569518
+  type: 'test'
+  ...
+# Subtest: legs report idle, walk, run, sprint and brake from the path alone
+ok 96 - legs report idle, walk, run, sprint and brake from the path alone
+  ---
+  duration_ms: 111.138873
+  type: 'test'
+  ...
+# Subtest: knee bones keep their length whatever the ankle does
+ok 97 - knee bones keep their length whatever the ankle does
+  ---
+  duration_ms: 0.764052
+  type: 'test'
+  ...
+# Subtest: eyes move first, then the head, then the body
+ok 98 - eyes move first, then the head, then the body
+  ---
+  duration_ms: 8.545552
+  type: 'test'
+  ...
+# Subtest: a popped eye does not lift the brow past the widest approved expression
+ok 99 - a popped eye does not lift the brow past the widest approved expression
+  ---
+  duration_ms: 1.190837
+  type: 'test'
+  ...
+# Subtest: acting demo: no sliding feet, bones and limits hold, both formats keep their subjects
+ok 100 - acting demo: no sliding feet, bones and limits hold, both formats keep their subjects
+  ---
+  duration_ms: 1061.856961
+  type: 'test'
+  ...
+# Subtest: comedy acts still stay in limits with planted feet
+ok 101 - comedy acts still stay in limits with planted feet
+  ---
+  duration_ms: 22.74782
+  type: 'test'
+  ...
+# Subtest: arms join the walk without a jump, whatever the walker did before
+ok 102 - arms join the walk without a jump, whatever the walker did before
+  ---
+  duration_ms: 164.356933
+  type: 'test'
+  ...
+# Subtest: arm: bones never stretch, whatever hand position is asked for
+ok 103 - arm: bones never stretch, whatever hand position is asked for
+  ---
+  duration_ms: 3.860871
+  type: 'test'
+  ...
+# Subtest: blend: a move never jumps, at any edge of its envelope
+ok 104 - blend: a move never jumps, at any edge of its envelope
+  ---
+  duration_ms: 9.686403
+  type: 'test'
+  ...
+# Subtest: clip: no arm pops, and every visible contact has exactly one sound on its frame
+ok 105 - clip: no arm pops, and every visible contact has exactly one sound on its frame
+  ---
+  duration_ms: 315.809287
+  type: 'test'
+  ...
+# Subtest: preview render passes QA
+ok 106 - preview render passes QA
+  ---
+  duration_ms: 30572.526022
+  type: 'test'
+  ...
+# Subtest: unchanged scenes come from cache; only the edited scene is rendered again
+ok 107 - unchanged scenes come from cache; only the edited scene is rendered again
+  ---
+  duration_ms: 8500.154496
+  type: 'test'
+  ...
+# Subtest: a shared asset invalidates exactly the scenes that import it
+ok 108 - a shared asset invalidates exactly the scenes that import it
+  ---
+  duration_ms: 27.134659
+  type: 'test'
+  ...
+# Subtest: a failed render leaves no reusable partial and the next run resumes
+ok 109 - a failed render leaves no reusable partial and the next run resumes
+  ---
+  duration_ms: 3979.330136
+  type: 'test'
+  ...
+# Subtest: a scene error ends FFmpeg and Chrome at once instead of leaving them waiting
+ok 110 - a scene error ends FFmpeg and Chrome at once instead of leaving them waiting
+  ---
+  duration_ms: 601.101341
+  type: 'test'
+  ...
+# Subtest: an encoder over its time limit is given up on and ended, not waited for
+ok 111 - an encoder over its time limit is given up on and ended, not waited for
+  ---
+  duration_ms: 13.629765
+  type: 'test'
+  ...
+# Subtest: a damaged or unsealed segment is rendered again, never reused
+ok 112 - a damaged or unsealed segment is rendered again, never reused
+  ---
+  duration_ms: 9228.122941
+  type: 'test'
+  ...
+# Subtest: partial files of dead runs are swept; those of a live one are left alone
+ok 113 - partial files of dead runs are swept; those of a live one are left alone
+  ---
+  duration_ms: 10.3701
+  type: 'test'
+  ...
+# Subtest: an interrupted render resumes from the scenes it had finished
+ok 114 - an interrupted render resumes from the scenes it had finished
+  ---
+  duration_ms: 8493.159718
+  type: 'test'
+  ...
+# Subtest: Chrome is looked for where each system keeps it
+ok 115 - Chrome is looked for where each system keeps it
+  ---
+  duration_ms: 1.306178
+  type: 'test'
+  ...
+# Subtest: Quick Sync failure falls back to a working encoder
+ok 116 - Quick Sync failure falls back to a working encoder
+  ---
+  duration_ms: 4077.74049
+  type: 'test'
+  ...
+# Subtest: frames are deterministic regardless of render order
+ok 117 - frames are deterministic regardless of render order
+  ---
+  duration_ms: 545.602002
+  type: 'test'
+  ...
+# Subtest: a sprite effect does not change how later frames are rasterised
+ok 118 - a sprite effect does not change how later frames are rasterised
+  ---
+  duration_ms: 935.331608
+  type: 'test'
+  ...
+# Subtest: several workers give the same file as one, frame for frame
+ok 119 - several workers give the same file as one, frame for frame
+  ---
+  duration_ms: 4538.582025
+  type: 'test'
+  ...
+# Subtest: a crashed browser is replaced and no frame is lost, repeated or reordered
+ok 120 - a crashed browser is replaced and no frame is lost, repeated or reordered
+  ---
+  duration_ms: 74.594452
+  type: 'test'
+  ...
+# Subtest: h264_qsv: video declares Rec.709 and keeps the drawn colours
+ok 121 - h264_qsv: video declares Rec.709 and keeps the drawn colours # SKIP SKIPPED: h264_qsv cannot run here: Selected ratecontrol mode is unsupported; Current frame rate is unsupported; Current picture structure is unsupported
+  ---
+  duration_ms: 0.295405
+  type: 'test'
+  ...
+# Subtest: h264_nvenc: video declares Rec.709 and keeps the drawn colours
+ok 122 - h264_nvenc: video declares Rec.709 and keeps the drawn colours # SKIP SKIPPED: h264_nvenc cannot run here: Cannot load libcuda.so.1; Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.; Error while filtering: Operation not permitted
+  ---
+  duration_ms: 0.066735
+  type: 'test'
+  ...
+# Subtest: libx264: video declares Rec.709 and keeps the drawn colours
+ok 123 - libx264: video declares Rec.709 and keeps the drawn colours
+  ---
+  duration_ms: 708.397449
+  type: 'test'
+  ...
+# Subtest: QA detects black frames
+ok 124 - QA detects black frames
+  ---
+  duration_ms: 10501.823211
+  type: 'test'
+  ...
+# Subtest: QA detects a frozen picture
+ok 125 - QA detects a frozen picture
+  ---
+  duration_ms: 9960.179698
+  type: 'test'
+  ...
+# Subtest: QA detects a colour shift
+ok 126 - QA detects a colour shift
+  ---
+  duration_ms: 10044.682031
+  type: 'test'
+  ...
+# Subtest: QA detects missing colour metadata
+ok 127 - QA detects missing colour metadata
+  ---
+  duration_ms: 10175.623058
+  type: 'test'
+  ...
+# Subtest: QA detects muted audio
+ok 128 - QA detects muted audio
+  ---
+  duration_ms: 8180.391296
+  type: 'test'
+  ...
+# Subtest: QA detects late audio
+ok 129 - QA detects late audio
+  ---
+  duration_ms: 8888.433146
+  type: 'test'
+  ...
+# Subtest: QA detects sound that slips only near the end
+ok 130 - QA detects sound that slips only near the end
+  ---
+  duration_ms: 8868.79714
+  type: 'test'
+  ...
+# Subtest: QA detects a hole in the sound
+ok 131 - QA detects a hole in the sound
+  ---
+  duration_ms: 9042.940728
+  type: 'test'
+  ...
+# Subtest: QA detects a flash
+ok 132 - QA detects a flash
+  ---
+  duration_ms: 9955.606961
+  type: 'test'
+  ...
+# Subtest: portrait render passes QA
+ok 133 - portrait render passes QA
+  ---
+  duration_ms: 44630.278028
+  type: 'test'
+  ...
+# Subtest: a contact is heard on the side its own format shows it: cue, picture and mix agree
+ok 134 - a contact is heard on the side its own format shows it: cue, picture and mix agree
+  ---
+  duration_ms: 256.857694
+  type: 'test'
+  ...
+# Subtest: steps, voices, dust and named sources all move with an actor staged elsewhere in the tall picture
+ok 135 - steps, voices, dust and named sources all move with an actor staged elsewhere in the tall picture
+  ---
+  duration_ms: 234.860065
+  type: 'test'
+  ...
+# Subtest: a shaking camera does not move what is heard
+ok 136 - a shaking camera does not move what is heard
+  ---
+  duration_ms: 135.724879
+  type: 'test'
+  ...
+# Subtest: several contacts may share a sound of their group, but none may go unheard, late or elsewhere
+ok 137 - several contacts may share a sound of their group, but none may go unheard, late or elsewhere
+  ---
+  duration_ms: 216.41341
+  type: 'test'
+  ...
+# Subtest: the nine books of TAP-03 are each traced to a sound, in both formats, without nine sounds
+ok 138 - the nine books of TAP-03 are each traced to a sound, in both formats, without nine sounds
+  ---
+  duration_ms: 13552.886547
+  type: 'test'
+  ...
+# Subtest: a contact whose sound is lost, late, silent or on the wrong side after coding never passes
+ok 139 - a contact whose sound is lost, late, silent or on the wrong side after coding never passes
+  ---
+  duration_ms: 790.066134
+  type: 'test'
+  ...
+# Subtest: the only take there is does not sound twice alike, and a silent head is passed over
+ok 140 - the only take there is does not sound twice alike, and a silent head is passed over
+  ---
+  duration_ms: 0.404671
+  type: 'test'
+  ...
+# Subtest: sounds the recorder merges keep the names of all their contacts
+ok 141 - sounds the recorder merges keep the names of all their contacts
+  ---
+  duration_ms: 0.261684
+  type: 'test'
+  ...
+# Subtest: what is rolled back is never kept, and only the same candidate in both formats counts
+ok 142 - what is rolled back is never kept, and only the same candidate in both formats counts
+  ---
+  duration_ms: 0.845763
+  type: 'test'
+  ...
+# Subtest: a correction that helps one format and hurts the other is put back; work is bounded
+ok 143 - a correction that helps one format and hurts the other is put back; work is bounded
+  ---
+  duration_ms: 3.480277
+  type: 'test'
+  ...
+# Subtest: corrections stay in their bounds however often they are stacked, and never touch a scene
+ok 144 - corrections stay in their bounds however often they are stacked, and never touch a scene
+  ---
+  duration_ms: 1.323025
+  type: 'test'
+  ...
+# Subtest: smoothing calms a trembling shot in its own time only
+ok 145 - smoothing calms a trembling shot in its own time only
+  ---
+  duration_ms: 2.670838
+  type: 'test'
+  ...
+# Subtest: a failed attempt gives back the film, its report and the tuning; a good one stays
+ok 146 - a failed attempt gives back the film, its report and the tuning; a good one stays
+  ---
+  duration_ms: 5.565321
+  type: 'test'
+  ...
+# Subtest: an attempt whose process died half way is undone by the next run, a live one is left alone
+ok 147 - an attempt whose process died half way is undone by the next run, a live one is left alone
+  ---
+  duration_ms: 48.038299
+  type: 'test'
+  ...
+# Subtest: the record changes what is tried first for a similar fault, and only with enough of it
+ok 148 - the record changes what is tried first for a similar fault, and only with enough of it
+  ---
+  duration_ms: 1.464646
+  type: 'test'
+  ...
+# Subtest: what was rolled back after rendering, or broke something else, counts against it
+ok 149 - what was rolled back after rendering, or broke something else, counts against it
+  ---
+  duration_ms: 0.198865
+  type: 'test'
+  ...
+# Subtest: trials are only added to, failures too, and practice never mixes with real films
+ok 150 - trials are only added to, failures too, and practice never mixes with real films
+  ---
+  duration_ms: 1.095787
+  type: 'test'
+  ...
+# Subtest: the rules stay in charge until an evaluation was better; modes can be frozen and undone
+ok 151 - the rules stay in charge until an evaluation was better; modes can be frozen and undone
+  ---
+  duration_ms: 1.126065
+  type: 'test'
+  ...
+# Subtest: an evaluation keeps the film it judges out of what it learned from, and its cases repeat
+ok 152 - an evaluation keeps the film it judges out of what it learned from, and its cases repeat
+  ---
+  duration_ms: 538.397245
+  type: 'test'
+  ...
+# Subtest: two cases better out of two is luck; ten out of ten is not
+ok 153 - two cases better out of two is luck; ten out of ten is not
+  ---
+  duration_ms: 0.159416
+  type: 'test'
+  ...
+# Subtest: two runs of the same check never share a folder, and only dead runs are cleaned up
+ok 154 - two runs of the same check never share a folder, and only dead runs are cleaned up
+  ---
+  duration_ms: 63.050982
+  type: 'test'
+  ...
+# Subtest: short memory means fewer workers, never none
+ok 155 - short memory means fewer workers, never none
+  ---
+  duration_ms: 0.36089
+  type: 'test'
+  ...
+# Subtest: a variant changes what it names and nothing else; `limits` holds every body to its design
+ok 156 - a variant changes what it names and nothing else; `limits` holds every body to its design
+  ---
+  duration_ms: 6.987793
+  type: 'test'
+  ...
+# Subtest: another place is another moment; in the same place an actor may not jump over the cut
+ok 157 - another place is another moment; in the same place an actor may not jump over the cut
+  ---
+  duration_ms: 87.623627
+  type: 'test'
+  ...
+# Subtest: one landing is spread over the frames after it instead of flattening the body at once
+ok 158 - one landing is spread over the frames after it instead of flattening the body at once
+  ---
+  duration_ms: 0.823402
+  type: 'test'
+  ...
+# Subtest: the three episodes use depth: each has a walk in from the distance and one round something
+ok 159 - the three episodes use depth: each has a walk in from the distance and one round something
+  ---
+  duration_ms: 18854.247123
+  type: 'test'
+  ...
+# Subtest: a prop is reached for, lifted, carried and put down on one unbroken path
+ok 160 - a prop is reached for, lifted, carried and put down on one unbroken path
+  ---
+  duration_ms: 1192.980932
+  type: 'test'
+  ...
+# Subtest: hands are on the grips from the touch to the release, with arms of the same length
+ok 161 - hands are on the grips from the touch to the release, with arms of the same length
+  ---
+  duration_ms: 167.016314
+  type: 'test'
+  ...
+# Subtest: bending down for something keeps the feet planted
+ok 162 - bending down for something keeps the feet planted
+  ---
+  duration_ms: 133.434209
+  type: 'test'
+  ...
+# Subtest: any frame can be asked for in any order
+ok 163 - any frame can be asked for in any order
+  ---
+  duration_ms: 245.966735
+  type: 'test'
+  ...
+# Subtest: one character hands a prop to another; for a moment both hold it
+ok 164 - one character hands a prop to another; for a moment both hold it
+  ---
+  duration_ms: 94.275918
+  type: 'test'
+  ...
+# Subtest: a dropped prop speeds up as it falls, bounces and lies still
+ok 165 - a dropped prop speeds up as it falls, bounces and lies still
+  ---
+  duration_ms: 74.173111
+  type: 'test'
+  ...
+# Subtest: the checks find a teleport, a spin, a sudden level and a silent or missed contact
+ok 166 - the checks find a teleport, a spin, a sudden level and a silent or missed contact
+  ---
+  duration_ms: 1580.519445
+  type: 'test'
+  ...
+# Subtest: a prop must start a scene where the last one left it, unless time has passed
+ok 167 - a prop must start a scene where the last one left it, unless time has passed
+  ---
+  duration_ms: 993.283986
+  type: 'test'
+  ...
+# Subtest: a single-frame jump is told from fast movement
+ok 168 - a single-frame jump is told from fast movement
+  ---
+  duration_ms: 0.36333
+  type: 'test'
+  ...
+# Subtest: drink rises and falls smoothly, and its stream has a beginning and an end
+ok 169 - drink rises and falls smoothly, and its stream has a beginning and an end
+  ---
+  duration_ms: 6.781082
+  type: 'test'
+  ...
+# Subtest: TAP-01 and TAP-02: nothing jumps, slips or is heard at the wrong moment, in either format
+ok 170 - TAP-01 and TAP-02: nothing jumps, slips or is heard at the wrong moment, in either format
+  ---
+  duration_ms: 19187.008659
+  type: 'test'
+  ...
+# Subtest: TAP-02: the cups touch on the frame of the clink and are drunk before they are put down
+ok 171 - TAP-02: the cups touch on the frame of the clink and are drunk before they are put down
+  ---
+  duration_ms: 17.150086
+  type: 'test'
+  ...
+# Subtest: every demo and episode in the repository loads and can be checked
+ok 172 - every demo and episode in the repository loads and can be checked
+  ---
+  duration_ms: 11338.702196
+  type: 'test'
+  ...
+# Subtest: music plays only where it is declared
+ok 173 - music plays only where it is declared
+  ---
+  duration_ms: 423.641241
+  type: 'test'
+  ...
+# Subtest: each surface and each weight makes its own footstep
+ok 174 - each surface and each weight makes its own footstep
+  ---
+  duration_ms: 187.148757
+  type: 'test'
+  ...
+# Subtest: a step takes its ground from the cue, the scene, the set, then the space
+ok 175 - a step takes its ground from the cue, the scene, the set, then the space
+  ---
+  duration_ms: 226.496522
+  type: 'test'
+  ...
+# Subtest: every space has its own reflections, with a different left and right
+ok 176 - every space has its own reflections, with a different left and right
+  ---
+  duration_ms: 270.025447
+  type: 'test'
+  ...
+# Subtest: kitchen and indoor scenes have a room tone, stereo but not cancelling in mono
+ok 177 - kitchen and indoor scenes have a room tone, stereo but not cancelling in mono
+  ---
+  duration_ms: 384.876557
+  type: 'test'
+  ...
+# Subtest: stems hold one kind of sound each and add up to the master
+ok 178 - stems hold one kind of sound each and add up to the master
+  ---
+  duration_ms: 2848.110172
+  type: 'test'
+  ...
+# Subtest: a licensed file replaces a synthesised voice; an unlicensed one is refused
+ok 179 - a licensed file replaces a synthesised voice; an unlicensed one is refused
+  ---
+  duration_ms: 206.734544
+  type: 'test'
+  ...
+# Subtest: recordings sit on their own stems, on the cue sheet, and survive a muted music stem
+ok 180 - recordings sit on their own stems, on the cue sheet, and survive a muted music stem
+  ---
+  duration_ms: 832.525118
+  type: 'test'
+  ...
+# Subtest: TAP-01 and TAP-02: no sound effect is on the music stem and nothing goes silent without it
+ok 181 - TAP-01 and TAP-02: no sound effect is on the music stem and nothing goes silent without it
+  ---
+  duration_ms: 28313.542168
+  type: 'test'
+  ...
+# Subtest: TAP-02: the juice is heard exactly while it runs, and one pour ends before the next
+ok 182 - TAP-02: the juice is heard exactly while it runs, and one pour ends before the next
+  ---
+  duration_ms: 26.116809
+  type: 'test'
+  ...
+# Subtest: mastering lowers the ceiling until the coded file is under the limit, then stops or gives up
+ok 183 - mastering lowers the ceiling until the coded file is under the limit, then stops or gives up
+  ---
+  duration_ms: 1.742811
+  type: 'test'
+  ...
+# Subtest: feelings choose music that changes on the beat and can fall silent
+ok 184 - feelings choose music that changes on the beat and can fall silent
+  ---
+  duration_ms: 793.030572
+  type: 'test'
+  ...
+1..184
+# tests 184
+# suites 0
+# pass 182
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 202897.080804
+
+real	3m22.955s
+user	12m46.052s
+sys	1m14.985s

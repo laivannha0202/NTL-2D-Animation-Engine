@@ -1,0 +1,15 @@
+{
+  "id": "world-explainer-vi",
+  "content": "knowledge",
+  "language": "vi",
+  "narratorId": "narrator-vi-v1",
+  "speech": { "narration": true, "subtitles": true, "onScreenText": true, "lipSync": false },
+  "style": "clean-documentary",
+  "audio": { "mode": "voice+sfx", "music": { "mood": "warm", "bpm": 72, "gain": 0.45 }, "sfxGain": 0.22, "voiceFilter": "highpass=f=65,acompressor=threshold=-21dB:ratio=2.5:attack=15:release=160:makeup=1.5" },
+  "contract": "landscape",
+  "render": { "mode": "2.5d", "quality": "high" },
+  "hardware": { "tts": "AUTO", "encoder": "auto", "workers": "auto" },
+  "research": "default",
+  "pacing": { "leadIn": 0.5, "tail": 0.9, "pictureLead": 0.15, "chapterPause": 0.4 },
+  "targetSeconds": [480, 720]
+}

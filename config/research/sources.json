@@ -1,0 +1,9 @@
+{
+  "defaultTier": 3,
+  "tiers": [
+    { "tier": 4, "type": "lead", "leadOnly": true, "hosts": ["youtube.com", "youtu.be", "facebook.com", "tiktok.com", "instagram.com", "x.com", "twitter.com", "reddit.com", "quora.com", "medium.com", "pinterest.com", "voz.vn", "tinhte.vn", "substack.com", "blogspot.com", "wordpress.com"] },
+    { "tier": 1, "type": "official", "hosts": ["*.gov", "*.gov.vn", "*.gov.sg", "*.gov.uk", "*.gov.au", "*.gov.cn", "*.gov.in", "*.go.jp", "*.go.kr", "*.int", "worldbank.org", "imf.org", "un.org", "undp.org", "unesco.org", "unicef.org", "unctad.org", "oecd.org", "wto.org", "adb.org", "bis.org", "iea.org", "europa.eu", "who.int", "nasa.gov", "singstat.gov.sg", "gso.gov.vn", "nso.gov.vn", "sbv.gov.vn", "mas.gov.sg", "vietnam.gov.vn", "chinhphu.vn"] },
+    { "tier": 2, "type": "academic", "hosts": ["*.edu", "*.edu.vn", "*.edu.sg", "*.ac.uk", "*.ac.jp", "*.ac.kr", "arxiv.org", "doi.org", "nature.com", "science.org", "sciencedirect.com", "springer.com", "nber.org", "ourworldindata.org", "britannica.com", "nodejs.org", "w3.org", "ietf.org", "rfc-editor.org", "developer.mozilla.org", "python.org"] },
+    { "tier": 2, "type": "press", "hosts": ["reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "economist.com", "ft.com", "nytimes.com", "theguardian.com", "straitstimes.com", "channelnewsasia.com", "vnexpress.net", "tuoitre.vn", "thanhnien.vn", "vietnamplus.vn", "vneconomy.vn", "nhandan.vn", "vtv.vn", "vov.vn"] }
+  ]
+}

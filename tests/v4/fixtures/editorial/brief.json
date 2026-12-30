@@ -1,0 +1,39 @@
+{
+ "topic": "Internet trong hộ gia đình ở Quốc gia Mẫu A",
+ "centralQuestion": "Tỷ lệ hộ gia đình có internet ở Quốc gia Mẫu A thay đổi ra sao?",
+ "audience": "kiểm thử",
+ "countries": [
+  "Quốc gia Mẫu A"
+ ],
+ "places": [],
+ "period": "2020–2025",
+ "entities": [
+  "Quốc gia Mẫu A"
+ ],
+ "concepts": [
+  "điểm phần trăm"
+ ],
+ "keywords": [
+  "internet",
+  "hộ gia đình"
+ ],
+ "kind": "statistics",
+ "assumptions": [
+  {
+   "text": "Tỷ lệ hộ có internet đã thay đổi",
+   "status": "UNVERIFIED"
+  }
+ ],
+ "queries": [
+  {
+   "q": "tỷ lệ hộ gia đình có internet Quốc gia Mẫu A",
+   "lang": "vi",
+   "group": "statistics"
+  },
+  {
+   "q": "household internet access Sample Country A",
+   "lang": "en",
+   "group": "statistics"
+  }
+ ]
+}

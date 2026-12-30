@@ -1,0 +1,122 @@
+{
+ "type": "object",
+ "properties": {
+  "claimId": {
+   "type": "string",
+   "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+  },
+  "statement": {
+   "type": "string",
+   "minLength": 1
+  },
+  "type": {
+   "enum": [
+    "statistic",
+    "fact",
+    "event",
+    "definition",
+    "quote",
+    "forecast",
+    "causal",
+    "correlation",
+    "calculation"
+   ]
+  },
+  "sourceIds": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "value": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "unit": {
+   "type": "string"
+  },
+  "location": {
+   "type": "string"
+  },
+  "period": {
+   "type": "string"
+  },
+  "calculation": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "",
+    "SUPPORTED",
+    "ATTRIBUTED",
+    "DISPUTED",
+    "OUTDATED",
+    "UNVERIFIED"
+   ]
+  },
+  "reason": {
+   "type": "string"
+  },
+  "lastVerifiedAt": {
+   "type": "string"
+  },
+  "central": {
+   "type": "boolean"
+  },
+  "historical": {
+   "type": "boolean"
+  },
+  "by": {
+   "type": "string"
+  },
+  "quote": {
+   "type": "string"
+  },
+  "attribution": {
+   "type": "string"
+  },
+  "policy": {
+   "enum": [
+    "keep",
+    "narrow",
+    "drop",
+    "NEEDS_RESEARCH"
+   ]
+  },
+  "support": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "sourceId": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "sourceId",
+     "quote"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "method": {
+   "enum": [
+    "code",
+    "code+ai"
+   ]
+  }
+ },
+ "required": [
+  "claimId",
+  "statement",
+  "type",
+  "sourceIds"
+ ],
+ "additionalProperties": false
+}

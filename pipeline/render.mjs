@@ -3,11 +3,13 @@
 // and a single encoder takes them in order: the same bytes as one worker, with no seams.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statfsSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statfsSync, writeFileSync } from "node:fs";
 import { once } from "node:events";
 import { join } from "node:path";
 import os from "node:os";
-import { ENCODERS, ROOT, config, isAlive, tools, run, lowPriority, encoderArgs, encoderWorks, pickEncoder } from "./env.mjs";
+import { ENCODERS, ROOT, config, tools, run, lowPriority, encoderArgs, encoderWorks, pickEncoder } from "./env.mjs";
+import { acquireWhenFree, hashFile, partialOf, replaceFile, sweep, writeJson, writeWhole } from "./files.mjs";
+import { assertClip } from "./lock.mjs";
 import { loadEpisode, sourceHash, outputName } from "./episode.mjs";
 import { openRenderer } from "./chrome.mjs";
 import { mix, writeWav, cueSheet } from "./audio.mjs";
@@ -32,7 +34,7 @@ export function startEncoder(file, encoder, fps, { timeout = config.timeouts.enc
     "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(fps), "-i", "-",
     ...encoderArgs(encoder, fps, options), "-movflags", "+faststart", file,
   ], { stdio: ["pipe", "ignore", "pipe"], windowsHide: true }));
-  let err = "";
+  let err = "", taken = 0;
   child.stderr.on("data", (d) => (err += d));
   child.stdin.on("error", () => {}); // reported through the exit code
   const done = new Promise((ok, fail) => {
@@ -58,6 +60,8 @@ export function startEncoder(file, encoder, fps, { timeout = config.timeouts.enc
   return {
     pid: child.pid,
     async write(buffer) {
+      // The last gate of the production lock: whoever calls, no more than a clip comes out.
+      if (++taken % fps === 1 || fps === 1) assertClip(taken / fps, "đoạn đang mã hóa");
       if (child.exitCode !== null) await done;
       if (child.stdin.write(buffer)) return;
       // A broken pipe means FFmpeg died: report why it did, not the pipe.
@@ -138,7 +142,7 @@ export async function drawInOrder(slots, path, count, size, fps, write, extra) {
 
 // A finished segment carries the hash of its bytes: one that was cut short, damaged or edited
 // is not a cache hit but a scene to render again.
-const seal = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
+const seal = hashFile;
 const sealOf = (file) => `${file}.sha256`;
 export function cachedSegment(file) {
   if (!existsSync(file) || !existsSync(sealOf(file))) return false;
@@ -146,19 +150,11 @@ export function cachedSegment(file) {
 }
 
 // Partial files of a run that no longer exists.
-export function sweepPartials(dir) {
-  if (!existsSync(dir)) return 0;
-  const stale = readdirSync(dir).filter((f) => {
-    if (!f.includes(".partial.")) return false;
-    const owner = Number(f.match(/\.(\d+)\.partial\./)?.[1]);
-    return !(owner && owner !== process.pid && isAlive(owner));
-  });
-  for (const f of stale) rmSync(join(dir, f), { force: true });
-  return stale.length;
-}
+export const sweepPartials = (dir) => sweep(dir, (name) => name.includes(".partial."));
 
 export async function renderSegment(slots, job, size, fps, encoder, fast, progress) {
-  const partial = job.file.replace(/\.mp4$/, `.${process.pid}.partial.mp4`);
+  assertClip(job.frames / fps, `cảnh ${job.name ?? ""}`.trim());
+  const partial = partialOf(job.file);
   const enc = startEncoder(partial, encoder, fps, { fast });
   let done = 0;
   try {
@@ -173,15 +169,17 @@ export async function renderSegment(slots, job, size, fps, encoder, fast, progre
     throw error;
   }
   // Only complete segments ever carry the cache name, so an interrupted run resumes cleanly.
+  // Sealed by what this run made, so two runs of the same scene cannot seal each other's bytes.
+  const own = seal(partial);
   rmSync(sealOf(job.file), { force: true });
-  renameSync(partial, job.file);
-  writeFileSync(sealOf(job.file), seal(job.file));
+  replaceFile(partial, job.file);
+  writeWhole(sealOf(job.file), own);
 }
 
 export function segmentJobs(episode, profile, encoder, fps) {
   const size = config.profiles[profile];
   if (!size) throw new Error(`unknown profile "${profile}" (${Object.keys(config.profiles).join(", ")})`);
-  const dir = join(ROOT, "cache", "segments", episode.id, profile);
+  const dir = join(episode.segments ?? join(ROOT, "cache", "segments", episode.id), profile);
   return episode.scenes.map((s) => {
     // Everything the page is told besides the code it runs.
     const { previous, ...told } = s.extra ?? {};
@@ -220,24 +218,32 @@ async function renderJobs(jobs, size, fps, encoder, workers, fast, log, stats) {
 }
 
 export async function mux(episode, jobs, profile, fps) {
-  const out = join(ROOT, "output");
+  assertClip(episode.frames / fps, `phim ${episode.id ?? ""}`.trim());
+  const out = episode.out ?? join(ROOT, "output");
   mkdirSync(out, { recursive: true });
-  const base = join(out, outputName(episode, profile));
-  const wav = `${base}.wav`, aac = `${base}.${process.pid}.partial.m4a`, list = join(jobs[0].dir, `concat.${process.pid}.partial.txt`), file = `${base}.mp4`, partial = `${base}.${process.pid}.partial.mp4`;
+  const base = join(out, outputName(episode, profile)), file = `${base}.mp4`;
+  const wav = partialOf(`${base}.wav`), aac = partialOf(`${base}.m4a`), list = partialOf(join(jobs[0].dir, "concat.txt")), partial = partialOf(file);
   try {
-    writeWav(wav, mix(episode, fps));
-    writeFileSync(`${base}.cues.json`, JSON.stringify(cueSheet(episode, fps), null, 2));
+    const mixed = mix(episode, fps);
+    writeWav(wav, mixed);
+    if (episode.keepStems) for (const [name, stem] of Object.entries(mixed.stems)) writeWav(`${base}.stem-${name}.wav`, stem);
     const mastered = await master(wav, aac, episode.loudness);
-    writeFileSync(`${base}.master.json`, JSON.stringify(mastered, null, 2));
     writeFileSync(list, jobs.map((j) => `file '${j.file.slice(j.dir.length + 1)}'\n`).join(""));
     await run(tools().ffmpeg, [
       "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-i", aac,
       "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", partial,
     ]);
-    // The old film stays in place until the new one is whole.
-    renameSync(partial, file);
+    // The old film stays in place until the new one is whole; film, sound and records change
+    // hands together, so two runs of one film never leave a mixture.
+    const release = await acquireWhenFree(`output-${createHash("sha256").update(base).digest("hex").slice(0, 16)}`);
+    try {
+      replaceFile(partial, file);
+      replaceFile(wav, `${base}.wav`);
+      writeJson(`${base}.cues.json`, cueSheet(episode, fps));
+      writeJson(`${base}.master.json`, mastered);
+    } finally { release(); }
   } finally {
-    for (const f of [aac, partial, list]) rmSync(f, { force: true });
+    for (const f of [wav, aac, partial, list]) rmSync(f, { force: true });
   }
   return file;
 }
@@ -248,10 +254,11 @@ function checkResources() {
   tools(); // names the missing program before any work starts
 }
 
-export async function render(id, { profile = "full", encoder, workers, mode, quality, debug, log = console.log } = {}) {
+/** `source`: the id of an episode, or an episode already loaded (as a knowledge video is). */
+export async function render(source, { profile = "full", encoder, workers, mode, quality, debug, log = console.log } = {}) {
+  const episode = typeof source === "string" ? await loadEpisode(source, config.fps, { profile, mode, quality, debug }) : source, { id, fps } = episode;
+  assertClip(episode.frames / fps, `dựng ${id} (${profile})`);
   checkResources();
-  const episode = await loadEpisode(id, config.fps, { profile, mode, quality, debug });
-  const { fps } = episode;
   const fast = profile === "preview";
   let chosen = pickEncoder(encoder ?? config.encoder);
   const n = workers ?? defaultWorkers();
@@ -281,6 +288,6 @@ export async function render(id, { profile = "full", encoder, workers, mode, qua
   const sum = (list, pick) => list.reduce((all, c) => all + pick(c.times), 0), every = (times) => Object.values(times).reduce((a, b) => a + b, 0), cpu1 = os.cpus(), busy = 1 - (sum(cpu1, (x) => x.idle) - sum(cpu0, (x) => x.idle)) / Math.max(1, sum(cpu1, every) - sum(cpu0, every));
   const summary = { episode: id, profile, mode: episode.mode, quality: episode.render?.quality ?? null, encoder: chosen, workers: n, frames: episode.frames, seconds: Math.round(seconds * 10) / 10, pictureSeconds: Math.round(drawn * 10) / 10, soundSeconds: Math.round((seconds - drawn) * 10) / 10, cpuPercent: Math.round(busy * 100), minFreeGB: Math.round(stats.minFreeGB * 10) / 10, cached: stats.cached, segments: stats.segments };
   // A run that found everything in the cache says nothing about the cost of the film.
-  if (stats.segments.length) writeFileSync(file.replace(/\.mp4$/, ".render.json"), `${JSON.stringify(summary, null, 2)}\n`);
-  return { file, episode, encoder: chosen, workers: n, rendered: result.rendered, seconds, stats: summary };
+  if (stats.segments.length) writeJson(file.replace(/\.mp4$/, ".render.json"), summary);
+  return { file, sha256: hashFile(file), episode, encoder: chosen, workers: n, rendered: result.rendered, seconds, stats: summary };
 }

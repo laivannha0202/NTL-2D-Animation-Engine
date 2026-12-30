@@ -1,0 +1,79 @@
+{
+ "label": "DỮ LIỆU MÔ PHỎNG – CHỈ KIỂM THỬ",
+ "pages": [
+  {
+   "url": "https://stats.example.gov/kinh-te-2024",
+   "file": "official.html",
+   "mime": "text/html",
+   "keywords": [
+    "*"
+   ],
+   "title": "Kinh tế đảo Thử Nghiệm năm 2024"
+  },
+  {
+   "url": "https://news.example.com/dao-thu-nghiem?utm_source=a",
+   "file": "repost.html",
+   "mime": "text/html",
+   "keywords": [
+    "*"
+   ],
+   "title": "Báo mô phỏng"
+  },
+  {
+   "url": "https://forum.example.org/topic",
+   "file": "injection.html",
+   "mime": "text/html",
+   "keywords": [
+    "*"
+   ],
+   "title": "Diễn đàn mô phỏng"
+  },
+  {
+   "url": "https://archive.example.edu/1998",
+   "file": "old.html",
+   "mime": "text/html",
+   "keywords": [
+    "lịch sử"
+   ],
+   "title": "Kinh tế xưa"
+  },
+  {
+   "url": "https://data.example.gov/trade.csv",
+   "file": "trade.csv",
+   "mime": "text/csv",
+   "keywords": [
+    "số liệu"
+   ],
+   "title": "Xuất khẩu qua cảng đảo Thử Nghiệm",
+   "publishedAt": "2025-03-01",
+   "dataset": {
+    "title": "Xuất khẩu qua cảng (mô phỏng)",
+    "unit": "tỷ đơn vị mô phỏng",
+    "columns": {
+     "label": "year",
+     "value": "exports",
+     "period": "year"
+    }
+   }
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=mophong",
+   "file": "missing.html",
+   "mime": "text/html",
+   "keywords": [
+    "*"
+   ],
+   "title": "Video mô phỏng về đảo Thử Nghiệm",
+   "snippet": "đầu mối, không phải bằng chứng"
+  },
+  {
+   "url": "https://gone.example.net/404",
+   "file": "missing.html",
+   "mime": "text/html",
+   "keywords": [
+    "*"
+   ],
+   "title": "Trang đã gỡ"
+  }
+ ]
+}

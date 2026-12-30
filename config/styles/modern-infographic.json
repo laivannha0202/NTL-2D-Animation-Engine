@@ -1,0 +1,56 @@
+{
+ "id": "modern-infographic",
+ "name": "Infographic hiện đại",
+ "purpose": "Số liệu và so sánh",
+ "colors": {
+  "bgTop": "#f7f8fc",
+  "bgBottom": "#e9ecf7",
+  "surface": "#ffffff",
+  "text": "#141a33",
+  "muted": "#4b5270",
+  "accent": "#4338ca",
+  "onAccent": "#ffffff",
+  "highlight": "#ffcf33",
+  "grid": "#dde0ee",
+  "water": "#dbe7fb",
+  "land": "#eef0f6",
+  "border": "#9aa0b8",
+  "subtitleBg": "#111827",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#4338ca",
+  "#e0561b",
+  "#0f766e",
+  "#be185d",
+  "#a16207",
+  "#475569"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.18,
+  "blur": 28,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "motif": "blocks",
+ "accent2": "#e0561b"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "history",
+ "name": "Lịch sử",
+ "purpose": "Sự kiện, niên biểu, tư liệu",
+ "colors": {
+  "bgTop": "#f2e8d5",
+  "bgBottom": "#e6d7b9",
+  "surface": "#fbf5e8",
+  "text": "#33240f",
+  "muted": "#634e30",
+  "accent": "#7c2d12",
+  "onAccent": "#ffffff",
+  "highlight": "#e0a526",
+  "grid": "#d9c9a8",
+  "water": "#cfdcd6",
+  "land": "#e9dcbc",
+  "border": "#94805c",
+  "subtitleBg": "#111827",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#7c2d12",
+  "#1f4e5f",
+  "#6b6420",
+  "#5b2a5e",
+  "#a85a00",
+  "#4a4338"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.18,
+  "blur": 28,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "serious": true,
+ "motif": "arches",
+ "accent2": "#8a6a2a"
+}

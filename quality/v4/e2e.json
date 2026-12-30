@@ -1,0 +1,761 @@
+{
+  "at": "2026-12-29T16:33:26.599Z",
+  "changes": {
+    "chuẩn bị bản ngang": {
+      "ran": [
+        "subtitles",
+        "shots",
+        "check-full",
+        "publish"
+      ],
+      "reused": [
+        "brief",
+        "research",
+        "claims",
+        "facts",
+        "outline",
+        "script",
+        "voice",
+        "image-needs",
+        "align",
+        "images",
+        "storyboard",
+        "timeline",
+        "film-full"
+      ],
+      "scenesDrawn": 0,
+      "scenes": 4
+    },
+    "âm thanh: voice": {
+      "ran": [
+        "check-full",
+        "film-full",
+        "publish"
+      ],
+      "reused": [
+        "brief",
+        "research",
+        "claims",
+        "facts",
+        "outline",
+        "script",
+        "voice",
+        "image-needs",
+        "align",
+        "images",
+        "storyboard",
+        "timeline",
+        "subtitles",
+        "shots"
+      ],
+      "scenesDrawn": 0,
+      "scenes": 4
+    },
+    "âm thanh: voice+sfx": {
+      "ran": [
+        "check-full",
+        "film-full",
+        "publish"
+      ],
+      "reused": [
+        "brief",
+        "research",
+        "claims",
+        "facts",
+        "outline",
+        "script",
+        "voice",
+        "image-needs",
+        "align",
+        "images",
+        "storyboard",
+        "timeline",
+        "subtitles",
+        "shots"
+      ],
+      "scenesDrawn": 0,
+      "scenes": 4
+    },
+    "âm thanh: voice+sfx+music": {
+      "ran": [
+        "check-full",
+        "film-full",
+        "publish"
+      ],
+      "reused": [
+        "brief",
+        "research",
+        "claims",
+        "facts",
+        "outline",
+        "script",
+        "voice",
+        "image-needs",
+        "align",
+        "images",
+        "storyboard",
+        "timeline",
+        "subtitles",
+        "shots"
+      ],
+      "scenesDrawn": 0,
+      "scenes": 4
+    },
+    "sửa một câu": {
+      "ran": [
+        "script",
+        "image-needs",
+        "storyboard",
+        "voice",
+        "align",
+        "timeline",
+        "subtitles",
+        "shots",
+        "film-full",
+        "check-full",
+        "publish"
+      ],
+      "reused": [
+        "brief",
+        "research",
+        "claims",
+        "facts",
+        "outline",
+        "images"
+      ],
+      "scenesDrawn": 1,
+      "scenes": 4
+    },
+    "thêm một ảnh": {
+      "ran": [
+        "images",
+        "storyboard",
+        "timeline",
+        "subtitles",
+        "shots",
+        "film-full",
+        "check-full",
+        "publish"
+      ],
+      "reused": [
+        "brief",
+        "research",
+        "claims",
+        "facts",
+        "outline",
+        "script",
+        "voice",
+        "image-needs",
+        "align"
+      ],
+      "scenesDrawn": 1,
+      "scenes": 4
+    },
+    "thay ảnh đó": {
+      "ran": [
+        "images",
+        "storyboard",
+        "shots",
+        "film-full",
+        "check-full",
+        "publish"
+      ],
+      "reused": [
+        "brief",
+        "research",
+        "claims",
+        "facts",
+        "outline",
+        "script",
+        "voice",
+        "image-needs",
+        "align",
+        "timeline",
+        "subtitles"
+      ],
+      "scenesDrawn": 1,
+      "scenes": 4
+    },
+    "đổi dữ liệu nguồn": {
+      "stoppedAt": "facts",
+      "code": "NEEDS_RESEARCH",
+      "message": "luận điểm chính chưa đủ bằng chứng: [claim-002] claim-002: luận điểm chính chưa đủ bằng chứng (nguồn không nêu/không khớp con số, số liệu trong phát biểu, kỳ dữ liệu)"
+    },
+    "trở lại bản đầu": {
+      "ran": [
+        "brief",
+        "research",
+        "claims",
+        "script",
+        "image-needs",
+        "images",
+        "storyboard",
+        "voice",
+        "align",
+        "timeline",
+        "subtitles",
+        "shots",
+        "film-full",
+        "check-full",
+        "publish"
+      ],
+      "reused": [
+        "facts",
+        "outline"
+      ],
+      "scenesDrawn": 0,
+      "scenes": 4
+    },
+    "đổi bộ kiểm": {
+      "ran": [
+        "check-full"
+      ],
+      "reused": [
+        "brief",
+        "research",
+        "claims",
+        "facts",
+        "outline",
+        "script",
+        "voice",
+        "image-needs",
+        "align",
+        "images",
+        "storyboard",
+        "timeline",
+        "subtitles",
+        "shots",
+        "film-full",
+        "publish"
+      ],
+      "scenesDrawn": 0,
+      "scenes": 4
+    }
+  },
+  "mixes": {
+    "voice": {
+      "lufs": -16,
+      "truePeak": -3,
+      "range": 2.9,
+      "checks": [
+        "no clipping: true peak -3 dBTP after AAC (limit -1)",
+        "mono compatible: 3.0 LU drop",
+        "no dropouts: level follows the mix",
+        "lời đúng thời điểm: 5 câu, lệch nhiều nhất 0.00 frame",
+        "lời đủ âm đầu và âm cuối: không câu nào bị cắt",
+        "lời ở chính giữa: hai bên như nhau",
+        "lời rõ trên nền: không có tiếng nền"
+      ]
+    },
+    "voice+sfx": {
+      "lufs": -16,
+      "truePeak": -3,
+      "range": 2.9,
+      "checks": [
+        "no clipping: true peak -3 dBTP after AAC (limit -1)",
+        "mono compatible: 3.0 LU drop",
+        "no dropouts: level follows the mix",
+        "lời đúng thời điểm: 5 câu, lệch nhiều nhất 0.00 frame",
+        "lời đủ âm đầu và âm cuối: không câu nào bị cắt",
+        "lời ở chính giữa: hai bên như nhau",
+        "lời rõ trên nền: cách nền ít nhất 39.3 dB"
+      ]
+    },
+    "voice+sfx+music": {
+      "lufs": -16,
+      "truePeak": -3,
+      "range": 17.1,
+      "checks": [
+        "no clipping: true peak -3 dBTP after AAC (limit -1)",
+        "mono compatible: 3.0 LU drop",
+        "no dropouts: level follows the mix",
+        "lời đúng thời điểm: 5 câu, lệch nhiều nhất 0.00 frame",
+        "lời đủ âm đầu và âm cuối: không câu nào bị cắt",
+        "lời ở chính giữa: hai bên như nhau",
+        "lời rõ trên nền: cách nền ít nhất 23.2 dB"
+      ]
+    }
+  },
+  "jobId": "20261229-163326-38ab5a",
+  "seconds": 28.666666666666668,
+  "checks": {
+    "full": [
+      {
+        "name": "video codec",
+        "pass": true,
+        "detail": "h264 yuv420p"
+      },
+      {
+        "name": "colour metadata",
+        "pass": true,
+        "detail": "primaries, transfer, matrix, range = bt709, bt709, bt709, tv"
+      },
+      {
+        "name": "resolution",
+        "pass": true,
+        "detail": "1920x1080"
+      },
+      {
+        "name": "frame rate",
+        "pass": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "frame count",
+        "pass": true,
+        "detail": "860/860"
+      },
+      {
+        "name": "audio codec",
+        "pass": true,
+        "detail": "aac 48000Hz"
+      },
+      {
+        "name": "duration",
+        "pass": true,
+        "detail": "28.666667s / 28.666666666666668s"
+      },
+      {
+        "name": "A/V length",
+        "pass": true,
+        "detail": "v=28.666667 a=28.666000"
+      },
+      {
+        "name": "decode integrity",
+        "pass": true,
+        "detail": "no errors"
+      },
+      {
+        "name": "no unintended black frames",
+        "pass": true,
+        "detail": "0 inside transitions"
+      },
+      {
+        "name": "no frozen picture",
+        "pass": true,
+        "detail": "none >= 12s"
+      },
+      {
+        "name": "no unexpected jump cuts",
+        "pass": true,
+        "detail": "only scene boundaries and declared cuts"
+      },
+      {
+        "name": "no flashes",
+        "pass": true,
+        "detail": "860 frames, mean luma 195-213"
+      },
+      {
+        "name": "frames match source (colour/timeline)",
+        "pass": true,
+        "detail": "min PSNR 38.2 dB at frame 54 (12 samples)"
+      },
+      {
+        "name": "no gaps between layers",
+        "pass": true,
+        "detail": "every pixel painted at the start, middle and end of each shot"
+      },
+      {
+        "name": "audio present and normalised",
+        "pass": true,
+        "detail": "-16 LUFS (target -16), range 2.9 LU"
+      },
+      {
+        "name": "no clipping",
+        "pass": true,
+        "detail": "true peak -3 dBTP after AAC (limit -1)"
+      },
+      {
+        "name": "mono compatible",
+        "pass": true,
+        "detail": "3.0 LU drop"
+      },
+      {
+        "name": "audio/timeline sync",
+        "pass": true,
+        "detail": "5 windows, worst offset 0.00 ms"
+      },
+      {
+        "name": "no dropouts",
+        "pass": true,
+        "detail": "level follows the mix"
+      },
+      {
+        "name": "every sound is on the cue sheet",
+        "pass": true,
+        "detail": "4 declared, 4 cues: foley 4"
+      },
+      {
+        "name": "stereo balance",
+        "pass": true,
+        "detail": "left 0.0 dB louder than right"
+      },
+      {
+        "name": "lời đúng thời điểm",
+        "pass": true,
+        "detail": "5 câu, lệch nhiều nhất 0.00 frame"
+      },
+      {
+        "name": "lời đủ âm đầu và âm cuối",
+        "pass": true,
+        "detail": "không câu nào bị cắt"
+      },
+      {
+        "name": "lời ở chính giữa",
+        "pass": true,
+        "detail": "hai bên như nhau"
+      },
+      {
+        "name": "lời rõ trên nền",
+        "pass": true,
+        "detail": "cách nền ít nhất 42.0 dB"
+      },
+      {
+        "name": "nghe lại từ phim ra đúng lời",
+        "pass": true,
+        "detail": "câu kém nhất nghe được 92% số từ"
+      }
+    ],
+    "vertical": [
+      {
+        "name": "video codec",
+        "pass": true,
+        "detail": "h264 yuv420p"
+      },
+      {
+        "name": "colour metadata",
+        "pass": true,
+        "detail": "primaries, transfer, matrix, range = bt709, bt709, bt709, tv"
+      },
+      {
+        "name": "resolution",
+        "pass": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "pass": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "frame count",
+        "pass": true,
+        "detail": "860/860"
+      },
+      {
+        "name": "audio codec",
+        "pass": true,
+        "detail": "aac 48000Hz"
+      },
+      {
+        "name": "duration",
+        "pass": true,
+        "detail": "28.666667s / 28.666666666666668s"
+      },
+      {
+        "name": "A/V length",
+        "pass": true,
+        "detail": "v=28.666667 a=28.666000"
+      },
+      {
+        "name": "decode integrity",
+        "pass": true,
+        "detail": "no errors"
+      },
+      {
+        "name": "no unintended black frames",
+        "pass": true,
+        "detail": "0 inside transitions"
+      },
+      {
+        "name": "no frozen picture",
+        "pass": true,
+        "detail": "none >= 12s"
+      },
+      {
+        "name": "no unexpected jump cuts",
+        "pass": true,
+        "detail": "only scene boundaries and declared cuts"
+      },
+      {
+        "name": "no flashes",
+        "pass": true,
+        "detail": "860 frames, mean luma 186-212"
+      },
+      {
+        "name": "frames match source (colour/timeline)",
+        "pass": true,
+        "detail": "min PSNR 39.6 dB at frame 109 (12 samples)"
+      },
+      {
+        "name": "no gaps between layers",
+        "pass": true,
+        "detail": "every pixel painted at the start, middle and end of each shot"
+      },
+      {
+        "name": "audio present and normalised",
+        "pass": true,
+        "detail": "-16 LUFS (target -16), range 2.9 LU"
+      },
+      {
+        "name": "no clipping",
+        "pass": true,
+        "detail": "true peak -3 dBTP after AAC (limit -1)"
+      },
+      {
+        "name": "mono compatible",
+        "pass": true,
+        "detail": "3.0 LU drop"
+      },
+      {
+        "name": "audio/timeline sync",
+        "pass": true,
+        "detail": "5 windows, worst offset 0.00 ms"
+      },
+      {
+        "name": "no dropouts",
+        "pass": true,
+        "detail": "level follows the mix"
+      },
+      {
+        "name": "every sound is on the cue sheet",
+        "pass": true,
+        "detail": "4 declared, 4 cues: foley 4"
+      },
+      {
+        "name": "stereo balance",
+        "pass": true,
+        "detail": "left 0.0 dB louder than right"
+      },
+      {
+        "name": "lời đúng thời điểm",
+        "pass": true,
+        "detail": "5 câu, lệch nhiều nhất 0.00 frame"
+      },
+      {
+        "name": "lời đủ âm đầu và âm cuối",
+        "pass": true,
+        "detail": "không câu nào bị cắt"
+      },
+      {
+        "name": "lời ở chính giữa",
+        "pass": true,
+        "detail": "hai bên như nhau"
+      },
+      {
+        "name": "lời rõ trên nền",
+        "pass": true,
+        "detail": "cách nền ít nhất 42.0 dB"
+      }
+    ]
+  },
+  "steps": {
+    "brief": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 85
+    },
+    "research": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 86
+    },
+    "claims": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 87
+    },
+    "facts": {
+      "seconds": 0.5,
+      "cpuSeconds": 0.5,
+      "rssMB": 113
+    },
+    "outline": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 114
+    },
+    "script": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 116
+    },
+    "voice": {
+      "seconds": 2.6,
+      "cpuSeconds": 0.2,
+      "rssMB": 129
+    },
+    "image-needs": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 123
+    },
+    "images": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 123
+    },
+    "storyboard": {
+      "seconds": 0.1,
+      "cpuSeconds": 0.1,
+      "rssMB": 126
+    },
+    "align": {
+      "seconds": 40.4,
+      "cpuSeconds": 0.5,
+      "rssMB": 116
+    },
+    "timeline": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 116
+    },
+    "subtitles": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 116
+    },
+    "shots": {
+      "seconds": 0,
+      "cpuSeconds": 0,
+      "rssMB": 117
+    },
+    "film-full": {
+      "seconds": 27.3,
+      "cpuSeconds": 5.5,
+      "rssMB": 214
+    },
+    "film-vertical": {
+      "seconds": 30.8,
+      "cpuSeconds": 5.3,
+      "rssMB": 299
+    },
+    "check-full": {
+      "seconds": 72.8,
+      "cpuSeconds": 8.6,
+      "rssMB": 244
+    },
+    "check-vertical": {
+      "seconds": 23.9,
+      "cpuSeconds": 5.8,
+      "rssMB": 320
+    },
+    "publish": {
+      "seconds": 3,
+      "cpuSeconds": 0.1,
+      "rssMB": 319
+    }
+  },
+  "render": {
+    "full": {
+      "episode": "20261229-163326-38ab5a",
+      "profile": "full",
+      "mode": "2.5d",
+      "quality": "high",
+      "encoder": "h264_qsv",
+      "workers": 4,
+      "frames": 860,
+      "seconds": 27.2,
+      "pictureSeconds": 22.6,
+      "soundSeconds": 4.6,
+      "cpuPercent": 62,
+      "minFreeGB": 53.6,
+      "cached": 0,
+      "segments": [
+        {
+          "name": "shot-001",
+          "frames": 108,
+          "seconds": 3.2,
+          "workers": 4
+        },
+        {
+          "name": "shot-002",
+          "frames": 305,
+          "seconds": 7.5,
+          "workers": 4
+        },
+        {
+          "name": "shot-003",
+          "frames": 135,
+          "seconds": 3.1,
+          "workers": 4
+        },
+        {
+          "name": "shot-004",
+          "frames": 312,
+          "seconds": 8.6,
+          "workers": 4
+        }
+      ]
+    },
+    "vertical": {
+      "episode": "20261229-163326-38ab5a",
+      "profile": "vertical",
+      "mode": "2.5d",
+      "quality": "high",
+      "encoder": "h264_qsv",
+      "workers": 4,
+      "frames": 860,
+      "seconds": 30.7,
+      "pictureSeconds": 26.4,
+      "soundSeconds": 4.3,
+      "cpuPercent": 68,
+      "minFreeGB": 53.5,
+      "cached": 0,
+      "segments": [
+        {
+          "name": "shot-001",
+          "frames": 108,
+          "seconds": 3.9,
+          "workers": 4
+        },
+        {
+          "name": "shot-002",
+          "frames": 305,
+          "seconds": 8.8,
+          "workers": 4
+        },
+        {
+          "name": "shot-003",
+          "frames": 135,
+          "seconds": 3.7,
+          "workers": 4
+        },
+        {
+          "name": "shot-004",
+          "frames": 312,
+          "seconds": 9.8,
+          "workers": 4
+        }
+      ]
+    }
+  },
+  "backend": "onnx-cpu",
+  "transcript": [
+    {
+      "lineId": "l-001",
+      "coverage": 0.92,
+      "heard": "Đây là dữ liệu mô phỏng chỉ dùng để kiếm thử hệ thống."
+    },
+    {
+      "lineId": "l-002",
+      "coverage": 0.96,
+      "heard": "Thông số liệu mô phỏng, năm 2020 có 20% hộ gia đình ở quốc gia mẫu A có Internet."
+    },
+    {
+      "lineId": "l-003",
+      "coverage": 1,
+      "heard": "Đến năm 2025, tỷ lệ này đạt 25%."
+    },
+    {
+      "lineId": "l-004",
+      "coverage": 0.95,
+      "heard": "Nếu vậy tỷ lệ tăng 5 điểm phần trăm, tức là tăng tương đối 25%."
+    },
+    {
+      "lineId": "l-005",
+      "coverage": 1,
+      "heard": "Câu cuối kiểm tra phụ đề và giọng đọc tiếng Việt."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "productionLocked": true,
+  "autoPublish": false,
+  "autoApprove": false,
+  "allowFullEpisodeRender": false,
+  "allowTechnicalTests": true,
+  "maximumTechnicalClipSeconds": 30,
+  "queue": [],
+  "retired": ["tap-01", "tap-02", "tap-03"],
+  "unlock": null
+}

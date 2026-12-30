@@ -1,0 +1,9 @@
+{
+  "id": "legacy-2.5d",
+  "content": "cartoon",
+  "language": null,
+  "narratorId": null,
+  "speech": { "narration": false, "subtitles": false, "onScreenText": false, "lipSync": false },
+  "contract": "dual",
+  "render": { "mode": "2.5d", "quality": "balanced" }
+}

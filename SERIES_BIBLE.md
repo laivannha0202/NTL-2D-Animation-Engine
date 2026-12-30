@@ -1,5 +1,7 @@
 # Chestnut Valley Pals: Series Bible
 
+**Phạm vi:** chỉ áp dụng cho series hoạt hình này. Video kiến thức (`world-explainer-vi`) không theo quy định "không lời thoại" và "không chữ" dưới đây.
+
 Tên **dự kiến**, chưa xác nhận pháp lý: không công bố, không đăng ký nhãn hiệu khi chưa kiểm tra. Tên cũ: *BUM & BIBI – Little Trouble*.
 Thế giới: **Chestnut Valley – Thung lũng Hạt Dẻ**. Tập 1: *S01E01 – The Runaway Cake*.
 File phát hành: `CHESTNUT-VALLEY-PALS-S01E01-THE-RUNAWAY-CAKE-1080P.mp4`.

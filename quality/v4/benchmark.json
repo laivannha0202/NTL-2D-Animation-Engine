@@ -1,0 +1,93 @@
+{
+  "at": "2026-12-29T14:45:14.538Z",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i9-8950HK CPU @ 2.90GHz",
+    "system": "Linux 7.0.0-56-generic"
+  },
+  "load": 6.89,
+  "fixture": "240 frame 1920x1080, biểu đồ cột",
+  "encoders": [
+    {
+      "encoder": "h264_qsv",
+      "ok": true,
+      "fps": 135.4,
+      "seconds": 0.66,
+      "cpuPercent": 57,
+      "ramMB": 196,
+      "sizeMB": 0.3,
+      "ssim": 0.996909,
+      "psnr": 52.424664,
+      "vmaf": null
+    },
+    {
+      "encoder": "h264_nvenc",
+      "ok": true,
+      "fps": 87.5,
+      "seconds": 1.03,
+      "cpuPercent": 36,
+      "ramMB": 360,
+      "sizeMB": 0.35,
+      "ssim": 0.997818,
+      "psnr": 55.154337,
+      "vmaf": null
+    },
+    {
+      "encoder": "libx264",
+      "ok": true,
+      "fps": 70.7,
+      "seconds": 1.27,
+      "cpuPercent": 68,
+      "ramMB": 904,
+      "sizeMB": 0.34,
+      "ssim": 0.997807,
+      "psnr": 53.705288,
+      "vmaf": null
+    }
+  ],
+  "workers": [
+    {
+      "workers": 1,
+      "fps": 19.2,
+      "seconds": 12.53,
+      "cpuPercent": 27,
+      "ramMB": 143,
+      "sha256": "8babe528ffd289a775c41feac83ed109e60a2e55c3d88a90fa67e05ccd19b182"
+    },
+    {
+      "workers": 2,
+      "fps": 32.1,
+      "seconds": 7.48,
+      "cpuPercent": 45,
+      "ramMB": 687,
+      "sha256": "8babe528ffd289a775c41feac83ed109e60a2e55c3d88a90fa67e05ccd19b182"
+    },
+    {
+      "workers": 4,
+      "fps": 38.5,
+      "seconds": 6.24,
+      "cpuPercent": 78,
+      "ramMB": 1552,
+      "sha256": "8babe528ffd289a775c41feac83ed109e60a2e55c3d88a90fa67e05ccd19b182"
+    },
+    {
+      "workers": 6,
+      "fps": 37.4,
+      "seconds": 6.42,
+      "cpuPercent": 83,
+      "ramMB": 1184,
+      "sha256": "8babe528ffd289a775c41feac83ed109e60a2e55c3d88a90fa67e05ccd19b182"
+    },
+    {
+      "workers": 8,
+      "fps": 34.4,
+      "seconds": 6.97,
+      "cpuPercent": 86,
+      "ramMB": 1784,
+      "sha256": "8babe528ffd289a775c41feac83ed109e60a2e55c3d88a90fa67e05ccd19b182"
+    }
+  ],
+  "chosen": {
+    "encoder": "h264_qsv",
+    "workers": 4
+  }
+}

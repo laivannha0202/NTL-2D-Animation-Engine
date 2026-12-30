@@ -5,21 +5,30 @@
 import { rand } from "../../src/engine/math.js";
 import { config } from "../env.mjs";
 import { loadEpisode } from "../episode.mjs";
-import { inspect } from "../check.mjs";
+import { inspect, pictureIssues } from "../check.mjs";
 import { weight } from "../issues.mjs";
 import { cueSheet } from "../audio.mjs";
 import { candidates, converge, trialsOf } from "../improve.mjs";
 import { MIN_ATTEMPTS, rank, succeeded, valid } from "./ranker.mjs";
 
 export const FILMS = ["tap-01", "tap-02", "tap-03"];
+/** Demo films: faults made in them are technical fixtures, and no rule threshold was set on them. */
+export const FIXTURES = ["demo-25d-bep", "demo-25d-phong", "demo-25d-vuon"];
 export const BUDGET = { trials: 6, rounds: 2 };
+
+// Sizes of the layout faults, [least, spread]: `standard` is the old set and stays as it was,
+// `independent` is new, with smaller and larger faults.
+export const SIZES = { standard: { aside: [90, 330], high: [60, 220], tight: [1.25, 0.6] }, independent: { aside: [55, 420], high: [35, 260], tight: [1.12, 0.85] } };
+export const LAYOUT = ["aside", "high", "tight"];
+// Findings that are about where the camera looks: what a correct shot must not have.
+const PICTURE = new Set(["framing", "face-cut", "face-hidden", "face-partial", "cut-character", "subject-cut", "headroom", "off-centre", "looking-room", "too-large", "too-small", "hands-cut", "prop-cut", "plan-deviation", "jump-cut", "background-gap", "camera-jump", "camera-jitter", "zoom-speed", "contact-offscreen"]);
 
 // Each makes one fault in shot [from, to) of a scene: { camera(view, t) } or { cues(entry) }.
 const FAULTS = {
   // The camera looks past its subject.
-  aside: (r) => ({ camera: (v) => ({ ...v, x: v.x + (r(1) < 0.5 ? -1 : 1) * (90 + 330 * r(2)) }) }),
-  high: (r) => ({ camera: (v) => ({ ...v, y: v.y + (r(1) < 0.6 ? 1 : -1) * (60 + 220 * r(2)) }) }),
-  tight: (r) => ({ camera: (v) => (v.w ? { ...v, w: v.w / (1.25 + 0.6 * r(1)) } : { ...v, zoom: v.zoom * (1.25 + 0.6 * r(1)) }) }),
+  aside: (r, _, __, ___, [a, b]) => ({ camera: (v) => ({ ...v, x: v.x + (r(1) < 0.5 ? -1 : 1) * (a + b * r(2)) }) }),
+  high: (r, _, __, ___, [a, b]) => ({ camera: (v) => ({ ...v, y: v.y + (r(1) < 0.6 ? 1 : -1) * (a + b * r(2)) }) }),
+  tight: (r, _, __, ___, [a, b]) => ({ camera: (v) => (v.w ? { ...v, w: v.w / (a + b * r(1)) } : { ...v, zoom: v.zoom * (a + b * r(1)) }) }),
   // It trembles.
   shaky: (r) => ({ camera: (v, t) => ({ ...v, x: v.x + (2 + 5 * r(1)) * Math.sin(t * (28 + 40 * r(2))) }) }),
   // It jumps a little way and back again.
@@ -33,13 +42,13 @@ const FAULTS = {
 export const FAULT_KINDS = Object.keys(FAULTS);
 
 /** One film scene with one fault: { episode, scene, entry(profile), kind }, the same for the same seed. */
-export async function makeCases(id, { perShot = 2, seed = 1 } = {}) {
+export async function makeCases(id, { perShot = 2, seed = 1, sizes = "standard" } = {}) {
   const films = Object.fromEntries(await Promise.all(["full", "vertical"].map(async (profile) => [profile, await loadEpisode(id, config.fps, { profile, endcard: false, tuning: {} })])));
   const cases = [];
   films.full.scenes.forEach((entry, s) => (entry.scene.shots ?? []).forEach((shot, i, all) => {
     const span = { from: shot.t, to: all[i + 1]?.t ?? entry.scene.duration };
     for (let n = 0; n < perShot; n++) {
-      const key = seed * 7919 + s * 101 + i * 13 + n * 3 + id.length + Number(id.replace(/\D/g, "")) * 541, r = (k) => rand(key * 5 + k), kind = FAULT_KINDS[Math.floor(rand(key) * FAULT_KINDS.length)], tall = rand(key + 0.5) < 0.5, fault = FAULTS[kind](r, span, entry, films.full.fps);
+      const key = seed * 7919 + s * 101 + i * 13 + n * 3 + id.length + Number(id.replace(/\D/g, "")) * 541, r = (k) => rand(key * 5 + k), kind = FAULT_KINDS[Math.floor(rand(key) * FAULT_KINDS.length)], tall = rand(key + 0.5) < 0.5, fault = FAULTS[kind](r, span, entry, films.full.fps, SIZES[sizes][kind]);
       if (fault) cases.push({ episode: id, scene: entry.name, kind, tall, span, fault, films, index: s });
     }
   }));
@@ -64,9 +73,19 @@ export async function settle(one, order) {
     return Object.assign(each.flat().filter((x, i, all) => all.findIndex((y) => y.id === x.id) === i), { formats: each.map(weight) });
   };
   const clean = weight(await cleanOf(one)), film = one.films.full, t0 = performance.now();
-  const r = await converge({}, { measure, order, propose: (issues) => candidates(film, issues), ...BUDGET });
-  const made = weight(r.before) - clean, left = Math.max(0, weight(r.after) - clean);
-  return { ...r, kind: one.kind, seen: made > 0, first: Boolean(r.tried[0]?.accepted), solved: made > 0 && left <= made * 0.05, removed: made > 0 ? (made - left) / made : 0, broke: r.tried.filter((t) => t.broke || t.harmed).length, seconds: (performance.now() - t0) / 1000 };
+  // Screened on the picture as it is: with the fault, and with what has been kept so far.
+  const entryOf = (name, portrait) => build(one, portrait ? "vertical" : "full", {}).scenes[0];
+  const r = await converge({}, { measure, order, propose: (issues, tuning) => candidates(film, issues, { tuning, entryOf }), ...BUDGET });
+  const made = weight(r.before) - clean, left = Math.max(0, weight(r.after) - clean), seen = fresh(r.before, await cleanOf(one)).length > 0;
+  // `first`: the first attempt was accepted; `firstSolved`: it also left nothing of the fault.
+  const first = Boolean(r.tried[0]?.accepted), solved = seen && left === 0;
+  return { ...r, kind: one.kind, seen, first, solved, firstSolved: solved && first && r.tried[0].after <= clean, removed: seen && made > 0 ? (made - left) / made : 0, broke: r.tried.filter((t) => t.broke || t.harmed).length, seconds: (performance.now() - t0) / 1000 };
+}
+const RANK = { CRITICAL: 4, HIGH: 3, MEDIUM: 2, LOW: 1, INFO: 0 };
+/** Findings (not mere notes) that are not there, or not as severe, without the fault. */
+export function fresh(issues, clean) {
+  const had = new Map(clean.map((i) => [i.id, RANK[i.severity]]));
+  return issues.filter((i) => i.severity !== "INFO" && !(had.get(i.id) >= RANK[i.severity]));
 }
 const cleans = new Map();
 async function cleanOf(one) {
@@ -75,9 +94,78 @@ async function cleanOf(one) {
   return cleans.get(key);
 }
 
-const share = (list, test) => (list.length ? Math.round((1000 * list.filter(test).length) / list.length) / 1000 : 0);
-const average = (list, read) => (list.length ? Math.round((1000 * list.reduce((n, x) => n + read(x), 0)) / list.length) / 1000 : 0);
-const summary = (runs) => { const seen = runs.filter((r) => r.seen); return { cases: seen.length, unseen: runs.length - seen.length, firstTry: share(seen, (r) => r.first), solved: share(seen, (r) => r.solved), trials: average(seen, (r) => r.tried.length), removed: average(seen, (r) => r.removed), newFaults: seen.reduce((n, r) => n + r.broke, 0), putBack: share(seen.flatMap((r) => r.tried), (t) => !t.accepted), seconds: average(seen, (r) => r.seconds) }; };
+const ratio = (a, b) => (b ? Math.round((1000 * a) / b) / 1000 : 0);
+const share = (list, test) => ratio(list.filter(test).length, list.length);
+const average = (list, read) => ratio(list.reduce((n, x) => n + read(x), 0), list.length);
+export function summary(runs) {
+  const seen = runs.filter((r) => r.seen), tried = seen.flatMap((r) => r.tried), accepted = tried.filter((t) => t.accepted).length;
+  return {
+    made: runs.length, cases: seen.length, unseen: runs.length - seen.length,
+    firstAccepted: share(seen, (r) => r.first), firstSolved: share(seen, (r) => r.firstSolved),
+    solved: share(seen, (r) => r.solved), solvedOfMade: share(runs, (r) => r.solved), removed: average(seen, (r) => r.removed),
+    trials: average(seen, (r) => r.tried.length), newFaults: seen.reduce((n, r) => n + r.broke, 0),
+    regressionRate: share(tried, (t) => t.broke || t.harmed), rollbackRate: share(tried, (t) => !t.accepted),
+    seconds: average(seen, (r) => r.seconds), secondsPerCorrection: ratio(seen.reduce((n, r) => n + r.seconds, 0), accepted),
+  };
+}
+
+// One small, legitimate change of a shot's own declaration: somebody else's taste, not a fault.
+function nudged(shot, r) {
+  const by = (v, most, k) => v + (r(k) - 0.5) * 2 * most, size = (v, k) => v * (1 + (r(k) - 0.5) * 0.08);
+  const place = (s) => s && { ...s, ...(s.x !== undefined && { x: by(s.x, 30, 1) }), ...(s.y !== undefined && { y: by(s.y, 18, 2) }), ...(s.zoom !== undefined && { zoom: size(s.zoom, 3) }), ...(s.w !== undefined && { w: size(s.w, 4) }) };
+  return { ...place(shot), ...(shot.to && { to: place(shot.to) }), ...(shot.v && { v: { ...place(shot.v), ...(shot.v.to && { to: place(shot.v.to) }) } }) };
+}
+
+/**
+ * Correct samples, one per shot and format: the shot as it is (false positive: any finding about
+ * the picture) and, where the shot declares numbers, the same shot slightly changed (false
+ * positive: a finding the unchanged shot does not have).
+ */
+export async function negatives(ids, { seed = 1 } = {}) {
+  const untouched = [], varied = [];
+  for (const id of ids) for (const profile of ["full", "vertical"]) {
+    const film = await loadEpisode(id, config.fps, { profile, endcard: false, tuning: {} }), size = config.profiles[profile];
+    for (const [s, entry] of film.scenes.entries()) {
+      const base = { episode: id, scene: entry.name, start: 0, fps: film.fps }, look = (scene) => pictureIssues({ ...entry, start: 0, scene }, base, size).filter((i) => PICTURE.has(i.category));
+      const shots = entry.scene.shots ?? [], clean = look(entry.scene);
+      for (const [k, shot] of shots.entries()) {
+        const inside = (i) => i.shot === k + 1 || (i.shot === null && i.sceneTime >= shot.t && i.sceneTime < (shots[k + 1]?.t ?? Infinity));
+        const own = clean.filter((i) => inside(i) && i.severity !== "INFO"), where = `${id} ${entry.name}#${k + 1} ${profile}`;
+        untouched.push({ where, found: own.map((i) => i.category) });
+        if (shot.at || !entry.scene.vary) continue;
+        const key = seed * 6007 + s * 89 + k * 17 + id.length + (profile === "vertical" ? 3 : 0);
+        const changed = entry.scene.vary((spec) => ({ shots: spec.shots.map((x, i) => (i === k ? nudged(x, (n) => rand(key * 7 + n)) : x)) }));
+        varied.push({ where, found: fresh(look(changed).filter(inside), own).map((i) => i.category) });
+      }
+    }
+  }
+  return { untouched, varied };
+}
+
+/**
+ * How well faults are seen: recall on the layout faults, with and without `plan-deviation` (which
+ * only finds what leaves the declared plan, never a bad plan), and false positives on correct shots.
+ */
+export async function detection(ids = FILMS, { perShot = 2, seed = 1, sizes = "standard", log = () => {} } = {}) {
+  const kinds = Object.fromEntries(FAULT_KINDS.map((kind) => [kind, { made: 0, detected: 0, withoutPlan: 0 }]));
+  for (const id of ids) {
+    for (const one of await makeCases(id, { perShot, seed, sizes })) {
+      const measure = async () => (await Promise.all(["full", "vertical"].map((profile) => inspect(one.episode, { profile, episode: build(one, profile, {}) })))).flat();
+      const found = fresh(await measure(), await cleanOf(one)), own = kinds[one.kind];
+      own.made++;
+      if (found.length) own.detected++;
+      if (found.some((i) => i.category !== "plan-deviation")) own.withoutPlan++;
+    }
+    log(`${id}: faults measured`);
+  }
+  const { untouched, varied } = await negatives(ids, { seed });
+  const rates = (skip) => {
+    const hit = (x) => x.found.some((c) => c !== skip), faults = LAYOUT.reduce((n, k) => n + kinds[k].made, 0), tp = LAYOUT.reduce((n, k) => n + kinds[k][skip ? "withoutPlan" : "detected"], 0);
+    const correct = [...untouched, ...varied], fp = correct.filter(hit).length, precision = ratio(tp, tp + fp), recall = ratio(tp, faults);
+    return { faults, tp, fn: faults - tp, correct: correct.length, fp, precision, recall, f1: precision + recall ? Math.round((2000 * precision * recall) / (precision + recall)) / 1000 : 0, fpr: ratio(fp, correct.length), fnr: ratio(faults - tp, faults), fprUntouched: share(untouched, hit), fprVaried: share(varied, hit) };
+  };
+  return { ids, seed, perShot, sizes, kinds, layout: rates(), layoutWithoutPlan: rates("plan-deviation"), falsePositives: [...untouched, ...varied].filter((x) => x.found.length) };
+}
 
 /** Chance of a split at least this uneven between two equals: the exact two-sided sign test. */
 export function signTest(better, worse) {
@@ -100,7 +188,7 @@ export async function practise(ids = FILMS, { perShot = 1, seed = 2, engine = ""
       // Another correction goes first each time.
       const turn = (list) => { const faults = [...new Set(list.map((c) => c.issue))]; return faults.flatMap((issue) => { const own = list.filter((c) => c.issue === issue), k = n % own.length; return [...own.slice(k), ...own.slice(0, k)]; }); };
       const r = await settle(one, turn);
-      if (r.seen) trials.push(...trialsOf(id, r.tried, { origin: "simulated", engine }).map((t) => ({ ...t, fault: one.kind })));
+      if (r.seen) trials.push(...trialsOf(id, r.tried, { origin: FIXTURES.includes(id) ? "technical_fixture" : "simulated", engine, fault: one.kind }));
     }
     log(`${id}: ${cases.length} faults, ${trials.filter((t) => t.episode === id).length} trials`);
   }
@@ -108,24 +196,25 @@ export async function practise(ids = FILMS, { perShot = 1, seed = 2, engine = ""
 }
 
 /** Leave one film out, learn from the others, judge on it. Returns { folds, rules, learned, better }. */
-export async function evaluate(trials, { ids = FILMS, perShot = 1, seed = 1, log = () => {} } = {}) {
+export async function evaluate(trials, { ids = FILMS, perShot = 1, seed = 1, sizes = "standard", log = () => {} } = {}) {
   const folds = [], all = { rules: [], learned: [] };
   for (const id of ids) {
     const others = trials.filter((t) => t.episode !== id && valid(t));
     if (others.some((t) => t.episode === id)) throw new Error(`the record for ${id} has ${id} in it`);
-    const cases = await makeCases(id, { perShot, seed }), runs = { rules: [], learned: [] };
+    const cases = await makeCases(id, { perShot, seed, sizes }), runs = { rules: [], learned: [] };
     for (const one of cases) {
       runs.rules.push(await settle(one, (list) => list));
       runs.learned.push(await settle(one, (list) => rank(list, others)));
     }
     const fold = { held: id, learnedFrom: [...new Set(others.map((t) => t.episode))], trials: others.length, wins: others.filter(succeeded).length, rules: summary(runs.rules), learned: summary(runs.learned) };
     folds.push(fold); all.rules.push(...runs.rules); all.learned.push(...runs.learned);
-    log(`${id} held out: first try ${fold.rules.firstTry} -> ${fold.learned.firstTry}, trials ${fold.rules.trials} -> ${fold.learned.trials}, solved ${fold.rules.solved} -> ${fold.learned.solved}`);
+    log(`${id} held out: first accepted ${fold.rules.firstAccepted} -> ${fold.learned.firstAccepted}, trials ${fold.rules.trials} -> ${fold.learned.trials}, solved ${fold.rules.solved} -> ${fold.learned.solved}`);
   }
   const rules = summary(all.rules), learned = summary(all.learned), kinds = Object.fromEntries(FAULT_KINDS.map((kind) => { const own = all.rules.filter((r) => r.kind === kind); return [kind, { made: own.length, noticed: own.filter((r) => r.seen).length }]; }));
   // Case by case: where only one of the two was right at once.
   const gained = all.learned.filter((r, i) => r.seen && r.first && !all.rules[i].first).length, lost = all.learned.filter((r, i) => r.seen && !r.first && all.rules[i].first).length, chance = Math.round(signTest(gained, lost) * 10000) / 10000;
   // Better means: more often right at once by more than luck, no more work, nothing lost on any film.
-  const better = gained > lost && chance < 0.05 && learned.trials <= rules.trials && learned.solved >= rules.solved && learned.removed >= rules.removed - 0.005 && learned.newFaults <= rules.newFaults && folds.every((f) => f.learned.solved >= f.rules.solved - 0.001);
-  return { at: new Date().toISOString(), data: "simulated faults in real scenes", budget: BUDGET, minimum: MIN_ATTEMPTS, folds, kinds, rules, learned, paired: { gained, lost, chance }, better };
+  const better = gained > lost && chance < 0.05 && learned.trials <= rules.trials && learned.solved >= rules.solved && learned.firstSolved >= rules.firstSolved && learned.removed >= rules.removed - 0.005 && learned.newFaults <= rules.newFaults && folds.every((f) => f.learned.solved >= f.rules.solved - 0.001);
+  const brief = (runs) => runs.map(({ kind, seen, first, firstSolved, solved, removed, broke, seconds, tried }) => ({ kind, seen, first, firstSolved, solved, removed, broke, seconds, tried: tried.map((t) => ({ accepted: t.accepted, ...((t.broke || t.harmed) && { broke: true }) })) }));
+  return { at: new Date().toISOString(), data: "simulated faults in real scenes", budget: BUDGET, minimum: MIN_ATTEMPTS, folds, kinds, rules, learned, paired: { gained, lost, chance }, better, runs: { rules: brief(all.rules), learned: brief(all.learned) } };
 }

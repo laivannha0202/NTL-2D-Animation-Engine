@@ -1,0 +1,19 @@
+{
+  "firstRun": {
+    "removed": 295,
+    "bytes": 2093358326,
+    "from": "2026-12-29T07:25:53.786Z",
+    "to": "2026-12-29T07:26:03.791Z",
+    "skipped": 0
+  },
+  "secondRun": {
+    "removed": 0,
+    "already": 295
+  },
+  "kept": [
+    {
+      "file": "output/color-test.mp4",
+      "why": "không chứng minh được là video do dự án dựng"
+    }
+  ]
+}

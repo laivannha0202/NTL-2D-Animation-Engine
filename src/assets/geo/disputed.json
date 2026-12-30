@@ -1,0 +1,8 @@
+[
+ { "id": "south-china-sea", "name": "Biển Đông", "iso3": ["VNM", "CHN", "TWN", "PHL", "MYS", "BRN"], "bbox": [105, 4, 121, 22], "note": "Quần đảo Hoàng Sa và Trường Sa không hiện ở tỷ lệ 1:110m; người Việt xem sẽ để ý: cần người duyệt cách thể hiện và nguồn." },
+ { "id": "kashmir", "name": "Kashmir", "iso3": ["IND", "PAK"], "bbox": [72.5, 32, 80.5, 37.2], "note": "Đường kiểm soát theo Natural Earth, không phải biên giới được các bên công nhận." },
+ { "id": "crimea-ukraine-russia", "name": "Crimea và miền đông Ukraine", "iso3": ["UKR", "RUS"], "bbox": [32, 44, 40.5, 50], "note": "Natural Earth 1:110m vẽ theo kiểm soát thực tế (Crimea thuộc Nga); cần người duyệt." },
+ { "id": "israel-palestine", "name": "Israel và Palestine", "iso3": ["ISR", "PSE"], "bbox": [34.2, 29.5, 35.9, 33.4], "note": "Ranh giới đang tranh chấp." },
+ { "id": "western-sahara", "name": "Tây Sahara", "iso3": ["ESH", "MAR"], "bbox": [-17.1, 20.8, -8.7, 27.7], "note": "Quy chế chưa được giải quyết." },
+ { "id": "kosovo", "name": "Kosovo", "iso3": ["SRB", "KOS", "XKX"], "bbox": [20, 41.8, 21.8, 43.3], "note": "Không phải mọi nước công nhận." }
+]

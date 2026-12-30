@@ -1,0 +1,240 @@
+{
+  "at": "2026-12-29T16:49:12.225Z",
+  "commit": "909c4c7d2ed3e5b1e0cae4eb180f6393503036fb",
+  "machine": "Linux 7.0.0-56-generic, Intel(R) Core(TM) i9-8950HK CPU @ 2.90GHz",
+  "quick": false,
+  "tests": {
+    "pass": 336,
+    "fail": 0,
+    "skip": 1
+  },
+  "groups": [
+    {
+      "id": "T01",
+      "title": "Dọn video an toàn",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T02",
+      "title": "Khóa sản xuất",
+      "status": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T03",
+      "title": "Cache và nghiệm thu",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T04",
+      "title": "Chiều sâu và vật lý",
+      "status": "PASS",
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T05",
+      "title": "Camera và khung hình",
+      "status": "PASS",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T06",
+      "title": "Chuyển cảnh và tiếng va chạm",
+      "status": "PASS",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T07",
+      "title": "Giọng đọc tiếng Việt",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "needsReview": "nghe giọng và 20 câu thử",
+      "notPassed": []
+    },
+    {
+      "id": "T08",
+      "title": "Căn thời gian",
+      "status": "PARTIAL",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 1,
+      "notPassed": [
+        {
+          "file": "tests/v4/alignment.test.mjs",
+          "name": "real words at known positions: P95 within 2 frames",
+          "status": "skip",
+          "detail": "PARTIAL: chưa đạt, xem docs/v4/VIETNAMESE_TTS_REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "Màu và nhận diện",
+      "status": "PASS",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "needsReview": "duyệt màu và phong cách",
+      "notPassed": []
+    },
+    {
+      "id": "T10",
+      "title": "Tự học",
+      "status": "PASS",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T11",
+      "title": "Hiệu năng và phục hồi",
+      "status": "PASS",
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T12",
+      "title": "Sau khi dọn",
+      "status": "PASS",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T13",
+      "title": "Phối âm",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "needsReview": "nghe ba bản phối",
+      "notPassed": []
+    },
+    {
+      "id": "T14",
+      "title": "Trực quan hóa dữ liệu",
+      "status": "PASS",
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T15",
+      "title": "Profile kể chuyện thế giới",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T16",
+      "title": "Lệnh một chủ đề",
+      "status": "PASS",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T17",
+      "title": "Kết nối Internet",
+      "status": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T18",
+      "title": "OMP và schema",
+      "status": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T19",
+      "title": "Từ đầu đến cuối",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "needsReview": "xem và nghe video kỹ thuật",
+      "notPassed": []
+    },
+    {
+      "id": "T20",
+      "title": "Kiểm chứng dữ kiện",
+      "status": "PASS",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T21",
+      "title": "Quyền và an toàn tài nguyên",
+      "status": "PASS",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T22",
+      "title": "Cập nhật từng phần",
+      "status": "PASS",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T23",
+      "title": "Timeline dài (mô phỏng)",
+      "status": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    },
+    {
+      "id": "T24",
+      "title": "Kiểm tra toàn hệ thống",
+      "status": "PASS",
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0,
+      "notPassed": []
+    }
+  ]
+}

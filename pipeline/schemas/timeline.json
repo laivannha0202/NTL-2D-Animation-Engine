@@ -1,0 +1,139 @@
+{
+ "type": "object",
+ "properties": {
+  "rate": {
+   "const": 48000
+  },
+  "fps": {
+   "const": 30
+  },
+  "samples": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "frames": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "lineId": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+     },
+     "chapterId": {
+      "type": "string"
+     },
+     "start": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "end": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "from": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "to": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "start": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "end": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "matched": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "text",
+        "from",
+        "to",
+        "start",
+        "end"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "lineId",
+     "start",
+     "end",
+     "words"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "shots": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "shotId": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+     },
+     "start": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "end": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "frames": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "lineIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "shotId",
+     "start",
+     "end",
+     "startFrame",
+     "frames",
+     "lineIds"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "rate",
+  "fps",
+  "samples",
+  "frames",
+  "lines",
+  "shots"
+ ],
+ "additionalProperties": false
+}

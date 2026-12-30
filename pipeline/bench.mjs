@@ -9,7 +9,7 @@ import { renderSlot, renderSegment } from "./render.mjs";
 
 const cpuTimes = () => os.cpus().reduce((a, c) => ({ idle: a.idle + c.times.idle, all: a.all + Object.values(c.times).reduce((x, y) => x + y, 0) }), { idle: 0, all: 0 });
 
-async function measure(work) {
+export async function measure(work) {
   const c0 = cpuTimes(), free0 = os.freemem();
   let minFree = free0;
   const timer = setInterval(() => (minFree = Math.min(minFree, os.freemem())), 200);
@@ -23,12 +23,13 @@ async function measure(work) {
   return { seconds, cpu: Math.round(100 * (1 - (c1.idle - c0.idle) / (c1.all - c0.all))), ramMB: Math.round((free0 - minFree) / 2 ** 20) };
 }
 
-async function encoderBench(dir, frames, fps) {
+/** Every encoder on the PNG frames f%05d.png in `dir`: speed, size and likeness to a lossless copy. */
+export async function encoderBench(dir, frames, fps) {
   // Lossless reference so every encoder is compared with the same pixels.
   const ref = join(dir, "ref.mkv");
   await run(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-framerate", String(fps), "-i", join(dir, "f%05d.png"),
     "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "ffv1", ref]);
-  const results = [];
+  const results = [], judge = (await run(tools().ffmpeg, ["-hide_banner", "-filters"])).out.includes(" libvmaf ");
   for (const encoder of ENCODERS) {
     const { ok, reason } = encoderStatus(encoder);
     if (!ok) { results.push({ encoder, ok, reason }); continue; }
@@ -36,10 +37,10 @@ async function encoderBench(dir, frames, fps) {
     const m = await measure(() => run(tools().ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-framerate", String(fps), "-i", join(dir, "f%05d.png"), ...encoderArgs(encoder, fps), out]));
     const q = (await run(tools().ffmpeg, ["-hide_banner", "-nostats", "-i", out, "-i", ref, "-lavfi",
       // Re-stamp by frame number: MKV's millisecond timestamps would otherwise pair neighbouring frames.
-      `[0:v]settb=1/${fps},setpts=N,split[a][b];[1:v]settb=1/${fps},setpts=N,split[c][d];[a][c]ssim;[b][d]libvmaf=n_threads=8`, "-f", "null", "-"])).err;
+      `[0:v]settb=1/${fps},setpts=N,split=3[a][b][e];[1:v]settb=1/${fps},setpts=N,split=3[c][d][f];[a][c]ssim;[b][d]psnr;${judge ? "[e][f]libvmaf=n_threads=8" : "[e]nullsink;[f]nullsink"}`, "-f", "null", "-"])).err;
     results.push({
       encoder, ok: true, fps: +(frames / m.seconds).toFixed(1), seconds: +m.seconds.toFixed(2), cpuPercent: m.cpu, ramMB: m.ramMB,
-      sizeMB: +(statSync(out).size / 1e6).toFixed(2), ssim: Number(q.match(/All:([\d.]+)/)?.[1]), vmaf: Number(q.match(/VMAF score: ([\d.]+)/)?.[1]),
+      sizeMB: +(statSync(out).size / 1e6).toFixed(2), ssim: Number(q.match(/All:([\d.]+)/)?.[1]), psnr: Number(q.match(/average:([\d.]+)/)?.[1]), vmaf: judge ? Number(q.match(/VMAF score: ([\d.]+)/)?.[1]) : null,
     });
   }
   return results;

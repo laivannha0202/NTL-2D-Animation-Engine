@@ -1,0 +1,76 @@
+{
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "chapters": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "chapterId": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+     },
+     "part": {
+      "enum": [
+       "HOOK",
+       "CONTEXT",
+       "MAIN QUESTION",
+       "BACKGROUND",
+       "EXPLANATION",
+       "EVIDENCE",
+       "COUNTERPOINT",
+       "CONSEQUENCES",
+       "CONCLUSION"
+      ]
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "claimIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "chapterId",
+     "part",
+     "title",
+     "claimIds"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "omitted": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "HOOK",
+     "CONTEXT",
+     "MAIN QUESTION",
+     "BACKGROUND",
+     "EXPLANATION",
+     "EVIDENCE",
+     "COUNTERPOINT",
+     "CONSEQUENCES",
+     "CONCLUSION"
+    ]
+   }
+  }
+ },
+ "required": [
+  "title",
+  "chapters"
+ ],
+ "additionalProperties": false
+}

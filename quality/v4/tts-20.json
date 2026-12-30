@@ -1,0 +1,525 @@
+{
+  "voice": "narrator-vi-v1",
+  "preset": "Xuân Vĩnh",
+  "backend": "onnx-cpu",
+  "device": "CPU_ONLY",
+  "offline": true,
+  "externalNetworkInterfaces": 0,
+  "sentences": 22,
+  "synthesised": 22,
+  "passedChecks": 22,
+  "f0Hz": {
+    "min": 93,
+    "median": 108,
+    "max": 111
+  },
+  "asrMeanCoverage": 0.9202320008540105,
+  "asr": "faster-whisper-cpu-int8",
+  "listenedByHuman": false,
+  "rows": [
+    {
+      "id": "t01",
+      "kind": "thanh điệu",
+      "displayText": "Ba má mả mã mạ, sáu thanh điệu phải được đọc rõ ràng.",
+      "spokenText": "Ba má mả mã mạ, sáu thanh điệu phải được đọc rõ ràng.",
+      "file": "tts-20/t01.wav",
+      "seconds": 2.895,
+      "computeSeconds": 8.407816098999774,
+      "rtf": 2.9042542656303194,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 103,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Và mã mã mã mã, sao thanh điệu phải được đọc rõ ràng?",
+        "coverage": 0.6153846153846154,
+        "notHeard": [
+          "ba",
+          "má",
+          "mả",
+          "mạ",
+          "sáu"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t02",
+      "kind": "thanh điệu",
+      "displayText": "Người thợ sửa cũ kỹ đã để lại những dấu vết khó hiểu.",
+      "spokenText": "Người thợ sửa cũ kỹ đã để lại những dấu vết khó hiểu.",
+      "file": "tts-20/t02.wav",
+      "seconds": 2.53,
+      "computeSeconds": 6.892174321999846,
+      "rtf": 2.724179573912983,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 108,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Người thợ sở cụ kỹ đang để lại những dấu vết khó hiểu.",
+        "coverage": 0.7692307692307693,
+        "notHeard": [
+          "sửa",
+          "cũ",
+          "đã"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t03",
+      "kind": "khẳng định",
+      "displayText": "Đại dương hấp thụ phần lớn lượng nhiệt dư thừa của Trái Đất.",
+      "spokenText": "Đại dương hấp thụ phần lớn lượng nhiệt dư thừa của Trái Đất.",
+      "file": "tts-20/t03.wav",
+      "seconds": 2.545,
+      "computeSeconds": 6.705141952000304,
+      "rtf": 2.634633379960827,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 110,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Đại dương hấp thụ phần lớn lượng nhiệt sư thừa của trái đất.",
+        "coverage": 0.9230769230769231,
+        "notHeard": [
+          "dư"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t04",
+      "kind": "câu hỏi",
+      "displayText": "Bạn có biết vì sao bầu trời lại có màu xanh không?",
+      "spokenText": "Bạn có biết vì sao bầu trời lại có màu xanh không?",
+      "file": "tts-20/t04.wav",
+      "seconds": 2.32,
+      "computeSeconds": 7.648402005000207,
+      "rtf": 3.296725002155262,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 107,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Bạn có biết vì sao bầu trời lại có màu xanh không?",
+        "coverage": 1,
+        "notHeard": [],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t05",
+      "kind": "cảm thán",
+      "displayText": "Thật không ngờ, chỉ một thay đổi nhỏ lại tạo ra khác biệt lớn!",
+      "spokenText": "Thật không ngờ, chỉ một thay đổi nhỏ lại tạo ra khác biệt lớn!",
+      "file": "tts-20/t05.wav",
+      "seconds": 3.375,
+      "computeSeconds": 9.579961255999933,
+      "rtf": 2.838507038814795,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 108,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Thật không ngờ, chỉ một thay đổi nhỏ lại tạo ra khác biệt lớn.",
+        "coverage": 1,
+        "notHeard": [],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t06",
+      "kind": "số nguyên",
+      "displayText": "Thành phố này có 1.205.000 người sinh sống.",
+      "spokenText": "Thành phố này có một triệu hai trăm linh năm nghìn người sinh sống.",
+      "file": "tts-20/t06.wav",
+      "seconds": 2.56,
+      "computeSeconds": 8.746012271000382,
+      "rtf": 3.416411043359524,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 110,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Thành phố này có 1.205.000 người sinh sống.",
+        "coverage": 0.8571428571428571,
+        "notHeard": [
+          "triệu",
+          "nghìn"
+        ],
+        "extraWords": 1
+      }
+    },
+    {
+      "id": "t07",
+      "kind": "số thập phân",
+      "displayText": "Nhiệt độ trung bình đã tăng 1,45 °C so với thời kỳ tiền công nghiệp.",
+      "spokenText": "Nhiệt độ trung bình đã tăng một phẩy bốn mươi lăm độ C so với thời kỳ tiền công nghiệp.",
+      "file": "tts-20/t07.wav",
+      "seconds": 3.92,
+      "computeSeconds": 9.025467846000083,
+      "rtf": 2.302415266836756,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 108,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Nhiệt độ trung bình đã tăng 1,45 độ C so với thời kỳ tiến công nghiệp.",
+        "coverage": 0.9,
+        "notHeard": [
+          "phẩy",
+          "tiền"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t08",
+      "kind": "phần trăm",
+      "displayText": "Tỷ lệ này tăng từ 12,5% lên 15%, tức thêm 2,5 điểm phần trăm.",
+      "spokenText": "Tỷ lệ này tăng từ mười hai phẩy năm phần trăm lên mười lăm phần trăm, tức thêm hai phẩy năm điểm phần trăm.",
+      "file": "tts-20/t08.wav",
+      "seconds": 5.32,
+      "computeSeconds": 11.155418902999827,
+      "rtf": 2.0968832524435763,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 105,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Tỷ lệ này tăng từ 12,5% lên 15%, tức thêm 2,5 điểm phần trăm.",
+        "coverage": 0.9166666666666666,
+        "notHeard": [
+          "phẩy",
+          "phẩy"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t09",
+      "kind": "tiền tệ",
+      "displayText": "Tổng vốn đầu tư lên tới 3,7 nghìn tỷ USD.",
+      "spokenText": "Tổng vốn đầu tư lên tới ba phẩy bảy nghìn tỷ đô la Mỹ.",
+      "file": "tts-20/t09.wav",
+      "seconds": 2.39,
+      "computeSeconds": 3.4919080679997023,
+      "rtf": 1.4610494008366954,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 105,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Tổng vốn đầu tư lên tới 3,7 nghìn tỷ đô la Mỹ.",
+        "coverage": 0.9285714285714286,
+        "notHeard": [
+          "phẩy"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t10",
+      "kind": "tiền tệ",
+      "displayText": "Dự án cần khoảng 1.250 tỷ đồng để hoàn thành.",
+      "spokenText": "Dự án cần khoảng một nghìn hai trăm năm mươi tỷ đồng để hoàn thành.",
+      "file": "tts-20/t10.wav",
+      "seconds": 2.695,
+      "computeSeconds": 6.045921908999844,
+      "rtf": 2.243384752875638,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 93,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Dự án cấp khoảng 1.250 tỷ đồng để hoàn thành.",
+        "coverage": 0.8666666666666667,
+        "notHeard": [
+          "cần",
+          "nghìn"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t11",
+      "kind": "ngày tháng",
+      "displayText": "Ngày 2/9/1945 là một mốc lịch sử quan trọng.",
+      "spokenText": "Ngày hai tháng chín năm một nghìn chín trăm bốn mươi lăm là một mốc lịch sử quan trọng.",
+      "file": "tts-20/t11.wav",
+      "seconds": 4.15,
+      "computeSeconds": 7.46291139899995,
+      "rtf": 1.7982919033734817,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 107,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "72 tháng 9 năm 1945 là một mốc lịch sử quan trọng.",
+        "coverage": 0.9473684210526315,
+        "notHeard": [
+          "ngày"
+        ],
+        "extraWords": 1
+      }
+    },
+    {
+      "id": "t12",
+      "kind": "thời gian",
+      "displayText": "Chuyến tàu khởi hành lúc 14h30 và đến nơi sau 45 phút.",
+      "spokenText": "Chuyến tàu khởi hành lúc mười bốn giờ ba mươi phút và đến nơi sau bốn mươi lăm phút.",
+      "file": "tts-20/t12.wav",
+      "seconds": 4.22,
+      "computeSeconds": 7.052020092000021,
+      "rtf": 1.6710948085308106,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 108,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Chuyến tàu khởi hành lúc 14h30 phút và đến nơi sau 45 phút.",
+        "coverage": 1,
+        "notHeard": [],
+        "extraWords": 1
+      }
+    },
+    {
+      "id": "t13",
+      "kind": "năm và khoảng",
+      "displayText": "Giai đoạn 2010-2025, sản lượng điện mặt trời tăng rất nhanh.",
+      "spokenText": "Giai đoạn hai nghìn không trăm mười đến hai nghìn không trăm hai mươi lăm, sản lượng điện mặt trời tăng rất nhanh.",
+      "file": "tts-20/t13.wav",
+      "seconds": 4.8,
+      "computeSeconds": 10.603392559999975,
+      "rtf": 2.2090401166666616,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 107,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Giai đoạn 2010 đến 2025, sản lượng điện mặt trời tăng rất nhanh.",
+        "coverage": 1,
+        "notHeard": [],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t14",
+      "kind": "đơn vị đo",
+      "displayText": "Âm thanh truyền trong không khí khoảng 340 m/s.",
+      "spokenText": "Âm thanh truyền trong không khí khoảng ba trăm bốn mươi mét trên giây.",
+      "file": "tts-20/t14.wav",
+      "seconds": 3.44,
+      "computeSeconds": 8.889158082999984,
+      "rtf": 2.5840575822674374,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 111,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Âm thanh chuyển trong không khí khoảng 340m trên giây.",
+        "coverage": 0.9285714285714286,
+        "notHeard": [
+          "truyền"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t15",
+      "kind": "viết tắt",
+      "displayText": "GDP, FDI và CPI là ba chỉ số kinh tế thường gặp.",
+      "spokenText": "GDP, ép đi ai và xê pê i là ba chỉ số kinh tế thường gặp.",
+      "file": "tts-20/t15.wav",
+      "seconds": 3.195,
+      "computeSeconds": 7.0313335910000205,
+      "rtf": 2.200730388419412,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 108,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "GDP, FDI và CPE là 3 chỉ số kinh tế thường hợp.",
+        "coverage": 0.875,
+        "notHeard": [
+          "i",
+          "gặp"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t16",
+      "kind": "tổ chức",
+      "displayText": "ASEAN, NATO và Liên Hợp Quốc là các tổ chức quốc tế.",
+      "spokenText": "a xê an, na tô và Liên Hợp Quốc là các tổ chức quốc tế.",
+      "file": "tts-20/t16.wav",
+      "seconds": 3.075,
+      "computeSeconds": 4.8505297490000885,
+      "rtf": 1.5774080484553132,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 107,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "ASEAN, NATO và Liên Hợp Quốc và các tổ chức quốc tế.",
+        "coverage": 0.9333333333333333,
+        "notHeard": [
+          "là"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t17",
+      "kind": "tên riêng",
+      "displayText": "Singapore và Trung Quốc là hai đối tác thương mại lớn.",
+      "spokenText": "Singapore và Trung Quốc là hai đối tác thương mại lớn.",
+      "file": "tts-20/t17.wav",
+      "seconds": 2.625,
+      "computeSeconds": 4.333520425000188,
+      "rtf": 1.6508649238095954,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 108,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Singapore và Trung Quốc là hai đồ tác thương mại lớn.",
+        "coverage": 0.9090909090909091,
+        "notHeard": [
+          "đối"
+        ],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t18",
+      "kind": "tiếng Anh xen",
+      "displayText": "Công nghệ AI của NVIDIA đang thay đổi các data center.",
+      "spokenText": "Công nghệ ây ai của en vi đi a đang thay đổi các data center.",
+      "file": "tts-20/t18.wav",
+      "seconds": 3.36,
+      "computeSeconds": 5.044987287999902,
+      "rtf": 1.5014843119047327,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 105,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Công nghệ AI của NVIDIA đang thay đổi các data center.",
+        "coverage": 1,
+        "notHeard": [],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t19",
+      "kind": "dấu câu",
+      "displayText": "Có ba bước: thu thập, kiểm tra; sau đó mới công bố (nếu đủ nguồn).",
+      "spokenText": "Có ba bước: thu thập, kiểm tra; sau đó mới công bố, nếu đủ nguồn.",
+      "file": "tts-20/t19.wav",
+      "seconds": 3.615,
+      "computeSeconds": 4.530215696000141,
+      "rtf": 1.2531717001383516,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 100,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Có 3 bước thu thập kiểm tra sau đó mới công bố nếu đủ nguồn.",
+        "coverage": 1,
+        "notHeard": [],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t20",
+      "kind": "thế kỷ",
+      "displayText": "Đến thế kỷ XXI, internet đã kết nối hơn 5 tỷ người.",
+      "spokenText": "Đến thế kỷ hai mươi mốt, internet đã kết nối hơn năm tỷ người.",
+      "file": "tts-20/t20.wav",
+      "seconds": 3.35,
+      "computeSeconds": 6.187616439000067,
+      "rtf": 1.8470496832836019,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 108,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Đến thế kỷ 21, Internet đã kết nối hơn 5 tỷ người.",
+        "coverage": 1,
+        "notHeard": [],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t21",
+      "kind": "câu dài nhiều nhịp",
+      "displayText": "Khi mực nước biển dâng lên, những vùng đất thấp ven bờ sẽ bị ngập trước, đất trồng bị nhiễm mặn, và hàng triệu người có thể phải tìm nơi ở mới.",
+      "spokenText": "Khi mực nước biển dâng lên, những vùng đất thấp ven bờ sẽ bị ngập trước, đất trồng bị nhiễm mặn, và hàng triệu người có thể phải tìm nơi ở mới.",
+      "file": "tts-20/t21.wav",
+      "seconds": 7.21,
+      "computeSeconds": 16.921321694999733,
+      "rtf": 2.346923952149755,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 110,
+      "ok": true,
+      "problems": [],
+      "asr": {
+        "text": "Khi mực nước biển dâng lên, những vùng đất thấp ven bờ sẽ bị ngập trước, đất trồng bị nhiễm mặn và hàng triệu người có thể phải tìm nơi ở mới.",
+        "coverage": 1,
+        "notHeard": [],
+        "extraWords": 0
+      }
+    },
+    {
+      "id": "t22",
+      "kind": "URL",
+      "displayText": "Số liệu đầy đủ có tại https://data.worldbank.org/indicator/NY.GDP.MKTP.CD của Ngân hàng Thế giới.",
+      "spokenText": "Số liệu đầy đủ có tại data chấm worldbank chấm org của Ngân hàng Thế giới.",
+      "file": "tts-20/t22.wav",
+      "seconds": 4.4,
+      "computeSeconds": 8.05962158300008,
+      "rtf": 1.8317321779545634,
+      "cached": false,
+      "seed": 20260,
+      "f0Hz": 111,
+      "ok": true,
+      "problems": [
+        "LOW URL_SHORTENED: URL \"https://data.worldbank.org/indicator/NY.GDP.MKTP.CD\" chỉ đọc tên miền"
+      ],
+      "asr": {
+        "text": "Số liệu đầy đủ có tại data.worldbank.org của Ngân hàng Thế Giới.",
+        "coverage": 0.875,
+        "notHeard": [
+          "chấm",
+          "chấm"
+        ],
+        "extraWords": 0
+      }
+    }
+  ]
+}

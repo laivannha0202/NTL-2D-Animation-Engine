@@ -1,0 +1,72 @@
+{
+ "narratorId": "narrator-vi-v1",
+ "lines": [
+  {
+   "lineId": "l-001",
+   "chapterId": "ch-1",
+   "claimIds": [],
+   "displayText": "Đây là dữ liệu mô phỏng, chỉ dùng để kiểm thử hệ thống.",
+   "spokenText": "",
+   "emotion": "neutral",
+   "emphasis": [],
+   "pauseBefore": 0,
+   "pauseAfter": 0.35,
+   "narratorId": "narrator-vi-v1"
+  },
+  {
+   "lineId": "l-002",
+   "chapterId": "ch-1",
+   "claimIds": [
+    "claim-001"
+   ],
+   "displayText": "Theo số liệu mô phỏng, năm 2020 có 20% hộ gia đình ở Quốc gia Mẫu A có internet.",
+   "spokenText": "",
+   "emotion": "neutral",
+   "emphasis": [],
+   "pauseBefore": 0,
+   "pauseAfter": 0.35,
+   "narratorId": "narrator-vi-v1"
+  },
+  {
+   "lineId": "l-003",
+   "chapterId": "ch-1",
+   "claimIds": [
+    "claim-002"
+   ],
+   "displayText": "Đến năm 2025, tỷ lệ này đạt 25%.",
+   "spokenText": "",
+   "emotion": "neutral",
+   "emphasis": [],
+   "pauseBefore": 0,
+   "pauseAfter": 0.35,
+   "narratorId": "narrator-vi-v1"
+  },
+  {
+   "lineId": "l-004",
+   "chapterId": "ch-1",
+   "claimIds": [
+    "claim-003",
+    "claim-004"
+   ],
+   "displayText": "Như vậy tỷ lệ tăng 5 điểm phần trăm, tức là tăng tương đối 25%.",
+   "spokenText": "",
+   "emotion": "neutral",
+   "emphasis": [],
+   "pauseBefore": 0,
+   "pauseAfter": 0.35,
+   "narratorId": "narrator-vi-v1"
+  },
+  {
+   "lineId": "l-005",
+   "chapterId": "ch-1",
+   "claimIds": [],
+   "displayText": "Câu cuối kiểm tra phụ đề và giọng đọc tiếng Việt.",
+   "spokenText": "",
+   "emotion": "neutral",
+   "emphasis": [],
+   "pauseBefore": 0,
+   "pauseAfter": 0.35,
+   "narratorId": "narrator-vi-v1"
+  }
+ ]
+}

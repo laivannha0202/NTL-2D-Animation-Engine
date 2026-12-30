@@ -3,7 +3,7 @@
 // files agree, a record that changes what is tried first, and runs that leave each other alone.
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -136,15 +136,14 @@ test("sounds the recorder merges keep the names of all their contacts", () => {
 // --- Verdict, corrections, rollback -----------------------------------------------------------
 
 test("what is rolled back is never kept, and only the same candidate in both formats counts", () => {
-  const ok = (profile, candidate = "c") => ({ passed: true, profile, candidate }), both = [ok("full"), ok("vertical")];
-  const of = (o) => verdict({ final: true, expected: 2, reports: both, stopped: "nothing left to improve", changed: true, open: [], ...o });
+  const ok = (profile, candidate = "c") => ({ passed: true, checks: [{ pass: true }], profile, candidate, film: "f", rendered: "f" }), both = [ok("full"), ok("vertical")], bad = { ...ok("vertical"), passed: false, checks: [{ pass: false }] };
+  const of = (o) => (({ status, keep }) => ({ status, keep }))(verdict({ final: true, contract: ["full", "vertical"], candidate: "c", reports: both, stopped: "nothing left to improve", changed: true, open: [], ...o })), back = { status: "ROLLED_BACK", keep: false };
   assert.deepEqual(of({}), { status: "COMPLETE", keep: true });
-  assert.deepEqual(of({ stopped: "time" }), { status: "ROLLED_BACK", keep: false });
-  assert.deepEqual(verdict({ final: true, expected: 2, reports: [{ passed: true }, { passed: true }], stopped: "time", changed: true, open: [] }), { status: "ROLLED_BACK", keep: false });
-  assert.deepEqual(of({ reports: [ok("full"), ok("full")] }), { status: "ROLLED_BACK", keep: false });
-  assert.deepEqual(of({ reports: [ok("full", "a"), ok("vertical", "b")] }), { status: "ROLLED_BACK", keep: false });
-  for (const stopped of ["time", "nothing left to improve", "rounds"]) for (const changed of [true, false]) for (const final of [true, false]) for (const reports of [[], both.slice(1), both, [ok("full"), { ...ok("vertical"), passed: false }]]) {
-    const v = verdict({ final, expected: 2, reports, stopped, changed, open: [] });
+  assert.deepEqual(of({ stopped: "time" }), back);
+  assert.deepEqual(of({ reports: [ok("full"), ok("full")] }), back);
+  assert.deepEqual(of({ reports: [ok("full", "a"), ok("vertical", "b")] }), back);
+  for (const stopped of ["time", "nothing left to improve", "rounds"]) for (const changed of [true, false]) for (const final of [true, false]) for (const reports of [[], both.slice(1), both, [ok("full"), bad]]) {
+    const v = of({ final, reports, stopped, changed });
     if (["ROLLED_BACK", "FAILED", "TIMEOUT", "INCOMPLETE"].includes(v.status)) assert.equal(v.keep, false, JSON.stringify([stopped, changed, final, reports.length]));
   }
 });
@@ -193,6 +192,7 @@ test("a failed attempt gives back the film, its report and the tuning; a good on
 test("an attempt whose process died half way is undone by the next run, a live one is left alone", () => {
   good(); stable.begin("x", ["X-FULL"], place); spoil();
   const journal = join(place.stable, "x", "journal.json"), data = JSON.parse(readFileSync(journal, "utf8")), dead = spawnSync(process.execPath, ["-e", ""]).pid;
+  delete data.runId; // a journal of an earlier version, which knew only the process
   writeFileSync(journal, JSON.stringify({ ...data, pid: process.ppid }));
   assert.deepEqual(stable.recover("x", place), []); assert.equal(files().film, "bad");
   writeFileSync(journal, JSON.stringify({ ...data, pid: dead }));
@@ -268,6 +268,8 @@ test("two runs of the same check never share a folder, and only dead runs are cl
     assert.notEqual(a, b);
     const dead = spawnSync(process.execPath, ["-e", ""]).pid, left = join(ROOT, "cache", "zz-premium", `old.${dead}.abcdef`), other = join(ROOT, "cache", "zz-premium", `busy.${process.ppid}.abcdef`);
     mkdirSync(left); mkdirSync(other);
+    // Its process cannot be seen from here; only silence as well makes it abandoned.
+    const long = new Date(Date.now() - 3600e3); utimesSync(left, long, long);
     const c = workFolder("zz-premium", "x");
     assert.ok(existsSync(a) && existsSync(b) && existsSync(c) && existsSync(other)); assert.ok(!existsSync(left));
   } finally {

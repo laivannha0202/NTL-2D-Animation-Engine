@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 import { ROOT, config, tools, run, workFolder } from "./env.mjs";
 import { loadEpisode, outputName } from "./episode.mjs";
 import { openRenderer } from "./chrome.mjs";
+import { assertClip } from "./lock.mjs";
 import { render } from "./render.mjs";
 
 const label = (text, size = 40) => `drawtext=text='${text}':fontfile='C\\:/Windows/Fonts/segoeuib.ttf':fontsize=${size}:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=14:x=24:y=24`;
@@ -43,6 +44,6 @@ export async function compareModes(id, { profile = "full", quality } = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [before, after, name = `${process.argv[3]}-compare`] = process.argv.slice(2);
-  const file = async (id) => join(ROOT, "output", `${outputName(await loadEpisode(id, config.fps), "full")}.mp4`);
+  const file = async (id) => { const episode = await loadEpisode(id, config.fps); assertClip(episode.frames / episode.fps, `so sánh ${id}`); return join(ROOT, "output", `${outputName(episode, "full")}.mp4`); };
   console.log(await beside(await file(before), await file(after), join(ROOT, "output", `${name}.mp4`), ["TRUOC", "SAU (co tieng)"], 960, 540));
 }

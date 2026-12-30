@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-29T07:34:03.674Z",
+  "ok": true,
+  "query": "Node.js dns.lookup documentation site:nodejs.org",
+  "steps": [
+    {
+      "step": "omp-web-search",
+      "status": "ok",
+      "ms": 4111,
+      "error": null,
+      "detail": {
+        "results": [
+          "https://nodejs.org/download/release/latest-v27.x/docs/api/dns/lookup.html",
+          "https://nodejs.org/download/release/latest-v27.x/docs/api/dns/implementation-considerations.html",
+          "https://nodejs.org/api/dns.html",
+          "https://nodejs.org/docs/latest/api/deprecations.html",
+          "https://nodejs.org/download/release/latest-v27.x/docs/api/dns/dns-promises-api.html"
+        ],
+        "aiCostUsd": 0.000672
+      }
+    },
+    {
+      "step": "open-source-page",
+      "status": "ok",
+      "ms": 260,
+      "error": null,
+      "detail": {
+        "url": "https://nodejs.org/download/release/latest-v27.x/docs/api/dns/lookup.html",
+        "canonicalUrl": "https://nodejs.org/download/release/latest-v27.x/docs/api/dns/lookup.html",
+        "title": "dns.lookup | Node.js 27.0.0 Documentation",
+        "mime": "text/html",
+        "sizeBytes": 77259,
+        "characters": 5540,
+        "contentHash": "94bb6a64f75cfb6ff09180138c5812b92970075d0a762cdf64360eff1a079a14",
+        "tier": 2
+      }
+    },
+    {
+      "step": "commons-metadata",
+      "status": "ok",
+      "ms": 267,
+      "error": null,
+      "detail": {
+        "title": "Geometric 1 (PSF)",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Geometric_1_(PSF).png",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Geometric_1_%28PSF%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Pearson Scott Foresman",
+        "licenseId": "PD",
+        "licenseUrl": "",
+        "width": 1209,
+        "height": 1475
+      }
+    },
+    {
+      "step": "download-one-image",
+      "status": "ok",
+      "ms": 837,
+      "error": null,
+      "detail": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Geometric_1_%28PSF%29.png/500px-Geometric_1_%28PSF%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "bytes": 30414,
+        "mime": "image/png",
+        "width": 500,
+        "height": 610,
+        "sha256": "838937242173be10c6a75a8456714e5f25431ea7bfa777821b1f4402b3c21032",
+        "sharpness": 1432.1
+      }
+    }
+  ]
+}

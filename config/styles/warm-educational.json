@@ -1,0 +1,56 @@
+{
+ "id": "warm-educational",
+ "name": "Giáo dục ấm áp",
+ "purpose": "Bài giảng, giải thích cho học sinh",
+ "colors": {
+  "bgTop": "#fff3e0",
+  "bgBottom": "#ffe6cc",
+  "surface": "#fffdf8",
+  "text": "#3a2418",
+  "muted": "#6d4f3d",
+  "accent": "#a3431f",
+  "onAccent": "#ffffff",
+  "highlight": "#f6b93b",
+  "grid": "#e8d9c8",
+  "water": "#d6e9f2",
+  "land": "#f3e6cf",
+  "border": "#a8917a",
+  "subtitleBg": "#111827",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#a3431f",
+  "#1d5f8a",
+  "#5b7d1f",
+  "#7a3b7d",
+  "#c07a00",
+  "#4d4540"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.18,
+  "blur": 28,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "motif": "bubbles",
+ "accent2": "#d98a1f"
+}

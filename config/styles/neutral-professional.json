@@ -1,0 +1,57 @@
+{
+ "id": "neutral-professional",
+ "name": "Chuyên nghiệp trung tính",
+ "purpose": "Mặc định cho nội dung nghiêm túc",
+ "colors": {
+  "bgTop": "#f5f6f7",
+  "bgBottom": "#e9ebee",
+  "surface": "#ffffff",
+  "text": "#1c232b",
+  "muted": "#505a66",
+  "accent": "#1f4b7a",
+  "onAccent": "#ffffff",
+  "highlight": "#e8b931",
+  "grid": "#dadee3",
+  "water": "#dae5ee",
+  "land": "#ecedea",
+  "border": "#939aa3",
+  "subtitleBg": "#111827",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#1f4b7a",
+  "#a8571c",
+  "#3d6b52",
+  "#6a4c7d",
+  "#8f2d35",
+  "#565d66"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.18,
+  "blur": 28,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "serious": true,
+ "motif": "hills",
+ "accent2": "#a8571c"
+}

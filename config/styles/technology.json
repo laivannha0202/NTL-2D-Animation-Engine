@@ -1,0 +1,56 @@
+{
+ "id": "technology",
+ "name": "Công nghệ",
+ "purpose": "Công nghệ, máy móc, mạng",
+ "colors": {
+  "bgTop": "#0f172a",
+  "bgBottom": "#111c33",
+  "surface": "#1b2740",
+  "text": "#f1f5f9",
+  "muted": "#b4c2d6",
+  "accent": "#38bdf8",
+  "onAccent": "#06202e",
+  "highlight": "#facc15",
+  "grid": "#2f3d5a",
+  "water": "#0c1a30",
+  "land": "#2a3a57",
+  "border": "#51648a",
+  "subtitleBg": "#020617",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#38bdf8",
+  "#fbbf24",
+  "#4ade80",
+  "#f472b6",
+  "#a78bfa",
+  "#e2e8f0"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.45,
+  "blur": 30,
+  "y": 14
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "motif": "grid",
+ "accent2": "#7c5cf0"
+}

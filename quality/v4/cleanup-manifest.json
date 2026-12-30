@@ -1,0 +1,2080 @@
+{
+  "kind": "ntl-v4-video-cleanup",
+  "version": 1,
+  "root": "/media/laivannha/New Volume/Phim hoạt hình 2d",
+  "at": "2026-12-29T07:25:44.892Z",
+  "remove": [
+    {
+      "file": "output/DEMO-25D-BEP-25D-FULL.mp4",
+      "bytes": 5131050,
+      "mtime": 1798218942554,
+      "sha256": "25b7573afeea10b819ae13bf92c2f0b3cd5786e8b18fdb8eabb571e5a8c9a2db",
+      "why": "tên xuất bản của tập demo-25d-bep"
+    },
+    {
+      "file": "output/DEMO-25D-BEP-25D-PREVIEW.mp4",
+      "bytes": 1666289,
+      "mtime": 1798213818410,
+      "sha256": "40dd196d081011027763f3a0946ae2482b42e4393bd49e05a265e337a614e398",
+      "why": "tên xuất bản của tập demo-25d-bep"
+    },
+    {
+      "file": "output/DEMO-25D-BEP-25D-VERTICAL.mp4",
+      "bytes": 5094000,
+      "mtime": 1798218812426,
+      "sha256": "0ce5f778ada1643ddea832ba49a7709b471332e4ce4e7cd9dcf5eb4dbb8cc794",
+      "why": "tên xuất bản của tập demo-25d-bep"
+    },
+    {
+      "file": "output/DEMO-25D-BEP-2D-25D-FULL.mp4",
+      "bytes": 2933890,
+      "mtime": 1798218946135,
+      "sha256": "c82c3b8856cc5faffcb8421ea3705dc06e91fe73a8f6e4f26aa56b936a8544be",
+      "why": "tên xuất bản của tập demo-25d-bep"
+    },
+    {
+      "file": "output/DEMO-25D-PHONG-25D-FULL.mp4",
+      "bytes": 7452354,
+      "mtime": 1798218969440,
+      "sha256": "28cb5c75f860a82281fb25acdb60e3952545def67db1c23f7996f838841a05e5",
+      "why": "tên xuất bản của tập demo-25d-phong"
+    },
+    {
+      "file": "output/DEMO-25D-PHONG-25D-PREVIEW.mp4",
+      "bytes": 2154761,
+      "mtime": 1798213830464,
+      "sha256": "cdffa96ae320fcf4be2b6217150db07dd3c07190023891c7e0f180735f60581b",
+      "why": "tên xuất bản của tập demo-25d-phong"
+    },
+    {
+      "file": "output/DEMO-25D-PHONG-25D-VERTICAL.mp4",
+      "bytes": 5040743,
+      "mtime": 1798218882864,
+      "sha256": "daa3bdd22024a7a509acaa785eff2b909d8b3f3c68e2312ba93dee84e19c98a6",
+      "why": "tên xuất bản của tập demo-25d-phong"
+    },
+    {
+      "file": "output/DEMO-25D-PHONG-2D-25D-FULL.mp4",
+      "bytes": 4006509,
+      "mtime": 1798218973636,
+      "sha256": "976edb32994ad7d0969d1a2c5b4d37298d8855590d5138e016b75b83b81729ee",
+      "why": "tên xuất bản của tập demo-25d-phong"
+    },
+    {
+      "file": "output/DEMO-25D-VUON-25D-FULL.mp4",
+      "bytes": 6975565,
+      "mtime": 1798218916045,
+      "sha256": "78d13f35cd7bbdbd27d4ab1a935d569b63b5c1d34d05f0c7a2ddd8629401a12f",
+      "why": "tên xuất bản của tập demo-25d-vuon"
+    },
+    {
+      "file": "output/DEMO-25D-VUON-25D-PREVIEW.mp4",
+      "bytes": 2171863,
+      "mtime": 1798213807197,
+      "sha256": "02af086eae2cf871112b4bf46f0dfa1939e19b0d3f1876a292ce75cb16414947",
+      "why": "tên xuất bản của tập demo-25d-vuon"
+    },
+    {
+      "file": "output/DEMO-25D-VUON-25D-VERTICAL.mp4",
+      "bytes": 5273144,
+      "mtime": 1798218740190,
+      "sha256": "d30913cdc99f361094c43504338a938fb0ce98d940851a241a9b933c8ee3cc5d",
+      "why": "tên xuất bản của tập demo-25d-vuon"
+    },
+    {
+      "file": "output/DEMO-25D-VUON-2D-25D-FULL.mp4",
+      "bytes": 4001621,
+      "mtime": 1798218920408,
+      "sha256": "20600580e7f91851ac77298c2af557de8f0b61a0ce9d113c76360cc7f4b30e95",
+      "why": "tên xuất bản của tập demo-25d-vuon"
+    },
+    {
+      "file": "output/S01E01-THE-RUNAWAY-CAKE-FULL.mp4",
+      "bytes": 197399789,
+      "mtime": 1798098214014,
+      "sha256": "15958dffd891cd3fb0234f57f29498574520af1963e53ccc4fd08c907ae3c39a",
+      "why": "tên xuất bản của tập s01e01"
+    },
+    {
+      "file": "output/S01E01-THE-RUNAWAY-CAKE-VERTICAL.mp4",
+      "bytes": 129994211,
+      "mtime": 1798098706936,
+      "sha256": "9982a07a5996c6bc1d5ca285bb814a1d83ca8e3adc1db172845311502890c829",
+      "why": "tên xuất bản của tập s01e01"
+    },
+    {
+      "file": "output/TAP-01-25D-FULL.mp4",
+      "bytes": 31024536,
+      "mtime": 1798289106325,
+      "sha256": "142a9fdeb66dd202dcf02f174718947703ac4e0691ad92e4bb6796d486ca6c71",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/TAP-01-25D-PREVIEW.mp4",
+      "bytes": 10228875,
+      "mtime": 1798289443375,
+      "sha256": "887f7001ba066f6348435134eae1416b96f4515df8c63b463afe41da08c06c07",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/TAP-01-25D-VERTICAL.mp4",
+      "bytes": 25624853,
+      "mtime": 1798289320042,
+      "sha256": "dad386c95ee39ec27db2f7a456254a282a8e7438f5605549bb2330d2e187a7ac",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/TAP-02-25D-FULL.mp4",
+      "bytes": 22383037,
+      "mtime": 1798289648569,
+      "sha256": "86d89ec6f2fbda8c7d08fe3e54265f6cdd626bfd8764402ce629210164243587",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/TAP-02-25D-PREVIEW.mp4",
+      "bytes": 7493007,
+      "mtime": 1798289981935,
+      "sha256": "340ea819e4459b6f6d14a67cef7105779b980113efbf03f30dea6fd458cb29ee",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/TAP-02-25D-VERTICAL.mp4",
+      "bytes": 18750854,
+      "mtime": 1798289859376,
+      "sha256": "55b76ce97583ab0d5b11f57bfe88e04398381c2ac3276e6f7bdc95d09c1256aa",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/TAP-03-25D-FULL.mp4",
+      "bytes": 27631940,
+      "mtime": 1798291543881,
+      "sha256": "84582c41e28dc2206578bfbb9d09bb3960bcc54d237c584c4287bc21656b205b",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/TAP-03-25D-PREVIEW.mp4",
+      "bytes": 9285874,
+      "mtime": 1798291902962,
+      "sha256": "5db7c6df1d609ef0289154d7341c4b000fc6d44e177182a965122ef27bce0d95",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/TAP-03-25D-VERTICAL.mp4",
+      "bytes": 22828532,
+      "mtime": 1798291774885,
+      "sha256": "52b1375a9d54373d75cb600ef1bc549705f7238cc026f76945213d6b1e38a730",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/acting-after-full.mp4",
+      "bytes": 15736921,
+      "mtime": 1798134602459,
+      "sha256": "4982c11b5ad2ec0ca33a4dce202d9d30bf920c0195f44a9f4fe0fa7135827fe5",
+      "why": "tên xuất bản của tập acting-after"
+    },
+    {
+      "file": "output/acting-after-vertical.mp4",
+      "bytes": 11768782,
+      "mtime": 1798134733443,
+      "sha256": "9673686b9feff3db370db0c3debe6cd951d7153ca0a6f6f9fb562bf888315ec2",
+      "why": "tên xuất bản của tập acting-after"
+    },
+    {
+      "file": "output/acting-before-full.mp4",
+      "bytes": 15354432,
+      "mtime": 1798134513534,
+      "sha256": "1a43fae13dd255d8a853879476a9a91cde12b5c6bdc30782952561bf677924e1",
+      "why": "tên xuất bản của tập acting-before"
+    },
+    {
+      "file": "output/acting-compare.mp4",
+      "bytes": 9290441,
+      "mtime": 1798134613099,
+      "sha256": "ec5f9d65106e2aa3281821af5f5d1c44012c4564755be6fa86438d76d8c1f328",
+      "why": "tên xuất bản của tập acting-before và bản sau"
+    },
+    {
+      "file": "output/audio-demo-full.mp4",
+      "bytes": 3439534,
+      "mtime": 1798172327924,
+      "sha256": "6ccb7aeca8cb052dc96e36a50215f786579eee2e40ec4ac110bdee7293f0b20a",
+      "why": "tên xuất bản của tập audio-demo"
+    },
+    {
+      "file": "output/backup/f582b00/TAP-01-25D-FULL.mp4",
+      "bytes": 31444331,
+      "mtime": 1798286432978,
+      "sha256": "6d334f7bd071d3ddef3253e69045dff0d15c3713b19a036d12c40f9484be1204",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/backup/f582b00/TAP-01-25D-VERTICAL.mp4",
+      "bytes": 25663250,
+      "mtime": 1798286433069,
+      "sha256": "068c1b1b04dd589b3b4808e17aca8bc66c47ca40e9d7f27c531b6cc8ed46e808",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/backup/f582b00/TAP-02-25D-FULL.mp4",
+      "bytes": 22466214,
+      "mtime": 1798286433135,
+      "sha256": "c9bdf0e8c79cdb417e77f372dc533c13afebb98684418eb8897cc5510509d12f",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/backup/f582b00/TAP-02-25D-VERTICAL.mp4",
+      "bytes": 18874587,
+      "mtime": 1798286433219,
+      "sha256": "09c2ed48adf30e10a827ac0f074632e9856b349b65595ab6749078c654b13c47",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/backup/f582b00/TAP-03-25D-FULL.mp4",
+      "bytes": 28043743,
+      "mtime": 1798286433294,
+      "sha256": "71ef7c2f23b84db0500e2bbae7e74d313cc6dfec6a9e197c18881651b5093beb",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/backup/f582b00/TAP-03-25D-VERTICAL.mp4",
+      "bytes": 22938338,
+      "mtime": 1798286433380,
+      "sha256": "ed8e2a8ff9a8288e4cd93b86bbd0fe3b6c64aa86e930eb4d31010652bb61cea4",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/backup/truoc/tap-01-full.mp4",
+      "bytes": 26632111,
+      "mtime": 1798205011365,
+      "sha256": "a52c0016e7b28b1f6754353d40e49eafac05119016a613df766506f122544e9e",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/backup/truoc/tap-01-vertical.mp4",
+      "bytes": 20449775,
+      "mtime": 1798205011400,
+      "sha256": "84f74528e028fe96231ac164d1778b5ba5ae92189ee7868c4492ef21b0816463",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/backup/truoc/tap-02-full.mp4",
+      "bytes": 17484187,
+      "mtime": 1798205011438,
+      "sha256": "1e6c1bb5e81e0a0ec8dc67defd2f2ab55a85d3b62fa4c1e301e840cc4618aa84",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/backup/truoc/tap-02-preview.mp4",
+      "bytes": 5966083,
+      "mtime": 1798205011457,
+      "sha256": "24da3bcdfc1d97f1c0dd70a8cbcfe90d57d522bc4f205e53895e073e2b6a3aab",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/backup/truoc/tap-02-vertical.mp4",
+      "bytes": 13930925,
+      "mtime": 1798205011488,
+      "sha256": "7cc0cac7965eb0acae7a39fa34dbf3c0bd6145580d41884c89442cda085390b9",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/backup/truoc/tap-03-animatic-preview.mp4",
+      "bytes": 8410887,
+      "mtime": 1798205011506,
+      "sha256": "8f99668381a134a65958b2160b3435bcc9ff83af1152904222785fc2994b940d",
+      "why": "có hồ sơ dựng của bản cùng tên trong output/ (.cues.json)"
+    },
+    {
+      "file": "output/backup/truoc/tap-03-full.mp4",
+      "bytes": 25212442,
+      "mtime": 1798205011545,
+      "sha256": "31c43100d979c22e05e4ecaf42f56ede6e351a5f87084f22b972f88b419a186b",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/backup/truoc/tap-03-preview.mp4",
+      "bytes": 8828582,
+      "mtime": 1798205011566,
+      "sha256": "e0a0c09887ebf48110878362b5eeced9b850cd21b9b78c3fe4158c5859146687",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/backup/truoc/tap-03-vertical.mp4",
+      "bytes": 20997577,
+      "mtime": 1798205011601,
+      "sha256": "214b99193e74c1f1245db9e7a9290e1860aeeacbcc167152c6590a27c5879016",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/backup/truoc-25d/tap-01-full.mp4",
+      "bytes": 29675374,
+      "mtime": 1798219110802,
+      "sha256": "7937eaff12384ce4c9fdf4893dd52ba42d692facba4f1d52f3d8fc4463397eee",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/backup/truoc-25d/tap-01-vertical.mp4",
+      "bytes": 24487007,
+      "mtime": 1798219110813,
+      "sha256": "50f79f9358ab7efbf599f04d00bac049a9d8815ca3707e5f919a6129ded4e9f4",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/backup/truoc-25d/tap-02-full.mp4",
+      "bytes": 20622270,
+      "mtime": 1798219110819,
+      "sha256": "6dc0fb3485923e46ba95c04aad3a021908ec25f544be60fe6d25034a4173cc0d",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/backup/truoc-25d/tap-02-vertical.mp4",
+      "bytes": 16362075,
+      "mtime": 1798219110832,
+      "sha256": "d4fa61a3301621054daa99161ff269209f0f28235948c5c423151d000d210564",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/backup/truoc-25d/tap-03-full.mp4",
+      "bytes": 25208548,
+      "mtime": 1798219110844,
+      "sha256": "0d9ec7fa64cfc564de9eaf0b31adc37ae3c0e64e3891552d45a6f344a58433b1",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/backup/truoc-25d/tap-03-vertical.mp4",
+      "bytes": 20991028,
+      "mtime": 1798219110856,
+      "sha256": "a50ac5f8142e81f853f6a46bf8939db620d78a2f87311ff296edd2481280833f",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/comedy-after-full.mp4",
+      "bytes": 14978590,
+      "mtime": 1798123574347,
+      "sha256": "c5fdbed371fcf058a8bed31df04c91de80f761faa78b45ec069b3ec89a563209",
+      "why": "tên xuất bản của tập comedy-after"
+    },
+    {
+      "file": "output/comedy-before-full.mp4",
+      "bytes": 14921857,
+      "mtime": 1798123481377,
+      "sha256": "a8b504aa15e5a5332e8e3da2b1c3a511a00df4e3ec24b447d89eb97fb7a02aab",
+      "why": "tên xuất bản của tập comedy-before"
+    },
+    {
+      "file": "output/comedy-compare.mp4",
+      "bytes": 7159290,
+      "mtime": 1798123616810,
+      "sha256": "0e8b7b668c82de0d481068bdccc2cfa7faa4a10d22e6b5a0d818f02a38213093",
+      "why": "tên xuất bản của tập comedy-before và bản sau"
+    },
+    {
+      "file": "output/demo-25d-bep-full.mp4",
+      "bytes": 4495974,
+      "mtime": 1798218940599,
+      "sha256": "8c7274f55e106ae8ff7782fcb40b6c45956f9ae0033e38ecc8d1df510821dec8",
+      "why": "tên xuất bản của tập demo-25d-bep"
+    },
+    {
+      "file": "output/demo-25d-phong-full.mp4",
+      "bytes": 7065999,
+      "mtime": 1798218966843,
+      "sha256": "9c4df91eb9f1504956b0f534b8ac9fc3babf6068939fa99b4ea0b70609525295",
+      "why": "tên xuất bản của tập demo-25d-phong"
+    },
+    {
+      "file": "output/demo-25d-vuon-full.mp4",
+      "bytes": 6364586,
+      "mtime": 1798218913646,
+      "sha256": "8435efb2b5002059cf78d9783694486c8d29d9e9d4ba53ad7d22daab52ca65d4",
+      "why": "tên xuất bản của tập demo-25d-vuon"
+    },
+    {
+      "file": "output/tap-01-full.mp4",
+      "bytes": 29675374,
+      "mtime": 1798208253453,
+      "sha256": "7937eaff12384ce4c9fdf4893dd52ba42d692facba4f1d52f3d8fc4463397eee",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/tap-01-vertical.mp4",
+      "bytes": 24487007,
+      "mtime": 1798208401528,
+      "sha256": "50f79f9358ab7efbf599f04d00bac049a9d8815ca3707e5f919a6129ded4e9f4",
+      "why": "tên xuất bản của tập tap-01"
+    },
+    {
+      "file": "output/tap-02-full.mp4",
+      "bytes": 20622270,
+      "mtime": 1798208550680,
+      "sha256": "6dc0fb3485923e46ba95c04aad3a021908ec25f544be60fe6d25034a4173cc0d",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/tap-02-preview.mp4",
+      "bytes": 5966083,
+      "mtime": 1798183804517,
+      "sha256": "24da3bcdfc1d97f1c0dd70a8cbcfe90d57d522bc4f205e53895e073e2b6a3aab",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/tap-02-vertical.mp4",
+      "bytes": 16362075,
+      "mtime": 1798208689080,
+      "sha256": "d4fa61a3301621054daa99161ff269209f0f28235948c5c423151d000d210564",
+      "why": "tên xuất bản của tập tap-02"
+    },
+    {
+      "file": "output/tap-03-animatic-preview.mp4",
+      "bytes": 8410887,
+      "mtime": 1798188569297,
+      "sha256": "8f99668381a134a65958b2160b3435bcc9ff83af1152904222785fc2994b940d",
+      "why": "có hồ sơ dựng đi kèm (.cues.json)"
+    },
+    {
+      "file": "output/tap-03-full.mp4",
+      "bytes": 25212442,
+      "mtime": 1798190353280,
+      "sha256": "31c43100d979c22e05e4ecaf42f56ede6e351a5f87084f22b972f88b419a186b",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/tap-03-preview.mp4",
+      "bytes": 8828582,
+      "mtime": 1798188990085,
+      "sha256": "e0a0c09887ebf48110878362b5eeced9b850cd21b9b78c3fe4158c5859146687",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "output/tap-03-vertical.mp4",
+      "bytes": 20997577,
+      "mtime": 1798190440763,
+      "sha256": "214b99193e74c1f1245db9e7a9290e1860aeeacbcc167152c6590a27c5879016",
+      "why": "tên xuất bản của tập tap-03"
+    },
+    {
+      "file": "cache/segments/demo-25d-bep/full/s01-2f51da4dbda9539f.mp4",
+      "bytes": 4808080,
+      "mtime": 1798218774049,
+      "sha256": "a3a83bb77c3f8c3c6e735593ead5d06f1d8223f1bdeb333bae7abee5679eb3a4",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-bep/full/s01-31e6252adcf5ed23.mp4",
+      "bytes": 4172995,
+      "mtime": 1798217157732,
+      "sha256": "e99b493f3f3646a52fdc46449226600b4f44ca4a68a1bbe24d69dad349351dfb",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-bep/full/s01-36e4878e745ce1c9.mp4",
+      "bytes": 4172995,
+      "mtime": 1798218938275,
+      "sha256": "e99b493f3f3646a52fdc46449226600b4f44ca4a68a1bbe24d69dad349351dfb",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-bep/full/s01-a680cda8cf4158dd.mp4",
+      "bytes": 4808080,
+      "mtime": 1798216994724,
+      "sha256": "a3a83bb77c3f8c3c6e735593ead5d06f1d8223f1bdeb333bae7abee5679eb3a4",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-bep/preview/s01-f0845c30aa9d7091.mp4",
+      "bytes": 1343271,
+      "mtime": 1798213816172,
+      "sha256": "95c791c45d10bf85052eedc925e1eda6d7632a892a617f6bd7b93646738c56cb",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-bep/vertical/s01-10eb0d1fd29e1246.mp4",
+      "bytes": 4771024,
+      "mtime": 1798217031048,
+      "sha256": "d882c67693f1804a879255bb33f685d8d11e4b0b35e8c0225eb3d1ac1cd70966",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-bep/vertical/s01-586f07ced3dffd78.mp4",
+      "bytes": 4771024,
+      "mtime": 1798218810152,
+      "sha256": "d882c67693f1804a879255bb33f685d8d11e4b0b35e8c0225eb3d1ac1cd70966",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-phong/full/s01-307a5accfb1a4fb4.mp4",
+      "bytes": 6731290,
+      "mtime": 1798217183397,
+      "sha256": "73712346d0387eca13c14bae0cf79586479731b65a1ff0ae148043ad4cb739ee",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-phong/full/s01-3ecf01b783c879eb.mp4",
+      "bytes": 7117867,
+      "mtime": 1798217066015,
+      "sha256": "109760280c219896d90918826bcc3326ff8b965584d2846d2a23d7f50ac98ab0",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-phong/full/s01-757749c8663f6671.mp4",
+      "bytes": 6731290,
+      "mtime": 1798218963875,
+      "sha256": "73712346d0387eca13c14bae0cf79586479731b65a1ff0ae148043ad4cb739ee",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-phong/full/s01-a3d618a3961067de.mp4",
+      "bytes": 7117867,
+      "mtime": 1798218845676,
+      "sha256": "109760280c219896d90918826bcc3326ff8b965584d2846d2a23d7f50ac98ab0",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-phong/preview/s01-af87217307c7c289.mp4",
+      "bytes": 1820473,
+      "mtime": 1798213828041,
+      "sha256": "a18bffa0d6a0cf2f9941ced72b1e14eb406b92f69edd4989b8d4dde13cebbaa5",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-phong/vertical/s01-07dc25941ed248b6.mp4",
+      "bytes": 4706473,
+      "mtime": 1798218879829,
+      "sha256": "2ba825f258f7acd63cd6cc3d5ecc0828a9052d1508739a5a4a7caaa48b5aa6d8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-phong/vertical/s01-4deece3647f18999.mp4",
+      "bytes": 4706473,
+      "mtime": 1798217100033,
+      "sha256": "2ba825f258f7acd63cd6cc3d5ecc0828a9052d1508739a5a4a7caaa48b5aa6d8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-vuon/full/s01-23915edad31107eb.mp4",
+      "bytes": 6627850,
+      "mtime": 1798216915203,
+      "sha256": "e67c7eda04858067f76de20fafa5d68f77c7b1a8906ebde04ed03cf69930cfa8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-vuon/full/s01-553b711ebea55d7b.mp4",
+      "bytes": 6627850,
+      "mtime": 1798218699366,
+      "sha256": "e67c7eda04858067f76de20fafa5d68f77c7b1a8906ebde04ed03cf69930cfa8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-vuon/full/s01-5ee85770cad7ba74.mp4",
+      "bytes": 6016955,
+      "mtime": 1798218910658,
+      "sha256": "83552152c39e63baf956b8da0dad9a23e8f0d692a2e0760a97de34212b2cb228",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-vuon/full/s01-e0248787675e283c.mp4",
+      "bytes": 6016955,
+      "mtime": 1798217130456,
+      "sha256": "83552152c39e63baf956b8da0dad9a23e8f0d692a2e0760a97de34212b2cb228",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-vuon/preview/s01-e5aacc83b071c82d.mp4",
+      "bytes": 1824080,
+      "mtime": 1798213804311,
+      "sha256": "df6bb9ef1273da63a05641607a4f119a9f080c419ad2f8bf7fa53dc5eb4162f3",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-vuon/vertical/s01-187f120add49a2b1.mp4",
+      "bytes": 4925488,
+      "mtime": 1798216952526,
+      "sha256": "263cdcfd3e8f525e67b34b91e7833e9669230d490fd69919745b98956cb505ff",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/demo-25d-vuon/vertical/s01-af32e2cc25153539.mp4",
+      "bytes": 4925488,
+      "mtime": 1798218737042,
+      "sha256": "263cdcfd3e8f525e67b34b91e7833e9669230d490fd69919745b98956cb505ff",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/end-0181f27c9b157eb9.mp4",
+      "bytes": 1838198,
+      "mtime": 1798289093172,
+      "sha256": "20316f80f006bdd3cc92598aa8de88d387476fa51cfc8ec7c3c0d19e23dd20e5",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/end-03cfcd679ee900b0.mp4",
+      "bytes": 1832974,
+      "mtime": 1798217735288,
+      "sha256": "9b60987d77e484419f4d2ba70187d7cd79a92b9772aab134a2008fd7a75cb0aa",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/end-18e82beaf64e2cb0.mp4",
+      "bytes": 1832974,
+      "mtime": 1798214723752,
+      "sha256": "9b60987d77e484419f4d2ba70187d7cd79a92b9772aab134a2008fd7a75cb0aa",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/end-3393ba2f30b90f0e.mp4",
+      "bytes": 1794966,
+      "mtime": 1798208241176,
+      "sha256": "58f38f63752b613016ada7320b1b67ff63603e106b681c520c51e5b531c4bf6d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/end-6924803f8d4625a3.mp4",
+      "bytes": 1832974,
+      "mtime": 1798215955348,
+      "sha256": "9b60987d77e484419f4d2ba70187d7cd79a92b9772aab134a2008fd7a75cb0aa",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s01-quet-08a2536bed1c0793.mp4",
+      "bytes": 6241502,
+      "mtime": 1798214645265,
+      "sha256": "feaf53df519b19fe5f6d54bc7dfa3ae2f897a94c3ee7cbf5e9c9761769b2b3c1",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s01-quet-2f2c2ac527d886fb.mp4",
+      "bytes": 6241502,
+      "mtime": 1798217657200,
+      "sha256": "feaf53df519b19fe5f6d54bc7dfa3ae2f897a94c3ee7cbf5e9c9761769b2b3c1",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s01-quet-8b12beee5d36f0ab.mp4",
+      "bytes": 6019325,
+      "mtime": 1798208175747,
+      "sha256": "9ffdcf206365e28af6d8af096cb25ec068202c2cda99ce84adb7007f49102ada",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s01-quet-b74d8e9d4f121c03.mp4",
+      "bytes": 6234627,
+      "mtime": 1798288982659,
+      "sha256": "e33484bc00d6d246472490289e3dbddc3100b339e615314523c66a43bd23ff6e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s01-quet-d47d3c94dec519e6.mp4",
+      "bytes": 6241502,
+      "mtime": 1798215862077,
+      "sha256": "feaf53df519b19fe5f6d54bc7dfa3ae2f897a94c3ee7cbf5e9c9761769b2b3c1",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s02-up-xo-321b7c74b1cf5e8b.mp4",
+      "bytes": 5207257,
+      "mtime": 1798289010622,
+      "sha256": "10ea1861b6e5d8c17e2ebe05b4fccf41e7ab8712bc100b3ad4d8fbb2f2ea916f",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s02-up-xo-71d34969df8d434a.mp4",
+      "bytes": 5154677,
+      "mtime": 1798214664286,
+      "sha256": "68d518e4f88a1cde0a4c7b8b23c634de889a046a4e9461ab39c28ddcdd25126d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s02-up-xo-a412cb6753fbbab2.mp4",
+      "bytes": 5154677,
+      "mtime": 1798215885241,
+      "sha256": "68d518e4f88a1cde0a4c7b8b23c634de889a046a4e9461ab39c28ddcdd25126d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s02-up-xo-cf57e6075b585f01.mp4",
+      "bytes": 4712962,
+      "mtime": 1798208190966,
+      "sha256": "1f9b7d37c42670c0a15e5490ba52e9bf7ae1b05334426fcfbef4aa59ac611d99",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s02-up-xo-eb4eaf785f2d1dc4.mp4",
+      "bytes": 5154677,
+      "mtime": 1798217676464,
+      "sha256": "68d518e4f88a1cde0a4c7b8b23c634de889a046a4e9461ab39c28ddcdd25126d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s03-gio-xoay-00677a8bb096cc09.mp4",
+      "bytes": 6056319,
+      "mtime": 1798214682158,
+      "sha256": "dc6f487381aa1327d021c5b50d72ffb1f9ac97c0927815371c592fa040956217",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s03-gio-xoay-39ee065939ebc0b1.mp4",
+      "bytes": 5716937,
+      "mtime": 1798208206089,
+      "sha256": "ee9f242315b645a07c4806df30d24aa1af133260b8379ccef34d6166c3ccf382",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s03-gio-xoay-8bfa5d36df69a1dd.mp4",
+      "bytes": 6056319,
+      "mtime": 1798215908744,
+      "sha256": "dc6f487381aa1327d021c5b50d72ffb1f9ac97c0927815371c592fa040956217",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s03-gio-xoay-d817d4edac0d3239.mp4",
+      "bytes": 6100391,
+      "mtime": 1798289043479,
+      "sha256": "2ecd60bdf912bfd9d4f1c6486f6ab5e86448ce90f3aeb53b4fef93aec055df1f",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s03-gio-xoay-f56c6663a08a5105.mp4",
+      "bytes": 6056319,
+      "mtime": 1798217694618,
+      "sha256": "dc6f487381aa1327d021c5b50d72ffb1f9ac97c0927815371c592fa040956217",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s04-duoi-mem-336e024381c2fa02.mp4",
+      "bytes": 5474877,
+      "mtime": 1798289068087,
+      "sha256": "970ce73ddb1bacc8c900e0a315491855c5e7c079ef0fa271b71966e24f3ab1e7",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s04-duoi-mem-5dbd4676a51acde7.mp4",
+      "bytes": 5738935,
+      "mtime": 1798217714915,
+      "sha256": "48b5810321d032abedd0a1787f5d8aac80b5ac3d97e712fe83c799ff8a23654f",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s04-duoi-mem-a6cd78c3fa04e2c6.mp4",
+      "bytes": 5738935,
+      "mtime": 1798215932799,
+      "sha256": "48b5810321d032abedd0a1787f5d8aac80b5ac3d97e712fe83c799ff8a23654f",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s04-duoi-mem-a7e5820ed8bb45f9.mp4",
+      "bytes": 5738935,
+      "mtime": 1798214703191,
+      "sha256": "48b5810321d032abedd0a1787f5d8aac80b5ac3d97e712fe83c799ff8a23654f",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s04-duoi-mem-d548798237b72bec.mp4",
+      "bytes": 5267556,
+      "mtime": 1798208223644,
+      "sha256": "2ad801cc4445428f4bf53720f658b5b01e9aec2d9d0ff1db9c83df1e9891337d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s05-chiec-la-nua-58174af6e5088acb.mp4",
+      "bytes": 4814814,
+      "mtime": 1798215949238,
+      "sha256": "c5ce0012817a109f62f38e65860c2c1994d873ddf0293e7626faa2eeae69512e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s05-chiec-la-nua-7f7499613150f1d3.mp4",
+      "bytes": 4562856,
+      "mtime": 1798208234951,
+      "sha256": "3073116641693f12535345fc5945bb7aa09423eea1f2943fed790d035eb70f34",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s05-chiec-la-nua-8c86e1a1b253d74c.mp4",
+      "bytes": 4564501,
+      "mtime": 1798289086383,
+      "sha256": "484e2ccdb92a7eca889c8a4bfc3773c273de0a512a524affb0e0c37e0f71e5b6",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s05-chiec-la-nua-a5d959cdb47bfbe9.mp4",
+      "bytes": 4814814,
+      "mtime": 1798214717587,
+      "sha256": "c5ce0012817a109f62f38e65860c2c1994d873ddf0293e7626faa2eeae69512e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/full/s05-chiec-la-nua-de40e5b85c5fff7c.mp4",
+      "bytes": 4814814,
+      "mtime": 1798217729157,
+      "sha256": "c5ce0012817a109f62f38e65860c2c1994d873ddf0293e7626faa2eeae69512e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/preview/end-7696051f32dcf230.mp4",
+      "bytes": 523379,
+      "mtime": 1798289429891,
+      "sha256": "e03911a98835ae75b4969999e9c75be51d2eaf5e83abb6d8b0f63035da1e3a9c",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/preview/s01-quet-5669b3bdd1ca5541.mp4",
+      "bytes": 1835098,
+      "mtime": 1798289407920,
+      "sha256": "cd76119a5540ccca67c5820243bb8a057acaf4f3af89a3b000060a25a74d5421",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/preview/s02-up-xo-2a4268ac4df834de.mp4",
+      "bytes": 1535634,
+      "mtime": 1798289413161,
+      "sha256": "f6e47c14631c679e6797adb4cbb07821cc3ad114f069beaa5c0873309a4c31c8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/preview/s03-gio-xoay-21eca755c2f4a227.mp4",
+      "bytes": 1714680,
+      "mtime": 1798289418282,
+      "sha256": "08765a1352fe24b73020888e832a4f295babca3bdb57b69c57d4411ac319ea7e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/preview/s04-duoi-mem-c9465b2942247fc6.mp4",
+      "bytes": 1588821,
+      "mtime": 1798289423504,
+      "sha256": "19197d4a51f812757a18ff8aeaf67d2fc7185a308616b338269e9cd4d0e83d70",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/preview/s05-chiec-la-nua-3cbcb1c0e21e1f1b.mp4",
+      "bytes": 1426278,
+      "mtime": 1798289427522,
+      "sha256": "22d5afbca7851d48d534aa0b8c2e8d740a12d841b7a2dd2052a425661426bb94",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/end-vertical-4162d2c6863dd77a.mp4",
+      "bytes": 1092985,
+      "mtime": 1798214892604,
+      "sha256": "779688645450dd01e5921d7743810462b169c3b4b56c956d0b6fdda80932880e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/end-vertical-4b5afc7c54d9ca19.mp4",
+      "bytes": 1058116,
+      "mtime": 1798208389225,
+      "sha256": "583b3fb116b1841b8f7a56fa5186b02645a36e468c0382698bec386216dc5e56",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/end-vertical-5cb00f12f2797cab.mp4",
+      "bytes": 1097659,
+      "mtime": 1798289305219,
+      "sha256": "5e5217b3cba9229f06c1802d63107915dd3e04d2b7d0bee2e5b19a87cb5db45a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/end-vertical-77f1ef7104537cff.mp4",
+      "bytes": 1092985,
+      "mtime": 1798216124851,
+      "sha256": "779688645450dd01e5921d7743810462b169c3b4b56c956d0b6fdda80932880e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/end-vertical-d62613033e48f683.mp4",
+      "bytes": 1092985,
+      "mtime": 1798217905329,
+      "sha256": "779688645450dd01e5921d7743810462b169c3b4b56c956d0b6fdda80932880e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s01-quet-19a8ba188f81dd23.mp4",
+      "bytes": 5169007,
+      "mtime": 1798214825804,
+      "sha256": "7545365beb6391b9ef0f9755289f9d6e5521d4b275ebf60aa6ceb4316e47bbac",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s01-quet-695437236ee84e24.mp4",
+      "bytes": 5169007,
+      "mtime": 1798217837745,
+      "sha256": "7545365beb6391b9ef0f9755289f9d6e5521d4b275ebf60aa6ceb4316e47bbac",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s01-quet-9e8db306db5f3a7d.mp4",
+      "bytes": 4878213,
+      "mtime": 1798208331058,
+      "sha256": "fd1e5b3490dc279d9bdad9c3a88d73bfb145fbbb38e2e96b6bf20a600987c4ad",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s01-quet-f0e533d8ae5c2528.mp4",
+      "bytes": 5169007,
+      "mtime": 1798216058012,
+      "sha256": "7545365beb6391b9ef0f9755289f9d6e5521d4b275ebf60aa6ceb4316e47bbac",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s01-quet-f67f76c9371f2544.mp4",
+      "bytes": 5279102,
+      "mtime": 1798289212280,
+      "sha256": "68e103ea4101e43892c9d10cee03eee8ad935ca17718c061dbbfee26f111238d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s02-up-xo-295adf5a7acbdda9.mp4",
+      "bytes": 4351398,
+      "mtime": 1798216074508,
+      "sha256": "349fe4e1657d9f10b996cbc245a1cbdc13d9a5a6f0cd12cf9c70b0d19d5a5068",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s02-up-xo-457df872b6cf4ab4.mp4",
+      "bytes": 4351398,
+      "mtime": 1798217854335,
+      "sha256": "349fe4e1657d9f10b996cbc245a1cbdc13d9a5a6f0cd12cf9c70b0d19d5a5068",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s02-up-xo-7b42aaa88e05af88.mp4",
+      "bytes": 4351398,
+      "mtime": 1798214842276,
+      "sha256": "349fe4e1657d9f10b996cbc245a1cbdc13d9a5a6f0cd12cf9c70b0d19d5a5068",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s02-up-xo-d6664b44d7a09e6e.mp4",
+      "bytes": 4093206,
+      "mtime": 1798208345144,
+      "sha256": "b1b3aee0e46d6501deb468161a798e9fd0cc42c813f77d60e3966a5445a88b77",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s02-up-xo-d7b178d8f0c029f4.mp4",
+      "bytes": 4415599,
+      "mtime": 1798289235678,
+      "sha256": "d146b4a2979fba5b93acaafff3b612d15abedc028a3a34e7f539fa36c27b3b0a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s03-gio-xoay-421494f9fc6255af.mp4",
+      "bytes": 5020432,
+      "mtime": 1798214858624,
+      "sha256": "78cd9da58582f469bed85d501ed42075892dedc2449f586521ca19859036ca58",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s03-gio-xoay-6f8a00110a8bf2dc.mp4",
+      "bytes": 5020432,
+      "mtime": 1798217870956,
+      "sha256": "78cd9da58582f469bed85d501ed42075892dedc2449f586521ca19859036ca58",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s03-gio-xoay-75dd1ce7380c9cbb.mp4",
+      "bytes": 5020432,
+      "mtime": 1798216090460,
+      "sha256": "78cd9da58582f469bed85d501ed42075892dedc2449f586521ca19859036ca58",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s03-gio-xoay-8ee77811cbfba2d3.mp4",
+      "bytes": 5098907,
+      "mtime": 1798289260826,
+      "sha256": "3b8791af48afa269c64b6e81e618ac5d9d82aa93bd9da841d9c71891a3441c47",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s03-gio-xoay-e3adb856e610b019.mp4",
+      "bytes": 4850710,
+      "mtime": 1798208359201,
+      "sha256": "9dcdf59aad22ba585e5d85543912e18fe185957163bef8d2de44b6d8b02adada",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s04-duoi-mem-27ffa702c4289360.mp4",
+      "bytes": 5367760,
+      "mtime": 1798214876100,
+      "sha256": "b298c47f31bad869fcf43205c663426df2fd752b994fd6ac464f599444a42200",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s04-duoi-mem-4034442eb2f82c84.mp4",
+      "bytes": 5128337,
+      "mtime": 1798289283359,
+      "sha256": "cb31eadde902705c91c1fc66d20728d29e66e2da4880a021a9b4ab8f223a2973",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s04-duoi-mem-4c88096284403a03.mp4",
+      "bytes": 5367760,
+      "mtime": 1798217888676,
+      "sha256": "b298c47f31bad869fcf43205c663426df2fd752b994fd6ac464f599444a42200",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s04-duoi-mem-5c2ee130bc85ae1b.mp4",
+      "bytes": 5367760,
+      "mtime": 1798216108475,
+      "sha256": "b298c47f31bad869fcf43205c663426df2fd752b994fd6ac464f599444a42200",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s04-duoi-mem-e6cecd40d52dd5a2.mp4",
+      "bytes": 5084476,
+      "mtime": 1798208373826,
+      "sha256": "edb5d38d06b45c69206c33a44363574097bca3e5305084907fc233da9b1b8783",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s05-chiec-la-nua-1651fcb79bc30f7e.mp4",
+      "bytes": 2969056,
+      "mtime": 1798208385195,
+      "sha256": "0313300a0f37ba4c31319c11274b4094be584747067167ef0f52d7c90119f02c",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s05-chiec-la-nua-59c3069821cf6781.mp4",
+      "bytes": 3105833,
+      "mtime": 1798214888454,
+      "sha256": "550bfad19ed6cd5237fce7e37738d50793f3367fc7b2de356113f27b153afb90",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s05-chiec-la-nua-bacda0c73fa26d7f.mp4",
+      "bytes": 3105833,
+      "mtime": 1798217901158,
+      "sha256": "550bfad19ed6cd5237fce7e37738d50793f3367fc7b2de356113f27b153afb90",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s05-chiec-la-nua-d325a5160fd8674c.mp4",
+      "bytes": 3049498,
+      "mtime": 1798289299780,
+      "sha256": "58e19409cbfdff415e643230e02fdabcbe8240b70115d725bb987f8ad38c72a0",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-01/vertical/s05-chiec-la-nua-ec3c0a2c64c8d564.mp4",
+      "bytes": 3105833,
+      "mtime": 1798216120789,
+      "sha256": "550bfad19ed6cd5237fce7e37738d50793f3367fc7b2de356113f27b153afb90",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/end-01d3c49550da4443.mp4",
+      "bytes": 1711871,
+      "mtime": 1798289632300,
+      "sha256": "afcf02c874002e8bcb2415931995e4b38267dafa4d9a05ad1daf187126c1b2b0",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/end-38965ca621cc0d94.mp4",
+      "bytes": 1708723,
+      "mtime": 1798218085639,
+      "sha256": "f3a37c46242959292280100c4f9d74f24e3698549e63f25f6f170379947a7b05",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/end-9e3cd719033d398f.mp4",
+      "bytes": 1708723,
+      "mtime": 1798216303185,
+      "sha256": "f3a37c46242959292280100c4f9d74f24e3698549e63f25f6f170379947a7b05",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/end-ca248359e7c4ae0e.mp4",
+      "bytes": 1683247,
+      "mtime": 1798208537605,
+      "sha256": "05ab4704fc9d7a3e7fede75795ef67b0f7b2ce8ea860d83fcc349e98387edee3",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/end-e261dce155b030e2.mp4",
+      "bytes": 1708723,
+      "mtime": 1798215075900,
+      "sha256": "f3a37c46242959292280100c4f9d74f24e3698549e63f25f6f170379947a7b05",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s01-van-nap-3facd655489a6ab9.mp4",
+      "bytes": 2545325,
+      "mtime": 1798289519788,
+      "sha256": "f8c9caf52ed9d72bff762e9bee44fc7b1608005c7f81950b7abc293437853643",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s01-van-nap-76dab67c6ee3b977.mp4",
+      "bytes": 2569577,
+      "mtime": 1798218003888,
+      "sha256": "c40256d58d0752040094a8bb4822e17358fd629150d7307d0d4711e909b25ded",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s01-van-nap-9a4f03146d4c23c3.mp4",
+      "bytes": 2569577,
+      "mtime": 1798216222901,
+      "sha256": "c40256d58d0752040094a8bb4822e17358fd629150d7307d0d4711e909b25ded",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s01-van-nap-fbade873e292821f.mp4",
+      "bytes": 2569577,
+      "mtime": 1798214995167,
+      "sha256": "c40256d58d0752040094a8bb4822e17358fd629150d7307d0d4711e909b25ded",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s01-van-nap-ffad2ffb1e11a2d4.mp4",
+      "bytes": 2265030,
+      "mtime": 1798208477350,
+      "sha256": "a7f90029fd2367badfd10ae542f0f287c7518bdcec78423f5a8284fe74955d14",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s02-con-quay-203535bb14368d51.mp4",
+      "bytes": 4478069,
+      "mtime": 1798218023073,
+      "sha256": "5e9b861d259ba4de5a32aafa42c26534e29d9ae1ee6fdd72de16811463dd31b8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s02-con-quay-5b1d80569be397b6.mp4",
+      "bytes": 4462733,
+      "mtime": 1798289541997,
+      "sha256": "073e670ed175dfde532685e79f358885979860a1d6b4bb3264158bdbaa428a8e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s02-con-quay-85c90ba9910f8a3a.mp4",
+      "bytes": 4478069,
+      "mtime": 1798215013985,
+      "sha256": "5e9b861d259ba4de5a32aafa42c26534e29d9ae1ee6fdd72de16811463dd31b8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s02-con-quay-a7b21a1e886c9ffe.mp4",
+      "bytes": 4061672,
+      "mtime": 1798208490996,
+      "sha256": "e9806930725139eedf41dca0517a901d891c57e8240b7fe6f8777f676acd3497",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s02-con-quay-e5ed63a7e704c22b.mp4",
+      "bytes": 4478069,
+      "mtime": 1798216241328,
+      "sha256": "5e9b861d259ba4de5a32aafa42c26534e29d9ae1ee6fdd72de16811463dd31b8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s03-hop-suc-5965eaa2b543c4c2.mp4",
+      "bytes": 4270418,
+      "mtime": 1798218042328,
+      "sha256": "38bcb6b6d9ee9eb141c0f245760dfbab01be3a1f90f1d3b18cbeb87cce2ae9b2",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s03-hop-suc-90e01acd76eec968.mp4",
+      "bytes": 4217810,
+      "mtime": 1798289568964,
+      "sha256": "0f7880e297213cdd6595502fc66de3f4408e1fdc924d2714130459eb07ee8fa5",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s03-hop-suc-bc7f85788d516025.mp4",
+      "bytes": 3892822,
+      "mtime": 1798208505067,
+      "sha256": "f5fb986c55fce77a60ec17bdc8c694bd46bea0d57e4fd08bdf944e0e5a775506",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s03-hop-suc-cb96bf7d992caae2.mp4",
+      "bytes": 4270418,
+      "mtime": 1798216260329,
+      "sha256": "38bcb6b6d9ee9eb141c0f245760dfbab01be3a1f90f1d3b18cbeb87cce2ae9b2",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s03-hop-suc-cd7ea18783f74373.mp4",
+      "bytes": 4270418,
+      "mtime": 1798215032950,
+      "sha256": "38bcb6b6d9ee9eb141c0f245760dfbab01be3a1f90f1d3b18cbeb87cce2ae9b2",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s04-pipo-mo-104e45b27bdcce44.mp4",
+      "bytes": 5084350,
+      "mtime": 1798215057185,
+      "sha256": "99800c9f1e64a5e49a8135c65084cdb141f96dc5fb85fe10c54619b18962669e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s04-pipo-mo-197b3e05c1c4bfc5.mp4",
+      "bytes": 5084350,
+      "mtime": 1798218066623,
+      "sha256": "99800c9f1e64a5e49a8135c65084cdb141f96dc5fb85fe10c54619b18962669e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s04-pipo-mo-60953d3ef3bd818c.mp4",
+      "bytes": 5128156,
+      "mtime": 1798289602439,
+      "sha256": "9717eaadc7c8f1373e83dd1c67657f126c87a7a431d7637f2ee16b2496d8c89b",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s04-pipo-mo-b0143c4c5b276cd2.mp4",
+      "bytes": 5084350,
+      "mtime": 1798216284475,
+      "sha256": "99800c9f1e64a5e49a8135c65084cdb141f96dc5fb85fe10c54619b18962669e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s04-pipo-mo-c41a0dc401f3dc20.mp4",
+      "bytes": 4607370,
+      "mtime": 1798208521330,
+      "sha256": "a623963a070ffb2748a764c8790158f6dbcf3ca74022e2c4f2610ea727a475a9",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s05-van-lai-0280a2a556b8e83e.mp4",
+      "bytes": 2695905,
+      "mtime": 1798218079575,
+      "sha256": "fcb4f397ec64be0505d1eb36f15f43cb6cda5a7b1fc9bee8d7b876b373302e7d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s05-van-lai-88a67a50049a8b9f.mp4",
+      "bytes": 2695905,
+      "mtime": 1798216297183,
+      "sha256": "fcb4f397ec64be0505d1eb36f15f43cb6cda5a7b1fc9bee8d7b876b373302e7d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s05-van-lai-94765a9985c4c052.mp4",
+      "bytes": 2659032,
+      "mtime": 1798289623773,
+      "sha256": "32524ff9427bd84caee8ea14f73f32be7fca369fea9c53ebb557c00e00433e79",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s05-van-lai-a3404939266e9400.mp4",
+      "bytes": 2695905,
+      "mtime": 1798215069889,
+      "sha256": "fcb4f397ec64be0505d1eb36f15f43cb6cda5a7b1fc9bee8d7b876b373302e7d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/full/s05-van-lai-dc7c79ece6d19e76.mp4",
+      "bytes": 2454028,
+      "mtime": 1798208531412,
+      "sha256": "f6dd628c3b6524c3b0a9fccb0763f400a8aef2841441bee68c0730cdaef45ca0",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/preview/end-7c4c935a35d37f73.mp4",
+      "bytes": 476650,
+      "mtime": 1798289967311,
+      "sha256": "c6941e1748bd8357ba2aaa52e6bae257c7bd8bb5dc89ec923dd773521fbd5368",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/preview/s01-van-nap-8c31bd74ec242355.mp4",
+      "bytes": 717802,
+      "mtime": 1798289941555,
+      "sha256": "253cc1f893403da82e5899f7074b56bb9d778e0b068076167e0876e086d1cd9d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/preview/s02-con-quay-10f6c1338fb108c3.mp4",
+      "bytes": 1280150,
+      "mtime": 1798289947461,
+      "sha256": "2ab990f97e0dbd7036753a2b77bfc2e268800e2741ba7a0169a29ac5d5f5bf89",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/preview/s03-hop-suc-e263585cfc0ff6b4.mp4",
+      "bytes": 1187875,
+      "mtime": 1798289953671,
+      "sha256": "c787023b38351b9c4c92c4d37eb943767afc69e277ab278b9a9a5d4e9253e82a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/preview/s04-pipo-mo-e511969096117012.mp4",
+      "bytes": 1386745,
+      "mtime": 1798289960238,
+      "sha256": "e4edef107bbce27a57cd4b616e75b846ddf431f05ef64083cda56a24825427ef",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/preview/s05-van-lai-397c3609e10cc425.mp4",
+      "bytes": 785451,
+      "mtime": 1798289964501,
+      "sha256": "922bcefa8e71c40acf7aa0218c5667bc2d12d31884339119bc005848c27e007e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/end-vertical-24ab7c83e2e5cb62.mp4",
+      "bytes": 1075672,
+      "mtime": 1798216473464,
+      "sha256": "b3c2943ef9b8a1582e1a81646ff7bf6941281e4652598247a7676544a050d327",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/end-vertical-42f1a2555bba81dd.mp4",
+      "bytes": 1075672,
+      "mtime": 1798218256358,
+      "sha256": "b3c2943ef9b8a1582e1a81646ff7bf6941281e4652598247a7676544a050d327",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/end-vertical-a8ba53aa7bee808d.mp4",
+      "bytes": 1079691,
+      "mtime": 1798289844372,
+      "sha256": "ecec5dd80e2ae7e2a88e7022fccfecfb46d2a3552c55b666c004e3f99a46f6f3",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/end-vertical-bd9e7a77a714b76a.mp4",
+      "bytes": 1075672,
+      "mtime": 1798215268299,
+      "sha256": "b3c2943ef9b8a1582e1a81646ff7bf6941281e4652598247a7676544a050d327",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/end-vertical-f9330f0d338be52a.mp4",
+      "bytes": 1046613,
+      "mtime": 1798208676012,
+      "sha256": "c0e36ce2d86c24c869b908a281c176b122d73eddcea67a0083afac74734bfabf",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s01-van-nap-0a6247e1e09c01e2.mp4",
+      "bytes": 2033953,
+      "mtime": 1798215178527,
+      "sha256": "243d5c00108345696e09753b50d909bbff4412333ab7c00c7cf64b17937adba8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s01-van-nap-37b6fa750ae32c9a.mp4",
+      "bytes": 2033953,
+      "mtime": 1798218180416,
+      "sha256": "243d5c00108345696e09753b50d909bbff4412333ab7c00c7cf64b17937adba8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s01-van-nap-a334b40975b0eb56.mp4",
+      "bytes": 2008880,
+      "mtime": 1798289749089,
+      "sha256": "6875d83f538b5a03c0c01abb54a72d963f30fc561a053c3de4bd7976078fb697",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s01-van-nap-d396e8422c3fc3c2.mp4",
+      "bytes": 2033953,
+      "mtime": 1798216397495,
+      "sha256": "243d5c00108345696e09753b50d909bbff4412333ab7c00c7cf64b17937adba8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s01-van-nap-f3e8b2c9e61e5006.mp4",
+      "bytes": 1679598,
+      "mtime": 1798208619652,
+      "sha256": "568d1b70534b7a7e81b6f3f98a783585864161d51c303b9f91aaef33517a4a21",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s02-con-quay-043a7e1a48b43366.mp4",
+      "bytes": 3701103,
+      "mtime": 1798216415819,
+      "sha256": "b50ee167e7a5a1edc0f0b1ae7aca2eefbfff1533e469b639cb61e8f4136788ac",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s02-con-quay-0db73c9b064ee62f.mp4",
+      "bytes": 3701103,
+      "mtime": 1798215201314,
+      "sha256": "b50ee167e7a5a1edc0f0b1ae7aca2eefbfff1533e469b639cb61e8f4136788ac",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s02-con-quay-848919a0d22be669.mp4",
+      "bytes": 3721373,
+      "mtime": 1798289769813,
+      "sha256": "69abdcb788ae4e87a138e839de3bc712ba8390496a3f543e0f2217403ba693f9",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s02-con-quay-b6fca208907ab839.mp4",
+      "bytes": 3153651,
+      "mtime": 1798208632807,
+      "sha256": "63f492a2f31e34b9fde29ff506ecf01bc21647bb4442e7ee18d4002bdf1264d4",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s02-con-quay-be66de349150afea.mp4",
+      "bytes": 3701103,
+      "mtime": 1798218198174,
+      "sha256": "b50ee167e7a5a1edc0f0b1ae7aca2eefbfff1533e469b639cb61e8f4136788ac",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s03-hop-suc-0760ec4b85f6e319.mp4",
+      "bytes": 3876596,
+      "mtime": 1798289793469,
+      "sha256": "513def76981f3eaa70fb6013407fcf00693e8076320b6f19605e50c6c7cc3d4f",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s03-hop-suc-2300ccf1ef4a6328.mp4",
+      "bytes": 3999865,
+      "mtime": 1798215223657,
+      "sha256": "d473489b94ee8cd4c1a5057bef4c53f1e8c6d38db7d9f4ff7090b0da6dfb357c",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s03-hop-suc-33bd3ebcdcf036bb.mp4",
+      "bytes": 3561580,
+      "mtime": 1798208646550,
+      "sha256": "4592e153742f607d0dacb89aadab791aca64b2b92a9cfafede4562dabade6c8b",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s03-hop-suc-4ed265396a6fe6ed.mp4",
+      "bytes": 3999865,
+      "mtime": 1798218216364,
+      "sha256": "d473489b94ee8cd4c1a5057bef4c53f1e8c6d38db7d9f4ff7090b0da6dfb357c",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s03-hop-suc-992f7099202a3e6f.mp4",
+      "bytes": 3999865,
+      "mtime": 1798216434306,
+      "sha256": "d473489b94ee8cd4c1a5057bef4c53f1e8c6d38db7d9f4ff7090b0da6dfb357c",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s04-pipo-mo-225f0ced5fa7d7d3.mp4",
+      "bytes": 3564935,
+      "mtime": 1798208662093,
+      "sha256": "6f95cadfde5f784b1084fc4288e20df6dcad9ad0600bba54a328b11aa147803e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s04-pipo-mo-3b9d32e405a41a71.mp4",
+      "bytes": 4466000,
+      "mtime": 1798215249077,
+      "sha256": "d58d55c06b577745de1cd4b20706d2f6f15ce6a21bdc9ed20c068e216aa7fdc3",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s04-pipo-mo-552d252bb5b50b85.mp4",
+      "bytes": 4466000,
+      "mtime": 1798216457326,
+      "sha256": "d58d55c06b577745de1cd4b20706d2f6f15ce6a21bdc9ed20c068e216aa7fdc3",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s04-pipo-mo-d8b0a859240682f7.mp4",
+      "bytes": 4499623,
+      "mtime": 1798289822082,
+      "sha256": "d6c33404fa760dfd01a0daa0202b9b3339bf96d25b19f718f4a5a48d4f44d712",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s04-pipo-mo-ec02ad4a7d6004f0.mp4",
+      "bytes": 4466000,
+      "mtime": 1798218239950,
+      "sha256": "d58d55c06b577745de1cd4b20706d2f6f15ce6a21bdc9ed20c068e216aa7fdc3",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s05-van-lai-075896709db79c41.mp4",
+      "bytes": 1988722,
+      "mtime": 1798216469362,
+      "sha256": "3e58f3b4ef792905a445bee8509a9372e7cfd2be03692ccb7ca32d2ae8493d00",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s05-van-lai-282871b97de7468e.mp4",
+      "bytes": 1747169,
+      "mtime": 1798208671964,
+      "sha256": "78f62f91bca2e60f25332e2489c2cf15adf5dc79ec4c09a1d22503586069e027",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s05-van-lai-78e80b89cccba7d4.mp4",
+      "bytes": 1956149,
+      "mtime": 1798289839491,
+      "sha256": "6abbba8b4f5cd8005301f66b1b70ca1e55b098752004bc65fdd766e78d3af48d",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s05-van-lai-e06190eb010c75bc.mp4",
+      "bytes": 1988722,
+      "mtime": 1798215263719,
+      "sha256": "3e58f3b4ef792905a445bee8509a9372e7cfd2be03692ccb7ca32d2ae8493d00",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-02/vertical/s05-van-lai-fcc0f05674a64d88.mp4",
+      "bytes": 1988722,
+      "mtime": 1798218252244,
+      "sha256": "3e58f3b4ef792905a445bee8509a9372e7cfd2be03692ccb7ca32d2ae8493d00",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/end-41a7dc586d12599f.mp4",
+      "bytes": 1862033,
+      "mtime": 1798290172567,
+      "sha256": "9928032fc3780b6a85b24420d66201f882d47a6423e55469aa5832e1e49eb16a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/end-44e76270f3d19c63.mp4",
+      "bytes": 1857300,
+      "mtime": 1798215467652,
+      "sha256": "521924d78fa362283d3fc690dcb398400597089773d53e6e6d9a834f5fb88105",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/end-cd639b659d215219.mp4",
+      "bytes": 1857300,
+      "mtime": 1798218433918,
+      "sha256": "521924d78fa362283d3fc690dcb398400597089773d53e6e6d9a834f5fb88105",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/end-f256bb52056554ce.mp4",
+      "bytes": 1857300,
+      "mtime": 1798216650330,
+      "sha256": "521924d78fa362283d3fc690dcb398400597089773d53e6e6d9a834f5fb88105",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s01-bong-bong-73a4b6c1ed08781d.mp4",
+      "bytes": 3373530,
+      "mtime": 1798218350329,
+      "sha256": "27e98c012f4dafb587b5247661ba3889426ed932fbdac00e4c12518ef50963f2",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s01-bong-bong-87e08bc7bed1d833.mp4",
+      "bytes": 3249949,
+      "mtime": 1798291404962,
+      "sha256": "1e0651baa1773e8fb318b7860b7f3d4181e57813eb4c70c0de88ff2fa8c17285",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s01-bong-bong-d80ed81a92ad876d.mp4",
+      "bytes": 3373530,
+      "mtime": 1798215372823,
+      "sha256": "27e98c012f4dafb587b5247661ba3889426ed932fbdac00e4c12518ef50963f2",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s01-bong-bong-d94966efcdb24f3a.mp4",
+      "bytes": 3373530,
+      "mtime": 1798216567288,
+      "sha256": "27e98c012f4dafb587b5247661ba3889426ed932fbdac00e4c12518ef50963f2",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s01-bong-bong-eda7d1f71501251f.mp4",
+      "bytes": 3249949,
+      "mtime": 1798290057332,
+      "sha256": "1e0651baa1773e8fb318b7860b7f3d4181e57813eb4c70c0de88ff2fa8c17285",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s02-chong-sach-0ee11806b644ff7e.mp4",
+      "bytes": 4909603,
+      "mtime": 1798290085814,
+      "sha256": "cc694fcf0a0c52dd5f6dc1eda50dfb2b761ba638939268f38bb802265515f8c0",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s02-chong-sach-4d71d6647f346871.mp4",
+      "bytes": 4913349,
+      "mtime": 1798215396265,
+      "sha256": "c616e3835c8d03e58a020d02df45eeea74376445ea67125fc125003972cb7f68",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s02-chong-sach-8216e7c66d97e70f.mp4",
+      "bytes": 4913426,
+      "mtime": 1798218369731,
+      "sha256": "b77b54902a26a1f19d0bda42d0e75ea2aad853619dab4ed10e8458b1eef37d2b",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s02-chong-sach-dace09d2ed52aa86.mp4",
+      "bytes": 4909603,
+      "mtime": 1798291435486,
+      "sha256": "cc694fcf0a0c52dd5f6dc1eda50dfb2b761ba638939268f38bb802265515f8c0",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s02-chong-sach-ed759023c1a5f3f0.mp4",
+      "bytes": 4913426,
+      "mtime": 1798216586645,
+      "sha256": "b77b54902a26a1f19d0bda42d0e75ea2aad853619dab4ed10e8458b1eef37d2b",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s03-gau-bay-5d8cc47d229ba0cf.mp4",
+      "bytes": 5271514,
+      "mtime": 1798218386615,
+      "sha256": "0cbc0c38ef69bf902acef95077ac4fc559c25af0b084006a58a014e646cf0ad5",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s03-gau-bay-878caecec951db91.mp4",
+      "bytes": 5271566,
+      "mtime": 1798215413211,
+      "sha256": "abd16bda7427c50430c7e8534dcd93b1618ea60f1670e7629d29f0e40f4851c5",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s03-gau-bay-a85316f2877a0e59.mp4",
+      "bytes": 5271514,
+      "mtime": 1798216603263,
+      "sha256": "0cbc0c38ef69bf902acef95077ac4fc559c25af0b084006a58a014e646cf0ad5",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s03-gau-bay-c3b0f46c8bf82749.mp4",
+      "bytes": 5022671,
+      "mtime": 1798291464946,
+      "sha256": "71663c6ce82fd75825c323a2717749c910fc5048f18c98e7bc2ef5b1bfc2b504",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s03-gau-bay-d821a4d597ef9b45.mp4",
+      "bytes": 5022671,
+      "mtime": 1798290110786,
+      "sha256": "71663c6ce82fd75825c323a2717749c910fc5048f18c98e7bc2ef5b1bfc2b504",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s04-dung-mo-12decf9685842fa9.mp4",
+      "bytes": 5327297,
+      "mtime": 1798290133208,
+      "sha256": "0a777a15e1a2263d3cf6be5fbbf2db06b27e88f2a6d6a92f022064bc81298681",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s04-dung-mo-66248e27d48e0ed9.mp4",
+      "bytes": 5362865,
+      "mtime": 1798218405056,
+      "sha256": "e506c5910be92f2404cb13e9e55177341863902e4037cecc8f34fce3cc5a6683",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s04-dung-mo-dceb8e937eb21d5b.mp4",
+      "bytes": 5362865,
+      "mtime": 1798216621648,
+      "sha256": "e506c5910be92f2404cb13e9e55177341863902e4037cecc8f34fce3cc5a6683",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s04-dung-mo-e548b41e083e3e9a.mp4",
+      "bytes": 5327297,
+      "mtime": 1798291491748,
+      "sha256": "0a777a15e1a2263d3cf6be5fbbf2db06b27e88f2a6d6a92f022064bc81298681",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s04-dung-mo-f47159d90da534a1.mp4",
+      "bytes": 5362373,
+      "mtime": 1798215431129,
+      "sha256": "7dc9765b5182c6e44918c2673eab4402f5aeba2c49d905ba7845d1b81951f08f",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s05-tach-215e28a82a1c8a9f.mp4",
+      "bytes": 5589338,
+      "mtime": 1798218427436,
+      "sha256": "380dcdda3164056d526a20d0e4bc4d1b5f4d33a5902b6d90cb45959cbcd2aeb8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s05-tach-231f812104fb15b3.mp4",
+      "bytes": 5583945,
+      "mtime": 1798290163968,
+      "sha256": "54c06585216a1b2dea8bdec7a0b055e95e78b1937a35899d2f7863b00b0bf221",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s05-tach-7725e2690c22864c.mp4",
+      "bytes": 5589338,
+      "mtime": 1798215458765,
+      "sha256": "380dcdda3164056d526a20d0e4bc4d1b5f4d33a5902b6d90cb45959cbcd2aeb8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s05-tach-83da973787ea6828.mp4",
+      "bytes": 5589338,
+      "mtime": 1798216643884,
+      "sha256": "380dcdda3164056d526a20d0e4bc4d1b5f4d33a5902b6d90cb45959cbcd2aeb8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/full/s05-tach-8f5060619db03c66.mp4",
+      "bytes": 5583945,
+      "mtime": 1798291527189,
+      "sha256": "54c06585216a1b2dea8bdec7a0b055e95e78b1937a35899d2f7863b00b0bf221",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/end-13cf051a9fc898fc.mp4",
+      "bytes": 516349,
+      "mtime": 1798290501645,
+      "sha256": "6daaf4c46aa095d98c44cad278e4537efb063159fb0a9dd1c78603a5b399a102",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s01-bong-bong-1c6426427413a3c5.mp4",
+      "bytes": 907692,
+      "mtime": 1798291862244,
+      "sha256": "6d4aa2565a22e5dce1e02157f02598f29179f4ed49d2d133f523dafc648227cb",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s01-bong-bong-520c2f39ee5bb9ca.mp4",
+      "bytes": 907692,
+      "mtime": 1798290478401,
+      "sha256": "6d4aa2565a22e5dce1e02157f02598f29179f4ed49d2d133f523dafc648227cb",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s02-chong-sach-af98f2df7035e36e.mp4",
+      "bytes": 1417261,
+      "mtime": 1798291868944,
+      "sha256": "a307c19a572f38e4790258ee7aa6f50335321b87b3916c6e38d635b20e56e57b",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s02-chong-sach-c0d755e18c72bf93.mp4",
+      "bytes": 1417261,
+      "mtime": 1798290484872,
+      "sha256": "a307c19a572f38e4790258ee7aa6f50335321b87b3916c6e38d635b20e56e57b",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s03-gau-bay-305a30ff46bd53bd.mp4",
+      "bytes": 1485875,
+      "mtime": 1798290489279,
+      "sha256": "5910eb93b72e31a4a0b8f3baa5634400f7787b7dd8f407ddc90d9a96fda8ebbd",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s03-gau-bay-70a8b570d0d51511.mp4",
+      "bytes": 1485875,
+      "mtime": 1798291874276,
+      "sha256": "5910eb93b72e31a4a0b8f3baa5634400f7787b7dd8f407ddc90d9a96fda8ebbd",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s04-dung-mo-024e0c26f8eab7f9.mp4",
+      "bytes": 1485667,
+      "mtime": 1798291879748,
+      "sha256": "ec8dd0e28c90a45f6b2022970d33948ff12f79ab463e925de7dea6104fd4eb34",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s04-dung-mo-941dcf8fd58ac18d.mp4",
+      "bytes": 1485667,
+      "mtime": 1798290493820,
+      "sha256": "ec8dd0e28c90a45f6b2022970d33948ff12f79ab463e925de7dea6104fd4eb34",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s05-tach-9acf45f0b17103c4.mp4",
+      "bytes": 1796300,
+      "mtime": 1798291886730,
+      "sha256": "74c81fbd4216d1240fb44fbececdca96074977b44d591beb40d4847b9fcfcb95",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/preview/s05-tach-d42fa10645200105.mp4",
+      "bytes": 1796300,
+      "mtime": 1798290499263,
+      "sha256": "74c81fbd4216d1240fb44fbececdca96074977b44d591beb40d4847b9fcfcb95",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/end-vertical-27599a8d1129d8b2.mp4",
+      "bytes": 1167092,
+      "mtime": 1798290385994,
+      "sha256": "694c2f7a23e09d183e4e15a38ac67c426f4540de9952c1ce44903dde290422ca",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/end-vertical-4da49b7eb28f6624.mp4",
+      "bytes": 1161747,
+      "mtime": 1798218604623,
+      "sha256": "023a15adf393190dd15046a6e3c33e8bd78d69cc67c41084d98c950c1017031a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/end-vertical-b29c3d0d03056774.mp4",
+      "bytes": 1161747,
+      "mtime": 1798215670028,
+      "sha256": "023a15adf393190dd15046a6e3c33e8bd78d69cc67c41084d98c950c1017031a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/end-vertical-cceb32e9bfecc2ea.mp4",
+      "bytes": 1161747,
+      "mtime": 1798216820397,
+      "sha256": "023a15adf393190dd15046a6e3c33e8bd78d69cc67c41084d98c950c1017031a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s01-bong-bong-161f0ec7a1d84c7e.mp4",
+      "bytes": 2509802,
+      "mtime": 1798215575503,
+      "sha256": "274ae07895db3efdbff0d9b872c3b42f85aadadd31077e416492653d3a3b7ff8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s01-bong-bong-4ac0dcffcb4bd63c.mp4",
+      "bytes": 2509802,
+      "mtime": 1798218528992,
+      "sha256": "274ae07895db3efdbff0d9b872c3b42f85aadadd31077e416492653d3a3b7ff8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s01-bong-bong-4f6d8d61de16e5e3.mp4",
+      "bytes": 2509686,
+      "mtime": 1798290289279,
+      "sha256": "a9d450a581536cfd244e69c5d25db4acb0fe1d7270d5f8e6affa79d60d936a69",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s01-bong-bong-78f659360488f579.mp4",
+      "bytes": 2509686,
+      "mtime": 1798291652180,
+      "sha256": "a9d450a581536cfd244e69c5d25db4acb0fe1d7270d5f8e6affa79d60d936a69",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s01-bong-bong-f77ddefbfeb78bd0.mp4",
+      "bytes": 2509802,
+      "mtime": 1798216744821,
+      "sha256": "274ae07895db3efdbff0d9b872c3b42f85aadadd31077e416492653d3a3b7ff8",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s02-chong-sach-46fbc93b0f7af6e7.mp4",
+      "bytes": 3764274,
+      "mtime": 1798215595956,
+      "sha256": "aa4bd6d1b47ec841dd9c1bf9f342d65086135d103ebfdad8c32b345233b285ee",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s02-chong-sach-490a4252a31ccff3.mp4",
+      "bytes": 3779669,
+      "mtime": 1798291677396,
+      "sha256": "8d2c7f4175cfb199f2f7540725f9dbd2e95b5c3b4c521c1c8b4a98decadf3358",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s02-chong-sach-9d307512d2a0fe46.mp4",
+      "bytes": 3764274,
+      "mtime": 1798218546537,
+      "sha256": "aa4bd6d1b47ec841dd9c1bf9f342d65086135d103ebfdad8c32b345233b285ee",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s02-chong-sach-ae54d26c4163c381.mp4",
+      "bytes": 3764274,
+      "mtime": 1798216762534,
+      "sha256": "aa4bd6d1b47ec841dd9c1bf9f342d65086135d103ebfdad8c32b345233b285ee",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s02-chong-sach-c35d6a963957f6b2.mp4",
+      "bytes": 3779669,
+      "mtime": 1798290312478,
+      "sha256": "8d2c7f4175cfb199f2f7540725f9dbd2e95b5c3b4c521c1c8b4a98decadf3358",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s03-gau-bay-2b19cd2bc872cd2e.mp4",
+      "bytes": 5177490,
+      "mtime": 1798218562568,
+      "sha256": "6b2905a3dceef3e630ea5177a3ac03fb28477e59684d3127d63261b93db82a8c",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s03-gau-bay-81c30359f4f22d32.mp4",
+      "bytes": 5177490,
+      "mtime": 1798216778566,
+      "sha256": "6b2905a3dceef3e630ea5177a3ac03fb28477e59684d3127d63261b93db82a8c",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s03-gau-bay-8f702fc3524fbbd4.mp4",
+      "bytes": 5053145,
+      "mtime": 1798290335905,
+      "sha256": "a4d17eccca10391d4532001fa7c11333dcf99981af1eb890fe87b0da6e94e07a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s03-gau-bay-c48a04d2ee06e8df.mp4",
+      "bytes": 5053145,
+      "mtime": 1798291704147,
+      "sha256": "a4d17eccca10391d4532001fa7c11333dcf99981af1eb890fe87b0da6e94e07a",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s03-gau-bay-ec5d2c481c1a09df.mp4",
+      "bytes": 5177490,
+      "mtime": 1798215618374,
+      "sha256": "6b2905a3dceef3e630ea5177a3ac03fb28477e59684d3127d63261b93db82a8c",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s04-dung-mo-00339a23f24a935b.mp4",
+      "bytes": 4454955,
+      "mtime": 1798218580413,
+      "sha256": "4d7673f060b139d20b31f6d80b450c4e2da70210feafe0f2d9887df145613e89",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s04-dung-mo-39f984f6df1c9030.mp4",
+      "bytes": 4454955,
+      "mtime": 1798215640331,
+      "sha256": "4d7673f060b139d20b31f6d80b450c4e2da70210feafe0f2d9887df145613e89",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s04-dung-mo-4ae341d1fca83626.mp4",
+      "bytes": 4460972,
+      "mtime": 1798290358269,
+      "sha256": "0df6e32df56f3bc53148c639b27352a76b157f2fc75ef9d124a059566d3218db",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s04-dung-mo-50a854a4891e2884.mp4",
+      "bytes": 4454955,
+      "mtime": 1798216796340,
+      "sha256": "4d7673f060b139d20b31f6d80b450c4e2da70210feafe0f2d9887df145613e89",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s04-dung-mo-59bed3a7e0a8d4be.mp4",
+      "bytes": 4460972,
+      "mtime": 1798291728842,
+      "sha256": "0df6e32df56f3bc53148c639b27352a76b157f2fc75ef9d124a059566d3218db",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s05-tach-0736de07709eb97f.mp4",
+      "bytes": 4231104,
+      "mtime": 1798291758603,
+      "sha256": "7a8fa718ee285bfdbae0dd6d0e61f24952e4f81709a2f19a006ed3b131a3a21e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s05-tach-2670d3e6def4afc7.mp4",
+      "bytes": 4244036,
+      "mtime": 1798216816005,
+      "sha256": "0b7c54ad217db4e7006d89702cb6feae08ad533365b87028998b27a7c2441893",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s05-tach-7390a9da66de1d30.mp4",
+      "bytes": 4244036,
+      "mtime": 1798218600241,
+      "sha256": "0b7c54ad217db4e7006d89702cb6feae08ad533365b87028998b27a7c2441893",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s05-tach-afdb6ec885cd08e1.mp4",
+      "bytes": 4231104,
+      "mtime": 1798290381440,
+      "sha256": "7a8fa718ee285bfdbae0dd6d0e61f24952e4f81709a2f19a006ed3b131a3a21e",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/tap-03/vertical/s05-tach-f102e13559760ae2.mp4",
+      "bytes": 4244036,
+      "mtime": 1798215664724,
+      "sha256": "0b7c54ad217db4e7006d89702cb6feae08ad533365b87028998b27a7c2441893",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/full/end-9719992ec6631bde.mp4",
+      "bytes": 1842693,
+      "mtime": 1798214496693,
+      "sha256": "2db3013c4be6d3d5ecd819fbbd5c7625600551f4727be89b49d4d3eeb20db841",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/full/s01-990939663599fd75.mp4",
+      "bytes": 2258917,
+      "mtime": 1798214572508,
+      "sha256": "cb06ea4e522a0b6b50a256c13dadd902e5f89eb47e268ad187f09b4f5d60604b",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/full/s01-a3709fcf5031ced5.mp4",
+      "bytes": 2258917,
+      "mtime": 1798214490617,
+      "sha256": "cb06ea4e522a0b6b50a256c13dadd902e5f89eb47e268ad187f09b4f5d60604b",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/preview/end-31fcd6da61540eb5.mp4",
+      "bytes": 508547,
+      "mtime": 1798214478055,
+      "sha256": "4d1e452dc8d7b019e84b836ad462f012e5663a5447e2dddc107210fecab9da27",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/preview/s01-436147441f9de766.mp4",
+      "bytes": 620456,
+      "mtime": 1798214475811,
+      "sha256": "eefb0c0d44a807091a7cfb143a7334df1ab7ec9ff0dd5864d149ccd05db0f696",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/preview/s01-bfb7014eff50d690.mp4",
+      "bytes": 620456,
+      "mtime": 1798214559704,
+      "sha256": "eefb0c0d44a807091a7cfb143a7334df1ab7ec9ff0dd5864d149ccd05db0f696",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/vertical/end-vertical-b628df86f653e5b2.mp4",
+      "bytes": 1092709,
+      "mtime": 1798214522295,
+      "sha256": "0c6f82ae1dc3fa8a27648276b5e8acc2e0f7be478bdf94115d6db79a69aa1572",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/vertical/s01-2692be69b717375b.mp4",
+      "bytes": 1854228,
+      "mtime": 1798214518009,
+      "sha256": "6c07b20243468317e0763801ac496294180fe9a13c8b4ff62afd406c46060470",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    },
+    {
+      "file": "cache/segments/zz-thu/vertical/s01-75cc3a74cb132a9a.mp4",
+      "bytes": 1556913,
+      "mtime": 1798214593119,
+      "sha256": "1c525c4d12179356e8d1f829d94ec96172e7bcc14f286e4cc542a4184d3b6e55",
+      "why": "phân cảnh trong cache của bộ dựng (tên theo mã băm nguồn)"
+    }
+  ],
+  "keep": [
+    {
+      "file": "output/color-test.mp4",
+      "why": "không chứng minh được là video do dự án dựng"
+    }
+  ],
+  "bytes": 2093358326
+}

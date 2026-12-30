@@ -1,5 +1,6 @@
 // Configuration and tool discovery.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { register, sweep } from "./files.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,8 +25,8 @@ function findFfTool(name) {
 export function chromeCandidates(platform = process.platform, env = process.env) {
   if (platform === "win32") return [env.PROGRAMFILES, env["PROGRAMFILES(X86)"], env.LOCALAPPDATA].filter(Boolean).map((d) => join(d, "Google", "Chrome", "Application", "chrome.exe"));
   if (platform === "darwin") return ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium"];
-  const names = ["google-chrome-stable", "google-chrome", "chromium", "chromium-browser", "chrome"];
-  const dirs = [...(env.PATH ?? "").split(":").filter(Boolean), "/usr/bin", "/usr/local/bin", "/opt/google/chrome", "/snap/bin"];
+  const names = ["google-chrome-stable", "google-chrome", "chromium", "chromium-browser", "chrome", "brave-browser", "brave"];
+  const dirs = [...(env.PATH ?? "").split(":").filter(Boolean), "/usr/bin", "/usr/local/bin", "/opt/google/chrome", "/snap/bin", "/opt/brave.com/brave"];
   return names.flatMap((name) => dirs.map((d) => `${d}/${name}`));
 }
 
@@ -42,8 +43,8 @@ export { isAlive };
 export function workFolder(kind, name) {
   const base = join(ROOT, "cache", kind);
   mkdirSync(base, { recursive: true });
-  for (const d of readdirSync(base)) { const owner = Number(d.match(/\.(\d+)\.[^.]+$/)?.[1]); if (owner && owner !== process.pid && !isAlive(owner)) rmSync(join(base, d), { recursive: true, force: true }); }
-  return mkdtempSync(join(base, `${name}.${process.pid}.`));
+  sweep(base, (d) => /\.(r[0-9a-f]{12}|\d+)\.[^.]+$/.test(d));
+  return mkdtempSync(join(base, `${name}.${register()}.`));
 }
 
 let cached;
@@ -89,7 +90,8 @@ export function encoderArgs(encoder, fps, { fast = false } = {}) {
   const color = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"];
   const pix = encoder === "h264_qsv" ? "nv12" : "yuv420p";
   const codec = {
-    h264_qsv: ["-c:v", "h264_qsv", "-preset", fast ? "veryfast" : "medium", "-global_quality", String(q)],
+    // Intel's free Linux driver has only the low-power encoder, and that one only constant quantisers.
+    h264_qsv: process.platform === "linux" ? ["-c:v", "h264_qsv", "-low_power", "1", "-preset", fast ? "veryfast" : "medium", "-q:v", String(q)] : ["-c:v", "h264_qsv", "-preset", fast ? "veryfast" : "medium", "-global_quality", String(q)],
     h264_nvenc: ["-c:v", "h264_nvenc", "-preset", fast ? "p2" : "p5", "-rc", "vbr", "-cq", String(q), "-b:v", "0"],
     libx264: ["-c:v", "libx264", "-preset", fast ? "veryfast" : "medium", "-crf", String(q)],
   }[encoder];

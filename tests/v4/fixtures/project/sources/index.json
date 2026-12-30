@@ -1,0 +1,49 @@
+{
+ "label": "DỮ LIỆU MÔ PHỎNG – CHỈ KIỂM THỬ",
+ "pages": [
+  {
+   "url": "https://thongke.example.gov/internet-ho-gia-dinh-2025",
+   "file": "thong-ke.html",
+   "mime": "text/html",
+   "title": "Hộ gia đình có internet, Quốc gia Mẫu A, 2020 và 2025",
+   "publisher": "Cơ quan Thống kê Quốc gia Mẫu A (mô phỏng)",
+   "publishedAt": "2026-03-10",
+   "keywords": [
+    "*"
+   ]
+  },
+  {
+   "url": "https://thongke.example.gov/du-lieu/internet.csv",
+   "file": "internet.csv",
+   "mime": "text/csv",
+   "title": "Bảng số: tỷ lệ hộ gia đình có internet, Quốc gia Mẫu A",
+   "publisher": "Cơ quan Thống kê Quốc gia Mẫu A (mô phỏng)",
+   "publishedAt": "2026-03-10",
+   "dataset": {
+    "title": "Tỷ lệ hộ gia đình có internet, Quốc gia Mẫu A (MÔ PHỎNG)",
+    "unit": "%",
+    "period": "2020–2025",
+    "columns": {
+     "id": "nam",
+     "label": "nam",
+     "value": "ty_le",
+     "period": "nam"
+    }
+   },
+   "keywords": [
+    "*"
+   ]
+  },
+  {
+   "url": "https://dhmaub.example.edu/khao-sat-ket-noi",
+   "file": "dai-hoc.html",
+   "mime": "text/html",
+   "title": "Khảo sát kết nối tại Quốc gia Mẫu A",
+   "publisher": "Đại học Mẫu B (mô phỏng)",
+   "publishedAt": "2026-05-02",
+   "keywords": [
+    "*"
+   ]
+  }
+ ]
+}

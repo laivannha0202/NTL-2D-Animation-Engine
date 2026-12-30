@@ -19,6 +19,9 @@ Set-Location -LiteralPath $root
 
 $node = Get-Command node -ErrorAction SilentlyContinue
 if (-not $node) { Write-Error 'Chưa có Node.js 22 trở lên trong PATH.'; exit 2 }
+# Cùng một khóa với mọi lệnh khác; mã thoát 3 là đang khóa.
+$null = & node pipeline/cli.mjs lock
+if ($LASTEXITCODE -ne 0) { Write-Host 'KHÓA SẢN XUẤT đang bật (config/production.json): không dựng phim.'; exit 3 }
 $major = [int]((& node --version).TrimStart('v').Split('.')[0])
 if ($major -lt 22) { Write-Error "Cần Node.js 22 trở lên, đang có $major."; exit 2 }
 $free = [math]::Round((Get-Item -LiteralPath $root).PSDrive.Free / 1GB, 1)

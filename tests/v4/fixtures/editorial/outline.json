@@ -1,0 +1,16 @@
+{
+ "title": "Kiểm thử kỹ thuật: dữ liệu internet mô phỏng",
+ "chapters": [
+  {
+   "chapterId": "ch-1",
+   "part": "EVIDENCE",
+   "title": "Số liệu mô phỏng",
+   "claimIds": [
+    "claim-001",
+    "claim-002",
+    "claim-003",
+    "claim-004"
+   ]
+  }
+ ]
+}

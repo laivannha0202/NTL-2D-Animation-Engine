@@ -1,0 +1,74 @@
+{
+ "type": "object",
+ "properties": {
+  "narratorId": {
+   "type": "string",
+   "minLength": 1
+  },
+  "lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "lineId": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+     },
+     "chapterId": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+     },
+     "claimIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "displayText": {
+      "type": "string",
+      "minLength": 1
+     },
+     "spokenText": {
+      "type": "string"
+     },
+     "emotion": {
+      "type": "string"
+     },
+     "emphasis": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "pauseBefore": {
+      "type": "number",
+      "minimum": 0
+     },
+     "pauseAfter": {
+      "type": "number",
+      "minimum": 0
+     },
+     "narratorId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "lineId",
+     "chapterId",
+     "claimIds",
+     "displayText",
+     "spokenText",
+     "narratorId"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  }
+ },
+ "required": [
+  "narratorId",
+  "lines"
+ ],
+ "additionalProperties": false
+}

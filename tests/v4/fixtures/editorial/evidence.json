@@ -1,0 +1,34 @@
+[
+ {
+  "evidenceId": "ev-001",
+  "sourceId": "src-001",
+  "text": "Theo cuộc điều tra mô phỏng, tỷ lệ hộ gia đình có internet tại Quốc gia Mẫu A đạt 20% năm 2020.",
+  "locator": "¶1",
+  "kind": "passage",
+  "lang": "vi"
+ },
+ {
+  "evidenceId": "ev-002",
+  "sourceId": "src-001",
+  "text": "Đến năm 2025, tỷ lệ hộ gia đình có internet tại Quốc gia Mẫu A đạt 25%.",
+  "locator": "¶2",
+  "kind": "passage",
+  "lang": "vi"
+ },
+ {
+  "evidenceId": "ev-003",
+  "sourceId": "src-003",
+  "text": "Nhóm nghiên cứu tự phỏng vấn các gia đình ở Quốc gia Mẫu A và ghi nhận: năm 2020 có 20% hộ gia đình dùng được internet tại nhà.",
+  "locator": "¶3",
+  "kind": "passage",
+  "lang": "vi"
+ },
+ {
+  "evidenceId": "ev-004",
+  "sourceId": "src-003",
+  "text": "Đợt phỏng vấn năm 2025 cho kết quả 25% hộ gia đình có internet, theo mẫu khảo sát riêng của trường.",
+  "locator": "¶4",
+  "kind": "passage",
+  "lang": "vi"
+ }
+]

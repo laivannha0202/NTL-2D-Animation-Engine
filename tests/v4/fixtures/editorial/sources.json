@@ -1,0 +1,53 @@
+[
+ {
+  "sourceId": "src-001",
+  "title": "Hộ gia đình có internet, Quốc gia Mẫu A, 2020 và 2025",
+  "publisher": "Cơ quan Thống kê Quốc gia Mẫu A (mô phỏng)",
+  "author": "",
+  "canonicalUrl": "https://thongke.example.gov/internet-ho-gia-dinh-2025",
+  "publishedAt": "2026-03-10",
+  "referencePeriod": "2020–2025",
+  "retrievedAt": "2026-12-01T00:00:00.000Z",
+  "locator": "",
+  "originFamily": "fam-office",
+  "shortEvidence": "Theo cuộc điều tra mô phỏng, tỷ lệ hộ gia đình có internet tại Quốc gia Mẫu A đạt 20% năm 2020.",
+  "contentHash": "fam-officesrc-001",
+  "status": "USABLE",
+  "official": true,
+  "label": "DỮ LIỆU MÔ PHỎNG – CHỈ KIỂM THỬ"
+ },
+ {
+  "sourceId": "src-002",
+  "title": "Bảng số: tỷ lệ hộ gia đình có internet, Quốc gia Mẫu A",
+  "publisher": "Cơ quan Thống kê Quốc gia Mẫu A (mô phỏng)",
+  "author": "",
+  "canonicalUrl": "https://thongke.example.gov/du-lieu/internet.csv",
+  "publishedAt": "2026-03-10",
+  "referencePeriod": "2020–2025",
+  "retrievedAt": "2026-12-01T00:00:00.000Z",
+  "locator": "",
+  "originFamily": "fam-office-data",
+  "shortEvidence": "",
+  "contentHash": "fam-office-datasrc-002",
+  "status": "USABLE",
+  "official": true,
+  "label": "DỮ LIỆU MÔ PHỎNG – CHỈ KIỂM THỬ"
+ },
+ {
+  "sourceId": "src-003",
+  "title": "Khảo sát kết nối tại Quốc gia Mẫu A",
+  "publisher": "Đại học Mẫu B (mô phỏng)",
+  "author": "",
+  "canonicalUrl": "https://dhmaub.example.edu/khao-sat-ket-noi",
+  "publishedAt": "2026-05-02",
+  "referencePeriod": "2020–2025",
+  "retrievedAt": "2026-12-01T00:00:00.000Z",
+  "locator": "",
+  "originFamily": "fam-uni",
+  "shortEvidence": "Nhóm nghiên cứu tự phỏng vấn các gia đình ở Quốc gia Mẫu A và ghi nhận: năm 2020 có 20% hộ gia đình dùng được internet tại nhà.",
+  "contentHash": "fam-unisrc-003",
+  "status": "USABLE",
+  "official": false,
+  "label": "DỮ LIỆU MÔ PHỎNG – CHỈ KIỂM THỬ"
+ }
+]

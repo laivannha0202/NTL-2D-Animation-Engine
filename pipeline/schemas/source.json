@@ -1,0 +1,54 @@
+{
+ "type": "object",
+ "properties": {
+  "sourceId": {
+   "type": "string",
+   "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "publisher": {
+   "type": "string"
+  },
+  "author": {
+   "type": "string"
+  },
+  "canonicalUrl": {
+   "type": "string",
+   "minLength": 1
+  },
+  "publishedAt": {
+   "type": "string"
+  },
+  "referencePeriod": {
+   "type": "string"
+  },
+  "retrievedAt": {
+   "type": "string"
+  },
+  "locator": {
+   "type": "string"
+  },
+  "originFamily": {
+   "type": "string"
+  },
+  "shortEvidence": {
+   "type": "string"
+  },
+  "contentHash": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "sourceId",
+  "title",
+  "publisher",
+  "canonicalUrl"
+ ],
+ "additionalProperties": true
+}

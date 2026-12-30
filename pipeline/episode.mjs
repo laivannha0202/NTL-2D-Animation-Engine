@@ -1,5 +1,5 @@
 // Episode manifest loading, timeline and content hashing.
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -63,6 +63,7 @@ export async function endCards() {
 // Output name without extension: manifests may set a release `filename`. A 2.5D film never
 // overwrites the 2D one.
 export function outputName(episode, profile) {
+  if (episode.outputName) return `${episode.outputName}-${profile.toUpperCase()}`;
   if (episode.render) return `${episode.filename ?? episode.id.toUpperCase()}-25D-${profile.toUpperCase()}`;
   return episode.filename ? `${episode.filename}-${profile.toUpperCase()}` : `${episode.id}-${profile}`;
 }
@@ -74,6 +75,9 @@ export function sourceHash(entries, extra = "") {
   const visit = (file) => {
     if (seen.has(file)) return;
     seen.add(file);
+    // What only looks like an import (in a message, say) names nothing; a real one that is
+    // missing has already stopped the program.
+    if (!statSync(file, { throwIfNoEntry: false })?.isFile()) return;
     const data = readFileSync(file);
     hash.update(relative(ROOT, file)).update("\0").update(data).update("\0");
     if (!/\.m?js$/.test(file)) return;

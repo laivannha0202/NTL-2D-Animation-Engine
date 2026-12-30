@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { RATE, STEMS, cueSheet, cueTuning } from "./audio.mjs";
 import { measureScene } from "./motion-check.mjs";
+import { compositionIssues, planIssues } from "./composition.mjs";
 import { issue, bySeverity } from "./issues.mjs";
 import { cameraFor, transitionOf } from "../src/engine/stage.js";
 import { fromScreen, toScreen } from "../src/engine/projection.js";
@@ -186,8 +187,16 @@ function sightIssues(entry, base, size) {
 }
 
 // The end of one scene against the start of the next.
-function seams(episode, base) {
+function seams(episode, base, size) {
   const out = [];
+  // Out of the picture on both sides of a cut, a body may be anywhere: left on one side, back in
+  // on the other is how a chase is cut. Nobody sees it jump.
+  const gone = (entry, state, t) => {
+    const view = entry.extra?.tuning ? { ...entry.scene, tuning: entry.extra.tuning } : entry.scene, cam = cameraFor(view, t, size.width, size.height);
+    // About half the width of a body, as the director measures it.
+    const { u } = seesAt(cam, size, state.x, state.y), half = state.ch.height * 3.6 * 0.28 * state.scale * cam.scale;
+    return u < -half || u > size.width + half;
+  };
   for (let i = 1; i < episode.scenes.length; i++) {
     const a = episode.scenes[i - 1], b = episode.scenes[i], t = (a.frames - 1) / base.fps;
     // Another place is another moment: nothing there has to be where it was here.
@@ -208,7 +217,7 @@ function seams(episode, base) {
       if (to < a.scene.duration - 0.05 || !b.scene.actors.some((x) => x.id === id && x.from === 0)) continue;
       // Feet, not the floor under them: somebody seated must not sink or rise either.
       const [p, n] = [a.scene.actor(id, t), b.scene.actor(id, 0)], low = (s) => s.y - (s.pose.lift ?? 0) * s.scale, gap = Math.hypot(p.x - n.x, low(p) - low(n));
-      if (gap > 60) add({ character: id, category: "seam-actor", severity: "MEDIUM", actual: `${round(gap)} px across the cut`, expected: "in the same place while time runs on" });
+      if (gap > 60) add({ character: id, category: "seam-actor", ...(gone(a, p, t) && gone(b, n, 0) ? { severity: "INFO", actual: `${round(gap)} px across the cut`, expected: "intended: out of the picture on both sides" } : { severity: "MEDIUM", actual: `${round(gap)} px across the cut`, expected: "in the same place while time runs on" }) });
     }
   }
   return out;
@@ -309,6 +318,15 @@ export function cueLedger(episode, fps, cues = cueSheet(episode, fps)) {
   return { declared, problems };
 }
 
+/**
+ * What a change of the camera can change in one scene: who is seen, the camera itself, the
+ * composition and the plan. The same rules as `inspect`, so a correction can be tried cheaply.
+ */
+export function pictureIssues(entry, base, size) {
+  const shown = entry.extra?.tuning ? { ...entry, scene: { ...entry.scene, tuning: entry.extra.tuning } } : entry;
+  return [...(entry.scene.actors ? sightIssues(shown, base, size) : []), ...cameraIssues(shown, base, size), ...compositionIssues(shown, base, size), ...planIssues(shown, base, size)];
+}
+
 /** All problems of an episode in one format that show without rendering it. */
 export async function inspect(id, { profile = "full", episode, mode, quality, tuning } = {}) {
   episode ??= await loadEpisode(id, config.fps, { profile, mode, quality, tuning });
@@ -320,13 +338,13 @@ export async function inspect(id, { profile = "full", episode, mode, quality, tu
     const shown = entry.extra?.tuning ? { ...entry, scene: { ...entry.scene, tuning: entry.extra.tuning } } : entry;
     // Hand-written scenes have a camera and sounds, but no directed actors to measure.
     if (entry.scene.actors) issues.push(...motionIssues(entry, base), ...sightIssues(shown, base, size));
-    issues.push(...propIssues(shown, base, size, cues), ...cameraIssues(shown, base, size));
+    issues.push(...propIssues(shown, base, size, cues), ...cameraIssues(shown, base, size), ...compositionIssues(shown, base, size), ...planIssues(shown, base, size));
     for (const spec of [entry.scene.transitionIn, entry.scene.transitionOut]) {
       const t = transitionOf(spec);
       if (t && t.duration * fps < 3) issues.push(issue({ ...base, t: 0, category: "transition", severity: "MEDIUM", actual: `${t.type} lasts ${round(t.duration * fps)} frames`, expected: ">= 3 frames" }));
     }
   }
-  issues.push(...seams(episode, { episode: id, fps }), ...audioIssues(episode, { episode: id, fps }, cues));
+  issues.push(...seams(episode, { episode: id, fps }, size), ...audioIssues(episode, { episode: id, fps }, cues));
   for (const text of cueLedger(episode, fps, cues).problems) issues.push(issue({ episode: id, fps, profile, category: "cue-ledger", severity: "HIGH", actual: text, expected: "every declared sound once, on its sample" }));
   return issues.sort(bySeverity);
 }

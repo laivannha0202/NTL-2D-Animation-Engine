@@ -26,3 +26,7 @@ auth*.json
 Thumbs.db
 desktop.ini
 .vscode/
+
+# V4: công việc, bản nháp và model
+workspace/
+quality/v4/**/*.wav

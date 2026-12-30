@@ -75,7 +75,8 @@ function music(total, { bpm = 112, gain = 0.16, seed = 1 }) {
   return out;
 }
 
-export const STEMS = ["vocal", "foley", "sfx", "ambience", "music"];
+// `narration` is a voice outside the picture: always in the middle, never moved by the camera.
+export const STEMS = ["narration", "vocal", "foley", "sfx", "ambience", "music"];
 const VOICE = /^(bruno|bibi|koko|mimi|toro|pipo|zipp)_|^stomach$/;
 const GENERIC_VOICE = /^(hmm|giggle|laugh|whistle|n_tweet)$/;
 const CONTACT = /^(n_step|n_step_soft|step|step_small|step_soft|n_cloth|n_clap|n_clink|clink|chomp|rustle|rub|blink|n_squeak|squeak|n_door|n_click|click|n_tick)$/;
@@ -141,8 +142,8 @@ export function cueSheet(episode, fps) {
   });
 }
 
-function decode(file, channels) {
-  const r = spawnSync(tools().ffmpeg, ["-v", "error", "-i", file, "-f", "f32le", "-ac", String(channels), "-ar", String(RATE), "-"], { maxBuffer: 2 ** 29, windowsHide: true });
+function decode(file, channels, filter) {
+  const r = spawnSync(tools().ffmpeg, ["-v", "error", "-i", file, ...(filter ? ["-af", filter] : []), "-f", "f32le", "-ac", String(channels), "-ar", String(RATE), "-"], { maxBuffer: 2 ** 29, windowsHide: true });
   if (r.status !== 0) throw new Error(`cannot decode ${file}: ${r.stderr}`);
   const all = new Float32Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.length >> 2);
   return Array.from({ length: channels }, (_, c) => Float32Array.from({ length: all.length / channels }, (_, i) => all[i * channels + c]));
@@ -180,11 +181,21 @@ export function soundLibrary(dir = join(ROOT, "src", "assets", "audio")) {
     return cache.get(path);
   };
   return {
+    // The files that may be heard for sound `id`; none when it is synthesised.
+    files: (id) => (takes.get(id) ?? []).map((path) => join(dir, path)),
     // Take `n` of sound `id`, or null when it is synthesised.
     take: (id, n) => (takes.has(id) ? load(takes.get(id)[n % takes.get(id).length], 1, 0.5)[0] : null),
     music: (file) => load(`music/${file}`, 2, 0.5),
     recording: (file) => load(`recordings/${file}`, 2, 0.5),
   };
+}
+
+/** Every audio file the mix of an episode reads, in a fixed order: what its sound depends on besides code. */
+export function soundSources(episode, fps, { dir = join(ROOT, "src", "assets", "audio"), library = soundLibrary(dir) } = {}) {
+  const files = new Set((episode.narration ?? []).map((n) => n.file));
+  for (const cue of cueSheet(episode, fps)) { if (cue.file) files.add(join(dir, "recordings", cue.file)); else for (const file of library.files?.(cue.sound) ?? []) files.add(file); }
+  for (const { scene } of episode.scenes) for (const [, mood] of scene.music ?? []) if (mood.includes(".")) files.add(join(dir, "music", mood));
+  return [...files].sort();
 }
 
 // Small pitch changes so a voice never repeats the identical take twice in a row.
@@ -311,6 +322,12 @@ function layMusic(stem, episode, fps, library) {
   if (episode.music) addPanned(stem, music(total, episode.music), 0, 1, 0);
   // Under the voices and effects by about 10 LU; ducking takes it lower while someone speaks.
   const level = episode.mix === "natural" ? 0.17 : 0.13;
+  // One tune under a whole narrated film: `score` is { mood, bpm, gain }.
+  if (episode.score) {
+    const tune = widened(moodMusic(episode.score.mood, episode.score.bpm, total, 1));
+    fade(tune, RATE, Math.round(RATE * 1.5));
+    tune.forEach((side, c) => mixInto(stem[c], side, 0, level * (episode.score.gain ?? 1)));
+  }
   for (const { scene, start, frames } of episode.scenes) {
     const from = Math.round((start / fps) * RATE), end = Math.min(total, from + Math.round((frames / fps) * RATE));
     const cues = scene.music ?? [];
@@ -378,6 +395,19 @@ function control(stems, settings = {}) {
   }
 }
 
+/**
+ * The narrator: `episode.narration` is [{ file, sample, gain }], clips at absolute samples. The same
+ * signal goes to both sides. `episode.voice.filter` (FFmpeg) evens the level; it never changes length.
+ */
+function layNarration(stem, episode) {
+  const filter = episode.voice?.filter;
+  for (const { file, sample, gain = 1 } of episode.narration ?? []) {
+    const [mono] = decode(file, 1, filter);
+    if (sample < 0 || sample + mono.length > stem[0].length + 64) throw new Error(`lời thuyết minh ${file} không nằm trọn trong phim`);
+    stem.forEach((side) => mixInto(side, mono, sample, gain));
+  }
+}
+
 /** Only the cues `only` accepts, dry and unmixed, as one stereo track: what a check compares with. */
 export function solo(episode, fps, only, { library = soundLibrary() } = {}) {
   const total = Math.round((episode.frames / fps) * RATE), stems = Object.fromEntries(STEMS.map((name) => [name, stereo(total)])), out = stereo(total);
@@ -398,6 +428,11 @@ export function mix(episode, fps, { library = soundLibrary() } = {}) {
   layRecordings(stems, episode, fps, library, every);
   layAmbience(stems.ambience, episode, fps);
   const unducked = layMusic(stems.music, episode, fps, library);
+  if (episode.narration?.length) {
+    layNarration(stems.narration, episode);
+    // Whoever explains comes first; the rest swells back gently while they breathe.
+    for (const [name, depth] of [["music", 0.62], ["ambience", 0.5], ["sfx", 0.4], ["foley", 0.4], ["vocal", 0.5]]) duck(stems[name], [stems.narration], depth);
+  }
   duck(stems.ambience, [stems.vocal], 0.3);
   duck(stems.music, [stems.vocal], 0.45);
   duck(stems.music, [stems.sfx, stems.foley], 0.2);

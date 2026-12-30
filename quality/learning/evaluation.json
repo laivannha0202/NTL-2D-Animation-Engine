@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T13:17:19.401Z",
+  "at": "2026-12-29T15:49:05.444Z",
   "data": "simulated faults in real scenes",
   "budget": {
     "trials": 6,
@@ -16,26 +16,36 @@
       "trials": 134,
       "wins": 78,
       "rules": {
-        "cases": 32,
-        "unseen": 17,
-        "firstTry": 0.688,
-        "solved": 0.813,
-        "trials": 1.688,
-        "removed": 0.828,
-        "newFaults": 9,
-        "putBack": 0.426,
-        "seconds": 2.472
+        "made": 49,
+        "cases": 49,
+        "unseen": 0,
+        "firstAccepted": 0.776,
+        "firstSolved": 0.245,
+        "solved": 0.265,
+        "solvedOfMade": 0.265,
+        "removed": 0.647,
+        "trials": 2.122,
+        "newFaults": 0,
+        "regressionRate": 0,
+        "rollbackRate": 0.558,
+        "seconds": 6.066,
+        "secondsPerCorrection": 6.461
       },
       "learned": {
-        "cases": 32,
-        "unseen": 17,
-        "firstTry": 0.75,
-        "solved": 0.813,
-        "trials": 1.594,
-        "removed": 0.813,
-        "newFaults": 7,
-        "putBack": 0.412,
-        "seconds": 2.347
+        "made": 49,
+        "cases": 49,
+        "unseen": 0,
+        "firstAccepted": 0.796,
+        "firstSolved": 0.265,
+        "solved": 0.265,
+        "solvedOfMade": 0.265,
+        "removed": 0.647,
+        "trials": 2.02,
+        "newFaults": 0,
+        "regressionRate": 0,
+        "rollbackRate": 0.556,
+        "seconds": 5.936,
+        "secondsPerCorrection": 6.611
       }
     },
     {
@@ -47,26 +57,36 @@
       "trials": 141,
       "wins": 66,
       "rules": {
-        "cases": 43,
-        "unseen": 21,
-        "firstTry": 0.767,
-        "solved": 0.884,
-        "trials": 1.651,
-        "removed": 0.891,
-        "newFaults": 6,
-        "putBack": 0.394,
-        "seconds": 1.707
+        "made": 64,
+        "cases": 64,
+        "unseen": 0,
+        "firstAccepted": 0.719,
+        "firstSolved": 0.313,
+        "solved": 0.375,
+        "solvedOfMade": 0.375,
+        "removed": 0.728,
+        "trials": 1.938,
+        "newFaults": 1,
+        "regressionRate": 0.008,
+        "rollbackRate": 0.5,
+        "seconds": 4.784,
+        "secondsPerCorrection": 4.938
       },
       "learned": {
-        "cases": 43,
-        "unseen": 21,
-        "firstTry": 0.86,
-        "solved": 0.884,
-        "trials": 1.535,
-        "removed": 0.891,
-        "newFaults": 6,
-        "putBack": 0.364,
-        "seconds": 1.653
+        "made": 64,
+        "cases": 64,
+        "unseen": 0,
+        "firstAccepted": 0.781,
+        "firstSolved": 0.375,
+        "solved": 0.375,
+        "solvedOfMade": 0.375,
+        "removed": 0.728,
+        "trials": 1.859,
+        "newFaults": 1,
+        "regressionRate": 0.008,
+        "rollbackRate": 0.487,
+        "seconds": 4.637,
+        "secondsPerCorrection": 4.865
       }
     },
     {
@@ -78,41 +98,51 @@
       "trials": 141,
       "wins": 84,
       "rules": {
-        "cases": 27,
-        "unseen": 20,
-        "firstTry": 0.519,
-        "solved": 0.593,
-        "trials": 2.444,
-        "removed": 0.629,
-        "newFaults": 19,
-        "putBack": 0.636,
-        "seconds": 1.509
+        "made": 47,
+        "cases": 47,
+        "unseen": 0,
+        "firstAccepted": 0.681,
+        "firstSolved": 0.17,
+        "solved": 0.191,
+        "solvedOfMade": 0.191,
+        "removed": 0.537,
+        "trials": 2.681,
+        "newFaults": 2,
+        "regressionRate": 0.016,
+        "rollbackRate": 0.635,
+        "seconds": 4.567,
+        "secondsPerCorrection": 4.667
       },
       "learned": {
-        "cases": 27,
-        "unseen": 20,
-        "firstTry": 0.593,
-        "solved": 0.593,
-        "trials": 2.444,
-        "removed": 0.629,
-        "newFaults": 22,
-        "putBack": 0.652,
-        "seconds": 1.474
+        "made": 47,
+        "cases": 47,
+        "unseen": 0,
+        "firstAccepted": 0.702,
+        "firstSolved": 0.191,
+        "solved": 0.191,
+        "solvedOfMade": 0.191,
+        "removed": 0.537,
+        "trials": 2.66,
+        "newFaults": 2,
+        "regressionRate": 0.016,
+        "rollbackRate": 0.648,
+        "seconds": 4.573,
+        "secondsPerCorrection": 4.885
       }
     }
   ],
   "kinds": {
     "aside": {
       "made": 30,
-      "noticed": 11
+      "noticed": 30
     },
     "high": {
       "made": 31,
-      "noticed": 16
+      "noticed": 31
     },
     "tight": {
       "made": 34,
-      "noticed": 10
+      "noticed": 34
     },
     "shaky": {
       "made": 34,
@@ -128,31 +158,6072 @@
     }
   },
   "rules": {
-    "cases": 102,
-    "unseen": 58,
-    "firstTry": 0.676,
-    "solved": 0.784,
-    "trials": 1.873,
-    "removed": 0.802,
-    "newFaults": 34,
-    "putBack": 0.487,
-    "seconds": 1.895
+    "made": 160,
+    "cases": 160,
+    "unseen": 0,
+    "firstAccepted": 0.725,
+    "firstSolved": 0.25,
+    "solved": 0.288,
+    "solvedOfMade": 0.288,
+    "removed": 0.647,
+    "trials": 2.213,
+    "newFaults": 3,
+    "regressionRate": 0.008,
+    "rollbackRate": 0.565,
+    "seconds": 5.113,
+    "secondsPerCorrection": 5.312
   },
   "learned": {
-    "cases": 102,
-    "unseen": 58,
-    "firstTry": 0.755,
-    "solved": 0.784,
-    "trials": 1.794,
-    "removed": 0.797,
-    "newFaults": 35,
-    "putBack": 0.481,
-    "seconds": 1.823
+    "made": 160,
+    "cases": 160,
+    "unseen": 0,
+    "firstAccepted": 0.763,
+    "firstSolved": 0.288,
+    "solved": 0.288,
+    "solvedOfMade": 0.288,
+    "removed": 0.647,
+    "trials": 2.144,
+    "newFaults": 3,
+    "regressionRate": 0.009,
+    "rollbackRate": 0.566,
+    "seconds": 5.016,
+    "secondsPerCorrection": 5.386
   },
   "paired": {
-    "gained": 8,
+    "gained": 6,
     "lost": 0,
-    "chance": 0.0078
+    "chance": 0.0313
   },
-  "better": false
+  "better": true,
+  "runs": {
+    "rules": [
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9716981132075472,
+        "broke": 0,
+        "seconds": 13.743676731999999,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.5894873009999975,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.902006483000001,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 6.669465040999996,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.967741935483871,
+        "broke": 0,
+        "seconds": 11.148769692000002,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.03225806451612903,
+        "broke": 0,
+        "seconds": 5.84374590699999,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.846676237000007,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 6.040414654000007,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9724770642201835,
+        "broke": 0,
+        "seconds": 11.010218978000005,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9725022914757103,
+        "broke": 0,
+        "seconds": 11.692748489000005,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.4918032786885246,
+        "broke": 0,
+        "seconds": 8.725854618000012,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9852216748768473,
+        "broke": 0,
+        "seconds": 14.010423564999975,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9852216748768473,
+        "broke": 0,
+        "seconds": 18.167400591000014,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.2550559169999906,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 8.633229231000005,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.03225806451612903,
+        "broke": 0,
+        "seconds": 5.919605617000023,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.137175593000022,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.03225806451612903,
+        "broke": 0,
+        "seconds": 8.00583218800003,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.05983128600003,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 6.014809234999993,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 6.4224622670000535,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 5.183322757999995,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 5.032639029000013,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 5.711940133999975,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.5777230369999886,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.38511703699996,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 5.90391022900003,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 8.08970370100002,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.2136981169999927,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9708372530573848,
+        "broke": 0,
+        "seconds": 17.63360834199999,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 7.514348463999981,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9716981132075472,
+        "broke": 0,
+        "seconds": 14.436640035999996,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.3300160209999885,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9717247879359096,
+        "broke": 0,
+        "seconds": 5.477352612999966,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.6428889320000306,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.334796364000009,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.2651762480000035,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 4.6346228489999195,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.02830188679245283,
+        "broke": 0,
+        "seconds": 7.2898886390000115,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 3.9859151570000684,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.944954128440367,
+        "broke": 0,
+        "seconds": 7.1188907859999455,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.2620065869999817,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 1.7859794830000029,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.125105539000011,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.1928360910000047,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.1557228250000626,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.181578773000045,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.8414582210000372,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 2.0654423020000103,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 1.489510268000071,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 2.4842994790000374,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.34248197600001,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9856459330143541,
+        "broke": 0,
+        "seconds": 2.14100242299994,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 1.4990980289999862,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.2192990620000055,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.407466029000003,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.3438296219999901,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 0.5540927849999862,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.5859803329999558,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.810384666000027,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9833333333333333,
+        "broke": 0,
+        "seconds": 5.490500189000042,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 4.991331530000084,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.280038931000046,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.866883808000013,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 23.64926085099997,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9717514124293786,
+        "broke": 0,
+        "seconds": 8.200547344000078,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.330756537999958,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 4.073874560000026,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9709302325581395,
+        "broke": 0,
+        "seconds": 7.720002832999919,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6666666666666666,
+        "broke": 0,
+        "seconds": 5.444888746000012,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9440879926672777,
+        "broke": 0,
+        "seconds": 9.95323947999999,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.7996814379999413,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.2274752670000306,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.1331608649999834,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 3.4437228220000398,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.246536196000059,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 6.123086791999987,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9904792129482703,
+        "broke": 0,
+        "seconds": 6.44123575500003,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.3321470909999915,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 4.4979988410000225,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6666666666666666,
+        "broke": 0,
+        "seconds": 3.213244241000037,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.980731596000027,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.5097817639999556,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 0.9377236060000723,
+        "tried": []
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.6455112170000794,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.7863806220000842,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9717247879359096,
+        "broke": 0,
+        "seconds": 4.731373582000029,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 7.110860660999897,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 6.055662277000025,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 3.856028876999975,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.8378312689999583,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.398326432999922,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.02688679245283019,
+        "broke": 0,
+        "seconds": 9.452004441999946,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 4.224500005000038,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.56824027900002,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9724770642201835,
+        "broke": 1,
+        "seconds": 15.892295952999964,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false,
+            "broke": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.94052109100006,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6567453898414752,
+        "broke": 0,
+        "seconds": 18.016332361000007,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9450045829514208,
+        "broke": 0,
+        "seconds": 11.542840851000044,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.650179873999907,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 5.8062444270001725,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9860529986052998,
+        "broke": 0,
+        "seconds": 12.491657996000024,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.689233205999947,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9724770642201835,
+        "broke": 0,
+        "seconds": 8.504723274999996,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.3211741859999018,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.850212456000038,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6666666666666666,
+        "broke": 0,
+        "seconds": 7.534096798999934,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 5.399932714999887,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.1262345839999617,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.3926002040000167,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 0.9318203749998938,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.3166427839999086,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.328701925000176,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9833333333333333,
+        "broke": 0,
+        "seconds": 1.9333117600001861,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.4593559950001072,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.3757939579999074,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.6524862760000396,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.3081082889998796,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.2988991800001823,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9433962264150944,
+        "broke": 0,
+        "seconds": 6.394644163999939,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.029217719132893498,
+        "broke": 0,
+        "seconds": 8.406773928000126,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.07414077399997,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 6.252150938000065,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.03225806451612903,
+        "broke": 0,
+        "seconds": 3.7647788350000044,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 5.730823335000081,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 3.7780139629999177,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 6.339126876999857,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.037575535000069,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.476710022999905,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.7945987390000373,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9854439592430859,
+        "broke": 0,
+        "seconds": 8.874367176000028,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 5.494883333999897,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 4.403676253000041,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 6.181913973999908,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 10.825781531000045,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.32967032967032966,
+        "broke": 0,
+        "seconds": 16.71556474400009,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 7.274360944999848,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 12.515854978000046,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.028810408921933085,
+        "broke": 0,
+        "seconds": 19.646874891000103,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9716981132075472,
+        "broke": 0,
+        "seconds": 3.598744968999876,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.8275754179998767,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.4966270099999384,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.499776885319054,
+        "broke": 2,
+        "seconds": 4.804142086999956,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false,
+            "broke": true
+          },
+          {
+            "accepted": false,
+            "broke": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.4977508489999454,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.8420760309998878,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 2.2575944779999553,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.092220494000008,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9833333333333333,
+        "broke": 0,
+        "seconds": 2.162396485999925,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9854368932038835,
+        "broke": 0,
+        "seconds": 3.520384073999943,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9854368932038835,
+        "broke": 0,
+        "seconds": 3.4713701669999866,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 3.0620241900000256,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9716981132075472,
+        "broke": 0,
+        "seconds": 3.619224766999949,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.7638756359999535,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9441903019213175,
+        "broke": 0,
+        "seconds": 5.827536924000131,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.2047856280000415,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.191040409000125,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5041322314049587,
+        "broke": 0,
+        "seconds": 3.8362253570000173,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6703296703296703,
+        "broke": 0,
+        "seconds": 2.7186162270000205,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.8218175150000024,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.49234449760765553,
+        "broke": 0,
+        "seconds": 6.03386041199998,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      }
+    ],
+    "learned": [
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9716981132075472,
+        "broke": 0,
+        "seconds": 7.580071330999999,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.822202043000001,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.532658463,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.601662912,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.967741935483871,
+        "broke": 0,
+        "seconds": 11.215880857999997,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.03225806451612903,
+        "broke": 0,
+        "seconds": 5.872630376000001,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.722122894,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 5.959949027999988,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9724770642201835,
+        "broke": 0,
+        "seconds": 13.700384145999998,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9725022914757103,
+        "broke": 0,
+        "seconds": 9.568157385,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.4918032786885246,
+        "broke": 0,
+        "seconds": 8.744564971000015,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9852216748768473,
+        "broke": 0,
+        "seconds": 15.687463403000002,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9852216748768473,
+        "broke": 0,
+        "seconds": 17.424891653000028,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.5977836700000045,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 8.435191258000007,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.03225806451612903,
+        "broke": 0,
+        "seconds": 5.753502023999987,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.206659473999985,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.03225806451612903,
+        "broke": 0,
+        "seconds": 7.8587303480000115,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.3344916560000275,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 6.215074574999977,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 5.969090935000044,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 5.650708939999983,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 5.213077326000028,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 5.755089781999995,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.803406519000011,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.3967735580000444,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 5.608361103000003,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 8.787068390999979,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.985260924000002,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9708372530573848,
+        "broke": 0,
+        "seconds": 17.337887271000014,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 7.620091279999993,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9716981132075472,
+        "broke": 0,
+        "seconds": 12.831839602000022,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 4.417361686999968,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9717247879359096,
+        "broke": 0,
+        "seconds": 5.450389635999978,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.7925401439999695,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.1695473270000076,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.3088660670000243,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.991792606999981,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.02830188679245283,
+        "broke": 0,
+        "seconds": 8.256138219999965,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 3.6451861200000857,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.944954128440367,
+        "broke": 0,
+        "seconds": 6.852766560000018,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.2262643559999997,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 1.7650000330000184,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 0.9912635509999236,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.0664019989999942,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.1237576269999847,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.0248448289999503,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.8913833469999954,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 2.1076419349999633,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 1.7458847529999912,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 2.357003017000039,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 0.9914415929999668,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9856459330143541,
+        "broke": 0,
+        "seconds": 2.486995675000013,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 1.3447558699999935,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 0.8300527119999751,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.508959719000035,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.6800427469999994,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 0.8144432379999198,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.5821069750000025,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.8400095799999545,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9833333333333333,
+        "broke": 0,
+        "seconds": 5.337396378999925,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 4.310533521000063,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.2347829429999693,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.3676078299999936,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 23.114851631999947,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9717514124293786,
+        "broke": 0,
+        "seconds": 8.246974502000027,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.5841543619999428,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 4.668204810999916,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9709302325581395,
+        "broke": 0,
+        "seconds": 7.391099286000012,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6666666666666666,
+        "broke": 0,
+        "seconds": 5.343960129000013,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9440879926672777,
+        "broke": 0,
+        "seconds": 10.904434002000023,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.5247619599999163,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.6895635560000084,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.376563003999996,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 2.976721363999997,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.446231987999985,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 6.3362433660000095,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9904792129482703,
+        "broke": 0,
+        "seconds": 5.432434295999934,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.3700517460000703,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 4.177232667000033,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6666666666666666,
+        "broke": 0,
+        "seconds": 2.821918199000065,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.1957057750000386,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.23869145500008,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.1465452359999764,
+        "tried": []
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.6019114800000098,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.948903067000094,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9717247879359096,
+        "broke": 0,
+        "seconds": 4.48235626000003,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 6.3275710360000375,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 5.347045265000081,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 4.005645796000026,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.9272430389999644,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.245408003999968,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.02688679245283019,
+        "broke": 0,
+        "seconds": 9.551571478000026,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 4.938635755999945,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.9508861409999665,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9724770642201835,
+        "broke": 1,
+        "seconds": 13.655385249000043,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false,
+            "broke": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.948426978999982,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6567453898414752,
+        "broke": 0,
+        "seconds": 14.469131706000073,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9450045829514208,
+        "broke": 0,
+        "seconds": 10.466407678999937,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.849670755000086,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 5.023798386000097,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9860529986052998,
+        "broke": 0,
+        "seconds": 13.468390754000051,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 4.109511120000156,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9724770642201835,
+        "broke": 0,
+        "seconds": 8.987781930000056,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 3.5228028370002287,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 5.507908669000026,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6666666666666666,
+        "broke": 0,
+        "seconds": 8.469669046000112,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 5.194403741999995,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.0776748160000424,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.4615797929998953,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "late",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.1606120770000852,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.4294711509998888,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.2336273430001456,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9833333333333333,
+        "broke": 0,
+        "seconds": 2.0972848330000415,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.4715006440000142,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.2657185169998557,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.0614296689999754,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.4549523020000197,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.372743775999872,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9433962264150944,
+        "broke": 0,
+        "seconds": 4.769151929999935,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.029217719132893498,
+        "broke": 0,
+        "seconds": 7.9779656539999415,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.4580338439999614,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 5.772671849000035,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.03225806451612903,
+        "broke": 0,
+        "seconds": 3.483961645999923,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 5.395940716000041,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9666666666666667,
+        "broke": 0,
+        "seconds": 3.317671495000133,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 7.662169556999812,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.91532204800006,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.7523045030001083,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 2.8464500259999186,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9854439592430859,
+        "broke": 0,
+        "seconds": 6.890368625999894,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 6.630837190999882,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 4.017699413999915,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 6.160587767000077,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5081967213114754,
+        "broke": 0,
+        "seconds": 9.34799151000008,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.32967032967032966,
+        "broke": 0,
+        "seconds": 20.252259161999916,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5,
+        "broke": 0,
+        "seconds": 7.476359614999965,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 12.252417078000027,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.028810408921933085,
+        "broke": 0,
+        "seconds": 19.47836979299993,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9716981132075472,
+        "broke": 0,
+        "seconds": 3.723928928000154,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.5905908150000032,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.6984763490001205,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.499776885319054,
+        "broke": 2,
+        "seconds": 5.132822567000054,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false,
+            "broke": true
+          },
+          {
+            "accepted": false,
+            "broke": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.5012619449999183,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.6849623450001237,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 2.4530947070000693,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 3.009114152000053,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9833333333333333,
+        "broke": 0,
+        "seconds": 2.17422824600013,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9854368932038835,
+        "broke": 0,
+        "seconds": 3.7114468390000983,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9854368932038835,
+        "broke": 0,
+        "seconds": 3.935767099000048,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.970873786407767,
+        "broke": 0,
+        "seconds": 3.1578372239999006,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9716981132075472,
+        "broke": 0,
+        "seconds": 3.3456687950000634,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.720466270999983,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.9441903019213175,
+        "broke": 0,
+        "seconds": 6.485387609000085,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 2.1895654539999088,
+        "tried": [
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "shaky",
+        "seen": true,
+        "first": true,
+        "firstSolved": true,
+        "solved": true,
+        "removed": 1,
+        "broke": 0,
+        "seconds": 1.6584386040000245,
+        "tried": [
+          {
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "kind": "tight",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.5041322314049587,
+        "broke": 0,
+        "seconds": 3.6466754630000797,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "high",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.6703296703296703,
+        "broke": 0,
+        "seconds": 3.1753260829998182,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "aside",
+        "seen": true,
+        "first": false,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0,
+        "broke": 0,
+        "seconds": 1.685340191999916,
+        "tried": [
+          {
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "kind": "hop",
+        "seen": true,
+        "first": true,
+        "firstSolved": false,
+        "solved": false,
+        "removed": 0.49234449760765553,
+        "broke": 0,
+        "seconds": 5.664104637000011,
+        "tried": [
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": true
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          },
+          {
+            "accepted": false
+          }
+        ]
+      }
+    ]
+  },
+  "detection": {
+    "ids": [
+      "tap-01",
+      "tap-02",
+      "tap-03"
+    ],
+    "seed": 1,
+    "perShot": 3,
+    "sizes": "standard",
+    "kinds": {
+      "aside": {
+        "made": 30,
+        "detected": 30,
+        "withoutPlan": 19
+      },
+      "high": {
+        "made": 31,
+        "detected": 31,
+        "withoutPlan": 23
+      },
+      "tight": {
+        "made": 34,
+        "detected": 34,
+        "withoutPlan": 21
+      },
+      "shaky": {
+        "made": 34,
+        "detected": 34,
+        "withoutPlan": 34
+      },
+      "hop": {
+        "made": 23,
+        "detected": 23,
+        "withoutPlan": 23
+      },
+      "late": {
+        "made": 8,
+        "detected": 8,
+        "withoutPlan": 8
+      }
+    },
+    "layout": {
+      "faults": 95,
+      "tp": 95,
+      "fn": 0,
+      "correct": 236,
+      "fp": 3,
+      "precision": 0.969,
+      "recall": 1,
+      "f1": 0.984,
+      "fpr": 0.013,
+      "fnr": 0,
+      "fprUntouched": 0,
+      "fprVaried": 0.025
+    },
+    "layoutWithoutPlan": {
+      "faults": 95,
+      "tp": 63,
+      "fn": 32,
+      "correct": 236,
+      "fp": 3,
+      "precision": 0.955,
+      "recall": 0.663,
+      "f1": 0.783,
+      "fpr": 0.013,
+      "fnr": 0.337,
+      "fprUntouched": 0,
+      "fprVaried": 0.025
+    },
+    "falsePositives": [
+      {
+        "where": "tap-01 s03-gio-xoay#3 vertical",
+        "found": [
+          "jump-cut"
+        ]
+      },
+      {
+        "where": "tap-02 s01-van-nap#3 full",
+        "found": [
+          "jump-cut"
+        ]
+      },
+      {
+        "where": "tap-02 s04-pipo-mo#6 vertical",
+        "found": [
+          "cut-character"
+        ]
+      }
+    ]
+  }
 }

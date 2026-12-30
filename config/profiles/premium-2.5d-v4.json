@@ -1,0 +1,9 @@
+{
+  "id": "premium-2.5d-v4",
+  "content": "cartoon",
+  "language": null,
+  "narratorId": null,
+  "speech": { "narration": false, "subtitles": false, "onScreenText": false, "lipSync": false },
+  "contract": "dual",
+  "render": { "mode": "2.5d", "quality": "high" }
+}

@@ -1,0 +1,71 @@
+{
+ "type": "object",
+ "properties": {
+  "assetId": {
+   "type": "string",
+   "pattern": "^[\\p{L}\\p{N}_.\\-]+$"
+  },
+  "sourcePage": {
+   "type": "string"
+  },
+  "originalUrl": {
+   "type": "string"
+  },
+  "author": {
+   "type": "string"
+  },
+  "licenseId": {
+   "type": "string"
+  },
+  "licenseUrl": {
+   "type": "string"
+  },
+  "attribution": {
+   "type": "string"
+  },
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "width": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "height": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "mime": {
+   "type": "string"
+  },
+  "subject": {
+   "type": "string"
+  },
+  "location": {
+   "type": "string"
+  },
+  "date": {
+   "type": "string"
+  },
+  "shotIds": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "rightsStatus": {
+   "type": "string"
+  },
+  "file": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "assetId",
+  "sha256",
+  "width",
+  "height",
+  "rightsStatus"
+ ],
+ "additionalProperties": true
+}

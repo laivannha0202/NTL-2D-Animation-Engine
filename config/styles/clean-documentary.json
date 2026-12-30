@@ -1,0 +1,56 @@
+{
+ "id": "clean-documentary",
+ "name": "Phim tài liệu sạch",
+ "purpose": "Phóng sự, kiến thức trung tính",
+ "colors": {
+  "bgTop": "#f4f2ee",
+  "bgBottom": "#e8e5de",
+  "surface": "#ffffff",
+  "text": "#1f2328",
+  "muted": "#545b63",
+  "accent": "#8a3b12",
+  "onAccent": "#ffffff",
+  "highlight": "#f2c14e",
+  "grid": "#dcd8cf",
+  "water": "#d3e1e8",
+  "land": "#ebe6da",
+  "border": "#93908a",
+  "subtitleBg": "#111827",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#2b4c6f",
+  "#b5541c",
+  "#4f7a5a",
+  "#6d5a8d",
+  "#8c2f39",
+  "#55524c"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.18,
+  "blur": 28,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "motif": "bands",
+ "accent2": "#2b4c6f"
+}

@@ -108,7 +108,8 @@ test("sleeping feet are not planted feet, and a real slide is still found", asyn
 });
 
 test("improve calls nothing finished that was not rendered and checked in both formats", () => {
-  const ok = { passed: true }, bad = { passed: false }, of = (o) => verdict({ final: true, expected: 2, reports: [ok, ok], stopped: "nothing left to improve", changed: false, open: [], ...o });
+  const report = (profile, pass) => ({ passed: pass, checks: [{ pass }], profile, candidate: "c", film: "f", rendered: "f" }), ok = report("full", true), tall = report("vertical", true), bad = report("vertical", false);
+  const of = (o) => (({ status, keep }) => ({ status, keep }))(verdict({ final: true, contract: ["full", "vertical"], candidate: "c", reports: [ok, tall], stopped: "nothing left to improve", changed: false, open: [], ...o }));
   assert.deepEqual(of({}), { status: "COMPLETE", keep: false });
   assert.deepEqual(of({ changed: true }), { status: "COMPLETE", keep: true });
   assert.deepEqual(of({ open: [{ severity: "MEDIUM" }] }).status, "NEEDS_REVIEW");
@@ -116,7 +117,7 @@ test("improve calls nothing finished that was not rendered and checked in both f
   assert.deepEqual(of({ reports: [ok], stopped: "time", changed: true }), { status: "ROLLED_BACK", keep: false });
   assert.deepEqual(of({ reports: [ok, bad] }).status, "FAILED");
   assert.deepEqual(of({ reports: [ok, bad], changed: true }), { status: "ROLLED_BACK", keep: false });
-  assert.deepEqual(of({ final: false, expected: 1, reports: [ok], changed: true }), { status: "INCOMPLETE", keep: false });
+  assert.deepEqual(of({ final: false, contract: ["full"], reports: [ok], changed: true }), { status: "INCOMPLETE", keep: false });
   assert.equal(STATUS.length, 6);
 });
 

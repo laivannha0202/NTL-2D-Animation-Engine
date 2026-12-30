@@ -1,0 +1,57 @@
+{
+ "id": "dark-analytical",
+ "name": "Phân tích nền tối",
+ "purpose": "Phân tích nghiêm túc, nhiều dữ liệu",
+ "colors": {
+  "bgTop": "#14161a",
+  "bgBottom": "#1a1d23",
+  "surface": "#22262e",
+  "text": "#eef0f3",
+  "muted": "#b6bcc7",
+  "accent": "#f59e0b",
+  "onAccent": "#1c1200",
+  "highlight": "#fde047",
+  "grid": "#383e49",
+  "water": "#111821",
+  "land": "#323945",
+  "border": "#5d6878",
+  "subtitleBg": "#000000",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#f59e0b",
+  "#60a5fa",
+  "#34d399",
+  "#f87171",
+  "#c084fc",
+  "#d1d5db"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.5,
+  "blur": 26,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "serious": true,
+ "motif": "grid",
+ "accent2": "#60a5fa"
+}

@@ -1,0 +1,56 @@
+{
+ "id": "economics",
+ "name": "Kinh tế",
+ "purpose": "Tiền tệ, thị trường, ngân sách",
+ "colors": {
+  "bgTop": "#f3f7f4",
+  "bgBottom": "#e3ece6",
+  "surface": "#ffffff",
+  "text": "#10291f",
+  "muted": "#44594f",
+  "accent": "#0f6b47",
+  "onAccent": "#ffffff",
+  "highlight": "#f4c430",
+  "grid": "#d5e0d9",
+  "water": "#d7e8ee",
+  "land": "#ebf0e6",
+  "border": "#8fa398",
+  "subtitleBg": "#111827",
+  "subtitleText": "#ffffff"
+ },
+ "data": [
+  "#0f6b47",
+  "#b45309",
+  "#1e4f8f",
+  "#9f1239",
+  "#6b4aa0",
+  "#4b5563"
+ ],
+ "light": {
+  "x": -0.45,
+  "y": -0.9
+ },
+ "shadow": {
+  "alpha": 0.18,
+  "blur": 28,
+  "y": 12
+ },
+ "type": {
+  "display": 112,
+  "title": 64,
+  "heading": 44,
+  "body": 36,
+  "label": 30,
+  "caption": 24
+ },
+ "spacing": [
+  8,
+  16,
+  24,
+  40,
+  64
+ ],
+ "radius": 18,
+ "motif": "rings",
+ "accent2": "#b45309"
+}

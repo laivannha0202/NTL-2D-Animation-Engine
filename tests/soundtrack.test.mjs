@@ -87,7 +87,7 @@ test("kitchen and indoor scenes have a room tone, stereo but not cancelling in m
 test("stems hold one kind of sound each and add up to the master", () => {
   const episode = film({ ambience: "living", music: [[0, "morning", 100]], sfx: [[0.2, "bruno_hmm"], [1, "n_step"], [2, "n_pop"]] });
   const master = mix(episode, 30);
-  for (const name of STEMS) assert.ok(peak(master.stems[name]) > 0, name);
+  for (const name of STEMS) assert.equal(peak(master.stems[name]) > 0, name !== "narration", name);
   for (let i = 0; i < master[0].length; i += 997) {
     const sum = STEMS.reduce((total, name) => total + master.stems[name][0][i], 0);
     assert.ok(Math.abs(sum - master[0][i]) < 1e-5, `sample ${i}`);
